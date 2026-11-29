@@ -55,14 +55,14 @@
 
 #### Step 4A — Test features and interactions at fixed training settings
 
-- [ ] Compare an equivalently refitted 13-feature baseline with `jed_alone` for EBM and XGBoost (R5). Keep the historical prediction streams as separate references. Reuse `stage3_simplification`, the Stage 3 block cache and shared runner. Verify feature order, G2/G3 inventory and held-out invariance.
-- [ ] Start the candidate EBM with the two surviving Step 5A pairs. Compare the three fixed baseline pairs on the original block, zero, one or two eligible pairs, a fixed campaign pair and capped fold-fitted selection using `interaction_selection` (R6). Record candidate eligibility per block. Apply the Step 5A net-corrections screen on fixed deferrals. The fixed candidate scored 486 versus 389 after three-pair reselection against the historical 456.86 cutoff. Recompute the registered screen against the paired refit when its reference changes.
-- [ ] Report terms, supported shapes, fold stability, additive explanation fidelity and net corrections alongside discrimination and calibration. Require one shared feature list for both arms. Keep `drop_first` secondary, `drop_second` closed and `past_density` with PR 49.
+- [x] Compare an equivalently refitted 13-feature baseline with `jed_alone` for EBM and XGBoost (R5). Keep the historical prediction streams as separate references. Reuse `stage3_simplification`, the Stage 3 block cache and shared runner. Verify feature order, G2/G3 inventory and held-out invariance.
+- [x] Start the candidate EBM with the two surviving Step 5A pairs. Compare the three fixed baseline pairs on the original block, zero, one or two eligible pairs, a fixed campaign pair and capped fold-fitted selection using `interaction_selection` (R6). Record candidate eligibility per block. Apply the Step 5A net-corrections screen on fixed deferrals. The fixed candidate scored 486 versus 389 after three-pair reselection against the historical 456.86 cutoff. Recompute the registered screen against the paired refit when its reference changes.
+- [x] Report terms, supported shapes, fold stability, additive explanation fidelity and net corrections alongside discrimination and calibration. Require one shared feature list for both arms. Keep `drop_first` secondary, `drop_second` closed and `past_density` with PR 49.
 
 #### Step 4B — Evaluate objectives and tune survivors
 
-- [ ] Isolate the historical balanced F2-at-0.5 search, training weights and selection metric. Compare unweighted fitting, log-loss and average-precision selection under matched budgets. Evaluate raw and cross-fitted calibrated probabilities before choosing operating cuts.
-- [ ] Bound EBM rate, rounds, bagging, regularization and smoothing/binning proposals. Compare XGBoost early stopping on fitting-local validation rows with tuned tree count, then depth, shrinkage, row/column sampling and regularization where justified. Reuse `shared/stage3/{runner,tuning,calibration}.py` and family fitters. Nest surviving procedures, verify stability, fit costs and served-row results, and freeze candidate OOF identities for F10.
+- [x] Isolate the historical balanced F2-at-0.5 search, training weights and selection metric. Compare unweighted fitting, log-loss and average-precision selection under matched budgets. Evaluate raw and cross-fitted calibrated probabilities before choosing operating cuts.
+- [x] Bound EBM rate, rounds, bagging, regularization and smoothing/binning proposals. Compare XGBoost early stopping on fitting-local validation rows with tuned tree count, then depth, shrinkage, row/column sampling and regularization where justified. Reuse `shared/stage3/{runner,tuning,calibration}.py` and family fitters. Nest surviving procedures, verify stability, fit costs and served-row results, and freeze candidate OOF identities for F10.
 
 ### Commit 5 — Procedural Router Contracts and Independent Rule Evidence
 

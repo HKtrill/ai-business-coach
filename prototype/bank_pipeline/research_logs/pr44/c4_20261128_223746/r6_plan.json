@@ -1,0 +1,245 @@
+{
+  "after": 700,
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/xgb/shared_protocol.py": "9f0c28f7f6d8906d56d145ca8879cf48fc4fde85fc1956aabc68a3e95cb82952",
+      "feature_research/interaction_selection.py": "eda02c083e0a34148826e0556479de675325e2ac7a4cf8fb6d02a020f373c26c",
+      "feature_research/stage1_optimization.py": "095a06447867f00ec050d15a2037ff8428e5a2321b83b0d75cdaaf9d5c704536",
+      "feature_research/stage1_screens.py": "0cc58ac2318dd7b12949765aeea55b04fc3639ce18bc85bff513268f2914ca98",
+      "feature_research/stage3_r5.py": "6bd71cbb7fc4e94dd7fef34b79deac7cd461a8f1cde4b8aa5105abde02ae3f11",
+      "feature_research/stage3_r6.py": "d33e234b2c10fa77d90f93255a6f6cf3b72d0d07c2b35adbd15018ef4f1d7840",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "3c21aa7bc3770c77727186a5c4c1ffe5e979e5c88ff4e9cbe1e5d4b98b40658b",
+      "feature_research/upstream_baselines.py": "2244e66f97d9290f3338127971c767624ad0f9b53b688c31acf4c84e631dff05",
+      "glass_pipeline/ebm/estimator.py": "b1a5e064ef55aa4e4a70de265ca3f6febddc317e97c7343f87c8e98b8152e8bc",
+      "shared/stage3/calibration.py": "d6eb86d8b2bcf1474fef9f1876ca8788087b56629f8872b526acbc0689ce409d",
+      "shared/stage3/data.py": "522340ef58cb10705752db6212398315e86fe03d4df58f7d74cf6987ba48d743",
+      "shared/stage3/evaluation.py": "501b10bb048b8d2ccc5d7e58b63ba40e636260bf930cea94fb2661b60de35b7d",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873",
+      "shared/stage3/thresholding.py": "188a00f7b9bcb52e2868a7500aa6ef54e4b908f9c3628578471e7412bcd688ca"
+    },
+    "head": "ba51a79bd3b16f8011a1fff9a928cf62fc57ae46",
+    "tree": {
+      "code_sha256": "29e0eed86dca1e11b286d7f3d05c7b04eeeefa3ee448d9ba09ac0b35f5626483",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 501
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "9f5fa7195dca7aa88511560be7ebbe22ad2d7571c0d7b7cd5cdd7c5ac765145d",
+  "designs": {
+    "auto_three": {
+      "budget": 3,
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [],
+      "version": "PR42-R5-candidate"
+    },
+    "campaign": {
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [
+        [
+          "campaign",
+          "emp_var_rate_sigmoid_slope"
+        ]
+      ],
+      "version": "PR42-R5-candidate"
+    },
+    "fixed_two": {
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [
+        [
+          "campaign",
+          "emp_var_rate_sigmoid_slope"
+        ],
+        [
+          "euribor3m_sigmoid_slope",
+          "economic_curvature_intensity"
+        ]
+      ],
+      "version": "PR42-R5-candidate"
+    },
+    "top_one": {
+      "budget": 1,
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [],
+      "version": "PR42-R5-candidate"
+    },
+    "top_two": {
+      "budget": 2,
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [],
+      "version": "PR42-R5-candidate"
+    },
+    "zero": {
+      "features": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+      "pairs": [],
+      "version": "PR42-R5-candidate"
+    }
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "inherited": {
+    "EBM": {
+      "base_fits": 120,
+      "calibration_gates": 30,
+      "fitted_maps": 30,
+      "remaining_fits": 1000,
+      "remaining_seconds": 35023.73108990007,
+      "seconds": 976.2689100999269
+    },
+    "XGB": {
+      "base_fits": 120,
+      "calibration_gates": 30,
+      "fitted_maps": 30,
+      "remaining_fits": 1400,
+      "remaining_seconds": 17459.585928999993,
+      "seconds": 540.4140710000065
+    }
+  },
+  "parent": "1ab618f622e4c1c9e4b9918e036a33e0f4ab765aae100deb932ed6eec7301e08",
+  "planned": 300,
+  "policy": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-11-29T06:37:47+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261128_223746",
+    "started_utc": "2026-11-29T06:37:46+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "split": 42
+  },
+  "settings": {
+    "artifact_sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631",
+    "config": {
+      "beta": 2.0,
+      "calibration_method": "isotonic",
+      "ece_bins": 10,
+      "ece_threshold": 0.05,
+      "force_calibration": false,
+      "n_jobs": 1,
+      "random_state": 42,
+      "threshold_high": 0.9,
+      "threshold_low": 0.1,
+      "threshold_steps": 81
+    },
+    "historical_lr_calibrated_cut": 0.11000000000000001,
+    "params": {
+      "learning_rate": 0.049940448646421845,
+      "max_bins": 480,
+      "max_interaction_bins": 80,
+      "max_rounds": 2100
+    }
+  }
+}
