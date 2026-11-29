@@ -1,0 +1,366 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/stage1_saga_check.py": "44a33e70692f190c64b5196b5161e2f84023d67b3efe40390349be8f627da9ac",
+      "feature_research/temporal_validity.py": "a3644c473f76e0ff6af421003537326dd39a755ae2e647b6cacaa2a1da8a033c",
+      "glass_pipeline/lr/lr_stage.py": "4d8080812386c736dc75eb897fa8b04bdc156608bb1b10cc2b685b4afa8d89a9",
+      "glass_pipeline/lr/penalty.py": "3d19de02a2daa06b9f1910d3618f6fa64151544f8a9a265aa1af967891081e9f"
+    },
+    "head": "e7f2105d035c053b529618eb477e1871268ce270",
+    "tree": {
+      "code_sha256": "3606dc7e7291e8e63127841a7d629a8c87de6a277ed51d327bcf9e43a34f7301",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 497
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "5731ecf49013b9a6549f8988bb03916da445d0f4871ba3b60c7fcd49df845ff1",
+  "cumulative_lr_fits": 689,
+  "cumulative_lr_seconds": 157.9435377002228,
+  "diagnostics": [
+    {
+      "cap": 5000,
+      "coefficients": [
+        0.03604489885063494,
+        0.0,
+        -0.020135088121383777,
+        0.00724398519193083
+      ],
+      "iterations": 5000,
+      "log_loss": 0.7101483503614963,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 5.331561522702453,
+      "max_weight": 9.15774647887324,
+      "objective": 0.6931267503974605,
+      "positives": 710,
+      "rows": 13004,
+      "seconds": 5.096502900007181,
+      "tolerance": 0.0001,
+      "variant": "historical",
+      "warnings": [
+        "The max_iter was reached which means the coef_ did not converge"
+      ],
+      "window": "W1"
+    },
+    {
+      "cap": 10000,
+      "coefficients": [
+        -0.024634172020958887,
+        0.0,
+        -0.003210668253818787,
+        0.012056135439401143
+      ],
+      "iterations": 10000,
+      "log_loss": 0.6921358960218187,
+      "max_coef_change": 0.060679070871593827,
+      "max_probability_change": 0.01375982995802566,
+      "max_squared_norm": 5.331561522702453,
+      "max_weight": 9.15774647887324,
+      "objective": 0.6930964654610018,
+      "positives": 710,
+      "rows": 13004,
+      "seconds": 8.6471968999831,
+      "tolerance": 0.0001,
+      "variant": "double_cap",
+      "warnings": [
+        "The max_iter was reached which means the coef_ did not converge"
+      ],
+      "window": "W1"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.0010118308339206062,
+        0.0,
+        -0.02453878536866689,
+        0.026456614094442932
+      ],
+      "iterations": 20,
+      "log_loss": 0.7096594878620837,
+      "max_coef_change": 0.03705672968455555,
+      "max_probability_change": 0.002772141405442019,
+      "max_squared_norm": 5.331561522702453,
+      "max_weight": 9.15774647887324,
+      "objective": 0.6928960058959303,
+      "positives": 710,
+      "rows": 13004,
+      "seconds": 0.02631619991734624,
+      "tolerance": 0.0001,
+      "variant": "rescaled",
+      "warnings": [],
+      "window": "W1"
+    },
+    {
+      "cap": 10000,
+      "coefficients": [
+        -0.0010118308339206062,
+        0.0,
+        -0.02453878536866689,
+        0.026456614094442932
+      ],
+      "iterations": 20,
+      "log_loss": 0.7096594878620837,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 5.331561522702453,
+      "max_weight": 9.15774647887324,
+      "objective": 0.6928960058959303,
+      "positives": 710,
+      "rows": 13004,
+      "seconds": 0.024312299909070134,
+      "tolerance": 0.0001,
+      "variant": "verify_double",
+      "warnings": [],
+      "window": "W1"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.0010098793248959723,
+        0.0,
+        -0.024540308691031708,
+        0.02645557710160608
+      ],
+      "iterations": 24,
+      "log_loss": 0.7096590352730415,
+      "max_coef_change": 1.9515090246338945e-06,
+      "max_probability_change": 5.659148762937605e-07,
+      "max_squared_norm": 5.331561522702453,
+      "max_weight": 9.15774647887324,
+      "objective": 0.6928960058951313,
+      "positives": 710,
+      "rows": 13004,
+      "seconds": 0.02759499999228865,
+      "tolerance": 1e-05,
+      "variant": "verify_tighter",
+      "warnings": [],
+      "window": "W1"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.0021864939876452797,
+        0.0,
+        0.0,
+        0.06442129982975867
+      ],
+      "iterations": 67,
+      "log_loss": 0.7340706809450306,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 5.203291076949986,
+      "max_weight": 8.80939226519337,
+      "objective": 0.6925681970049974,
+      "positives": 905,
+      "rows": 15945,
+      "seconds": 0.07846979994792491,
+      "tolerance": 0.0001,
+      "variant": "historical",
+      "warnings": [],
+      "window": "W2"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.05552275966061156,
+        0.2694045521836871,
+        0.0,
+        0.044058299844741196
+      ],
+      "iterations": 5000,
+      "log_loss": 0.9823185992038321,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 10.73136320908679,
+      "max_weight": 6.677597641857037,
+      "objective": 0.6607733827372557,
+      "positives": 1357,
+      "rows": 18123,
+      "seconds": 7.072245400049724,
+      "tolerance": 0.0001,
+      "variant": "historical",
+      "warnings": [
+        "The max_iter was reached which means the coef_ did not converge"
+      ],
+      "window": "W3"
+    },
+    {
+      "cap": 10000,
+      "coefficients": [
+        -0.15174343854852834,
+        0.10169938924866173,
+        -0.011355202192407515,
+        -0.0017057119345179977
+      ],
+      "iterations": 10000,
+      "log_loss": 0.7369941326264476,
+      "max_coef_change": 0.16770516293502535,
+      "max_probability_change": 0.1363909184233112,
+      "max_squared_norm": 10.73136320908679,
+      "max_weight": 6.677597641857037,
+      "objective": 0.6802543124900639,
+      "positives": 1357,
+      "rows": 18123,
+      "seconds": 14.299792199977674,
+      "tolerance": 0.0001,
+      "variant": "double_cap",
+      "warnings": [
+        "The max_iter was reached which means the coef_ did not converge"
+      ],
+      "window": "W3"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.1098550467602588,
+        0.35782610840635226,
+        0.01249501938096767,
+        0.120871487824307
+      ],
+      "iterations": 15,
+      "log_loss": 1.0433758973271947,
+      "max_coef_change": 0.08842155622266518,
+      "max_probability_change": 0.049972157286568786,
+      "max_squared_norm": 10.73136320908679,
+      "max_weight": 6.677597641857037,
+      "objective": 0.6571301378606293,
+      "positives": 1357,
+      "rows": 18123,
+      "seconds": 0.025274000014178455,
+      "tolerance": 0.0001,
+      "variant": "rescaled",
+      "warnings": [],
+      "window": "W3"
+    },
+    {
+      "cap": 10000,
+      "coefficients": [
+        -0.1098550467602588,
+        0.35782610840635226,
+        0.01249501938096767,
+        0.120871487824307
+      ],
+      "iterations": 15,
+      "log_loss": 1.0433758973271947,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 10.73136320908679,
+      "max_weight": 6.677597641857037,
+      "objective": 0.6571301378606293,
+      "positives": 1357,
+      "rows": 18123,
+      "seconds": 0.02461970003787428,
+      "tolerance": 0.0001,
+      "variant": "verify_double",
+      "warnings": [],
+      "window": "W3"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.10985708905113035,
+        0.357836925267253,
+        0.012497488712789148,
+        0.12088914621617343
+      ],
+      "iterations": 19,
+      "log_loss": 1.0433817013356543,
+      "max_coef_change": 1.7658391866431922e-05,
+      "max_probability_change": 8.039418395500153e-06,
+      "max_squared_norm": 10.73136320908679,
+      "max_weight": 6.677597641857037,
+      "objective": 0.6571301377748494,
+      "positives": 1357,
+      "rows": 18123,
+      "seconds": 0.030818299972452223,
+      "tolerance": 1e-05,
+      "variant": "verify_tighter",
+      "warnings": [],
+      "window": "W3"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.08751947569683906,
+        0.3463889242220765,
+        0.011091947426155652,
+        0.21023308253668477
+      ],
+      "iterations": 50,
+      "log_loss": 0.9180324328700247,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 7.719249397633777,
+      "max_weight": 6.4434389140271495,
+      "objective": 0.6664502199039323,
+      "positives": 1768,
+      "rows": 22784,
+      "seconds": 0.0923717999830842,
+      "tolerance": 0.0001,
+      "variant": "historical",
+      "warnings": [],
+      "window": "W4"
+    },
+    {
+      "cap": 5000,
+      "coefficients": [
+        -0.17423937979139692,
+        0.3888580102711288,
+        0.1287577935122633,
+        0.327011790231916
+      ],
+      "iterations": 21,
+      "log_loss": 2.4181774616336966,
+      "max_coef_change": 0.0,
+      "max_probability_change": 0.0,
+      "max_squared_norm": 20.707435723269636,
+      "max_weight": 5.245148771021992,
+      "objective": 0.6372921395331543,
+      "positives": 2319,
+      "rows": 24327,
+      "seconds": 0.04451690008863807,
+      "tolerance": 0.0001,
+      "variant": "historical",
+      "warnings": [],
+      "window": "W5"
+    }
+  ],
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "parent": "c3_20261128_160240",
+  "parent_digest": "7b450c4bfc58dc076579fa3d4bf9c6e6ad8244dc055b61c379a03716363b6a04",
+  "policy": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+  "prior_exploratory_fits": 0,
+  "prior_exploratory_seconds": 0,
+  "rule": "past_monthly",
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-11-29T00:34:17+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c3_20261128_163341",
+    "started_utc": "2026-11-29T00:33:41+00:00"
+  },
+  "seeds": {
+    "lr": 42
+  }
+}

@@ -202,7 +202,7 @@ def _tune(
         _make_objective(folds, random_state),
         n_trials=n_trials,
         n_jobs=1,                      # parallel trials are not reproducible
-        show_progress_bar=True,
+        show_progress_bar=False,
     )
     runtime_s = time.perf_counter() - t0
 

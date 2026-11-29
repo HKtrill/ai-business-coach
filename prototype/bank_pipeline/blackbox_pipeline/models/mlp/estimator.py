@@ -21,7 +21,7 @@ so no information crosses a fold boundary.
 from __future__ import annotations
 
 import numbers
-from typing import Tuple
+from typing import Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -167,6 +167,8 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
         patience: int = 15,
         val_fraction: float = 0.15,
         random_state: int = 42,
+        imbalance: str = "oversample",
+        split_seed: Optional[int] = None,
     ) -> None:
         self.hidden_layer_sizes = hidden_layer_sizes
         self.activation = activation
@@ -178,6 +180,8 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
         self.patience = patience
         self.val_fraction = val_fraction
         self.random_state = random_state
+        self.imbalance = imbalance
+        self.split_seed = split_seed
 
     # ------------------------------------------------------------------
     def fit(self, X, y) -> "Stage1MLPClassifier":
@@ -216,18 +220,27 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
 
         self.classes_ = np.array([0, 1])
         self.n_features_in_ = X.shape[1]
-        rng = np.random.default_rng(self.random_state)
+        split_seed = self.random_state if self.split_seed is None else self.split_seed
+        rng = np.random.default_rng(split_seed)
 
         # Inner split for early stopping — derived from THIS fit's rows only.
         X_fit, X_val, y_fit, y_val = train_test_split(
             X, y,
             test_size=self.val_fraction,
             stratify=y,
-            random_state=self.random_state,
+            random_state=split_seed,
         )
         # Oversampling happens after the split, so duplicated positives can
         # never appear on both sides of it.
-        X_fit, y_fit = oversample_positives(X_fit, y_fit, self.pos_ratio, rng)
+        fit_kwargs = {}
+        if self.imbalance == "oversample":
+            X_fit, y_fit = oversample_positives(X_fit, y_fit, self.pos_ratio, rng)
+        elif self.imbalance == "balanced":
+            from sklearn.utils.class_weight import compute_sample_weight
+            fit_kwargs["sample_weight"] = compute_sample_weight("balanced", y_fit)
+        elif self.imbalance != "unweighted":
+            raise ValueError(f"Unknown imbalance strategy: {self.imbalance}")
+        self.rows_per_epoch_ = len(y_fit)
 
         # sklearn clips an integer batch_size above the row count to that count,
         # warning on every partial_fit call; clip it here to the same value
@@ -251,7 +264,7 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
         history = []
 
         for epoch in range(1, self.max_epochs + 1):
-            net.partial_fit(X_fit, y_fit, classes=self.classes_)
+            net.partial_fit(X_fit, y_fit, classes=self.classes_, **fit_kwargs)
             val_auc = float(roc_auc_score(y_val, net.predict_proba(X_val)[:, 1]))
             history.append({
                 "epoch": epoch,

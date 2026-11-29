@@ -88,7 +88,7 @@ def run_optuna_tuning(
         ),
     )
     t0 = time.perf_counter()
-    study.optimize(objective, n_trials=n_trials, show_progress_bar=True)
+    study.optimize(objective, n_trials=n_trials, show_progress_bar=False)
     runtime_s = time.perf_counter() - t0
 
     params = study.best_params.copy()

@@ -20,7 +20,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 from typing import Dict, Tuple
 
-from .penalty import penalty_kwargs
+from .penalty import fit_balanced_saga, penalty_kwargs
 from .base_stage import BaseLRStage
 
 warnings.filterwarnings("ignore")
@@ -43,6 +43,7 @@ class LRStage(BaseLRStage):
         class_weight: str = "balanced",
         max_iter: int = 1000,
         random_state: int = 42,
+        stabilize_balanced_saga: bool = False,
     ) -> None:
         super().__init__(random_state=random_state)
         self.C            = C
@@ -50,6 +51,7 @@ class LRStage(BaseLRStage):
         self.solver       = solver
         self.class_weight = class_weight
         self.max_iter     = max_iter
+        self.stabilize_balanced_saga = stabilize_balanced_saga
 
     # ── Fit ───────────────────────────────────────────────────────────────────
 
@@ -72,7 +74,10 @@ class LRStage(BaseLRStage):
             max_iter=self.max_iter,
             random_state=self.random_state,
         )
-        self.model.fit(X_scaled, y_train)
+        if self.stabilize_balanced_saga:
+            self.model = fit_balanced_saga(self.model, X_scaled, y_train)
+        else:
+            self.model.fit(X_scaled, y_train)
 
         # Training-set metrics (informational only)
         y_train_pred  = self.model.predict(X_scaled)
@@ -114,6 +119,7 @@ class LRStage(BaseLRStage):
                 "penalty":      self.penalty,
                 "solver":       self.solver,
                 "class_weight": self.class_weight,
+                **({"stabilize_balanced_saga": True} if self.stabilize_balanced_saga else {}),
             },
             "performance_metrics": self.metrics,
             "training_date":       timestamp,
@@ -135,6 +141,7 @@ class LRStage(BaseLRStage):
             penalty=hp["penalty"],
             solver=hp["solver"],
             class_weight=hp["class_weight"],
+            stabilize_balanced_saga=hp.get("stabilize_balanced_saga", False),
         )
         stage.model         = artifact["model"]
         stage.scaler        = artifact["scaler"]
