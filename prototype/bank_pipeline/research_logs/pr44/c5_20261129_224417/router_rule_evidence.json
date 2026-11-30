@@ -1,0 +1,3075 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "feature_research/binning_candidates.py": "e3aa479fb4fcdf1d7431779b990524a79c3b80852f932b47a05a7e79bfae55bb",
+      "feature_research/holdout_producers.py": "d6ce978cf7d016e1091bccf4abffc7f5cad6fd49ace8d01dc1800695f408e191",
+      "feature_research/router_outer.py": "9333687d5460a5099805fc525e7481e961181de59a635a3118c24bf98f44ceee",
+      "feature_research/router_r3.py": "e7d9f8ae4b0ca28e1d3102a98297ff2404f60a07f07a6e6352780ff7b9653419",
+      "feature_research/router_r4.py": "d673bce5d2c2441d5dea483d6e02959554a4c30b8c4c9ef62a4c8de966343dca",
+      "feature_research/router_rule_evidence.py": "3320c650b896d5f0b02ea9a5525e1bb4f23fc25df0affd20053a01f697c1d16b",
+      "feature_research/training_research.ipynb": "9b062d80e54cf0b9b2c3a1a164ff5f52838586b56674127240f1f1c6b6ea8c8b",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage2/obligations.py": "7630f02fc725637bff96b76f91a799715223a112f61353a32bd3afb307d49a0e",
+      "stage2_binning/evidence.py": "c646438b9ecf2f381a7e419e37a21f91b5302c67f36e83be892c9665c706a51e",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/g13.py": "180359f3d2901b401f82c11579ebdc51ddd35d5cd5538815a865f0c2e63d74e9",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "ca9443da7521da78b8c0197a5a7b415c88a8f364",
+    "tree": {
+      "code_sha256": "c7d10e65ee4bdd28f499399f9591b6ea6a21cdbab3d31c540b8412b856f284b3",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 511
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "338e7424020c0df8a9f8a594eea3ed5d5137fb0cdd876e0f7b9614ea4c7075e6",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evidence": {
+    "additional_fits": 0,
+    "cumulative": {
+      "blackbox": {
+        "cbc_phases": 0,
+        "complete_fits": 15,
+        "failed_fits": 0,
+        "forest_fits": 555,
+        "m3_repeats": 0,
+        "ranker_fits": 0,
+        "remaining": {
+          "fits": 15,
+          "forest_fits": 555,
+          "seconds": 6013.211402000012
+        },
+        "seconds": 1186.7885979999883,
+        "selection_attempts": 0
+      },
+      "glass": {
+        "cbc_phases": 144,
+        "complete_fits": 9,
+        "failed_fits": 0,
+        "forest_fits": 0,
+        "m3_repeats": 8,
+        "ranker_fits": 59,
+        "remaining": {
+          "cbc_phases": 696,
+          "fits": 21,
+          "seconds": 34740.2845174,
+          "selection_attempts": 348
+        },
+        "seconds": 8459.715482599999,
+        "selection_attempts": 72
+      }
+    },
+    "definitions": {
+      "incremental_coverage": "First-issued count / all independent fold rows, in fitted order.",
+      "issued_class_lift": "First-issued precision (Pass 2) or NPV (Pass 1) / eligible class rate.",
+      "match": "Stored producer mask; eligible_matches intersects the actual pass population.",
+      "order": "First-issued rows also matched later describe attribution sensitive to order; no removal experiment.",
+      "unique_stored_match": "Rows matched by only this rule among all stored masks."
+    },
+    "handoff": "PR 45 retains frozen procedures. F10 uses the existing outer stream identities. PR 48: investigate unique correct votes, selective abstention, and downstream population changes with matched voters, fitting-local selection and independent evaluation.",
+    "historical": {
+      "design": "PR 43 simulated holdout; producer -1 is full fitting pool",
+      "digest": "971f8a374ad2ae4b4ddbb595c5fc5e63690e17b8c03991d78eec662e9f72fed3",
+      "run": "c5_20261126_184203"
+    },
+    "parent": {
+      "digest": "b2c891d3cce8eafec89235a0e26765d4ec1fb1d4d11832fc8c91b0e0b072ec3f",
+      "policy": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+      "r3": "18ae7c40e27c9138910c0b35385581db2b705a5cf623debf94710e14ef01abc0",
+      "r4": "13b061be5177f1dfbb7dfc72f03fbb338852904fde4c98f1421afd0b77e1d8d1",
+      "run": "c5_20261129_203014"
+    },
+    "rule_observations": [
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 736,
+          "positives": 25,
+          "rows": 761
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 736,
+          "positives": 25,
+          "rows": 761
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 94,
+        "fit_rows": 2983,
+        "fold": 0,
+        "id": 5888,
+        "incremental_coverage": 0.11547799696509864,
+        "issued_class_lift": 1.0898612416882532,
+        "issued_minus_fit_reliability": -0.001339610398477964,
+        "issued_reliability": 0.9671484888304862,
+        "marginal_correct": 736,
+        "marginal_incorrect": 25,
+        "matched": {
+          "negatives": 736,
+          "positives": 25,
+          "rows": 761
+        },
+        "order": 0,
+        "precision": 0.9684880992289642,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "dow_cold",
+            0
+          ],
+          [
+            "eci_warm",
+            1
+          ],
+          [
+            "nsd_cold",
+            1
+          ]
+        ],
+        "sequence": 0,
+        "unique_stored_match": {
+          "negatives": 736,
+          "positives": 25,
+          "rows": 761
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 669,
+          "positives": 37,
+          "rows": 706
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 669,
+          "positives": 37,
+          "rows": 706
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 611,
+          "positives": 31,
+          "rows": 642
+        },
+        "fit_positive": 106,
+        "fit_rows": 2901,
+        "fold": 0,
+        "id": 5804,
+        "incremental_coverage": 0.1071320182094082,
+        "issued_class_lift": 1.0678234829078874,
+        "issued_minus_fit_reliability": -0.015868807571483123,
+        "issued_reliability": 0.9475920679886686,
+        "marginal_correct": 669,
+        "marginal_incorrect": 37,
+        "matched": {
+          "negatives": 669,
+          "positives": 37,
+          "rows": 706
+        },
+        "order": 1,
+        "precision": 0.9634608755601517,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 1,
+        "unique_stored_match": {
+          "negatives": 58,
+          "positives": 6,
+          "rows": 64
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 470,
+          "positives": 21,
+          "rows": 491
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 569,
+          "positives": 39,
+          "rows": 608
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 99,
+          "positives": 18,
+          "rows": 117
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 68,
+          "positives": 15,
+          "rows": 83
+        },
+        "fit_positive": 126,
+        "fit_rows": 2501,
+        "fold": 0,
+        "id": 5821,
+        "incremental_coverage": 0.017754172989377846,
+        "issued_class_lift": 0.9535146795748711,
+        "issued_minus_fit_reliability": -0.10346630578537819,
+        "issued_reliability": 0.8461538461538461,
+        "marginal_correct": 99,
+        "marginal_incorrect": 18,
+        "matched": {
+          "negatives": 569,
+          "positives": 39,
+          "rows": 608
+        },
+        "order": 2,
+        "precision": 0.9496201519392243,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cci_hot2",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ],
+          [
+            "nsd_warm",
+            0
+          ]
+        ],
+        "sequence": 2,
+        "unique_stored_match": {
+          "negatives": 31,
+          "positives": 3,
+          "rows": 34
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 551,
+          "positives": 34,
+          "rows": 585
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 551,
+          "positives": 34,
+          "rows": 585
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 116,
+          "positives": 8,
+          "rows": 124
+        },
+        "fit_positive": 119,
+        "fit_rows": 2344,
+        "fold": 0,
+        "id": 5817,
+        "incremental_coverage": 0.08877086494688922,
+        "issued_class_lift": 1.0613870473651597,
+        "issued_minus_fit_reliability": -0.0073517400309209835,
+        "issued_reliability": 0.9418803418803419,
+        "marginal_correct": 551,
+        "marginal_incorrect": 34,
+        "matched": {
+          "negatives": 551,
+          "positives": 34,
+          "rows": 585
+        },
+        "order": 3,
+        "precision": 0.9492320819112628,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cpi_cellular",
+            0
+          ],
+          [
+            "dow_hot",
+            0
+          ],
+          [
+            "jed_transition",
+            1
+          ]
+        ],
+        "sequence": 3,
+        "unique_stored_match": {
+          "negatives": 435,
+          "positives": 26,
+          "rows": 461
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 108,
+          "positives": 16,
+          "rows": 124
+        },
+        "eligible": {
+          "negatives": 3793,
+          "positives": 628,
+          "rows": 4421
+        },
+        "eligible_matches": {
+          "negatives": 256,
+          "positives": 235,
+          "rows": 491
+        },
+        "eligible_positive_rate": 0.14204931011083466,
+        "first_issued": {
+          "negatives": 256,
+          "positives": 235,
+          "rows": 491
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 940,
+        "fit_rows": 1892,
+        "fold": 0,
+        "id": 6247,
+        "incremental_coverage": 0.07450682852807283,
+        "issued_class_lift": 3.3693586467238315,
+        "issued_minus_fit_reliability": -0.018213681359610434,
+        "issued_reliability": 0.4786150712830957,
+        "marginal_correct": 235,
+        "marginal_incorrect": 256,
+        "matched": {
+          "negatives": 364,
+          "positives": 251,
+          "rows": 615
+        },
+        "order": 0,
+        "precision": 0.49682875264270615,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            1
+          ],
+          [
+            "jed_warm",
+            0
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 4,
+        "unique_stored_match": {
+          "negatives": 256,
+          "positives": 235,
+          "rows": 491
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 217,
+          "positives": 17,
+          "rows": 234
+        },
+        "eligible": {
+          "negatives": 3793,
+          "positives": 628,
+          "rows": 4421
+        },
+        "eligible_matches": {
+          "negatives": 836,
+          "positives": 201,
+          "rows": 1037
+        },
+        "eligible_positive_rate": 0.14204931011083466,
+        "first_issued": {
+          "negatives": 836,
+          "positives": 201,
+          "rows": 1037
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 895,
+        "fit_rows": 4220,
+        "fold": 0,
+        "id": 6080,
+        "incremental_coverage": 0.15735963581183612,
+        "issued_class_lift": 1.3645145538637298,
+        "issued_minus_fit_reliability": -0.018256957044335886,
+        "issued_reliability": 0.19382835101253615,
+        "marginal_correct": 201,
+        "marginal_incorrect": 836,
+        "matched": {
+          "negatives": 1053,
+          "positives": 218,
+          "rows": 1271
+        },
+        "order": 1,
+        "precision": 0.21208530805687204,
+        "producer": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+        "recurring_folds": [
+          0
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            0
+          ],
+          [
+            "eci_cold",
+            0
+          ],
+          [
+            "nsd_cold",
+            0
+          ]
+        ],
+        "sequence": 5,
+        "unique_stored_match": {
+          "negatives": 836,
+          "positives": 201,
+          "rows": 1037
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 890,
+          "positives": 28,
+          "rows": 918
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 890,
+          "positives": 28,
+          "rows": 918
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 552,
+          "positives": 20,
+          "rows": 572
+        },
+        "fit_positive": 147,
+        "fit_rows": 3682,
+        "fold": 1,
+        "id": 5844,
+        "incremental_coverage": 0.1393019726858877,
+        "issued_class_lift": 1.0925098873718815,
+        "issued_minus_fit_reliability": 0.009422865048004825,
+        "issued_reliability": 0.9694989106753813,
+        "marginal_correct": 890,
+        "marginal_incorrect": 28,
+        "matched": {
+          "negatives": 890,
+          "positives": 28,
+          "rows": 918
+        },
+        "order": 0,
+        "precision": 0.9600760456273765,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "eci_mid",
+            0
+          ],
+          [
+            "jed_cold",
+            1
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 0,
+        "unique_stored_match": {
+          "negatives": 338,
+          "positives": 8,
+          "rows": 346
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 523,
+          "positives": 11,
+          "rows": 534
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 704,
+          "positives": 27,
+          "rows": 731
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 181,
+          "positives": 16,
+          "rows": 197
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 17,
+          "positives": 10,
+          "rows": 27
+        },
+        "fit_positive": 108,
+        "fit_rows": 3091,
+        "fold": 1,
+        "id": 5751,
+        "incremental_coverage": 0.029893778452200304,
+        "issued_class_lift": 1.0353576562250446,
+        "issued_minus_fit_reliability": -0.04627812529252273,
+        "issued_reliability": 0.9187817258883249,
+        "marginal_correct": 181,
+        "marginal_incorrect": 16,
+        "matched": {
+          "negatives": 704,
+          "positives": 27,
+          "rows": 731
+        },
+        "order": 1,
+        "precision": 0.9650598511808476,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "behav_hot",
+            0
+          ],
+          [
+            "cci_low",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ]
+        ],
+        "sequence": 1,
+        "unique_stored_match": {
+          "negatives": 164,
+          "positives": 6,
+          "rows": 170
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 55,
+          "positives": 3,
+          "rows": 58
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 487,
+          "positives": 25,
+          "rows": 512
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 432,
+          "positives": 22,
+          "rows": 454
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 58,
+          "positives": 10,
+          "rows": 68
+        },
+        "fit_positive": 107,
+        "fit_rows": 2133,
+        "fold": 1,
+        "id": 5707,
+        "incremental_coverage": 0.06889226100151745,
+        "issued_class_lift": 1.0722744173993743,
+        "issued_minus_fit_reliability": 0.0017059383590359856,
+        "issued_reliability": 0.9515418502202643,
+        "marginal_correct": 432,
+        "marginal_incorrect": 22,
+        "matched": {
+          "negatives": 487,
+          "positives": 25,
+          "rows": 512
+        },
+        "order": 2,
+        "precision": 0.9498359118612283,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1,
+          4
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            1
+          ],
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 2,
+        "unique_stored_match": {
+          "negatives": 374,
+          "positives": 12,
+          "rows": 386
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 551,
+          "positives": 13,
+          "rows": 564
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 551,
+          "positives": 13,
+          "rows": 564
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 551,
+          "positives": 13,
+          "rows": 564
+        },
+        "fit_positive": 138,
+        "fit_rows": 2271,
+        "fold": 1,
+        "id": 5727,
+        "incremental_coverage": 0.08558421851289832,
+        "issued_class_lift": 1.1009067778521602,
+        "issued_minus_fit_reliability": 0.037716536908475984,
+        "issued_reliability": 0.9769503546099291,
+        "marginal_correct": 551,
+        "marginal_incorrect": 13,
+        "matched": {
+          "negatives": 551,
+          "positives": 13,
+          "rows": 564
+        },
+        "order": 3,
+        "precision": 0.9392338177014531,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "dow_hot",
+            0
+          ],
+          [
+            "jed_transition",
+            1
+          ]
+        ],
+        "sequence": 3,
+        "unique_stored_match": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 618,
+          "positives": 36,
+          "rows": 654
+        },
+        "eligible": {
+          "negatives": 3794,
+          "positives": 663,
+          "rows": 4457
+        },
+        "eligible_matches": {
+          "negatives": 713,
+          "positives": 223,
+          "rows": 936
+        },
+        "eligible_positive_rate": 0.14875476778101862,
+        "first_issued": {
+          "negatives": 713,
+          "positives": 223,
+          "rows": 936
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 61,
+          "positives": 67,
+          "rows": 128
+        },
+        "fit_positive": 999,
+        "fit_rows": 3794,
+        "fold": 1,
+        "id": 6575,
+        "incremental_coverage": 0.14203338391502277,
+        "issued_class_lift": 1.6016149720900852,
+        "issued_minus_fit_reliability": -0.025062626999896365,
+        "issued_reliability": 0.23824786324786323,
+        "marginal_correct": 223,
+        "marginal_incorrect": 713,
+        "matched": {
+          "negatives": 1331,
+          "positives": 259,
+          "rows": 1590
+        },
+        "order": 0,
+        "precision": 0.2633104902477596,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "dow_low",
+            0
+          ],
+          [
+            "eci_hot",
+            0
+          ],
+          [
+            "nsd_cold",
+            0
+          ]
+        ],
+        "sequence": 4,
+        "unique_stored_match": {
+          "negatives": 652,
+          "positives": 156,
+          "rows": 808
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 72,
+          "positives": 82,
+          "rows": 154
+        },
+        "eligible": {
+          "negatives": 3794,
+          "positives": 663,
+          "rows": 4457
+        },
+        "eligible_matches": {
+          "negatives": 309,
+          "positives": 251,
+          "rows": 560
+        },
+        "eligible_positive_rate": 0.14875476778101862,
+        "first_issued": {
+          "negatives": 248,
+          "positives": 184,
+          "rows": 432
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 997,
+        "fit_rows": 2182,
+        "fold": 1,
+        "id": 6254,
+        "incremental_coverage": 0.06555386949924127,
+        "issued_class_lift": 2.863275794648344,
+        "issued_minus_fit_reliability": -0.030994330719353647,
+        "issued_reliability": 0.42592592592592593,
+        "marginal_correct": 184,
+        "marginal_incorrect": 248,
+        "matched": {
+          "negatives": 320,
+          "positives": 266,
+          "rows": 586
+        },
+        "order": 1,
+        "precision": 0.4569202566452796,
+        "producer": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+        "recurring_folds": [
+          1
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "cci_dead_mid",
+            0
+          ],
+          [
+            "eci_mid",
+            0
+          ],
+          [
+            "jed_hot",
+            1
+          ]
+        ],
+        "sequence": 5,
+        "unique_stored_match": {
+          "negatives": 248,
+          "positives": 184,
+          "rows": 432
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 1195,
+          "positives": 38,
+          "rows": 1233
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 1195,
+          "positives": 38,
+          "rows": 1233
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 507,
+          "positives": 19,
+          "rows": 526
+        },
+        "fit_positive": 147,
+        "fit_rows": 4942,
+        "fold": 2,
+        "id": 5833,
+        "incremental_coverage": 0.18710166919575114,
+        "issued_class_lift": 1.092151481766248,
+        "issued_minus_fit_reliability": -0.001074097815273567,
+        "issued_reliability": 0.9691808596918086,
+        "marginal_correct": 1195,
+        "marginal_incorrect": 38,
+        "matched": {
+          "negatives": 1195,
+          "positives": 38,
+          "rows": 1233
+        },
+        "order": 0,
+        "precision": 0.9702549575070821,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "eci_warm",
+            1
+          ],
+          [
+            "jed_hot",
+            0
+          ],
+          [
+            "nsd_cold",
+            1
+          ]
+        ],
+        "sequence": 0,
+        "unique_stored_match": {
+          "negatives": 688,
+          "positives": 19,
+          "rows": 707
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 414,
+          "positives": 18,
+          "rows": 432
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 716,
+          "positives": 45,
+          "rows": 761
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 302,
+          "positives": 27,
+          "rows": 329
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 82,
+          "positives": 4,
+          "rows": 86
+        },
+        "fit_positive": 142,
+        "fit_rows": 3172,
+        "fold": 2,
+        "id": 5790,
+        "incremental_coverage": 0.04992412746585736,
+        "issued_class_lift": 1.034401390442372,
+        "issued_minus_fit_reliability": -0.03730016059977692,
+        "issued_reliability": 0.9179331306990881,
+        "marginal_correct": 302,
+        "marginal_incorrect": 27,
+        "matched": {
+          "negatives": 716,
+          "positives": 45,
+          "rows": 761
+        },
+        "order": 1,
+        "precision": 0.955233291298865,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ]
+        ],
+        "sequence": 1,
+        "unique_stored_match": {
+          "negatives": 220,
+          "positives": 23,
+          "rows": 243
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 556,
+          "positives": 32,
+          "rows": 588
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 556,
+          "positives": 32,
+          "rows": 588
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 117,
+          "positives": 10,
+          "rows": 127
+        },
+        "fit_positive": 111,
+        "fit_rows": 2255,
+        "fold": 2,
+        "id": 5785,
+        "incremental_coverage": 0.08922610015174506,
+        "issued_class_lift": 1.0655541286281955,
+        "issued_minus_fit_reliability": -0.005197821922560575,
+        "issued_reliability": 0.9455782312925171,
+        "marginal_correct": 556,
+        "marginal_incorrect": 32,
+        "matched": {
+          "negatives": 556,
+          "positives": 32,
+          "rows": 588
+        },
+        "order": 2,
+        "precision": 0.9507760532150776,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cci_low",
+            0
+          ],
+          [
+            "eci_hot",
+            0
+          ],
+          [
+            "jed_transition",
+            1
+          ]
+        ],
+        "sequence": 2,
+        "unique_stored_match": {
+          "negatives": 439,
+          "positives": 22,
+          "rows": 461
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 108,
+          "positives": 2,
+          "rows": 110
+        },
+        "eligible": {
+          "negatives": 5848,
+          "positives": 742,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 493,
+          "positives": 26,
+          "rows": 519
+        },
+        "eligible_positive_rate": 0.1125948406676783,
+        "first_issued": {
+          "negatives": 385,
+          "positives": 24,
+          "rows": 409
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 10,
+          "positives": 5,
+          "rows": 15
+        },
+        "fit_positive": 97,
+        "fit_rows": 2088,
+        "fold": 2,
+        "id": 5708,
+        "incremental_coverage": 0.06206373292867982,
+        "issued_class_lift": 1.0607559393803578,
+        "issued_minus_fit_reliability": -0.01222376790414903,
+        "issued_reliability": 0.941320293398533,
+        "marginal_correct": 385,
+        "marginal_incorrect": 24,
+        "matched": {
+          "negatives": 493,
+          "positives": 26,
+          "rows": 519
+        },
+        "order": 3,
+        "precision": 0.953544061302682,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            1
+          ],
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "nsd_hot",
+            0
+          ]
+        ],
+        "sequence": 3,
+        "unique_stored_match": {
+          "negatives": 375,
+          "positives": 19,
+          "rows": 394
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 10,
+          "positives": 5,
+          "rows": 15
+        },
+        "eligible": {
+          "negatives": 3410,
+          "positives": 621,
+          "rows": 4031
+        },
+        "eligible_matches": {
+          "negatives": 516,
+          "positives": 258,
+          "rows": 774
+        },
+        "eligible_positive_rate": 0.15405606549243364,
+        "first_issued": {
+          "negatives": 516,
+          "positives": 258,
+          "rows": 774
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 146,
+          "positives": 120,
+          "rows": 266
+        },
+        "fit_positive": 1039,
+        "fit_rows": 3138,
+        "fold": 2,
+        "id": 6161,
+        "incremental_coverage": 0.11745068285280728,
+        "issued_class_lift": 2.1637144390767578,
+        "issued_minus_fit_reliability": 0.0022307202039515417,
+        "issued_reliability": 0.3333333333333333,
+        "marginal_correct": 258,
+        "marginal_incorrect": 516,
+        "matched": {
+          "negatives": 526,
+          "positives": 263,
+          "rows": 789
+        },
+        "order": 0,
+        "precision": 0.3311026131293818,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "dow_cold",
+            0
+          ],
+          [
+            "eci_hot",
+            1
+          ],
+          [
+            "nsd_cold",
+            0
+          ]
+        ],
+        "sequence": 4,
+        "unique_stored_match": {
+          "negatives": 370,
+          "positives": 138,
+          "rows": 508
+        }
+      },
+      {
+        "base": 0.11267071320182094,
+        "earlier_overlap": {
+          "negatives": 330,
+          "positives": 133,
+          "rows": 463
+        },
+        "eligible": {
+          "negatives": 3410,
+          "positives": 621,
+          "rows": 4031
+        },
+        "eligible_matches": {
+          "negatives": 390,
+          "positives": 252,
+          "rows": 642
+        },
+        "eligible_positive_rate": 0.15405606549243364,
+        "first_issued": {
+          "negatives": 244,
+          "positives": 132,
+          "rows": 376
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 947,
+        "fit_rows": 2714,
+        "fold": 2,
+        "id": 5970,
+        "incremental_coverage": 0.057056145675265554,
+        "issued_class_lift": 2.2788056326446706,
+        "issued_minus_fit_reliability": 0.0021323633170792777,
+        "issued_reliability": 0.35106382978723405,
+        "marginal_correct": 132,
+        "marginal_incorrect": 244,
+        "matched": {
+          "negatives": 574,
+          "positives": 265,
+          "rows": 839
+        },
+        "order": 1,
+        "precision": 0.34893146647015477,
+        "producer": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+        "recurring_folds": [
+          2
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            1
+          ],
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 5,
+        "unique_stored_match": {
+          "negatives": 244,
+          "positives": 132,
+          "rows": 376
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 1135,
+          "positives": 34,
+          "rows": 1169
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 1135,
+          "positives": 34,
+          "rows": 1169
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 520,
+          "positives": 17,
+          "rows": 537
+        },
+        "fit_positive": 138,
+        "fit_rows": 4558,
+        "fold": 3,
+        "id": 5879,
+        "incremental_coverage": 0.17738998482549317,
+        "issued_class_lift": 1.0942931259814168,
+        "issued_minus_fit_reliability": 0.0011917492664642593,
+        "issued_reliability": 0.9709153122326775,
+        "marginal_correct": 1135,
+        "marginal_incorrect": 34,
+        "matched": {
+          "negatives": 1135,
+          "positives": 34,
+          "rows": 1169
+        },
+        "order": 0,
+        "precision": 0.9697235629662132,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "eci_warm",
+            1
+          ],
+          [
+            "nsd_cold",
+            1
+          ]
+        ],
+        "sequence": 0,
+        "unique_stored_match": {
+          "negatives": 615,
+          "positives": 17,
+          "rows": 632
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 520,
+          "positives": 17,
+          "rows": 537
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 686,
+          "positives": 33,
+          "rows": 719
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 166,
+          "positives": 16,
+          "rows": 182
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 44,
+          "positives": 3,
+          "rows": 47
+        },
+        "fit_positive": 109,
+        "fit_rows": 2810,
+        "fold": 3,
+        "id": 5736,
+        "incremental_coverage": 0.027617602427921092,
+        "issued_class_lift": 1.027990309673224,
+        "issued_minus_fit_reliability": -0.0491220523248993,
+        "issued_reliability": 0.9120879120879121,
+        "marginal_correct": 166,
+        "marginal_incorrect": 16,
+        "matched": {
+          "negatives": 686,
+          "positives": 33,
+          "rows": 719
+        },
+        "order": 1,
+        "precision": 0.9612099644128114,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ],
+          [
+            "eci_hot",
+            0
+          ]
+        ],
+        "sequence": 1,
+        "unique_stored_match": {
+          "negatives": 122,
+          "positives": 13,
+          "rows": 135
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 502,
+          "positives": 33,
+          "rows": 535
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 502,
+          "positives": 33,
+          "rows": 535
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 85,
+          "positives": 5,
+          "rows": 90
+        },
+        "fit_positive": 108,
+        "fit_rows": 2208,
+        "fold": 3,
+        "id": 5877,
+        "incremental_coverage": 0.08118361153262518,
+        "issued_class_lift": 1.0575532783806376,
+        "issued_minus_fit_reliability": -0.012769199512393303,
+        "issued_reliability": 0.9383177570093458,
+        "marginal_correct": 502,
+        "marginal_incorrect": 33,
+        "matched": {
+          "negatives": 502,
+          "positives": 33,
+          "rows": 535
+        },
+        "order": 2,
+        "precision": 0.9510869565217391,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "jed_cold",
+            0
+          ],
+          [
+            "nsd_cold",
+            1
+          ]
+        ],
+        "sequence": 2,
+        "unique_stored_match": {
+          "negatives": 417,
+          "positives": 28,
+          "rows": 445
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 520,
+          "positives": 40,
+          "rows": 560
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 520,
+          "positives": 40,
+          "rows": 560
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 53,
+          "positives": 13,
+          "rows": 66
+        },
+        "fit_positive": 146,
+        "fit_rows": 2364,
+        "fold": 3,
+        "id": 5794,
+        "incremental_coverage": 0.08497723823975721,
+        "issued_class_lift": 1.0465684477998485,
+        "issued_minus_fit_reliability": -0.009668842156151825,
+        "issued_reliability": 0.9285714285714286,
+        "marginal_correct": 520,
+        "marginal_incorrect": 40,
+        "matched": {
+          "negatives": 520,
+          "positives": 40,
+          "rows": 560
+        },
+        "order": 3,
+        "precision": 0.9382402707275804,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "eci_mid",
+            1
+          ],
+          [
+            "jed_transition",
+            0
+          ],
+          [
+            "nsd_hot",
+            0
+          ]
+        ],
+        "sequence": 3,
+        "unique_stored_match": {
+          "negatives": 467,
+          "positives": 27,
+          "rows": 494
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 53,
+          "positives": 13,
+          "rows": 66
+        },
+        "eligible": {
+          "negatives": 3524,
+          "positives": 620,
+          "rows": 4144
+        },
+        "eligible_matches": {
+          "negatives": 665,
+          "positives": 252,
+          "rows": 917
+        },
+        "eligible_positive_rate": 0.14961389961389962,
+        "first_issued": {
+          "negatives": 665,
+          "positives": 252,
+          "rows": 917
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 303,
+          "positives": 160,
+          "rows": 463
+        },
+        "fit_positive": 1028,
+        "fit_rows": 3551,
+        "fold": 3,
+        "id": 6706,
+        "incremental_coverage": 0.13915022761760243,
+        "issued_class_lift": 1.836788968234425,
+        "issued_minus_fit_reliability": -0.0146867563378556,
+        "issued_reliability": 0.2748091603053435,
+        "marginal_correct": 252,
+        "marginal_incorrect": 665,
+        "matched": {
+          "negatives": 718,
+          "positives": 265,
+          "rows": 983
+        },
+        "order": 0,
+        "precision": 0.2894959166431991,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "cci_valley",
+            0
+          ],
+          [
+            "eci_warm",
+            0
+          ],
+          [
+            "nsd_cold",
+            0
+          ]
+        ],
+        "sequence": 4,
+        "unique_stored_match": {
+          "negatives": 362,
+          "positives": 92,
+          "rows": 454
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 411,
+          "positives": 159,
+          "rows": 570
+        },
+        "eligible": {
+          "negatives": 3524,
+          "positives": 620,
+          "rows": 4144
+        },
+        "eligible_matches": {
+          "negatives": 482,
+          "positives": 216,
+          "rows": 698
+        },
+        "eligible_positive_rate": 0.14961389961389962,
+        "first_issued": {
+          "negatives": 214,
+          "positives": 68,
+          "rows": 282
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 48,
+          "positives": 55,
+          "rows": 103
+        },
+        "fit_positive": 936,
+        "fit_rows": 2827,
+        "fold": 3,
+        "id": 6654,
+        "incremental_coverage": 0.04279210925644916,
+        "issued_class_lift": 1.6117135666895446,
+        "issued_minus_fit_reliability": -0.0899582797090869,
+        "issued_reliability": 0.24113475177304963,
+        "marginal_correct": 68,
+        "marginal_incorrect": 214,
+        "matched": {
+          "negatives": 625,
+          "positives": 227,
+          "rows": 852
+        },
+        "order": 1,
+        "precision": 0.33109303148213654,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            1
+          ],
+          [
+            "cci_valley",
+            0
+          ],
+          [
+            "jed_cold",
+            0
+          ]
+        ],
+        "sequence": 5,
+        "unique_stored_match": {
+          "negatives": 166,
+          "positives": 13,
+          "rows": 179
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 159,
+          "positives": 132,
+          "rows": 291
+        },
+        "eligible": {
+          "negatives": 3524,
+          "positives": 620,
+          "rows": 4144
+        },
+        "eligible_matches": {
+          "negatives": 245,
+          "positives": 225,
+          "rows": 470
+        },
+        "eligible_positive_rate": 0.14961389961389962,
+        "first_issued": {
+          "negatives": 86,
+          "positives": 93,
+          "rows": 179
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 934,
+        "fit_rows": 1889,
+        "fold": 3,
+        "id": 6443,
+        "incremental_coverage": 0.02716236722306525,
+        "issued_class_lift": 3.472625698324022,
+        "issued_minus_fit_reliability": 0.025111569184724236,
+        "issued_reliability": 0.5195530726256983,
+        "marginal_correct": 93,
+        "marginal_incorrect": 86,
+        "matched": {
+          "negatives": 245,
+          "positives": 225,
+          "rows": 470
+        },
+        "order": 2,
+        "precision": 0.49444150344097404,
+        "producer": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+        "recurring_folds": [
+          3,
+          4
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "cci_low",
+            0
+          ],
+          [
+            "jed_transition",
+            0
+          ],
+          [
+            "nsd_hot",
+            1
+          ]
+        ],
+        "sequence": 6,
+        "unique_stored_match": {
+          "negatives": 86,
+          "positives": 93,
+          "rows": 179
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 858,
+          "positives": 19,
+          "rows": 877
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 858,
+          "positives": 19,
+          "rows": 877
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 382,
+          "positives": 7,
+          "rows": 389
+        },
+        "fit_positive": 103,
+        "fit_rows": 3619,
+        "fold": 4,
+        "id": 5815,
+        "incremental_coverage": 0.1330804248861912,
+        "issued_class_lift": 1.1026559244778336,
+        "issued_minus_fit_reliability": 0.0067961345527516315,
+        "issued_reliability": 0.9783352337514253,
+        "marginal_correct": 858,
+        "marginal_incorrect": 19,
+        "matched": {
+          "negatives": 858,
+          "positives": 19,
+          "rows": 877
+        },
+        "order": 0,
+        "precision": 0.9715390991986737,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          4
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "dow_hot",
+            0
+          ],
+          [
+            "eci_warm",
+            1
+          ],
+          [
+            "jed_cold",
+            1
+          ]
+        ],
+        "sequence": 0,
+        "unique_stored_match": {
+          "negatives": 476,
+          "positives": 12,
+          "rows": 488
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 346,
+          "positives": 6,
+          "rows": 352
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 766,
+          "positives": 28,
+          "rows": 794
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 420,
+          "positives": 22,
+          "rows": 442
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 113,
+          "positives": 5,
+          "rows": 118
+        },
+        "fit_positive": 144,
+        "fit_rows": 2983,
+        "fold": 4,
+        "id": 5783,
+        "incremental_coverage": 0.06707132018209408,
+        "issued_class_lift": 1.0709750214171787,
+        "issued_minus_fit_reliability": -0.0015002055387770552,
+        "issued_reliability": 0.9502262443438914,
+        "marginal_correct": 420,
+        "marginal_incorrect": 22,
+        "matched": {
+          "negatives": 766,
+          "positives": 28,
+          "rows": 794
+        },
+        "order": 1,
+        "precision": 0.9517264498826684,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          4
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cpi_cellular",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ],
+          [
+            "eci_hot",
+            0
+          ]
+        ],
+        "sequence": 1,
+        "unique_stored_match": {
+          "negatives": 307,
+          "positives": 17,
+          "rows": 324
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 563,
+          "positives": 39,
+          "rows": 602
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 563,
+          "positives": 39,
+          "rows": 602
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 551,
+          "positives": 33,
+          "rows": 584
+        },
+        "fit_positive": 133,
+        "fit_rows": 2376,
+        "fold": 4,
+        "id": 5791,
+        "incremental_coverage": 0.091350531107739,
+        "issued_class_lift": 1.0540573096803483,
+        "issued_minus_fit_reliability": -0.008807622179715202,
+        "issued_reliability": 0.9352159468438538,
+        "marginal_correct": 563,
+        "marginal_incorrect": 39,
+        "matched": {
+          "negatives": 563,
+          "positives": 39,
+          "rows": 602
+        },
+        "order": 2,
+        "precision": 0.944023569023569,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          4
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "dow_hot",
+            0
+          ],
+          [
+            "jed_warm",
+            0
+          ],
+          [
+            "nsd_warm",
+            1
+          ]
+        ],
+        "sequence": 2,
+        "unique_stored_match": {
+          "negatives": 12,
+          "positives": 6,
+          "rows": 18
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 124,
+          "positives": 1,
+          "rows": 125
+        },
+        "eligible": {
+          "negatives": 5847,
+          "positives": 743,
+          "rows": 6590
+        },
+        "eligible_matches": {
+          "negatives": 529,
+          "positives": 27,
+          "rows": 556
+        },
+        "eligible_positive_rate": 0.11274658573596358,
+        "first_issued": {
+          "negatives": 405,
+          "positives": 26,
+          "rows": 431
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 9,
+          "positives": 3,
+          "rows": 12
+        },
+        "fit_positive": 105,
+        "fit_rows": 2089,
+        "fold": 4,
+        "id": 5738,
+        "incremental_coverage": 0.065402124430956,
+        "issued_class_lift": 1.0590831874040942,
+        "issued_minus_fit_reliability": -0.01006154211819954,
+        "issued_reliability": 0.9396751740139211,
+        "marginal_correct": 405,
+        "marginal_incorrect": 26,
+        "matched": {
+          "negatives": 529,
+          "positives": 27,
+          "rows": 556
+        },
+        "order": 3,
+        "precision": 0.9497367161321206,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          1,
+          4
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            1
+          ],
+          [
+            "cci_hot1",
+            0
+          ],
+          [
+            "nsd_elevated",
+            0
+          ]
+        ],
+        "sequence": 3,
+        "unique_stored_match": {
+          "negatives": 396,
+          "positives": 23,
+          "rows": 419
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 522,
+          "positives": 32,
+          "rows": 554
+        },
+        "eligible": {
+          "negatives": 3601,
+          "positives": 637,
+          "rows": 4238
+        },
+        "eligible_matches": {
+          "negatives": 601,
+          "positives": 255,
+          "rows": 856
+        },
+        "eligible_positive_rate": 0.15030674846625766,
+        "first_issued": {
+          "negatives": 601,
+          "positives": 255,
+          "rows": 856
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 279,
+          "positives": 164,
+          "rows": 443
+        },
+        "fit_positive": 1030,
+        "fit_rows": 3230,
+        "fold": 4,
+        "id": 6067,
+        "incremental_coverage": 0.1298937784522003,
+        "issued_class_lift": 1.9819282853328248,
+        "issued_minus_fit_reliability": -0.020988252654726425,
+        "issued_reliability": 0.29789719626168226,
+        "marginal_correct": 255,
+        "marginal_incorrect": 601,
+        "matched": {
+          "negatives": 1123,
+          "positives": 287,
+          "rows": 1410
+        },
+        "order": 0,
+        "precision": 0.3188854489164087,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          4
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "eci_warm",
+            0
+          ],
+          [
+            "jed_cold",
+            0
+          ]
+        ],
+        "sequence": 4,
+        "unique_stored_match": {
+          "negatives": 322,
+          "positives": 91,
+          "rows": 413
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 170,
+          "positives": 125,
+          "rows": 295
+        },
+        "eligible": {
+          "negatives": 3601,
+          "positives": 637,
+          "rows": 4238
+        },
+        "eligible_matches": {
+          "negatives": 228,
+          "positives": 223,
+          "rows": 451
+        },
+        "eligible_positive_rate": 0.15030674846625766,
+        "first_issued": {
+          "negatives": 68,
+          "positives": 104,
+          "rows": 172
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 27,
+          "positives": 42,
+          "rows": 69
+        },
+        "fit_positive": 938,
+        "fit_rows": 1911,
+        "fold": 4,
+        "id": 6312,
+        "incremental_coverage": 0.026100151745068287,
+        "issued_class_lift": 4.022781205505458,
+        "issued_minus_fit_reliability": 0.11380867194820682,
+        "issued_reliability": 0.6046511627906976,
+        "marginal_correct": 104,
+        "marginal_incorrect": 68,
+        "matched": {
+          "negatives": 238,
+          "positives": 229,
+          "rows": 467
+        },
+        "order": 1,
+        "precision": 0.4908424908424908,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          3,
+          4
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "cci_low",
+            0
+          ],
+          [
+            "jed_transition",
+            0
+          ],
+          [
+            "nsd_hot",
+            1
+          ]
+        ],
+        "sequence": 5,
+        "unique_stored_match": {
+          "negatives": 41,
+          "positives": 62,
+          "rows": 103
+        }
+      },
+      {
+        "base": 0.11263277693474961,
+        "earlier_overlap": {
+          "negatives": 415,
+          "positives": 188,
+          "rows": 603
+        },
+        "eligible": {
+          "negatives": 3601,
+          "positives": 637,
+          "rows": 4238
+        },
+        "eligible_matches": {
+          "negatives": 416,
+          "positives": 227,
+          "rows": 643
+        },
+        "eligible_positive_rate": 0.15030674846625766,
+        "first_issued": {
+          "negatives": 167,
+          "positives": 44,
+          "rows": 211
+        },
+        "first_issued_also_matched_later": {
+          "negatives": 0,
+          "positives": 0,
+          "rows": 0
+        },
+        "fit_positive": 930,
+        "fit_rows": 2669,
+        "fold": 4,
+        "id": 5849,
+        "incremental_coverage": 0.032018209408194234,
+        "issued_class_lift": 1.3873682174291517,
+        "issued_minus_fit_reliability": -0.13991430484108397,
+        "issued_reliability": 0.20853080568720378,
+        "marginal_correct": 44,
+        "marginal_incorrect": 167,
+        "matched": {
+          "negatives": 582,
+          "positives": 232,
+          "rows": 814
+        },
+        "order": 2,
+        "precision": 0.34844511052828775,
+        "producer": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+        "recurring_folds": [
+          4
+        ],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            1
+          ],
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "cci_hot1",
+            0
+          ]
+        ],
+        "sequence": 6,
+        "unique_stored_match": {
+          "negatives": 167,
+          "positives": 44,
+          "rows": 211
+        }
+      }
+    ],
+    "targets": [
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": false,
+        "historical_inner_gate": null,
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 142,
+            "fit_rows": 3478,
+            "holdout_issued": 865,
+            "holdout_issued_positive": 36,
+            "holdout_matched": 865,
+            "holdout_matched_positive": 36,
+            "id": 5871,
+            "issued": {
+              "count": 0,
+              "positive": 0
+            },
+            "matched": {
+              "count": 0,
+              "positive": 0
+            },
+            "order": 0,
+            "precision": 0.9591719378953422,
+            "producer": -1,
+            "route": "pass1",
+            "segment": [
+              [
+                "dow_low",
+                1
+              ],
+              [
+                "nsd_cold",
+                1
+              ],
+              [
+                "campaign_heavy",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": false,
+        "historical_unsupported_rows": 865,
+        "outer_occurrences": [],
+        "route": "pass1",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "dow_low",
+            1
+          ],
+          [
+            "nsd_cold",
+            1
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": false,
+        "historical_inner_gate": null,
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 145,
+            "fit_rows": 3135,
+            "holdout_issued": 748,
+            "holdout_issued_positive": 31,
+            "holdout_matched": 748,
+            "holdout_matched_positive": 31,
+            "id": 5875,
+            "issued": {
+              "count": 0,
+              "positive": 0
+            },
+            "matched": {
+              "count": 0,
+              "positive": 0
+            },
+            "order": 1,
+            "precision": 0.9537480063795853,
+            "producer": -1,
+            "route": "pass1",
+            "segment": [
+              [
+                "cci_hot2",
+                0
+              ],
+              [
+                "jed_warm",
+                0
+              ],
+              [
+                "dow_cold",
+                1
+              ]
+            ]
+          }
+        ],
+        "historical_support": false,
+        "historical_unsupported_rows": 748,
+        "outer_occurrences": [],
+        "route": "pass1",
+        "segment": [
+          [
+            "cci_hot2",
+            0
+          ],
+          [
+            "dow_cold",
+            1
+          ],
+          [
+            "jed_warm",
+            0
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "recurred; descriptive outer evidence",
+        "historical_gap_flag": false,
+        "historical_inner_gate": {
+          "counts": [
+            0.0,
+            0.0,
+            436.0
+          ],
+          "eligible": false,
+          "gaps": [
+            null,
+            null,
+            -0.007206996630242045
+          ],
+          "independent_correct": [
+            0.0,
+            0.0,
+            416.0
+          ],
+          "rule": [
+            "pass1",
+            [
+              [
+                "cpi_cellular",
+                0
+              ],
+              [
+                "dow_hot",
+                0
+              ],
+              [
+                "jed_transition",
+                1
+              ]
+            ]
+          ],
+          "transfer_supported": false
+        },
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 100,
+            "fit_rows": 1884,
+            "holdout_issued": 567,
+            "holdout_issued_positive": 26,
+            "holdout_matched": 567,
+            "holdout_matched_positive": 26,
+            "id": 5899,
+            "issued": {
+              "count": 436,
+              "positive": 20
+            },
+            "matched": {
+              "count": 436,
+              "positive": 20
+            },
+            "order": 1,
+            "precision": 0.9469214437367304,
+            "producer": 4,
+            "route": "pass1",
+            "segment": [
+              [
+                "cpi_cellular",
+                0
+              ],
+              [
+                "jed_transition",
+                1
+              ],
+              [
+                "dow_hot",
+                0
+              ]
+            ]
+          },
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 126,
+            "fit_rows": 2354,
+            "holdout_issued": 480,
+            "holdout_issued_positive": 22,
+            "holdout_matched": 575,
+            "holdout_matched_positive": 27,
+            "id": 5848,
+            "issued": {
+              "count": 0,
+              "positive": 0
+            },
+            "matched": {
+              "count": 0,
+              "positive": 0
+            },
+            "order": 2,
+            "precision": 0.9464740866610025,
+            "producer": -1,
+            "route": "pass1",
+            "segment": [
+              [
+                "cpi_cellular",
+                0
+              ],
+              [
+                "jed_transition",
+                1
+              ],
+              [
+                "dow_hot",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": false,
+        "historical_unsupported_rows": 480,
+        "outer_occurrences": [
+          {
+            "fold": 0,
+            "id": 5817,
+            "sequence": 3
+          }
+        ],
+        "route": "pass1",
+        "segment": [
+          [
+            "cpi_cellular",
+            0
+          ],
+          [
+            "dow_hot",
+            0
+          ],
+          [
+            "jed_transition",
+            1
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": true,
+        "historical_inner_gate": {
+          "counts": [
+            0.0,
+            103.0,
+            223.0
+          ],
+          "eligible": true,
+          "gaps": [
+            null,
+            0.18098889701256526,
+            0.09343610847148816
+          ],
+          "independent_correct": [
+            0.0,
+            15.0,
+            52.0
+          ],
+          "rule": [
+            "pass2",
+            [
+              [
+                "behav_hot",
+                1
+              ],
+              [
+                "cci_dead_mid",
+                0
+              ],
+              [
+                "eci_mid",
+                0
+              ]
+            ]
+          ],
+          "transfer_supported": true
+        },
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 746,
+            "fit_rows": 2284,
+            "holdout_issued": 400,
+            "holdout_issued_positive": 77,
+            "holdout_matched": 747,
+            "holdout_matched_positive": 251,
+            "id": 6236,
+            "issued": {
+              "count": 326,
+              "positive": 67
+            },
+            "matched": {
+              "count": 586,
+              "positive": 187
+            },
+            "order": 1,
+            "precision": 0.3266199649737303,
+            "producer": 3,
+            "route": "pass2",
+            "segment": [
+              [
+                "behav_hot",
+                1
+              ],
+              [
+                "cci_dead_mid",
+                0
+              ],
+              [
+                "eci_mid",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": true,
+        "historical_unsupported_rows": null,
+        "outer_occurrences": [],
+        "route": "pass2",
+        "segment": [
+          [
+            "behav_hot",
+            1
+          ],
+          [
+            "cci_dead_mid",
+            0
+          ],
+          [
+            "eci_mid",
+            0
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": true,
+        "historical_inner_gate": {
+          "counts": [
+            0.0,
+            156.0,
+            326.0
+          ],
+          "eligible": true,
+          "gaps": [
+            null,
+            0.10719063545150502,
+            0.07124566551080289
+          ],
+          "independent_correct": [
+            0.0,
+            45.0,
+            93.0
+          ],
+          "rule": [
+            "pass2",
+            [
+              [
+                "campaign_heavy",
+                0
+              ],
+              [
+                "cci_dead_mid",
+                0
+              ],
+              [
+                "dow_hot",
+                1
+              ]
+            ]
+          ],
+          "transfer_supported": true
+        },
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 728,
+            "fit_rows": 1840,
+            "holdout_issued": 257,
+            "holdout_issued_positive": 75,
+            "holdout_matched": 552,
+            "holdout_matched_positive": 220,
+            "id": 5878,
+            "issued": {
+              "count": 156,
+              "positive": 45
+            },
+            "matched": {
+              "count": 410,
+              "positive": 163
+            },
+            "order": 2,
+            "precision": 0.39565217391304347,
+            "producer": 2,
+            "route": "pass2",
+            "segment": [
+              [
+                "dow_hot",
+                1
+              ],
+              [
+                "campaign_heavy",
+                0
+              ],
+              [
+                "cci_dead_mid",
+                0
+              ]
+            ]
+          },
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 779,
+            "fit_rows": 2185,
+            "holdout_issued": 451,
+            "holdout_issued_positive": 131,
+            "holdout_matched": 705,
+            "holdout_matched_positive": 246,
+            "id": 5878,
+            "issued": {
+              "count": 326,
+              "positive": 93
+            },
+            "matched": {
+              "count": 570,
+              "positive": 209
+            },
+            "order": 1,
+            "precision": 0.3565217391304348,
+            "producer": 4,
+            "route": "pass2",
+            "segment": [
+              [
+                "dow_hot",
+                1
+              ],
+              [
+                "campaign_heavy",
+                0
+              ],
+              [
+                "cci_dead_mid",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": true,
+        "historical_unsupported_rows": null,
+        "outer_occurrences": [],
+        "route": "pass2",
+        "segment": [
+          [
+            "campaign_heavy",
+            0
+          ],
+          [
+            "cci_dead_mid",
+            0
+          ],
+          [
+            "dow_hot",
+            1
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": false,
+        "historical_inner_gate": null,
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 1038,
+            "fit_rows": 2346,
+            "holdout_issued": 576,
+            "holdout_issued_positive": 282,
+            "holdout_matched": 576,
+            "holdout_matched_positive": 282,
+            "id": 6542,
+            "issued": {
+              "count": 0,
+              "positive": 0
+            },
+            "matched": {
+              "count": 0,
+              "positive": 0
+            },
+            "order": 0,
+            "precision": 0.4424552429667519,
+            "producer": -1,
+            "route": "pass2",
+            "segment": [
+              [
+                "jed_hot",
+                1
+              ],
+              [
+                "dow_cold",
+                0
+              ],
+              [
+                "cci_low",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": false,
+        "historical_unsupported_rows": 576,
+        "outer_occurrences": [],
+        "route": "pass2",
+        "segment": [
+          [
+            "cci_low",
+            0
+          ],
+          [
+            "dow_cold",
+            0
+          ],
+          [
+            "jed_hot",
+            1
+          ]
+        ]
+      },
+      {
+        "current_confidence_transfer": "unavailable",
+        "disposition": "absent from selected outer rules",
+        "historical_gap_flag": false,
+        "historical_inner_gate": null,
+        "historical_producers": [
+          {
+            "base": 0.11267071320182094,
+            "fit_positive": 1026,
+            "fit_rows": 3779,
+            "holdout_issued": 850,
+            "holdout_issued_positive": 153,
+            "holdout_matched": 1666,
+            "holdout_matched_positive": 316,
+            "id": 6414,
+            "issued": {
+              "count": 0,
+              "positive": 0
+            },
+            "matched": {
+              "count": 0,
+              "positive": 0
+            },
+            "order": 1,
+            "precision": 0.27150039693040484,
+            "producer": -1,
+            "route": "pass2",
+            "segment": [
+              [
+                "dow_cold",
+                0
+              ],
+              [
+                "jed_cold",
+                0
+              ],
+              [
+                "eci_hot",
+                0
+              ]
+            ]
+          }
+        ],
+        "historical_support": false,
+        "historical_unsupported_rows": 850,
+        "outer_occurrences": [],
+        "route": "pass2",
+        "segment": [
+          [
+            "dow_cold",
+            0
+          ],
+          [
+            "eci_hot",
+            0
+          ],
+          [
+            "jed_cold",
+            0
+          ]
+        ]
+      }
+    ],
+    "transfer": {
+      "eligible": false,
+      "reason": "No compatible PR 44 fitting-local ledger of rule-specific first issues in two inner folds with >=100 each. Inner Pass 1 selections and remainder or union counts do not identify those observations. PR 43 inner gates apply to its simulated fitting population only."
+    },
+    "transitions": {
+      "glass_to_rf": {
+        "pass1": {
+          "pass1": 7858,
+          "pass2": 601,
+          "uncertain": 3200
+        },
+        "pass2": {
+          "pass1": 3,
+          "pass2": 5494,
+          "uncertain": 1166
+        },
+        "uncertain": {
+          "pass1": 5981,
+          "pass2": 2174,
+          "uncertain": 6473
+        }
+      },
+      "historical_to_current": "unavailable; different producer fitting populations",
+      "reference_to_finalist": {
+        "blackbox": {
+          "pass1": {
+            "pass1": 13842,
+            "pass2": 0,
+            "uncertain": 0
+          },
+          "pass2": {
+            "pass1": 0,
+            "pass2": 8269,
+            "uncertain": 0
+          },
+          "uncertain": {
+            "pass1": 0,
+            "pass2": 0,
+            "uncertain": 10839
+          }
+        },
+        "glass": {
+          "pass1": {
+            "pass1": 11659,
+            "pass2": 0,
+            "uncertain": 0
+          },
+          "pass2": {
+            "pass1": 0,
+            "pass2": 6663,
+            "uncertain": 0
+          },
+          "uncertain": {
+            "pass1": 0,
+            "pass2": 0,
+            "uncertain": 14628
+          }
+        }
+      },
+      "refitted_ablation": "unavailable; no ablation producers fitted"
+    }
+  },
+  "format": "pr42.research_record/1",
+  "replay_seconds": 9.679109999997308,
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-11-30T06:44:17+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261129_224417",
+    "started_utc": "2026-11-30T06:44:17+00:00"
+  },
+  "seeds": {}
+}

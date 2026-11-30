@@ -70,15 +70,15 @@
 
 #### Step 5A — Screen bin and rule-space revisions
 
-- [ ] Reuse `binning_candidates`, `stage2_binning`, `stage2_crossfit` and the two-pass selectors. Fit NSD `gap_placed` with both registered and fold-local reference inputs (R3). Record reference scope, cut, support, migration and fold-0 lift. Treat registered constants that saw outer rows as conditional evidence. Apply the shared ordered 29-bin contract to both routers.
-- [ ] Separately evaluate `eci_warm` as a required filter on GLASS Pass 2 partner rules (R4). Measure candidate count, redundancy, overlap and marginal coverage on the actual remainder. Test a combination only if individual contrasts justify its cost. Extend G13 to the cut fit within each cross-fit fold and verify nested eligibility.
-- [ ] Retain PR 35 RF settings as control. Reopen pass-specific tuning, weights, feature sampling or thresholds only for a changed contract or measured deficiency under identical obligations. Preserve F31's interpretation of RF band scores.
+- [x] Reuse `binning_candidates`, `stage2_binning`, `stage2_crossfit` and the two-pass selectors. Fit NSD `gap_placed` with both registered and fold-local reference inputs (R3). Record reference scope, cut, support, migration and fold-0 lift. Treat registered constants that saw outer rows as conditional evidence. Apply the shared ordered 29-bin contract to both routers.
+- [x] Separately evaluate `eci_warm` as a required filter on GLASS Pass 2 partner rules (R4). Measure candidate count, redundancy, overlap and marginal coverage on the actual remainder. Test a combination only if individual contrasts justify its cost. Extend G13 to the cut fit within each cross-fit fold and verify nested eligibility.
+- [x] Retain PR 35 RF settings as control. Reopen pass-specific tuning, weights, feature sampling or thresholds only for a changed contract or measured deficiency under identical obligations. Preserve F31's interpretation of RF band scores.
 
 #### Step 5B — Validate surviving routers
 
-- [ ] Preserve the lexicographic objective and PR 38 obligations. Report per-pass fit and outer OOF NPV/leakage, precision, support, feasibility, coverage and abstentions. Time candidate generation and solving separately. Record solver termination, gap and ordered rules. Apply PR 38 M3 repetition for eligible feasible incumbents, retaining failed attempts and authenticated recovery evidence.
-- [ ] Report matches versus first-issued decisions and positives, producing-model base rates, precision, overlap, order and marginal correct decisions by fold. Recheck the two flagged Pass 2 rules and five unsupported full-fit rule transfers from PR 43 where their conditions recur. Require rule-specific independent support for transfer. Record unavailable ablations explicitly.
-- [ ] Verify G13, fit statuses, RF diagnostics and ordered rule reproducibility. Reserve comparisons involving new Stage 1/3 flags for the F10 registration in Commit 6.
+- [x] Preserve the lexicographic objective and PR 38 obligations. Report per-pass fit and outer OOF NPV/leakage, precision, support, feasibility, coverage and abstentions. Time candidate generation and solving separately. Record solver termination, gap and ordered rules. Apply PR 38 M3 repetition for eligible feasible incumbents, retaining failed attempts and authenticated recovery evidence.
+- [x] Report matches versus first-issued decisions and positives, producing-model base rates, precision, overlap, order and marginal correct decisions by fold. Recheck the two flagged Pass 2 rules and five unsupported full-fit rule transfers from PR 43 where their conditions recur. Require rule-specific independent support for transfer. Record unavailable ablations explicitly.
+- [x] Verify G13, fit statuses, RF diagnostics and ordered rule reproducibility. Reserve comparisons involving new Stage 1/3 flags for the F10 registration in Commit 6.
 
 ### Commit 6 — Cross-Stage Comparisons, Reproducibility and PR 45 Handoff
 
@@ -194,11 +194,34 @@
 
 ---
 
+## PR 47 — Repository Consolidation and Phase 2 Finalization
+
+**Objective:** Resolve remaining technical debt, consolidate the repository, and establish a clean, reproducible foundation for Phase 3 comparative research.
+
+- [ ] Review and resolve or formally disposition all remaining deferred engineering tasks, excluding the optional lightweight GLASS development utility.
+- [ ] Investigate and address the Joblib/Loky shutdown traceback, subject to upstream compatibility and validation.
+- [ ] Measure repository size, lines of code, duplication, and artifact inventory before consolidation.
+- [ ] Consolidate duplicated code, utilities, tests, documentation, and unnecessary infrastructure.
+- [ ] Remove obsolete code, dependencies, and redundant computation while preserving required compatibility.
+- [ ] Consolidate research-log organization and archive redundant artifacts without destroying historical scientific evidence.
+- [ ] Preserve run identities, checksum integrity, artifact compatibility, historical reproduction paths, and frozen comparison contracts.
+- [ ] Measure and document repository size and complexity reductions.
+- [ ] Finalize repository structure, navigation, README, and public-facing documentation.
+- [ ] Run comprehensive regression, reproducibility, and artifact-integrity validation to confirm that consolidation preserves accepted scientific behavior.
+- [ ] Review Phase 2 deliverables and deferred-task resolutions, and verify readiness for Phase 3.
+- [ ] Freeze and tag the finalized Phase 2 repository.
+
+**Deliverable:** A consolidated, validated, publicly presentable research repository with minimal technical debt, preserved scientific provenance, and a reproducible Phase 2 comparison baseline.
+
+**Phase 2 completion gate:** All required scientific and engineering objectives are complete or formally dispositioned. The optional lightweight GLASS development utility does not block completion.
+
+---
+
 ## Phase 3 — Comparative Research and Robustness
 
 **Objective:** Compare the finalized cascades and standalone models under the registered protocol, with robust statistical analysis and explicit claim boundaries.
 
-## PR 47 — Comparison Framework and Cascade-to-Cascade Evaluation
+## PR 48 — Comparison Framework and Cascade-to-Cascade Evaluation
 
 ### Comparison Infrastructure
 
@@ -234,7 +257,7 @@
 
 ---
 
-## PR 48 — Standalone Model Baselines
+## PR 49 — Standalone Model Baselines
 
 ### Glass-Box Candidates
 
@@ -267,7 +290,7 @@
 
 ---
 
-## PR 49 — Robustness, Ablations, and Scientific Validity
+## PR 50 — Robustness, Ablations, and Scientific Validity
 
 ### Robustness
 
@@ -311,7 +334,7 @@
 
 ## Phase 4 — Paper Readiness and Final Research Freeze
 
-## PR 50 — Paper Exports, Reproducibility, and Final Freeze
+## PR 51 — Paper Exports, Reproducibility, and Final Freeze
 
 - [ ] Finalize the research questions and accepted comparison claims.
 - [ ] Export publication-quality figures and tables.
@@ -331,15 +354,13 @@
 
 ## Deferred Engineering and Optional Research
 
-- [x] **Windows notebook-execution warning (deferred from PR 40; resolved in PR 41).** On Windows, nbclient ran on Python's default Proactor event loop, which lacks the reader methods zmq needs, so pyzmq added a tornado selector thread and emitted one `RuntimeWarning` per process. PR 41 Commit 4 added a Windows-only path to `upstream_regeneration/vehicle.py` (`_run_notebook`): on Windows with Python 3.11 or later and no running event loop, `client.async_execute()` runs under `asyncio.Runner` on its own `SelectorEventLoop`, which is closed and unset afterward. Other platforms, older Pythons, and calls from a running loop still use `client.execute()`. No global event-loop policy changes, the deprecated `WindowsSelectorEventLoopPolicy` is not used, and the warning is not suppressed. The change is a reviewed exception to the provenance-sensitive execution code. PR 41 Commit 6 validated it with the vehicle tests (`tests/upstream_regeneration/test_execution_path.py`) and a representative Windows kernel execution, confirming the warning's elimination, subprocess compatibility, exception propagation, and cleanup.
-- [x] **PuLP 3.3.2 deprecations (resolved in PR 41).** The GLASS Router's ILP code constructed `LpVariable` objects directly and solved with `PULP_CBC_CMD`, both deprecated in PuLP 3.3. PR 41 Commit 6 replaced them with `prob.add_variable(...)` (`ilp_builder.py`, `novelty_analyzer.py`) and with `COIN_CMD` on the CBC executable bundled with PuLP 3.x (`PULP_CBC_CMD.pulp_cbc_path`; CBC 2.10.3 with the recorded PuLP 3.3.2), which is what `PULP_CBC_CMD` ran. The CBC version, solver options, ILP objectives, constraints, and solver-status semantics are unchanged, and a regression test pins the solver path and options (`tests/stage2/test_ilp_rule_selector_union.py`). Both PuLP warning filters were removed from `pytest.ini`; `requirements.txt` keeps `pulp>=2.8,<4`.
-- [ ] **PuLP 4.x migration (future compatibility).** PuLP 4.0 removes the bundled CBC binary and `PULP_CBC_CMD`, from which `ilp_builder.py` reads its pinned CBC path (`_BUNDLED_CBC`). CBC then comes from the `pulp[cbc]` extra or a `cbc` executable on `PATH`, possibly a different build from CBC 2.10.3, and PuLP 4.0 changes other modelling and solve APIs (see its 3.x-to-4.0 migration guide). Migrating requires a dependency change, a new solver pin, and solver-parity validation against the accepted Stage 2 selections (objectives, termination statuses, time-limit and feasible-but-not-optimal outcomes, and the CBC log parsing in `parse_cbc_log`), as a separately versioned Stage 2 change. Until then, keep `pulp>=2.8,<4`.
-- [ ] **Joblib/Loky shutdown traceback (low priority).** On Windows (Python 3.14.3, Joblib 1.6.0 with vendored Loky 3.6.0, ipykernel 6.31.0), the Joblib/Loky resource tracker can print a `KeyError` traceback for a `joblib_memmapping_folder_` entry during kernel shutdown, after notebook execution has completed. Local reproduction supports a shutdown-order conflict: ipykernel terminates the tracker, and Joblib's exit-time cleanup restarts it with an empty registry. No effect on notebook results, accepted artifacts, or execution records has been observed, and no repository change is required (`research_logs/pr41/pr41_loky_resource_tracker.md`). [Joblib PR #1829](https://github.com/joblib/joblib/pull/1829) concerns temporary-folder registration and cleanup and may address it; before upgrading Joblib, repeat the isolated reproduction with the candidate release.
-- [ ] **Lightweight GLASS development utility.** A small command-driven tool (`run script`, `run notebook`, `run cell`, `apply test`, `scan artifacts`) that reuses existing Python, pytest, notebook, and artifact utilities, protects accepted artifacts, never retrains unexpectedly, and leaves Git operations to Git. Evaluate when its workflow benefit justifies implementation.
-- [ ] PR 44 Commit 6 may screen an advanced training strategy only under its evidence and cost gate.
-- [ ] Avoid new framework dependencies or infrastructure without demonstrated need.
-- [ ] **Scikit-learn SAG/SAGA convergence warnings.** Seven convergence warnings occurred during PR 42 temporal-validity real-data validation. PR 44 Step 3B owns reproduction, numerical diagnosis and the shortlist decision before PR 45 regeneration. Do not suppress the warnings. PR 44 Step 3B reproduced capped balanced SAGA in the original monthly lag-consistent W1 and W3 fits. With standardized inputs, dividing class weights by their maximum and multiplying C by that maximum preserved the objective and converged in 20 and 15 iterations. Doubling the corrected cap changed no probabilities. The opt-in path preserves historical replay. The PR 42 warning summary lacks individual fit IDs for all seven emissions.
-- [ ] **Optuna notebook widget rendering (low priority).** Investigate interactive progress-bar rendering warnings in saved executed notebooks. At PR 44 packaging, check saved output. Use a local presentation-only fix if a warning obscures evidence and verify identical trial results. PR 44 Step 3B disables the interactive Optuna bar in the Stage 1 LR and MLP tuning paths. A seeded tuner comparison checks trial order, proposals, objective values, states and winner. A saved representative IPython trial table contains completed trials and no widget MIME output. Confirm the published notebooks at Commit 6.
-- [x] **Checksum-protected JSON checkout (PR 44 Step 2A).** Preserve raw run-record and sidecar bytes under Git CRLF conversion. Verified historical blob hashes against their sidecars in a controlled checkout.
-- [ ] **Cross-platform compatibility.** Evaluate Windows, Linux, and macOS portability, including LF/CRLF, paths and notebook execution. Fix reproducible blockers in touched PR 44 paths with focused checks. Defer platform-wide CI and dependency changes to separate work.
-- [ ] **Repository consolidation.** After PR 46 and before announcing Phase 2 completion, measure and reduce duplicated code, tests and documentation while preserving the historical scientific records and reproduction paths.
+- [x] **Windows notebook-execution warning (deferred from PR 40; resolved in PR 41)** On Windows, nbclient ran on Python's default Proactor event loop, which lacks the reader methods zmq needs, so pyzmq added a tornado selector thread and emitted one `RuntimeWarning` per process. PR 41 Commit 4 added a Windows-only path to `upstream_regeneration/vehicle.py` (`_run_notebook`): on Windows with Python 3.11 or later and no running event loop, `client.async_execute()` runs under `asyncio.Runner` on its own `SelectorEventLoop`, which is closed and unset afterward. Other platforms, older Pythons, and calls from a running loop still use `client.execute()`. No global event-loop policy changes, the deprecated `WindowsSelectorEventLoopPolicy` is not used, and the warning is not suppressed. The change is a reviewed exception to the provenance-sensitive execution code. PR 41 Commit 6 validated it with the vehicle tests (`tests/upstream_regeneration/test_execution_path.py`) and a representative Windows kernel execution, confirming the warning's elimination, subprocess compatibility, exception propagation, and cleanup.
+- [x] **PuLP 3.3.2 deprecations (resolved in PR 41)** The GLASS Router's ILP code constructed `LpVariable` objects directly and solved with `PULP_CBC_CMD`, both deprecated in PuLP 3.3. PR 41 Commit 6 replaced them with `prob.add_variable(...)` (`ilp_builder.py`, `novelty_analyzer.py`) and with `COIN_CMD` on the CBC executable bundled with PuLP 3.x (`PULP_CBC_CMD.pulp_cbc_path`; CBC 2.10.3 with the recorded PuLP 3.3.2), which is what `PULP_CBC_CMD` ran. The CBC version, solver options, ILP objectives, constraints, and solver-status semantics are unchanged, and a regression test pins the solver path and options (`tests/stage2/test_ilp_rule_selector_union.py`). Both PuLP warning filters were removed from `pytest.ini`; `requirements.txt` keeps `pulp>=2.8,<4`.
+- [x] **Checksum-protected JSON checkout (resolved in PR 44 Step 2A)** Preserve raw run-record and sidecar bytes under Git CRLF conversion. Verified historical blob hashes against their sidecars in a controlled checkout.
+- [ ] **Optuna notebook widget rendering (planned for PR 44 Commit 6)** Investigate interactive progress-bar rendering warnings in saved executed notebooks. At PR 44 packaging, check saved output. Use a local presentation-only fix if a warning obscures evidence and verify identical trial results. PR 44 Step 3B disables the interactive Optuna bar in the Stage 1 LR and MLP tuning paths. A seeded tuner comparison checks trial order, proposals, objective values, states and winner. A saved representative IPython trial table contains completed trials and no widget MIME output. Confirm the published notebooks at Commit 6.
+- [ ] **SAG/SAGA convergence warnings (planned for PRs 44-45)** Seven convergence warnings occurred during PR 42 temporal-validity real-data validation. PR 44 Step 3B owns reproduction, numerical diagnosis and the shortlist decision before PR 45 regeneration. Do not suppress the warnings. PR 44 Step 3B reproduced capped balanced SAGA in the original monthly lag-consistent W1 and W3 fits. With standardized inputs, dividing class weights by their maximum and multiplying C by that maximum preserved the objective and converged in 20 and 15 iterations. Doubling the corrected cap changed no probabilities. The opt-in path preserves historical replay. The PR 42 warning summary lacks individual fit IDs for all seven emissions.
+- [ ] **Cross-platform compatibility (planned for PR 46)** Evaluate Windows, Linux, and macOS portability, including LF/CRLF, paths and notebook execution. Fix reproducible blockers in touched PR 44 paths with focused checks. Defer platform-wide CI and dependency changes to separate work.
+- [ ] **PuLP 4.x migration (planned for PR 46)** PuLP 4.0 removes the bundled CBC binary and `PULP_CBC_CMD`, from which `ilp_builder.py` reads its pinned CBC path (`_BUNDLED_CBC`). CBC then comes from the `pulp[cbc]` extra or a `cbc` executable on `PATH`, possibly a different build from CBC 2.10.3, and PuLP 4.0 changes other modelling and solve APIs (see its 3.x-to-4.0 migration guide). Migrating requires a dependency change, a new solver pin, and solver-parity validation against the accepted Stage 2 selections (objectives, termination statuses, time-limit and feasible-but-not-optimal outcomes, and the CBC log parsing in `parse_cbc_log`), as a separately versioned Stage 2 change. Until then, keep `pulp>=2.8,<4`.
+- [ ] **Joblib/Loky shutdown traceback (planned for PR 47)** On Windows (Python 3.14.3, Joblib 1.6.0 with vendored Loky 3.6.0, ipykernel 6.31.0), the Joblib/Loky resource tracker can print a `KeyError` traceback for a `joblib_memmapping_folder_` entry during kernel shutdown, after notebook execution has completed. Local reproduction supports a shutdown-order conflict: ipykernel terminates the tracker, and Joblib's exit-time cleanup restarts it with an empty registry. No effect on notebook results, accepted artifacts, or execution records has been observed, and no repository change is required (`research_logs/pr41/pr41_loky_resource_tracker.md`). [Joblib PR #1829](https://github.com/joblib/joblib/pull/1829) concerns temporary-folder registration and cleanup and may address it; before upgrading Joblib, repeat the isolated reproduction with the candidate release.
+- [ ] **Repository consolidation (planned for PR 47)** After PR 46 and before announcing Phase 2 completion, measure and reduce duplicated code, tests, documentation, and unnecessary infrastructure. Consolidate research-log organization while preserving historical scientific evidence, run identities, checksum integrity, artifact compatibility, and reproduction paths. Archive redundant artifacts without destroying evidence. Resolve or formally disposition remaining engineering issues, verify scientific behavior through regression and reproducibility validation, and finalize public-facing documentation. PR 47 serves as the Phase 2 completion gate. The optional lightweight GLASS development utility does not block completion.
+- [ ] **Lightweight GLASS development utility (optional feature)** A small command-driven tool (`run script`, `run notebook`, `run cell`, `apply test`, `scan artifacts`) that reuses existing Python, pytest, notebook, and artifact utilities, protects accepted artifacts, never retrains unexpectedly, and leaves Git operations to Git. Evaluate when its workflow benefit justifies implementation.
