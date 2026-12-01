@@ -2,177 +2,69 @@
 
 ## Phase 2 — Research Organization, Training Research, and Optimized Cascades
 
-## PR 44 — Stage 1–3 Optimization and Router Research
+## PR 45 — Final Upstream Integration, Stage 4 Optimization, and Comparison Registration
 
-**Objective:** Select upstream feature and training procedures for both cascades. Keep stage fitting independent. PR 45 owns production regeneration and Stage 4 adoption.
+**Objective.** Freeze one reproducible GLASS cascade and one black-box cascade. Carry forward the upstream references retained by PR 44, resolve production adoption before regeneration, and select each arbiter and its operating policy under a prospectively registered protocol. Deliver frozen artifacts and a comparison specification that PR 48 can execute without retraining.
 
-**References:** [PR 42 candidate contracts R1–R6](../research_logs/pr42/feature_contract_recommendations.md), [PR 43 decisions and cost evidence](../research_logs/pr43/README.md), [PR 38 evaluation protocol](methodology/pr38_evaluation_protocol.md). Historical Step 44A/B/C references correspond to Stage 1 (Commit 3), routers (Commits 5–6) and Stage 3 (Commit 4).
+### Commit 1 — Roadmap Planning
 
-**Execution principles:** Optimize on training rows only. Preserve PR 39 pins, manifests and the four-cell crossover. Register decisions before inspecting new results. Keep random-split development findings, the Stage 1 chronological candidate check and PR 49 cascade robustness distinct. Use targeted tests and research acceptance checks after each step. Reuse compatible records and predictions by digest. Reserve comprehensive regression and publication for closure. Justify substantial additions against existing implementations.
+- [x] Approve the six-commit sequence and its evidence boundaries. PR 42 defines the feature contracts and adoption requirements. PR 43 supplies the Stage 4 references, policy v1, candidate dispositions and refit evidence. PR 44 supplies the upstream decisions, conditional XGBoost shortlist and production handoff. Use the accepted records when an earlier roadmap describes a candidate more favorably than its final disposition.
 
-### Commit 1 — Roadmap Planning and Deferred Engineering Updates
+### Commit 2 — Upstream Integration and Regeneration
 
-**Objective:** Set the research sequence and reconcile prior decisions.
+#### Step 2A — Lock adoption decisions and resolve the production SAGA path
 
-- [x] Review the frozen references, notebook responsibilities, training paths and deferred work. Correct the served-row evaluation path and downstream Stage 4 shortlist.
-- [x] Schedule independent Stage 1 and Stage 3 work before expensive router comparisons. Reserve new experimental registrations and implementation for subsequent commits.
+- [ ] Record a rebuild-or-reuse decision for each of the six upstream producer roles and its dependents. Start from the retained Stage 1 LR/MLP references, Stage 2 symbolic/RF references and shared Stage 3 reference contract. Preserve the ordered Stage 2 bins, the EBM interaction configuration and the documented temporal limitations of the retained features.
+- [ ] Resolve the conditional Stage 3 XGBoost shortlist against the PR 44 F10 registration and evaluation (`c6_20261130_131706`, `c6_20261130_151231`). Its evidence depends on the deferred shared `jed_alone` revision, fold-local weighting and calibration decisions. Keep historical producer drift separate from the matched procedure contrast. F10 triggered no additional transfer fits. Retain the reference unless a prospectively specified, bounded adoption check establishes a common ordered contract for EBM and XGBoost and a reproducible full-fit procedure. If isotonic saturation requires a remedy for adoption, register the remedy and acceptance criteria before evaluating it, and retain saturated rows in scoring.
+- [ ] Integrate the existing `stabilize_balanced_saga` option into the applicable production LR training and configuration path before regeneration. Use accepted Step 3B record `c3_20261128_163341`, its supporting W1/W3 monthly-window diagnostics and the Commit 6 disposition. Enable it only for **standardized, class-balanced SAGA with reproduced nonconvergence** when a matched corrected fit at twice the iteration cap changes predicted probabilities by **at most 0.001** in maximum absolute difference. Reuse matching evidence and run only the production-specific check needed to establish applicability. Preserve the default `False`, historical artifact loading and replay, and visible convergence warnings. Record activation or the reason the production fit is ineligible. The historical warning summary did not identify all seven emitting fits.
 
-### Commit 2 — Training Boundary, Baselines and Optimization Registration
+#### Step 2B — Regenerate affected artifacts and verify both Stage 4 inputs
 
-**Objective:** Establish which questions frozen evidence answers and what a candidate must demonstrate.
+- [ ] Version each adopted change and follow its dependency chain through OOF predictions, full fits, calibration, flags, routes and stacking inputs. Reuse `upstream_regeneration`, the existing stage trainers and their acceptance checks. With the **first adopted Stage 2 or Stage 3 revision**, consolidate the shared feature DAG under production ownership, preserve the PR 39 import aliases and verify feature-value, order and artifact-loading parity. Apply the PR 42 leakage checks and fitting-local G13 checks to the affected contracts.
+- [ ] Run one coordinated regeneration for affected roles. If every producer remains compatible, verify the existing artifacts and assemble the final inputs directly. For both arms, verify the ordered **32,950 training rows and 3,712 positives**, Stage 1 ten-fold and Stage 2/3 shared five-fold identities, producer configuration and parent digests, probability spaces, cuts, route states and producing-model base rates. Preserve OOF and full-refit identities separately. Reject stale or misaligned inputs before Stage 4 fitting.
+- [ ] Verify the production SAGA configuration through the normal training path and any affected regenerated artifact. Close the Deferred Engineering item only after successful production-path resolution or verified nonactivation with no outstanding applicable convergence issue. If production nonconvergence persists, retain the item as unresolved and document the blocker. Keep the monthly diagnosis and its historical attribution limit in the record.
 
-#### Step 2A — Verify training inputs and reproduce references
+### Commit 3 — Stage 4 Research Registration and Training Optimization
 
-- [x] Extend the Training Research Notebook after its PR 43 sections. Reuse `training_side`, `training_inputs`, `frozen_references` and existing metric primitives. Verify the PR 39 six-role upstream manifest against the PR 43 frozen-input receipt, ordered 32,950 rows and 3,712 positives, ten Stage 1 folds, five shared Stage 2/3 folds, route states, producing-model base rates and probability spaces.
-- [x] Establish both arms' all-row and served-row references before optimization. Join training OOF predictions to each arm's frozen deferral mask by row identity. Reproduce PR 43's GLASS reference on 14,628 deferrals (Stage 1/3 average precision 0.168/0.214). The artifact's `evaluate_served` method indexes test rows. Exercise the labelled training path and reject misaligned or test rows.
-- [x] Identify which summaries can use committed records and which comparisons need verified local numerical archives. Give each new execution a write-once ID under `research_logs/pr44/` using existing research-record utilities. Bind seeds, environment, code, folds, feature and parent digests. Record missing evidence at the affected comparison.
+#### Step 3A — Register the decision procedure before screening
 
-#### Step 2B — Register decisions and cost before screening
+- [ ] Preserve `research_logs/pr43/stage4_policy_v1.json` and its dispositions. Under v1, the normalized formula advanced on GLASS only, and the corrected Linear Arbiter was rejected on **both** upstreams despite lower whole-system loss. Register a separate PR 45 protocol for the new all-row predictive and operating-policy questions. Assign inferential roles to the four-cell crossover, normalized-formula contrasts, Linear contrasts and policy sensitivities before inspecting new comparative results.
+- [ ] Lock primary endpoints, comparators, practical margins, fold-variability requirements, paired uncertainty, multiplicity, support and calibration safeguards, tie-breaks and reference fallbacks. Register finite candidate spaces, fit and elapsed-time budgets, reuse criteria and conditional expansions. Specify the common coverage grid, review costs, class-retention and effective-recall requirements, tie handling and full-refit transfer checks now so Commit 4 can apply them without choosing criteria from observed results.
+- [ ] Reuse `stage4_policy`, `stage4_nested`, `linear_arbiter`, `stage4_comparators` and the accepted stability and holdout records. Use common outer partitions and fitting-local inner selection. Fit preprocessing, calibration and every data-dependent cut inside its permitted boundary. Carry the complete Commit 3–4 selection procedure through each outer fold before scoring it. Label the resulting estimates **conditional on the upstream OOF producers**. Fully nested upstream refitting remains a PR 50 sensitivity question.
 
-- [x] For each contrast, lock comparator, primary metric and direction, practical margin, safeguards, paired uncertainty method, multiplicity treatment and simplicity tie-break. Use probability/ranking metrics for Stage 1/3 and the registered feasibility/coverage hierarchy for routers. Define improvement and equivalence using paired intervals. Record a failed safeguard as rejection and inadequate support, precision or budget as inconclusive. A comparable simpler procedure may advance under the registered tie-break.
-- [x] Specify finite spaces, trial and seed caps, inner/outer folds, expected fit counts (including calibration, stopping, repeated ILPs and feature engineering), elapsed-time ceilings and conditional expansion rules. Start with frozen summaries, then matched one-factor screens. Reuse only fitting-local blocks with matching identities. Record cost per arm and stop an expansion when it cannot change a decision within budget.
-- [x] For Stage 1/3 shortlists, repeat all data-dependent screening and selection inside outer training partitions, or freeze the candidate list prospectively from historical evidence. Fit preprocessing, stopping, interaction selection and calibration inside the applicable fitting boundary. Lock each fit before outer scoring. Report paired outer effects, selected parameters and signed inner-selected versus outer gaps on the same metric, including sampling and training-size limitations. Previously explored training rows limit inference.
-- [x] Register descriptive whole-system diagnostics under PR 43 policy v1. Measure signed voter margins, unique correct votes, effective recall, retention by class, coverage and review-cost loss on matched locked actions. Use original formula/raw Meta controls and GLASS-only normalized margins when score semantics permit. Verify registration replay, partition isolation and mismatched-input failures.
+#### Step 3B — Fit predictive candidates and establish full-coverage performance
 
-### Commit 3 — Stage 1 Macro Encodings and Numerical Stability
+- [ ] On each final upstream, establish the original GLASS formula and searched raw Meta-XGBoost as common controls. On GLASS, compare normalized log-odds margins with the original fitted voter cuts, weights and routing gate. Keep the fixed-parameter Meta deployment check distinct from the searched reference. Reuse a prior fit only when its parents, partition, candidate configuration and score semantics match.
+- [ ] Evaluate the global nonnegative regularized Linear Arbiter on both upstreams under the new protocol. Preserve additive, monotonic voter contributions. Permit route-specific coefficients only when the registered independent-support and incremental-benefit criteria are met. Bound one-factor comparisons of the historical F2-at-0.5 objective, threshold-free objectives, weighting, regularization and fitting-local calibration. Advance combinations only through the registered inner procedure.
+- [ ] Save aligned fitting-local and locked outer scores, predictions and fit receipts for policy evaluation. Establish all-row discrimination, classification performance and voter complementarity at full coverage. Evaluate probability quality on valid probability scales. The formula’s weighted score supports ranking and decisions. Keep predictive fitting, classification cuts, confidence construction and deferral cuts identifiable throughout.
 
-**Objective:** Test whether the three-input LR and MLP retain useful ranking and transferable probabilities under deployable fitting rules.
+### Commit 4 — Abstention and Operating-Policy Optimization
 
-#### Step 3A — Isolate encoding and early-stopping effects
+- [ ] Reuse Commit 3 prediction streams. Compare full coverage with attainable operating points across the registered grid, including less aggressive deferral. Evaluate alternative confidence rankings or jointly selected classification and deferral cuts only for registered deficiencies. Keep confidence ties intact. Record the realized coverage of each locked deployable cut alongside any matched-coverage diagnostic.
+- [ ] Select policies on inner predictions and score locked actions on outer rows. Report all-row and retained precision, recall and F-scores, overall and class-specific retention, retained prevalence, effective recall, and correct and incorrect decisions deferred. Evaluate whole-system loss, risk–coverage curves and partial AURC. Preserve the v1 reference loss of `(retained FP + 2 × retained FN + 0.25 × deferred) / all rows` and rescore fixed actions at review costs 0.10 and 0.50. Retain full coverage as an eligible policy when deferral fails to justify its cost.
+- [ ] Assess transfer of locked policies to full-refit predictions on the same held-out rows using compatible PR 43 evidence where available. Distinguish upstream refit effects from arbiter refit effects, and report gross decision and retention flips alongside net changes. Require independent **first-issued** support for any rule-specific confidence transfer. PR 44 found zero eligible symbolic transfers. Carry unsupported rules explicitly and authorize additional fits only for a registered, decision-relevant gap.
 
-- [x] Reuse `encoding_audit` and `temporal_validity` for the accepted encoder versus `past_daily_lag0` (`stage1-features` 3.0.0-candidate) at fixed settings on both arms. Specify contact-day input, earlier-label availability, cold start and euribor fallback. Report paired random-fold and chronological results, pooled and within the five PR 42 windows with prevalence and support. Outcome timing is uncertain. PR 49 owns lag sensitivity and chronological cascades.
-- [x] Compare MLP encoder-isolated early stopping with the accepted split at matched features and seed. Draw the stopping subset before fitting the encoder/scaler or resampling. Verify earlier encodings are invariant to unavailable labels and stopping labels cannot influence preprocessing.
+### Commit 5 — Final Arbiter Selection and Comparison Registration
 
-#### Step 3B — Optimize shortlisted procedures
+#### Step 5A — Apply the registered selection rules
 
-- [x] Reuse the LR tuning/penalty paths, MLP tuner and shared Stage 1 OOF calibration. Compare compatible LR penalty/solver and regularization settings, balanced and unweighted training. Trace seven SAG/SAGA warnings to fits and folds. Check scaling, iterations against cap, tolerance, coefficient/probability stability and elapsed time. Characterize unresolved configurations and exclude unstable fits.
-- [x] Give the MLP a small matched-seed comparison of oversampling, weighting and unweighted training. Expand width/depth, learning rate, batch size or regularization only on a registered signal. Measure seed variance and stopping epochs. Compare raw and calibrated log-loss, Brier, ECE, PR-/ROC-AUC and runtime. Keep standalone cuts descriptive.
-- [x] Apply Step 2B nesting and the chronological gate. Record separate R1 feature and R2 procedure decisions, fold isolation and convergence checks. Save aligned OOF inputs and signed margins for Commit 6.
+- [ ] Select one arbiter and operating policy per arm using paired outer effects, practical margins, fold variability, attainable coverage, class retention, effective recall, support, applicable calibration checks, partial AURC and full-refit transfer. For GLASS, weigh interpretability and numerical simplicity under the registered comparability rule. Adopt Linear only if it qualifies under the new protocol. Record accepted, rejected, comparable and inconclusive outcomes, with the reference retained when evidence is insufficient.
+- [ ] Assemble the **2 × 2 crossover** from the original formula and raw Meta controls on each final upstream. Reuse the four verified streams from Commit 3. Report normalized GLASS versus original formula and versus raw Meta separately, with Linear, revised-policy and selected-architecture results identified by their registered roles. Preserve the frozen PR 39 crossover and PR 43 v1 outcomes.
 
-### Commit 4 — Stage 3 Shared Features, EBM Interactions and Training Objectives
+#### Step 5B — Lock the downstream comparison specification
 
-**Objective:** Separate changes to the shared feature block from changes to either learner. Compare models on the same frozen deferrals within each arm.
+- [ ] Freeze the selected feature contracts, training procedures, calibration, classification cuts, confidence definitions and operating policies before PR 46 notebook execution. Register PR 48’s comparison questions, denominators, primary contrasts, paired intervals, multiplicity treatment and result schemas. Cover full coverage, matched positive-flag budgets, matched abstention coverage, the **30–80% coverage-prescription grid** with training-OOF cuts applied unchanged to test, and test-side compliance with training obligations.
+- [ ] Distinguish selected-cascade performance, controlled crossover effects and policy sensitivities. Identify results already examined during development and the previously exposed test split. Reserve independent generalization claims for genuinely independent data.
 
-#### Step 4A — Test features and interactions at fixed training settings
+### Commit 6 — Final Validation, Artifact Freeze, and Handoff
 
-- [x] Compare an equivalently refitted 13-feature baseline with `jed_alone` for EBM and XGBoost (R5). Keep the historical prediction streams as separate references. Reuse `stage3_simplification`, the Stage 3 block cache and shared runner. Verify feature order, G2/G3 inventory and held-out invariance.
-- [x] Start the candidate EBM with the two surviving Step 5A pairs. Compare the three fixed baseline pairs on the original block, zero, one or two eligible pairs, a fixed campaign pair and capped fold-fitted selection using `interaction_selection` (R6). Record candidate eligibility per block. Apply the Step 5A net-corrections screen on fixed deferrals. The fixed candidate scored 486 versus 389 after three-pair reselection against the historical 456.86 cutoff. Recompute the registered screen against the paired refit when its reference changes.
-- [x] Report terms, supported shapes, fold stability, additive explanation fidelity and net corrections alongside discrimination and calibration. Require one shared feature list for both arms. Keep `drop_first` secondary, `drop_second` closed and `past_density` with PR 49.
+- [ ] Fit the selected Stage 4 procedures once on the complete training population wherever compatible full-fit artifacts do not already exist. Apply the registered full-fit calibration, classification and operating-policy procedures without reopening candidate selection. Verify the exact deployable artifacts and preserve their identities separately from the nested research producers.
+- [ ] Run comprehensive regression, integration, real-data, frozen-baseline and clean-kernel validation through the affected production and Training Research Notebook paths. Verify training isolation, loading and replay, calibration and cut semantics, three-state routing, stacking compatibility, locked actions and comparison outputs. Cover the Commit 2 SAGA resolution through this suite and its accepted receipt.
+- [ ] Freeze the selected cascades and required comparison streams under new run identifiers. Record reused parent identities, versions, hashes, folds, seeds, environment, training cost, artifact size and available inference-cost evidence. Package the executed research notebook and update the notebook map and research log. Verify that the frozen outputs support the registered comparisons without retraining.
+- [ ] Hand presentation, comparison-ready manifests and tagging, platform/dependency validation and PuLP 4.x solver parity to **PR 46**. Preserve **PR 47** ownership of repository consolidation and Joblib/Loky disposition. Keep the resolved Windows notebook warning, PuLP 3.3 deprecations, checksum-protected JSON checkout and Optuna rendering items checked. The optional lightweight GLASS utility remains outside the completion gate.
+- [ ] Hand the frozen comparison protocol to **PR 48**, standalone baselines to **PR 49**, chronological and repeated-split robustness, past-only Stage 2/3 constructions and fully nested stacking sensitivity to **PR 50**, and publication exports and final reproducibility to **PR 51**. Use these current assignments in the handoff while preserving historical records under their original identifiers.
 
-#### Step 4B — Evaluate objectives and tune survivors
-
-- [x] Isolate the historical balanced F2-at-0.5 search, training weights and selection metric. Compare unweighted fitting, log-loss and average-precision selection under matched budgets. Evaluate raw and cross-fitted calibrated probabilities before choosing operating cuts.
-- [x] Bound EBM rate, rounds, bagging, regularization and smoothing/binning proposals. Compare XGBoost early stopping on fitting-local validation rows with tuned tree count, then depth, shrinkage, row/column sampling and regularization where justified. Reuse `shared/stage3/{runner,tuning,calibration}.py` and family fitters. Nest surviving procedures, verify stability, fit costs and served-row results, and freeze candidate OOF identities for F10.
-
-### Commit 5 — Procedural Router Contracts and Independent Rule Evidence
-
-**Objective:** Spend router fits on changes that can affect feasibility, coverage or reliability.
-
-#### Step 5A — Screen bin and rule-space revisions
-
-- [x] Reuse `binning_candidates`, `stage2_binning`, `stage2_crossfit` and the two-pass selectors. Fit NSD `gap_placed` with both registered and fold-local reference inputs (R3). Record reference scope, cut, support, migration and fold-0 lift. Treat registered constants that saw outer rows as conditional evidence. Apply the shared ordered 29-bin contract to both routers.
-- [x] Separately evaluate `eci_warm` as a required filter on GLASS Pass 2 partner rules (R4). Measure candidate count, redundancy, overlap and marginal coverage on the actual remainder. Test a combination only if individual contrasts justify its cost. Extend G13 to the cut fit within each cross-fit fold and verify nested eligibility.
-- [x] Retain PR 35 RF settings as control. Reopen pass-specific tuning, weights, feature sampling or thresholds only for a changed contract or measured deficiency under identical obligations. Preserve F31's interpretation of RF band scores.
-
-#### Step 5B — Validate surviving routers
-
-- [x] Preserve the lexicographic objective and PR 38 obligations. Report per-pass fit and outer OOF NPV/leakage, precision, support, feasibility, coverage and abstentions. Time candidate generation and solving separately. Record solver termination, gap and ordered rules. Apply PR 38 M3 repetition for eligible feasible incumbents, retaining failed attempts and authenticated recovery evidence.
-- [x] Report matches versus first-issued decisions and positives, producing-model base rates, precision, overlap, order and marginal correct decisions by fold. Recheck the two flagged Pass 2 rules and five unsupported full-fit rule transfers from PR 43 where their conditions recur. Require rule-specific independent support for transfer. Record unavailable ablations explicitly.
-- [x] Verify G13, fit statuses, RF diagnostics and ordered rule reproducibility. Reserve comparisons involving new Stage 1/3 flags for the F10 registration in Commit 6.
-
-### Commit 6 — Cross-Stage Comparisons, Reproducibility and PR 45 Handoff
-
-**Objective:** Determine whether independently trained revisions complement the other voters and whether their confidence scales transfer. Consolidate versioned candidate decisions, complete comprehensive validation, and prepare PR 45 for a single production regeneration.
-
-#### Step 6A — F10 Comparisons and Shortlist Transfer Checks
-
-- [x] Conduct a second independent scientific and engineering audit of Commits 4 and 5. Verify registered procedures, fitting isolation, producer compatibility, statistical decisions, numerical safeguards, research-record integrity, computational accounting and F10 readiness. Retain the registered dispositions while documenting corrected interpretations, including isotonic calibration saturation, R5 shape attribution, XGBoost shortlist dependencies, router reproduction, solver gaps and interrupted-run expenditure.
-- [x] Correct the G13/R3 fitting-isolation test in `tests/stage2_crossfit/test_pr38_g13.py` to perturb evaluation feature values in addition to row order and labels. Verify that fitting-local cuts and contracts remain unchanged. Authoritative Windows validation: 23 tests passed in 22.76 seconds. No production code or historical research records modified.
-- [x] Before examining any new Stage 2 comparative result against Stage 1/3 flags outside the PR 38 pins (including PR 39), register a distinct F10 protocol with exact row, fold, flag, cut and candidate identities. Bind the Commit 2 design to the actual streams. Check stale fingerprints are rejected. Earlier served-row analyses condition on fixed masks and do not rank routers against revised voters.
-- [x] Swap one shortlisted stream at a time on identical training rows with companion streams fixed. Report route transitions, unique correct votes, signed margins, paired policy loss and retention. Report Stage 3 results on common frozen deferrals first, then on each router's actual deferrals with denominators and class mix. Identify comparisons conditional on historical producer fits.
-- [x] Evaluate the combined shortlist using compatible prediction streams where available. Distinguish individual stage improvements from their combined whole-system contribution without requiring production regeneration.
-- [x] Reuse PR 43's holdout evidence for historical full-refit versus fold-average shifts. For registered material changes in confidence, routing or coverage, refit only the necessary shortlisted producer on the fitting partition and score the same held-out rows at locked cuts. Verify compatibility of reused companions. Report gross decision/retention flips alongside net changes. The exposed simulated split supports development diagnostics. Require a costed unresolved decision before repeating a whole upstream.
-- [x] Keep advanced work conditional. A proper-score or distillation screen needs a concrete failure to address and spare registered budget. Use fitting-local cross-fitted teacher predictions and score genuine labels, calibration, fidelity, size and interpretability separately. Identify cross-family distillation as its own arm. Defer compression, focal loss, RL and contextual bandits absent a supported question and suitable data.
-
-#### Step 6B — Final Decisions, Validation, Executed Notebooks and PR Closure
-
-- [x] Link accepted records under `research_logs/pr44/`. Summarize accepted, rejected, comparable and inconclusive procedures, including unchanged references. Record feature/training versions, fitting scopes, seeds, costs, limitations, and PR 45 rebuild/reuse dependencies and time estimates. Carry open numerical and rule-support questions into the adoption decision. For PR 45, keep historical LR replay at its default. Enable `stabilize_balanced_saga=True` only for a standardized, class-balanced SAGA fit with reproduced nonconvergence and a matched cap-doubling check confirming stable corrected probabilities (maximum change ≤0.001). Step 3B verified this correction in monthly W1 and W3 (`c3_20261128_152544`); the original log does not identify all seven warning-producing fits.
-- [x] Update the notebook map and research log. Use paired effects/cost tables, calibration or margin plots where scale changed, supported EBM shapes and router coverage/support tables. Reuse plotting and research utilities. Review implementation footprint and targeted checks.
-- [x] Reconcile Deferred Engineering with the completed PR 44 work. Resolve remaining issues where feasible within scope, verify fixes, and document outstanding blockers and their disposition before Phase 2 closure. Preserve completed deferred items as a resolution record.
-- [x] Run default, slow and comprehensive real-data suites, the complete frozen-baseline checks and accepted-record verification. Reproduce selected results within registered tolerances. Execute Training Research in a clean Windows kernel using the established execution path, with explicit verified readback for expensive historical results.
-- [x] Package the accepted executed notebook, refresh the flat project archive and prepare a run-identified PR 44 snapshot. Check extraction, manifest hashes, embedded results and output-free tracked notebooks. Publish the notebook assets at closeout and verify download links.
-
-**Deliverable:** Versioned upstream candidates and a costed, evidence-linked PR 45 recommendation for each stage and arm.
-
----
-
-## PR 45 — Final Upstream Regeneration, Stage 4 Optimization, and Comparison Registration
-
-**Objective:** Regenerate the accepted upstream candidates once, conduct a final bounded Stage 4 training and operating-policy optimization, select the final arbiter configurations, and register the comparison protocol before optimized results are presented.
-
-### Upstream Integration
-
-- [ ] Lock the accepted upstream configurations and feature contracts.
-- [ ] Adopt only PR 44-accepted candidates, each as a separately versioned contract that meets its leakage, G13 and regeneration requirements (PR 42 Step 6A, section 5).
-- [ ] With the first adopted Stage 2 or Stage 3 revision, move the Stage 2/3 feature DAG to one production-owned implementation, keeping compatibility aliases for the PR 39 Stage 3 artifacts (PR 42 Step 6A, section 6).
-- [ ] Regenerate the affected upstream artifacts once, in dependency order, with correct fold isolation.
-- [ ] Reuse unchanged artifacts only where provenance and compatibility checks establish that reuse is valid.
-- [ ] Verify stacking dependencies, row alignment, fingerprints, and feature provenance.
-
-### Stage 4 Research Registration
-
-- [ ] Review the accepted PR 43 findings and PR 44 cross-stage diagnostics before examining regenerated Stage 4 candidate results.
-- [ ] Preserve PR 43 policy v1, its registered candidate dispositions, and its historical research evidence. Register any revised training objectives, operating policies, acceptance criteria, and comparison families under a separate versioned protocol.
-- [ ] Reconsider the nonnegative regularized Linear Arbiter as a priority interpretable candidate, motivated by its substantial PR 43 whole-system loss reductions despite failing the registered retention safeguards. Distinguish limitations of the underlying predictive model from limitations of its confidence and abstention policy.
-- [ ] Register finite candidate spaces, computational budgets, nested fitting procedures, practical margins, paired uncertainty methods, multiplicity treatment, and conditional expansion rules before screening. Reuse existing Stage 4 research infrastructure and avoid repeating experiments already resolved by PR 43.
-- [ ] Establish common information boundaries, fitting populations, and evaluation procedures across arbiter candidates. Preserve the distinction between conditional Stage 4 validation on upstream OOF predictions and fully nested cascade evaluation.
-
-### Stage 4 Training and Objective Optimization
-
-- [ ] Refit the original GLASS formula and raw Meta-XGBoost on both regenerated upstreams as common-policy controls. On GLASS inputs also fit normalized log-odds margins with the same voter cuts and weights. Distinguish the searched Meta reference from fixed-parameter deployment checks.
-- [ ] Refit the nonnegative regularized Linear Arbiter on both regenerated upstreams, preserving its transparent additive evidence structure, monotonic voter contributions, and regularization. Use the global formulation as the primary candidate; reconsider route-specific coefficients only where independent evidence justifies the added complexity.
-- [ ] Conduct a final bounded comparison of applicable training protocols and objectives, including threshold-free probability objectives, the historical F2-based objective, weighting, regularization, and fitting-local calibration. Evaluate whether objectives that improve underlying predictive quality also improve whole-system outcomes.
-- [ ] Establish all-row performance without abstention before optimizing the operating policy. Compare discrimination, classification performance, probability quality where applicable, and the complementary contributions of upstream voters.
-- [ ] Separate predictive-model fitting, classification-threshold selection, confidence construction, and abstention-threshold selection. Fit and select all data-dependent quantities within the applicable training partitions and lock them before outer evaluation.
-- [ ] Advance only supported configurations from matched one-factor screens to combined or expanded optimization. Prefer simpler, more interpretable procedures under demonstrated practical comparability.
-
-### Abstention and Operating-Policy Optimization
-
-- [ ] Investigate the recurring abstention and coverage instability observed across Stage 4 architectures in PRs 39 and 43. Determine whether limitations arise from predictive quality, confidence ranking, calibration, classification thresholds, abstention thresholds, or upstream refit effects.
-- [ ] Evaluate each shortlisted arbiter from full coverage without abstention through progressively stronger abstention using a common registered coverage grid. Respect indivisible confidence-tie groups and distinguish matched-coverage diagnostics from attainable deployment operating points.
-- [ ] Examine alternative confidence and abstention constructions where existing evidence identifies a concrete deficiency. Investigate whether less aggressive abstention or jointly selected classification and abstention thresholds can preserve predictive improvements while reducing unnecessary deferrals.
-- [ ] Compare all-row, retained-row, and whole-system precision, recall, F-scores, error rates, coverage, class-specific retention, effective recall, retained prevalence, and probability calibration where applicable. Report correct and incorrect decisions deferred separately.
-- [ ] Evaluate whole-system loss and risk–coverage behavior across registered review-cost assumptions. Distinguish genuine improvements in predictive performance from improvements obtained by selectively excluding difficult observations.
-- [ ] Establish practical coverage, class-retention, and effective-recall safeguards. Evaluate meaningful precision–recall trade-offs rather than requiring simultaneous improvement in every metric. Reject degenerate solutions that improve retained-row performance by excessively deferring observations or disproportionately excluding either class.
-- [ ] Select operating thresholds using fitting-local evidence only. Evaluate locked thresholds on outer partitions and assess their transfer to full-refit upstream predictions, including coverage stability, class-retention changes, and decision sensitivity.
-- [ ] Identify whether each candidate has a stable and practically useful abstention operating region. Retain abstention only where it demonstrates sufficient benefit relative to the associated coverage loss and review cost.
-
-### Final Stage 4 Selection
-
-- [ ] Before examining regenerated comparative results, register the inferential roles of the original formula, normalized formula, Linear Arbiter, and Meta-XGBoost comparisons. Preserve policy v1 comparisons as historical-policy references and report revised-policy experiments separately.
-- [ ] Apply the registered loss, uncertainty, coverage, class-retention, effective-recall, support, calibration, and partial-AURC safeguards. Check attainable coverage, full-refit transfer, and independent first-issued rule support.
-- [ ] Evaluate the final GLASS arbiter candidates jointly on predictive quality, whole-system performance, interpretability, numerical stability, and computational simplicity. Select the Linear Arbiter only if its observed advantages survive the registered acceptance requirements; otherwise retain the strongest supported formula-based configuration.
-- [ ] Select the final black-box arbiter under the applicable registered comparison and operating-policy requirements.
-- [ ] Recompute the registered 2×2 crossover (four cells) on the regenerated upstreams using the original formula and raw Meta-XGBoost controls. Report normalized-margin, Linear Arbiter, revised-policy, and final selected-architecture comparisons separately.
-- [ ] Document the evidence supporting each accepted, rejected, comparable, or inconclusive candidate. Preserve the PR 43 rejection under its original policy regardless of the outcome of the new experiments.
-
-### Comparison Registration
-
-- [ ] Before PR 46 runs the optimized notebooks, register the comparison questions, primary metrics, coverage grids, uncertainty methods, and analysis plan.
-- [ ] Distinguish final selected-architecture comparisons from controlled crossover experiments, matched-coverage diagnostics, and operating-policy sensitivity analyses.
-- [ ] Register the comparison of predictive capability without abstention alongside selective prediction and whole-system performance.
-- [ ] Lock the final model configurations, feature contracts, training protocols, and operating policies before formal optimized cascade comparisons.
-
-### Validation and Freeze
-
-- [ ] Perform targeted and integration regression validation, including training isolation, calibration, classification thresholds, confidence construction, abstention behavior, and artifact compatibility.
-- [ ] Preserve the PR 39 reference artifacts and all accepted historical research evidence.
-- [ ] Freeze the optimized candidate artifacts under new run identifiers with distinct provenance.
-- [ ] Record final training cost, artifact size, and available inference-cost evidence. Do not develop a separate lightweight deployment model unless a later deployment assessment demonstrates a need.
-- [ ] Reserve PuLP 4.x migration, comprehensive Windows/Linux/macOS compatibility, and platform-wide dependency validation for PR 46.
-- [ ] Reserve broader repository consolidation for the post-PR 46 engineering cleanup.
-
-**Deliverable:** Optimized, reproducible GLASS and black-box cascades with evidence-backed final Stage 4 architectures, validated training and abstention policies, frozen candidate artifacts, and a registered comparison protocol.
+**Deliverable.** Two frozen cascades with traceable upstream adoption decisions, a verified production SAGA disposition, evidence-backed arbiter and abstention choices, and a registered comparison protocol executable from the frozen artifacts.
 
 ---
 
