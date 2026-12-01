@@ -1,0 +1,73 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/mlp/estimator.py": "5ef35a90b4c4ca166d0abec9c5dca7b3ceafb8583870e7d1118ebc4ddf963ee8",
+      "feature_research/stage1_optimization.py": "095a06447867f00ec050d15a2037ff8428e5a2321b83b0d75cdaaf9d5c704536",
+      "feature_research/stage1_screens.py": "0cc58ac2318dd7b12949765aeea55b04fc3639ce18bc85bff513268f2914ca98",
+      "feature_research/training_research.ipynb": "f346bc8e5d24f724be5cf5d11a31adca519a40b393102cef679cc0ad7cbf18fa"
+    },
+    "head": "e7f2105d035c053b529618eb477e1871268ce270",
+    "tree": {
+      "code_sha256": "3606dc7e7291e8e63127841a7d629a8c87de6a277ed51d327bcf9e43a34f7301",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 497
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "b43fe75f347a2e2911ffd74f96fe6c9cb8f4c9e87351a74a9db71797fedf6466",
+  "digest": "6cec4a0f7ed0811dd122be4eb01848c7b2a6354224750850dbd213f727973fa0",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "maximum_new_fits": {
+    "lr": 550,
+    "mlp": 340
+  },
+  "parent": "c3_20261128_145926",
+  "policy": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+  "prior": {
+    "lr": {
+      "base_fits": 160,
+      "calibration_maps": 40,
+      "fit_seconds": 69.92299320024904,
+      "fits_left": 560
+    },
+    "mlp": {
+      "base_fits": 280,
+      "calibration_maps": 70,
+      "fit_seconds": 462.47773479949683,
+      "fits_left": 1080
+    }
+  },
+  "reuse_step3a_controls": true,
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-11-29T00:02:41+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c3_20261128_160240",
+    "started_utc": "2026-11-29T00:02:40+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "initialization_repeat": 43,
+    "split": 42
+  }
+}

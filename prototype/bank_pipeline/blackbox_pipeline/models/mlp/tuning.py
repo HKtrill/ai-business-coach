@@ -215,7 +215,7 @@ def tune_stage1_mlp_auc(
     random_state : int
         Seed for the TPE sampler.
     verbose : bool, default True
-        Show Optuna's progress bar.
+        Retained for caller compatibility. Optuna runs without a widget progress bar.
     folds : list of shared.stage1.crossfit.FoldDesign, optional
         Folds with encoders and scaler refit on each fold's training rows
         (audit F3/F4). The stage always passes them; ``X_scaled`` and ``cv``
@@ -273,7 +273,7 @@ def tune_stage1_mlp_auc(
                 raise optuna.TrialPruned()
         return float(np.mean(scores))
 
-    study.optimize(objective, n_trials=n_trials, show_progress_bar=verbose)
+    study.optimize(objective, n_trials=n_trials, show_progress_bar=False)
 
     trials = study.trials_dataframe(attrs=("number", "value", "params", "state"))
     trials.columns = [c.replace("params_", "") for c in trials.columns]

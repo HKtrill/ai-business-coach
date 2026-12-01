@@ -1,0 +1,1137 @@
+{
+  "accounting": {
+    "f10": {
+      "formula_fits": 0,
+      "producer_fits": 0,
+      "stage4_reproduction": {
+        "charged_to": "Stage 4 reproduction only; not producer fits and not the transfer allocation",
+        "cumulative": 5,
+        "step_6a2": "one meta_control execution re-creates the five fold models to score the substitutions and must reproduce the stored scores again; its record adds those fits to this total",
+        "this_execution": 5,
+        "verification": 0
+      }
+    },
+    "interrupted": {
+      "basis": "Audit S7. Bounds from the authenticated per-partition screening allocation; the partial partition's exact expenditure is unknown. Accepted records unchanged.",
+      "completed_partitions": 2,
+      "elapsed_upper_bound_seconds": 2443.0,
+      "rerun": "c4_20261129_110110",
+      "run_id": "c4_20261129_102027"
+    },
+    "routers": {
+      "blackbox": {
+        "cbc_phases": 0,
+        "complete_fits": 15,
+        "failed_fits": 0,
+        "forest_fits": 555,
+        "m3_repeats": 0,
+        "ranker_fits": 0,
+        "remaining": {
+          "fits": 15,
+          "forest_fits": 555,
+          "seconds": 6013.211402000012
+        },
+        "seconds": 1186.7885979999883,
+        "selection_attempts": 0
+      },
+      "glass": {
+        "cbc_phases": 144,
+        "complete_fits": 9,
+        "failed_fits": 0,
+        "forest_fits": 0,
+        "m3_repeats": 8,
+        "ranker_fits": 59,
+        "remaining": {
+          "cbc_phases": 696,
+          "fits": 21,
+          "seconds": 34740.2845174,
+          "selection_attempts": 348
+        },
+        "seconds": 8459.715482599999,
+        "selection_attempts": 72
+      }
+    },
+    "stage3": {
+      "EBM": {
+        "cap": 1120,
+        "completed_receipts": 850,
+        "conservative_remaining": 54,
+        "hours_max": 10,
+        "lower_bound": 994,
+        "per_partition_allocation": 72,
+        "recorded_seconds": 5338.3448349998525,
+        "upper_bound": 1066
+      },
+      "XGB": {
+        "cap": 1520,
+        "completed_receipts": 610,
+        "conservative_remaining": 658,
+        "hours_max": 5,
+        "lower_bound": 778,
+        "per_partition_allocation": 84,
+        "recorded_seconds": 2530.1811319998797,
+        "upper_bound": 862
+      }
+    },
+    "transfer": {
+      "basis": "PR 43 Stage 3 producer ledger (five fold producers x 6 base fits + one full refit); reference reproduction applies while the PR 43 producer code differs",
+      "cap": 242,
+      "conditional_allocation": {
+        "candidate": 31,
+        "reference_reproduction": 31,
+        "total": 62
+      },
+      "estimated_seconds": 346.4672541999025,
+      "hours_max": 4,
+      "used": 0
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "blackbox_pipeline/models/xgb/shared_protocol.py": "9f0c28f7f6d8906d56d145ca8879cf48fc4fde85fc1956aabc68a3e95cb82952",
+      "feature_research/binning_candidates.py": "e3aa479fb4fcdf1d7431779b990524a79c3b80852f932b47a05a7e79bfae55bb",
+      "feature_research/f10_registration.py": "f1c08f331154e457111ac11b8b40cccb8386f7fca23609442988167c8d593486",
+      "feature_research/holdout_producers.py": "d6ce978cf7d016e1091bccf4abffc7f5cad6fd49ace8d01dc1800695f408e191",
+      "feature_research/interaction_selection.py": "eda02c083e0a34148826e0556479de675325e2ac7a4cf8fb6d02a020f373c26c",
+      "feature_research/router_outer.py": "9333687d5460a5099805fc525e7481e961181de59a635a3118c24bf98f44ceee",
+      "feature_research/router_r3.py": "e7d9f8ae4b0ca28e1d3102a98297ff2404f60a07f07a6e6352780ff7b9653419",
+      "feature_research/router_r4.py": "d673bce5d2c2441d5dea483d6e02959554a4c30b8c4c9ef62a4c8de966343dca",
+      "feature_research/stage1_optimization.py": "095a06447867f00ec050d15a2037ff8428e5a2321b83b0d75cdaaf9d5c704536",
+      "feature_research/stage1_screens.py": "0cc58ac2318dd7b12949765aeea55b04fc3639ce18bc85bff513268f2914ca98",
+      "feature_research/stage3_optimization.py": "384dead69f7e03c8799d5fcfc43075a9ecf745c31888446833cb894375aeb32d",
+      "feature_research/stage3_r5.py": "6bd71cbb7fc4e94dd7fef34b79deac7cd461a8f1cde4b8aa5105abde02ae3f11",
+      "feature_research/stage3_r6.py": "d33e234b2c10fa77d90f93255a6f6cf3b72d0d07c2b35adbd15018ef4f1d7840",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/stage3_weighting.py": "043418f58f5a19ff0410f7678005dfec0ce6f2737bec1281dc5bb47febc5e19d",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "13e3cffff12f7786539bdf37113dcaa89e12e3e9c5ae3508b7b93df6016752a3",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "feature_research/upstream_baselines.py": "2244e66f97d9290f3338127971c767624ad0f9b53b688c31acf4c84e631dff05",
+      "feature_research/voter_diagnostics.py": "f1bb1257b72fb2f2303335216f730fb16520b71927ecf329bd00bb1f334629e2",
+      "glass_pipeline/ebm/estimator.py": "b1a5e064ef55aa4e4a70de265ca3f6febddc317e97c7343f87c8e98b8152e8bc",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage2/obligations.py": "7630f02fc725637bff96b76f91a799715223a112f61353a32bd3afb307d49a0e",
+      "shared/stage3/calibration.py": "d6eb86d8b2bcf1474fef9f1876ca8788087b56629f8872b526acbc0689ce409d",
+      "shared/stage3/data.py": "522340ef58cb10705752db6212398315e86fe03d4df58f7d74cf6987ba48d743",
+      "shared/stage3/evaluation.py": "501b10bb048b8d2ccc5d7e58b63ba40e636260bf930cea94fb2661b60de35b7d",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873",
+      "shared/stage3/thresholding.py": "188a00f7b9bcb52e2868a7500aa6ef54e4b908f9c3628578471e7412bcd688ca",
+      "shared/stage3/tuning.py": "c71a054dca6be616bea7dd0b4124aa19c1169476ff98b1c94aa7619bf4d98dc8",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc",
+      "stage1_calibration/evidence.py": "37f432f9d98a959d7d5ef1397e41660fa850798aa00edcd8efc9aa50bba63d3c",
+      "stage2_binning/evidence.py": "c646438b9ecf2f381a7e419e37a21f91b5302c67f36e83be892c9665c706a51e",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/g13.py": "180359f3d2901b401f82c11579ebdc51ddd35d5cd5538815a865f0c2e63d74e9",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "52c20e91605e02a52b4ea3f6196f6c931e15fdae",
+    "tree": {
+      "code_sha256": "df14682421d55ad8815d8de9f75cff604e104725fe4722919fc99de0f7b1ed54",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 513
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "compatibility": {
+    "checks": [
+      "Stage 1 companion flag",
+      "Stage 1 ten-fold producers",
+      "Stage 2/3 five-fold producers",
+      "frozen Stage 3 stream",
+      "frozen deferral",
+      "labels",
+      "row order"
+    ],
+    "glass_formula": {
+      "exact": true,
+      "fits": 0,
+      "max_abs_difference": 0.0
+    },
+    "meta_xgb": {
+      "available": true,
+      "fits": 5,
+      "max_abs_difference": 0.0,
+      "reason": null
+    },
+    "router_states_equal_frozen": true,
+    "router_values_equal_frozen": {
+      "router_base_rate": true,
+      "router_confidence": true,
+      "router_score": true
+    },
+    "simulated_split_archives": {
+      "content_sha256": "416ab0a324d07fc08d120c62b697810b69ca5a404c667625bafaa7c788e816c7",
+      "missing_files": 0,
+      "path": "research_logs/pr43/holdout_cache/blackbox",
+      "row_archive": "verified",
+      "run_id": "c5_20261126_104038"
+    }
+  },
+  "content_sha256": "f443f0bf0b3a4e537a70bb99f0e28dd3b37271ee5e71f60f571efb8fa2078f67",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "inventory": {
+    "populations": {
+      "actual_router_deferral": {
+        "blackbox": {
+          "equals_frozen": true,
+          "mask_sha256": "2ff803e2e372065e4b59ebdcfd04c5f6afc4aabc33b4f604eca009e73932df18",
+          "negatives": 10153,
+          "positives": 686,
+          "prevalence": 0.06328997139957561,
+          "router": "PR 35 RF, Step 5B.1 outer refit",
+          "rows": 10839
+        },
+        "glass": {
+          "equals_frozen": true,
+          "mask_sha256": "e367c56d86109698996d095a9dac9873d15de46fa8e14b83c5b3b72aa363cfd0",
+          "negatives": 13508,
+          "positives": 1120,
+          "prevalence": 0.07656549083948591,
+          "router": "unrestricted GLASS, Step 5B.1 outer refit",
+          "rows": 14628
+        }
+      },
+      "all_rows": {
+        "mask_sha256": "9df9d19ec036fe99dc0bcf05eefccb606ce73d4ee199286ddec5dc01999fc933",
+        "negatives": 29238,
+        "positives": 3712,
+        "prevalence": 0.11265553869499241,
+        "rows": 32950
+      },
+      "common_frozen_deferral": {
+        "blackbox": {
+          "mask_sha256": "2ff803e2e372065e4b59ebdcfd04c5f6afc4aabc33b4f604eca009e73932df18",
+          "negatives": 10153,
+          "positives": 686,
+          "prevalence": 0.06328997139957561,
+          "router": "PR 35 RF, PR 38/39 cross-fit (Step 2A)",
+          "rows": 10839
+        },
+        "glass": {
+          "mask_sha256": "e367c56d86109698996d095a9dac9873d15de46fa8e14b83c5b3b72aa363cfd0",
+          "negatives": 13508,
+          "positives": 1120,
+          "prevalence": 0.07656549083948591,
+          "router": "unrestricted GLASS, PR 38/39 cross-fit (Step 2A)",
+          "rows": 14628
+        }
+      }
+    },
+    "routers": {
+      "labels_sha256": "82242957b57c6beddb115ac633a3a0b3ffcc251e3ea9f5d46a5934fac6f9ac66",
+      "routes_sha256": {
+        "blackbox": "fe8a2c8d7534323c35a6ed3251e10d70f6cc22951c0b7fda0ca5a139e432b991",
+        "glass": "8a011e8afa9d969da7371c269488834056e621aa62d6abc1f7d0d83accb27cfc"
+      },
+      "run_id": "c5_20261129_203014"
+    },
+    "rows": {
+      "labels_sha256": "ea53237602233132fdefe5833d7cc8aa9343d53add0840dcccaabb5b9c3ad1de",
+      "population": {
+        "router_split_fingerprint": "fc3e73a5ef91aea4",
+        "shared_fold_fingerprint": "8aea082fcaf371b7",
+        "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+        "stage_io_split_fingerprint": "d6cddadc3439",
+        "train_label_fingerprint": "b984d2a50527",
+        "train_positives": 3712,
+        "train_rows": 32950
+      },
+      "row_ids_sha256": "2deef9c123c91f0efd7d93f6a2408e1a8e8e02827df63d74c1ad2f1fcc23ee56",
+      "shared_folds_sha256": "2619024dce557cc450f293840ac5faf93661cd21ce916ba431bc7a9df57ecee8"
+    },
+    "stage1_companion": {
+      "flag": "XGB_upstream = Step 2A stage1_proba >= threshold",
+      "producer_folds": "e4da0b4442f71ecf",
+      "role": "stage1.mlp",
+      "threshold": 0.09000000000000001
+    },
+    "stage3_streams": {
+      "archive": "stage3_outer_oof.npz",
+      "archive_sha256": "c87189c8846adffda2a7db07b6ee46c3b8fec08858902acb62aa08552247bd56",
+      "companions": {
+        "XGB_deferred": "2ff803e2e372065e4b59ebdcfd04c5f6afc4aabc33b4f604eca009e73932df18",
+        "XGB_upstream": "4174f3c1dce2dfeb3fc3dcb4f01db623bbc5f73f8f1cb2e7eb5f463f7e9ff9ef",
+        "fold": "2619024dce557cc450f293840ac5faf93661cd21ce916ba431bc7a9df57ecee8",
+        "row_id": "2deef9c123c91f0efd7d93f6a2408e1a8e8e02827df63d74c1ad2f1fcc23ee56",
+        "y": "ea53237602233132fdefe5833d7cc8aa9343d53add0840dcccaabb5b9c3ad1de"
+      },
+      "coverage": "all 32,950 rows; finite probabilities in [0, 1] for every role",
+      "roles": {
+        "candidate": {
+          "calibrated": {
+            "array": "XGB_calibrated_new",
+            "sha256": "ded276e0a42dfb23f189415188091e5250b1cb15642b5264569497be0fef7a72"
+          },
+          "cut": {
+            "array": "XGB_cut_new",
+            "sha256": "bdd2977c9d32b8c287d4a91093551d2ccffd41e7c542401e6949a2ae3ea4e768"
+          },
+          "flag": {
+            "array": "XGB_flag_new",
+            "sha256": "30cc76a0ca1c60ad3bd63c0a5cff711e75f4384fc850d630787d71d94ebd41d0"
+          },
+          "margin": {
+            "array": "XGB_margin_new",
+            "sha256": "b23c4e3f7e666903cc874f4ea853df6550a93524dac6d6472fd29ca98d0277c3"
+          },
+          "raw": {
+            "array": "XGB_raw_new",
+            "sha256": "62f17a6302d4df73661d026a5856ee596f383183f54efe7b0269c880500f4b54"
+          }
+        },
+        "frozen": {
+          "calibrated": {
+            "array": "XGB_historical_calibrated",
+            "sha256": "e312a206a7635e947897de624c4ed32341ac89193d16bd032a851202fda74c38"
+          },
+          "raw": {
+            "array": "XGB_historical_raw",
+            "sha256": "a62a2436496c047b65e2a8bb30dfeb17e0c4b4917d14447e201a12aa6f97f60b"
+          }
+        },
+        "matched_reference": {
+          "calibrated": {
+            "array": "XGB_calibrated_ref",
+            "sha256": "3efe43c48f0d283aa3247959b11d166ddc566c59b4c74fcda893aa84e2444a72"
+          },
+          "cut": {
+            "array": "XGB_cut_ref",
+            "sha256": "bdf6d81494983085ff573daf292b122a4c7624b53bd1f44fe395536bf05af162"
+          },
+          "flag": {
+            "array": "XGB_flag_ref",
+            "sha256": "0c6dbe6ec7e65e637fbc0dad324fdd4931cdb486fb15465d406763180f78e25c"
+          },
+          "margin": {
+            "array": "XGB_margin_ref",
+            "sha256": "6312b75794d0ecfd75a568333ee710074206f989031d67a174c17054823723fc"
+          },
+          "raw": {
+            "array": "XGB_raw_ref",
+            "sha256": "4cc7b9c9a8b013f6e57caf8550b8bceb05781a1614cf08888d538f169d0835e8"
+          }
+        }
+      },
+      "run_id": "c4_20261129_110110",
+      "score_spaces": {
+        "0": {
+          "candidate": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "e5238ecfe30b263fb305f01e7b3a35e9f55a2c62616decd639c180be73a82597",
+            "contract_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+            "cut": 0.52,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "e09e15c8b23e36be81673398ae28d482def0f4952883e8a03e0048a581c0e0e4",
+            "fit_ids": "baa6df2d1226792176e7c51dd9cf5390d018cd870bbc4f514131c7828ebde31d",
+            "settings": "finalist control",
+            "training_weights": "fitting-local balanced class weights"
+          },
+          "frozen": {
+            "calibration": {
+              "applied": true,
+              "ece_after": 0.002769137712194383,
+              "ece_before": 0.25699437785873896,
+              "method": "isotonic",
+              "reason": "OOF ECE 0.2570 > gate 0.05"
+            },
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.5,
+            "cut_space": "raw; one global F2 cut selected on all PR 39 OOF rows",
+            "producer": "PR 39 accepted Stage 3 XGBoost OOF (Step 2A stage3_proba, stage3_raw)",
+            "producer_folds": "8aea082fcaf371b7"
+          },
+          "matched_reference": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "53cfb1056bad52330a1a2c6daac3e3a2ac1bd1aeddeb300d17c9a68910d125a2",
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.51,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "e09e15c8b23e36be81673398ae28d482def0f4952883e8a03e0048a581c0e0e4",
+            "fit_ids": "baa6df2d1226792176e7c51dd9cf5390d018cd870bbc4f514131c7828ebde31d",
+            "settings": "accepted PR 39 XGBoost parameters",
+            "training_weights": "fitting-local balanced class weights"
+          }
+        },
+        "1": {
+          "candidate": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "926ff76d1c40e1d742477ebbbb8dd4dde5f5e58de714433e66389edc05be274a",
+            "contract_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+            "cut": 0.56,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "fc698bccec23e146a6ab88dbe1ac8e97c196c7a4ca2bc55ad1ddbe59fc0082ad",
+            "fit_ids": "364b312e5aebeea81634d37acdd0c399aa2bc34118b68d70adc3446f20a25f86",
+            "settings": "finalist control",
+            "training_weights": "fitting-local balanced class weights"
+          },
+          "frozen": {
+            "calibration": {
+              "applied": true,
+              "ece_after": 0.002769137712194383,
+              "ece_before": 0.25699437785873896,
+              "method": "isotonic",
+              "reason": "OOF ECE 0.2570 > gate 0.05"
+            },
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.5,
+            "cut_space": "raw; one global F2 cut selected on all PR 39 OOF rows",
+            "producer": "PR 39 accepted Stage 3 XGBoost OOF (Step 2A stage3_proba, stage3_raw)",
+            "producer_folds": "8aea082fcaf371b7"
+          },
+          "matched_reference": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "a16220a8d335de0aa6a06f7ae6d652b4168383ef7b3778404f24d4ca988eed58",
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.51,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "fc698bccec23e146a6ab88dbe1ac8e97c196c7a4ca2bc55ad1ddbe59fc0082ad",
+            "fit_ids": "364b312e5aebeea81634d37acdd0c399aa2bc34118b68d70adc3446f20a25f86",
+            "settings": "accepted PR 39 XGBoost parameters",
+            "training_weights": "fitting-local balanced class weights"
+          }
+        },
+        "2": {
+          "candidate": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "4f3e7379453a23bef10c75040f2848f130bd96cb9bbe4ee5902a2114bc340619",
+            "contract_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+            "cut": 0.51,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "daa244c17f3a26e97bcd1954ab7cc3588995bcd5469bf0e77d84e2c239e7f889",
+            "fit_ids": "6e7675a908a25448cba455087fd5599fe2b5492eae0faa823b37ddcca0520bfb",
+            "settings": "finalist control",
+            "training_weights": "fitting-local balanced class weights"
+          },
+          "frozen": {
+            "calibration": {
+              "applied": true,
+              "ece_after": 0.002769137712194383,
+              "ece_before": 0.25699437785873896,
+              "method": "isotonic",
+              "reason": "OOF ECE 0.2570 > gate 0.05"
+            },
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.5,
+            "cut_space": "raw; one global F2 cut selected on all PR 39 OOF rows",
+            "producer": "PR 39 accepted Stage 3 XGBoost OOF (Step 2A stage3_proba, stage3_raw)",
+            "producer_folds": "8aea082fcaf371b7"
+          },
+          "matched_reference": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "7aefffac3e80316071f3a248e8e37b3cee0eb2024271fc84b33dd82e47b75f10",
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.51,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "daa244c17f3a26e97bcd1954ab7cc3588995bcd5469bf0e77d84e2c239e7f889",
+            "fit_ids": "6e7675a908a25448cba455087fd5599fe2b5492eae0faa823b37ddcca0520bfb",
+            "settings": "accepted PR 39 XGBoost parameters",
+            "training_weights": "fitting-local balanced class weights"
+          }
+        },
+        "3": {
+          "candidate": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "e97b3a9d379c704bb50088f91fc66da4c9e9351c2bc15d56f963b1f9eeb8d306",
+            "contract_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+            "cut": 0.55,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "5f6a616607f29fb1af1625dae465342e3514216e6275bc05fd16dd6d04b116ef",
+            "fit_ids": "98b7091efca563ddbd6398b052d6cdc639fa2e562be6585fcdd02aa80aeea526",
+            "settings": "finalist control",
+            "training_weights": "fitting-local balanced class weights"
+          },
+          "frozen": {
+            "calibration": {
+              "applied": true,
+              "ece_after": 0.002769137712194383,
+              "ece_before": 0.25699437785873896,
+              "method": "isotonic",
+              "reason": "OOF ECE 0.2570 > gate 0.05"
+            },
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.5,
+            "cut_space": "raw; one global F2 cut selected on all PR 39 OOF rows",
+            "producer": "PR 39 accepted Stage 3 XGBoost OOF (Step 2A stage3_proba, stage3_raw)",
+            "producer_folds": "8aea082fcaf371b7"
+          },
+          "matched_reference": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "b8cfac7d9f0a116325632de28b651310e84da665f427909cd55732bb0644253c",
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.54,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "5f6a616607f29fb1af1625dae465342e3514216e6275bc05fd16dd6d04b116ef",
+            "fit_ids": "98b7091efca563ddbd6398b052d6cdc639fa2e562be6585fcdd02aa80aeea526",
+            "settings": "accepted PR 39 XGBoost parameters",
+            "training_weights": "fitting-local balanced class weights"
+          }
+        },
+        "4": {
+          "candidate": {
+            "calibration": "identity: inner OOF ECE gate not triggered (calibrated equals raw)",
+            "calibration_sha256": "2b5c9d0dad5f17eb0291107136453e2847737347b69a28dbb8b24806a98b48d8",
+            "contract_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+            "cut": 0.13,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "c6ee13b14c9a0fc536bb4d5b7fcc67c8cec6b100efeffb6d4dafac7bf71349c6",
+            "fit_ids": "b32f948be2c0decbdf9ebfc28e6fd4e9c1100fca5e048c9de80c66111f66eef8",
+            "settings": "finalist control",
+            "training_weights": "unit weights"
+          },
+          "frozen": {
+            "calibration": {
+              "applied": true,
+              "ece_after": 0.002769137712194383,
+              "ece_before": 0.25699437785873896,
+              "method": "isotonic",
+              "reason": "OOF ECE 0.2570 > gate 0.05"
+            },
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.5,
+            "cut_space": "raw; one global F2 cut selected on all PR 39 OOF rows",
+            "producer": "PR 39 accepted Stage 3 XGBoost OOF (Step 2A stage3_proba, stage3_raw)",
+            "producer_folds": "8aea082fcaf371b7"
+          },
+          "matched_reference": {
+            "calibration": "isotonic on the fitting pool's three-fold inner OOF scores",
+            "calibration_sha256": "221e3b4bd48296d6cbd19bb3da95be46bab5a9140251cecf8c6c2e7d4ffa10c9",
+            "contract_sha256": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+            "cut": 0.55,
+            "cut_space": "raw; fold-local F2 cut on the fitting pool's inner OOF scores",
+            "eval_ids": "c6ee13b14c9a0fc536bb4d5b7fcc67c8cec6b100efeffb6d4dafac7bf71349c6",
+            "fit_ids": "b32f948be2c0decbdf9ebfc28e6fd4e9c1100fca5e048c9de80c66111f66eef8",
+            "settings": "accepted PR 39 XGBoost parameters",
+            "training_weights": "fitting-local balanced class weights"
+          }
+        }
+      }
+    },
+    "stage4_controls": {
+      "glass_formula": {
+        "configuration": [
+          {
+            "ebm": 0.069050894085282,
+            "lr": 0.06874670006452022,
+            "weights": {
+              "ebm": 0.3553963549266864,
+              "glass": 0.2993824786750203,
+              "lr": 0.34522116639829326
+            }
+          },
+          {
+            "ebm": 0.069050894085282,
+            "lr": 0.06831260247389435,
+            "weights": {
+              "ebm": 0.3523408681360509,
+              "glass": 0.30208220853634515,
+              "lr": 0.34557692332760404
+            }
+          },
+          {
+            "ebm": 0.069050894085282,
+            "lr": 0.0681985704239042,
+            "weights": {
+              "ebm": 0.353437394233612,
+              "glass": 0.30095517226929513,
+              "lr": 0.345607433497093
+            }
+          },
+          {
+            "ebm": 0.068986568986569,
+            "lr": 0.06852406911374345,
+            "weights": {
+              "ebm": 0.35281367717217244,
+              "glass": 0.3029629216277219,
+              "lr": 0.34422340120010564
+            }
+          },
+          {
+            "ebm": 0.069050894085282,
+            "lr": 0.06811510579111503,
+            "weights": {
+              "ebm": 0.3556045757397186,
+              "glass": 0.2995154270222835,
+              "lr": 0.3448799972379979
+            }
+          }
+        ],
+        "deferral_cut": [
+          0.011321515855404436,
+          0.00851140095865276,
+          0.00732476859855872,
+          0.00856363248002829,
+          0.008535087928978047
+        ],
+        "stored": {
+          "confidence": "48448bcf3ad8bf050fe90e2a48d21bdcb3ce3b331d6d2ef01102ffa403e96914",
+          "decision": "689438dec60071aa4707e5babbe70644d8106048d18cdb25bf0a4b81f4a194e6",
+          "ranking": "51ef82ed71d4e67730359156403eda6d0b9003412f5da008a3f903b76816861d"
+        }
+      },
+      "meta_xgb": {
+        "candidates": [
+          {
+            "learning_rate": 0.17254716573280354,
+            "max_depth": 3,
+            "min_child_weight": 10.401663679887308,
+            "n_estimators": 250,
+            "reg_alpha": 0.0016400214911202306,
+            "reg_lambda": 0.22853255256339208,
+            "subsample": 0.6624074561769746
+          },
+          {
+            "learning_rate": 0.06054365855469246,
+            "max_depth": 3,
+            "min_child_weight": 1.0838581269344745,
+            "n_estimators": 550,
+            "reg_alpha": 0.00610149136730271,
+            "reg_lambda": 8.23143373099555,
+            "subsample": 0.9879639408647978
+          },
+          {
+            "learning_rate": 0.017322667470546258,
+            "max_depth": 2,
+            "min_child_weight": 7.790143126276236,
+            "n_estimators": 150,
+            "reg_alpha": 0.18332660870188128,
+            "reg_lambda": 0.4678719265016201,
+            "subsample": 0.7727780074568463
+          },
+          {
+            "learning_rate": 0.023993242906812727,
+            "max_depth": 2,
+            "min_child_weight": 5.954553793888989,
+            "n_estimators": 100,
+            "reg_alpha": 0.07982478599323917,
+            "reg_lambda": 0.2880416977880551,
+            "subsample": 0.9140703845572055
+          },
+          {
+            "learning_rate": 0.011492999300221412,
+            "max_depth": 3,
+            "min_child_weight": 1.948567125127257,
+            "n_estimators": 400,
+            "reg_alpha": 3.7311604524743114,
+            "reg_lambda": 15.255065745117381,
+            "subsample": 0.6260206371941118
+          },
+          {
+            "learning_rate": 0.0249064396938244,
+            "max_depth": 1,
+            "min_child_weight": 14.537555576161921,
+            "n_estimators": 500,
+            "reg_alpha": 0.06786479434196534,
+            "reg_lambda": 0.19090338932926945,
+            "subsample": 0.7760609974958406
+          },
+          {
+            "learning_rate": 0.15242391728466367,
+            "max_depth": 2,
+            "min_child_weight": 13.353819088790582,
+            "n_estimators": 50,
+            "reg_alpha": 0.105260377776104,
+            "reg_lambda": 1.572867419497858,
+            "subsample": 0.7246844304357644
+          },
+          {
+            "learning_rate": 0.18258230439200238,
+            "max_depth": 4,
+            "min_child_weight": 39.46212980759094,
+            "n_estimators": 150,
+            "reg_alpha": 2.570307853015558,
+            "reg_lambda": 2.375668206925437,
+            "subsample": 0.9579309401710595
+          },
+          {
+            "learning_rate": 0.017987863473362915,
+            "max_depth": 1,
+            "min_child_weight": 3.5704789209099794,
+            "n_estimators": 100,
+            "reg_alpha": 1.1627201204016835,
+            "reg_lambda": 0.42109711053281523,
+            "subsample": 0.7554709158757928
+          },
+          {
+            "learning_rate": 0.023200867504756827,
+            "max_depth": 3,
+            "min_child_weight": 1.7355056469855072,
+            "n_estimators": 250,
+            "reg_alpha": 4.4716229470373845,
+            "reg_lambda": 0.14843737558790304,
+            "subsample": 0.9208787923016158
+          },
+          {
+            "learning_rate": 0.018135730867783396,
+            "max_depth": 1,
+            "min_child_weight": 24.29095036825495,
+            "n_estimators": 500,
+            "reg_alpha": 0.7126985539523761,
+            "reg_lambda": 4.758470274910409,
+            "subsample": 0.8827429375390468
+          },
+          {
+            "learning_rate": 0.029266761285490727,
+            "max_depth": 1,
+            "min_child_weight": 29.267581150621286,
+            "n_estimators": 50,
+            "reg_alpha": 0.0017183057019185925,
+            "reg_lambda": 0.5773062784917183,
+            "subsample": 0.8493192507310232
+          }
+        ],
+        "chosen": [
+          2,
+          9,
+          4,
+          2,
+          8
+        ],
+        "class_threshold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "deferral_cut": [
+          0.011705189943313599,
+          0.02782374620437622,
+          0.02984994649887085,
+          0.08461084961891174,
+          0.10909080505371094
+        ],
+        "stored": {
+          "ranking": "4226bbd0852e0d1e45dc30188efe8d21617c3c2988521dbc78af13ed1ec2d952"
+        }
+      },
+      "outer_fingerprint": "8aea082fcaf371b7",
+      "rule": "registered (PR 43 policy v1 operating cut)"
+    },
+    "transfer_control": {
+      "allocation": {
+        "candidate": 31,
+        "reference_reproduction": 31
+      },
+      "comparisons": {
+        "T1_transfer": "registered: candidate full refit versus candidate fold average on the same 6,590 rows at PR 43 locked actions, PR 43 Stage 1 and router producers unchanged",
+        "T2_matched_control": "descriptive: candidate versus the baseline producer for the full and fold-average streams separately, and the difference between their transfer shifts"
+      },
+      "configuration": {
+        "calibration": {
+          "ece_bins": 10,
+          "ece_threshold": 0.05,
+          "force": false,
+          "method": "isotonic",
+          "random_state": 42
+        },
+        "features": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+        "parameters": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "path": "holdout_producers.Producers.stage3 through stage4_holdout assembly: five fold producers (one model and five calibration subfits each) and one full refit calibrated on the fold OOF scores",
+        "selection": "none on the split: features, parameters, weights and calibration are fixed before fitting; Stage 4 consumes stage3_proba, so no Stage 3 cut is chosen",
+        "weights": "BalancedWeights.balanced on all 26,360 fitting rows, sliced to each producer's rows (Stage3Block.build), as in the PR 43 control"
+      },
+      "identity": "Development diagnostic of the shared jed_alone contract under one fixed configuration. It does not reproduce the fold-dependent PR 44 shortlist (fitting-local balanced weights, fold-4 unit weights, fold-local calibration gates and cuts); its results are not shortlist results.",
+      "matched_control": {
+        "features": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+        "parameters_calibration_weights": "identical to transfer_control.configuration",
+        "producer_code_matches_current": {
+          "feature_research/holdout_producers.py": false,
+          "feature_research/stage4_holdout.py": false
+        },
+        "requirement": "PR 43 producer code differs from the current files and is not recoverable from Git. Before any candidate fit, rerun the baseline producers on the current path. Exact reproduction of the stored PR 43 scores keeps them as the control; otherwise the reproduced streams are the control and the discrepancy is reported.",
+        "run_id": "c5_20261126_104038",
+        "stage3_base_fits": 31,
+        "stage3_seconds": 173.23362709995126
+      }
+    }
+  },
+  "protocol": {
+    "advanced": "Not registered for execution. The policy requires a documented scoring-cost bottleneck (>2x matched simpler model time), compatible fitting-local teacher predictions and spare transfer allowance; none is established. Calibration saturation is not a distillation trigger.",
+    "claim": "Descriptive development evidence at locked PR 43 actions on the 32,950 training rows. Conditional on historical producer fits whose labels include other evaluation rows. Cannot confer adoption.",
+    "comparisons": {
+      "C1_producer_drift": {
+        "candidate": "matched_reference",
+        "purpose": "producer-refit drift on the accepted contract",
+        "reference": "frozen",
+        "residual": [
+          "fitting-local balanced class weights versus PR 39 production weights",
+          "outer isotonic maps on three-fold inner OOF versus PR 39 all-row OOF",
+          "fold-local F2 cuts versus the PR 39 global 0.5 cut (Stage 3 flags only)"
+        ]
+      },
+      "C2_shortlisted_procedure": {
+        "candidate": "candidate",
+        "purpose": "effect of the shortlisted procedure",
+        "reference": "matched_reference",
+        "residual": [
+          "jed_alone ordered contract replaces decay_x_density",
+          "fold-4 weighting lock unweighted with the calibration gate off; audit S1c attributes that lock to one saturated row",
+          "accepted hyperparameters in every fold (no revision)"
+        ]
+      },
+      "C3_total": {
+        "candidate": "candidate",
+        "purpose": "total change relative to the historical baseline (policy F10 control)",
+        "reference": "frozen",
+        "residual": [
+          "mean differences are additive (C3 = C1 + C2); flip counts are not"
+        ]
+      },
+      "companions": "Stage 1 flags and probabilities, router routes, scores, confidences and base rates stay the frozen Step 2A columns in every comparison; only stage3_proba changes (substitute).",
+      "orientation": "benefit = reference minus candidate (policy rules.diagnostic)"
+    },
+    "decision": {
+      "classification": "upstream_registration.verdict on the descriptive 95% interval; labelled descriptive. Cannot confer adoption; PR 45 owns adoption.",
+      "margin": 0.005,
+      "rule": "Orient all primary effects as benefit. Improved if lower bound > margin. Comparable if entire interval is inside inclusive +/-margin. Reject for upper bound < -margin or a known mandatory safeguard failure. All other intervals, inadequate support, missing prerequisite or exhausted budget: inconclusive. Failed mandatory safeguards take precedence. No advancement by one-sided noninferiority alone."
+    },
+    "handoff": [
+      "shared Stage 3 feature-contract decision",
+      "calibration saturation and a prospectively specified remedy",
+      "conditional XGBoost shortlist",
+      "retained Stage 1 and Stage 2 references",
+      "unsupported symbolic confidence transfer",
+      "opt-in balanced SAGA correction and its activation conditions",
+      "rebuild versus reuse dependencies for one coordinated production regeneration"
+    ],
+    "id": "pr44.f10",
+    "metrics": {
+      "margins": {
+        "companions": "router confidence and RF band scores are fixed inputs, not calibrated posteriors",
+        "formula": "meta_arbiter signed voter contributions and confidence relative to the fold deferral cut (common calibrated scale)",
+        "meta_xgb": "p - 0.5 in Meta raw balanced-weight probability space",
+        "stage3_producer": "raw - cut per fold and per stream only; never pooled across folds or streams (weighting and calibration differ, e.g. fold-4 candidate)"
+      },
+      "policy": {
+        "cost": {
+          "basis": "One unnecessary flag is the unit. Missing a subscriber is assumed twice as costly; four reviews consume one unit. Sensitivity spans ten reviews to two per unit. These are research exchange rates, not measured bank costs.",
+          "correct": 0,
+          "defer": 0.25,
+          "fn": 2,
+          "fp": 1,
+          "loss": "(FP_retained + 2*FN_retained + defer*(D_positive+D_negative))/N. Divide by all evaluation rows. Re-score fixed actions at the two sensitivity costs; report reversals without reselecting.",
+          "sensitivity_defer": [
+            0.1,
+            0.5
+          ]
+        },
+        "coverage": {
+          "grid": [
+            0.5,
+            0.7,
+            0.85,
+            1.0
+          ],
+          "min_each_class": 0.5,
+          "min_retained_each_class": 20,
+          "min_total": 0.5
+        },
+        "implementation": "stage4_nested._outcome, risk_curve, matched_risks, partial_aurc",
+        "quantities": [
+          "loss",
+          "loss at defer 0.10 and 0.50 on the same actions",
+          "coverage",
+          "positive and negative retention",
+          "effective recall",
+          "retained prevalence",
+          "retained F2 (descriptive)",
+          "partial AURC (fold-weighted)",
+          "exact matched risk at each grid level (unavailable with brackets when ties prevent the common count)",
+          "per-fold class-floor compliance (descriptive)"
+        ]
+      },
+      "saturation": {
+        "report": [
+          "exact 0 and exact 1 counts separately per stream and population",
+          "wrong-label exact 0 and 1 counts",
+          "their summed contribution to each log-loss contrast under the registered convention",
+          "top-ten per-row contributions and their share of each net log-loss and policy-loss contrast"
+        ],
+        "rules": "Saturated rows stay in every registered evaluation. No new clipping constant or bounded calibrator. Any exclusion is a separately labelled exploratory sensitivity outside every disposition. A calibration remedy is a PR 45 decision.",
+        "separation": "calibration-scale effects (log-loss, Brier, ECE) beside ranking (AP, ROC-AUC), flags, decisions and retention"
+      },
+      "stage3": {
+        "identity": "C2 on the common frozen deferral must reproduce the accepted stage3_optimization XGB benefit exactly",
+        "populations": "common frozen deferral first, then actual router deferral if different",
+        "quantities": [
+          "calibrated log-loss (registered machine-epsilon clipping)",
+          "raw log-loss",
+          "Brier",
+          "ECE",
+          "AP",
+          "ROC-AUC",
+          "Stage 3 producer flag transitions"
+        ]
+      },
+      "transitions": [
+        "gross class-decision flips by class",
+        "gross retention flips by direction and class",
+        "net changes",
+        "router transitions (zero by construction; verified)"
+      ],
+      "voters": "voter_diagnostics.vote_counts on formula voter flags per stream: lr = stage1_proba >= fold lr cut, stage3 = stage3_proba >= fold Stage 3 voter cut, router = 1 on Pass 2, 0 on Pass 1, absent when deferred. Absent votes are excluded, never counted incorrect. Agreement and sole-correct counts describe complementarity, not removal effects."
+    },
+    "policy": {
+      "contrasts": {
+        "F10": {
+          "arms": [
+            "transfer"
+          ],
+          "control": "verified frozen upstream and locked common-policy controls",
+          "extra": "Before results, bind exact ordered row, label, producing-fold, flag, score-space, threshold, candidate and companion digests in a new F10 receipt. Reject stale fingerprints. Use common frozen masks first, then actual router deferrals with class mix. No production regeneration.",
+          "id": "F10",
+          "rule": "diagnostic",
+          "space": [
+            "one shortlisted stream at a time",
+            "all compatible shortlisted streams together"
+          ]
+        },
+        "advanced": {
+          "arms": [
+            "transfer"
+          ],
+          "conditional": [
+            "one same-family three-input LR student on 50:50 cross-fitted teacher and true-label targets"
+          ],
+          "control": "same incumbent and original labels",
+          "id": "advanced",
+          "rule": "diagnostic",
+          "trigger": "Only for a documented scoring-cost bottleneck (>2x matched simpler model time), compatible fitting-local teacher predictions and spare transfer allowance. Report true-label loss, calibration, fidelity, size and explanation separately. Exploratory only. Defer cross-family distillation, focal loss, RL and bandits."
+        },
+        "transfer": {
+          "arms": [
+            "transfer"
+          ],
+          "conditional": [
+            "full versus fold-averaged shortlisted producer, fixed accepted 4305 split"
+          ],
+          "control": "same rows, locked cuts and unchanged companions",
+          "id": "transfer",
+          "rule": "diagnostic",
+          "trigger": "Only if a changed stream produces absolute coverage or class-retention movement >=0.05, policy loss movement >=0.005, or retained symbolic confidence lacks independent support. Use existing fitting/holdout streams if compatible; at most one changed producer per arm."
+        }
+      },
+      "diagnostic_rule": {
+        "basis": "PR 43 review-cost scale. Descriptive improvement/equivalence only; cannot confer adoption.",
+        "benefit": "reference minus candidate whole-system policy loss at locked actions",
+        "margin": 0.005
+      },
+      "pr43_stage4_v1": "42f457df53baa0b52739f99097ae7da2d9d1bc32794351c8ef5dd8b7328051ba",
+      "pr44": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+      "system": "Apply PR 43 policy v1 loss (FP + 2 FN + 0.25 reviews)/N and its sensitivity costs, class retention floors and exact attainable tie groups on matched locked actions. Controls: original GLASS formula and raw Meta on each upstream, normalized GLASS margins only on GLASS. Report signed voter margins, agreement, unique correct decisions, effective recall, retained prevalence, coverage, per-class retention, gross flips and net changes in decisions/retention and router transition counts. Treat as descriptive development evidence; PR 45 owns adoption, PR 47 formal comparison."
+    },
+    "populations": {
+      "actual_router_deferral": "evaluated separately only if its mask differs from the common frozen mask; otherwise the common results are reused with the equality recorded",
+      "order": [
+        "all_rows",
+        "common_frozen_deferral",
+        "actual_router_deferral"
+      ],
+      "report": [
+        "rows",
+        "positives",
+        "negatives",
+        "prevalence",
+        "router",
+        "Stage 3 producer",
+        "mask SHA-256",
+        "prediction coverage"
+      ],
+      "whole_system": "all_rows"
+    },
+    "roles": {
+      "descriptive": "every F10 contrast, interval, classification, transition, vote and margin summary",
+      "not_decided_here": "adoption of any stream, contract, calibration remedy or Stage 4 setting (PR 45)",
+      "registered_gates": [
+        "D1 Meta-XGBoost availability (exact re-creation or unavailable)",
+        "transfer trigger (crossing recorded; fitting needs a costed, approved decision)"
+      ]
+    },
+    "scope": {
+      "excluded": {
+        "EBM candidate": "disposition retain reference (inconclusive)",
+        "glass": "no shortlisted stream; every GLASS-upstream F10 contrast is structurally zero",
+        "normalized_margins": "GLASS upstream only (policy system)"
+      },
+      "individual_equals_combined": "Stage 1 and both routers retain their references and the EBM candidate is not shortlisted, so the combined eligible shortlist is the same single substitution; it is evaluated once and reported under both headings.",
+      "shared_contract": "The candidate carries jed_alone while the shared revision is deferred. Conditional research comparison only; it cannot authorize an asymmetric production contract or override the shared-contract requirement.",
+      "shortlist": "Stage 3 XGBoost candidate (stage3_optimization 'comparable', 'shortlist')",
+      "substituted": "Stage 3 XGBoost calibrated probability (Step 2A stage3_proba), the only Stage 3 input of both locked arbiters",
+      "upstream": "blackbox"
+    },
+    "stage4": {
+      "glass_formula": "original GLASS formula; stored voter cuts, hybrid weights and deferral cuts",
+      "locked_actions": "Per shared outer fold k, the PR 43 nested fold-k registered-rule control applied unchanged to the substituted fold-k rows. No refit of voter cuts, weights, class thresholds, deferral cuts or Stage 4 models to any PR 44 stream.",
+      "meta_xgb": "raw searched Meta-XGBoost (F2-at-0.5 proposal, class threshold 0.5, stored deferral cut). D1 (meta_control): fold models are re-created from the stored proposals on frozen inputs and used only if every stored outer score reproduces exactly. A changed proposal sequence, a failed re-creation or an inexact score makes Meta unavailable without blocking the formula. Verification never refits; Step 6A.2 re-creates and re-checks once, with its fits recorded."
+    },
+    "transfer": {
+      "conditional_producer": {
+        "approval": "the request states the unresolved PR 45 decision and the full allocation, including any reference reproduction, before any fit",
+        "binding": "inventory.transfer_control: fixed configuration, T1/T2 comparisons, matched PR 43 control and allocation, all bound before any evaluation-row outcome",
+        "companions": "PR 43 black-box Stage 1 and router producers, unchanged",
+        "exposure": "development diagnostic; PR 43 already exposed this split",
+        "intervals": "descriptive 95%",
+        "split": "PR 43 seed 4305: 26,360 fitting and 6,590 evaluation rows",
+        "stage4": "PR 43 locked simulated-split actions; no new cuts or calibration from evaluation rows"
+      },
+      "evaluated_on": [
+        "C2_shortlisted_procedure",
+        "C3_total"
+      ],
+      "historical": "PR 43 expansion decision and black-box full-versus-fold-average shifts are reused as baseline-producer evidence only; candidate-specific transfer is otherwise unavailable",
+      "if_fired": "Record crossings with the C1/C2 attribution. Fit nothing until the unresolved PR 45 decision, fit count and hours are stated and approved. A crossing in C3 that C1 explains does not justify refitting the candidate.",
+      "implementation": "transfer_trigger (stage4_holdout.trigger: absolute delta >= threshold, inclusive)",
+      "symbolic": "not applicable: no changed router or symbolic stream; Step 5B.2 found zero eligible transfers",
+      "thresholds": {
+        "coverage": 0.05,
+        "loss": 0.005,
+        "negative_retention": 0.05,
+        "positive_retention": 0.05
+      },
+      "trigger": "Only if a changed stream produces absolute coverage or class-retention movement >=0.05, policy loss movement >=0.005, or retained symbolic confidence lacks independent support. Use existing fitting/holdout streams if compatible; at most one changed producer per arm."
+    },
+    "unavailable": [
+      "GLASS-upstream contrasts (structurally zero)",
+      "EBM candidate substitution (not shortlisted)",
+      "normalized GLASS margins on the black-box upstream",
+      "Meta-XGBoost if D1 reproduction fails",
+      "candidate-specific simulated-split transfer unless triggered and approved",
+      "rule-removal effects and symbolic confidence transfer",
+      "any comparison needing predictions outside the retained streams"
+    ],
+    "uncertainty": {
+      "fold_effects": "five paired fold effects and their SD",
+      "intervals": "descriptive 95% (policy uncertainty: transfer and secondary)",
+      "level": 0.95,
+      "method": "stage1_calibration.evidence.stratified_bootstrap_delta on per-row paired differences; strata: shared outer fold x true class",
+      "minimum": "Require both classes, complete paired rows and all five evaluation folds; at least 20 of each class per evaluated fold/subset. Report under-supported strata with counts. For chronological evidence require all five PR 42 windows, both classes and the same 20-per-class floor; intervals for the unweighted mean of window metrics resample within window and class.",
+      "replicates": 10000,
+      "seed": 4402
+    },
+    "version": "1.0.0"
+  },
+  "protocol_sha256": "0687dbae2a5016fbad33b2eb1bf17728af623b8d87759bf408ca08de012d5566",
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-11-30T21:17:06+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c6_20261130_131706",
+    "started_utc": "2026-11-30T21:17:06+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "meta_xgb": 42
+  },
+  "sources": {
+    "checks": [
+      "Commit 2 baseline",
+      "PR 43 Stage 4 policy v1",
+      "PR 44 policy",
+      "Stage 3 dispositions",
+      "Stage 3 lineage",
+      "Step 2A tables",
+      "XGB settings unrevised",
+      "no symbolic transfer",
+      "population",
+      "routers retained",
+      "shared contract deferred",
+      "simulated split lineage"
+    ],
+    "policies": {
+      "pr43_stage4_v1": "42f457df53baa0b52739f99097ae7da2d9d1bc32794351c8ef5dd8b7328051ba",
+      "pr44": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0"
+    },
+    "records": {
+      "baseline": {
+        "content_sha256": "2d672becfba63f6d100911d3463855675da8eb232060fdcd6aad922d25c5f32f",
+        "record": "upstream_baselines",
+        "run_id": "c2_20261128_100705"
+      },
+      "expansion": {
+        "content_sha256": "0b5d0ef0a0613775d5e47198aaba830070041c1796a24ebd81b4b15d062d97b4",
+        "record": "simulated_decision",
+        "run_id": "c5_20261126_104317"
+      },
+      "finalists": {
+        "content_sha256": "0925b593e2df936ed68abe3a3220c1ac098af885ccae28f9058fd5e6f0898c1e",
+        "record": "stage3_finalists",
+        "run_id": "c4_20261129_110110"
+      },
+      "nested": {
+        "content_sha256": "85db12425eb5ddbdb9a3d6df307d4d4d7cc63a8ea82976fda6804e68e756386e",
+        "record": "nested_references",
+        "run_id": "c2_20261125_142638"
+      },
+      "plan": {
+        "content_sha256": "4a4eb68de97799030614bf3ac284b3c66e7e6c70ce4da18fbde526709594c115",
+        "record": "optimization_plan",
+        "run_id": "c4_20261129_110110"
+      },
+      "receipt": {
+        "content_sha256": "cbff3028a7a89e22778ccc61de1d1641670665502556a15c07ef3736731f58c1",
+        "record": "upstream_registration",
+        "run_id": "c2_20261128_103601"
+      },
+      "routers": {
+        "content_sha256": "b2c891d3cce8eafec89235a0e26765d4ec1fb1d4d11832fc8c91b0e0b072ec3f",
+        "record": "router_outer",
+        "run_id": "c5_20261129_203014"
+      },
+      "rules": {
+        "content_sha256": "338e7424020c0df8a9f8a594eea3ed5d5137fb0cdd876e0f7b9614ea4c7075e6",
+        "record": "router_rule_evidence",
+        "run_id": "c5_20261129_224417"
+      },
+      "split": {
+        "content_sha256": "416ab0a324d07fc08d120c62b697810b69ca5a404c667625bafaa7c788e816c7",
+        "record": "holdout_blackbox",
+        "run_id": "c5_20261126_104038"
+      },
+      "stage3": {
+        "content_sha256": "ef6c32ad8504ca582176e9a2c6eb6a4c7dd26a914767f1aaa926cdb45094b4f8",
+        "record": "stage3_optimization",
+        "run_id": "c4_20261129_110110"
+      }
+    }
+  }
+}

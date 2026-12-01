@@ -1,0 +1,664 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/xgb/shared_protocol.py": "9f0c28f7f6d8906d56d145ca8879cf48fc4fde85fc1956aabc68a3e95cb82952",
+      "feature_research/interaction_selection.py": "eda02c083e0a34148826e0556479de675325e2ac7a4cf8fb6d02a020f373c26c",
+      "feature_research/stage1_optimization.py": "095a06447867f00ec050d15a2037ff8428e5a2321b83b0d75cdaaf9d5c704536",
+      "feature_research/stage1_screens.py": "0cc58ac2318dd7b12949765aeea55b04fc3639ce18bc85bff513268f2914ca98",
+      "feature_research/stage3_optimization.py": "384dead69f7e03c8799d5fcfc43075a9ecf745c31888446833cb894375aeb32d",
+      "feature_research/stage3_r5.py": "6bd71cbb7fc4e94dd7fef34b79deac7cd461a8f1cde4b8aa5105abde02ae3f11",
+      "feature_research/stage3_r6.py": "d33e234b2c10fa77d90f93255a6f6cf3b72d0d07c2b35adbd15018ef4f1d7840",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/stage3_weighting.py": "043418f58f5a19ff0410f7678005dfec0ce6f2737bec1281dc5bb47febc5e19d",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "5b280873188eeaae44bf052df64a598d3539c07c6de9f98517711f16276cc05c",
+      "feature_research/upstream_baselines.py": "2244e66f97d9290f3338127971c767624ad0f9b53b688c31acf4c84e631dff05",
+      "glass_pipeline/ebm/estimator.py": "b1a5e064ef55aa4e4a70de265ca3f6febddc317e97c7343f87c8e98b8152e8bc",
+      "shared/stage3/calibration.py": "d6eb86d8b2bcf1474fef9f1876ca8788087b56629f8872b526acbc0689ce409d",
+      "shared/stage3/data.py": "522340ef58cb10705752db6212398315e86fe03d4df58f7d74cf6987ba48d743",
+      "shared/stage3/evaluation.py": "501b10bb048b8d2ccc5d7e58b63ba40e636260bf930cea94fb2661b60de35b7d",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873",
+      "shared/stage3/thresholding.py": "188a00f7b9bcb52e2868a7500aa6ef54e4b908f9c3628578471e7412bcd688ca",
+      "shared/stage3/tuning.py": "c71a054dca6be616bea7dd0b4124aa19c1169476ff98b1c94aa7619bf4d98dc8"
+    },
+    "head": "ba51a79bd3b16f8011a1fff9a928cf62fc57ae46",
+    "tree": {
+      "code_sha256": "eb1bc607a8f7d85ac7365870cf6fe45c0306567f4e2c32ed3214108ad81f6055",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 505
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "4a4eb68de97799030614bf3ac284b3c66e7e6c70ce4da18fbde526709594c115",
+  "directions": [
+    "maximize",
+    "minimize",
+    "maximize"
+  ],
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "locks": [
+    {
+      "EBM": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      },
+      "XGB": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      }
+    },
+    {
+      "EBM": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      },
+      "XGB": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      }
+    },
+    {
+      "EBM": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      },
+      "XGB": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      }
+    },
+    {
+      "EBM": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      },
+      "XGB": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      }
+    },
+    {
+      "EBM": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "balanced"
+      },
+      "XGB": {
+        "contract": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "pairs": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ]
+          ],
+          "version": "PR42-R5-candidate"
+        },
+        "weighting": "unweighted"
+      }
+    }
+  ],
+  "metrics": [
+    "f2_at_half",
+    "log_loss",
+    "average_precision"
+  ],
+  "order": {
+    "EBM": [
+      "control",
+      "learning_rate",
+      "max_rounds",
+      "outer_bags",
+      "max_bins",
+      "min_samples_leaf",
+      "smoothing_rounds"
+    ],
+    "XGB": [
+      "control",
+      "early_stopping",
+      "max_depth",
+      "learning_rate",
+      "subsample",
+      "colsample_bytree",
+      "reg_lambda"
+    ]
+  },
+  "outer_calibration": "Reuse exact three-producer OOF scores",
+  "outer_fold_fp": "8aea082fcaf371b7",
+  "outer_new": {
+    "EBM": [
+      10,
+      10
+    ],
+    "XGB": [
+      10,
+      15
+    ]
+  },
+  "outer_reserved_each": 40,
+  "parents": [
+    "1ab618f622e4c1c9e4b9918e036a33e0f4ab765aae100deb932ed6eec7301e08",
+    "191fa4f1942259f49018086f46267091fb235e2bffa6f5968b4c8addacd93d54",
+    "40d141469643e385af409bc10f464b3a8608bdf0d79fa12325ec7a978c3ff2d8"
+  ],
+  "policy": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+  "prior": {
+    "EBM": {
+      "cumulative_fits": 480,
+      "cumulative_seconds": 3532.939536999853,
+      "fits": 60,
+      "remaining_fits": 640,
+      "remaining_seconds": 32467.060463000147,
+      "seconds": 400.605633799918
+    },
+    "XGB": {
+      "cumulative_fits": 180,
+      "cumulative_seconds": 856.8122931998805,
+      "fits": 60,
+      "remaining_fits": 1340,
+      "remaining_seconds": 17143.18770680012,
+      "seconds": 316.398222199874
+    }
+  },
+  "proposals": {
+    "EBM": {
+      "control": {
+        "extra": {},
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      },
+      "learning_rate": {
+        "extra": {},
+        "params": {
+          "learning_rate": 0.024970224323210923,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      },
+      "max_bins": {
+        "extra": {},
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 240,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      },
+      "max_rounds": {
+        "extra": {},
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 4200
+        },
+        "stop": false
+      },
+      "min_samples_leaf": {
+        "extra": {
+          "min_samples_leaf": 8
+        },
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      },
+      "outer_bags": {
+        "extra": {
+          "outer_bags": 7
+        },
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      },
+      "smoothing_rounds": {
+        "extra": {
+          "smoothing_rounds": 38
+        },
+        "params": {
+          "learning_rate": 0.049940448646421845,
+          "max_bins": 480,
+          "max_interaction_bins": 80,
+          "max_rounds": 2100
+        },
+        "stop": false
+      }
+    },
+    "XGB": {
+      "colsample_bytree": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.8,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "stop": false
+      },
+      "control": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "stop": false
+      },
+      "early_stopping": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "stop": true
+      },
+      "learning_rate": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.003311367176677086,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "stop": false
+      },
+      "max_depth": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 4,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.7974957441519477
+        },
+        "stop": false
+      },
+      "reg_lambda": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.00964926666965181,
+          "subsample": 0.7974957441519477
+        },
+        "stop": false
+      },
+      "subsample": {
+        "extra": {},
+        "params": {
+          "colsample_bytree": 0.6595961500794975,
+          "learning_rate": 0.006622734353354172,
+          "max_depth": 5,
+          "min_child_weight": 7.062373337947592,
+          "n_estimators": 1600,
+          "reg_lambda": 0.004824633334825905,
+          "subsample": 0.8
+        },
+        "stop": false
+      }
+    }
+  },
+  "ranking": "Mean raw metric across three inner frozen-deferral folds, registered order on exact ties. Among eligible metric winners and control use calibrated deferred loss, margin, matched time, order.",
+  "row_ids": "948ef0fbca77e7099e35516f48c65a31d64819a15ab237723e1217c3b6491f89",
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-11-29T19:01:14+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261129_110110",
+    "started_utc": "2026-11-29T19:01:10+00:00"
+  },
+  "screening_fits": {
+    "EBM": 360,
+    "XGB": 420
+  },
+  "seed": 42,
+  "seeds": {
+    "bootstrap": 4402,
+    "split": 42
+  },
+  "settings": {
+    "EBM": {
+      "artifact_sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631",
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "historical_lr_calibrated_cut": 0.11000000000000001,
+      "params": {
+        "learning_rate": 0.049940448646421845,
+        "max_bins": 480,
+        "max_interaction_bins": 80,
+        "max_rounds": 2100
+      }
+    },
+    "XGB": {
+      "artifact_sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780",
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "params": {
+        "colsample_bytree": 0.6595961500794975,
+        "learning_rate": 0.006622734353354172,
+        "max_depth": 5,
+        "min_child_weight": 7.062373337947592,
+        "n_estimators": 1600,
+        "reg_lambda": 0.004824633334825905,
+        "subsample": 0.7974957441519477
+      }
+    }
+  },
+  "stopping": {
+    "cap_multiplier": 2,
+    "fraction": 0.15,
+    "metric": "unweighted validation logloss",
+    "patience": 20
+  },
+  "unsupported_search": "If no proposal passes, evaluate the inherited lock and retain the reference."
+}

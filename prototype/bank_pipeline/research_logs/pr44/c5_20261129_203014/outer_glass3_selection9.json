@@ -1,0 +1,190 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "feature_research/binning_candidates.py": "e3aa479fb4fcdf1d7431779b990524a79c3b80852f932b47a05a7e79bfae55bb",
+      "feature_research/holdout_producers.py": "d6ce978cf7d016e1091bccf4abffc7f5cad6fd49ace8d01dc1800695f408e191",
+      "feature_research/router_outer.py": "9333687d5460a5099805fc525e7481e961181de59a635a3118c24bf98f44ceee",
+      "feature_research/router_r3.py": "e7d9f8ae4b0ca28e1d3102a98297ff2404f60a07f07a6e6352780ff7b9653419",
+      "feature_research/router_r4.py": "d673bce5d2c2441d5dea483d6e02959554a4c30b8c4c9ef62a4c8de966343dca",
+      "feature_research/training_research.ipynb": "e47d8c4999bff167b0054dd18154d906111d34b72ff0f914dd21db8cc6e7f05e",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage2/obligations.py": "7630f02fc725637bff96b76f91a799715223a112f61353a32bd3afb307d49a0e",
+      "stage2_binning/evidence.py": "c646438b9ecf2f381a7e419e37a21f91b5302c67f36e83be892c9665c706a51e",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/g13.py": "180359f3d2901b401f82c11579ebdc51ddd35d5cd5538815a865f0c2e63d74e9",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "ca9443da7521da78b8c0197a5a7b415c88a8f364",
+    "tree": {
+      "code_sha256": "ff8b9b6cf0d492b2b1fa4c64b252b7132d28f980c1bc31b82c553ca04fbef575",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 509
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "a69cc06dea13f981d495965117ee70055df808fb51ee5b9ae605be3f0edb0adf",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "event": {
+    "call": "select_rules",
+    "fit": 2,
+    "ordered": {
+      "pass1": [
+        [
+          5897,
+          [
+            [
+              "cci_hot1",
+              0
+            ],
+            [
+              "dow_cold",
+              1
+            ],
+            [
+              "eci_mid",
+              0
+            ]
+          ]
+        ],
+        [
+          5751,
+          [
+            [
+              "dow_cold",
+              0
+            ],
+            [
+              "jed_hot",
+              0
+            ],
+            [
+              "nsd_cold",
+              1
+            ]
+          ]
+        ],
+        [
+          5712,
+          [
+            [
+              "dow_cold",
+              1
+            ],
+            [
+              "eci_hot",
+              0
+            ],
+            [
+              "nsd_elevated",
+              0
+            ]
+          ]
+        ]
+      ]
+    },
+    "passes": [
+      "pass1"
+    ],
+    "pool_sha256": "13f34d875e5103e750fc5cc6dfba6ac4b7be3d13f9da87d23d7e81e19019e286",
+    "pool_size": 200,
+    "seconds": 8.946147000002384
+  },
+  "format": "pr42.research_record/1",
+  "report": {
+    "Pass 1 (NOT_SUBSCRIBE)": {
+      "base_reuse_limit": 40,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 44,
+      "lexicographic_guarantee": "proven",
+      "max_rules": 8,
+      "min_rules": 2,
+      "n_selected": 3,
+      "novelty_floor": [
+        0.2,
+        1
+      ],
+      "phase1": {
+        "problems": [],
+        "sol_status": 1,
+        "solver_log": {
+          "bound": 5154.0,
+          "bound_basis": "proven_optimal",
+          "gap_abs": 0.0,
+          "gap_rel": 0.0,
+          "objective": 5154.0,
+          "result": "Optimal solution found",
+          "source": "cbc_log"
+        },
+        "state": "proven_optimal",
+        "status": "Optimal"
+      },
+      "phase2": {
+        "problems": [],
+        "sol_status": 1,
+        "solver_log": {
+          "bound": -1810.087551986,
+          "bound_basis": "proven_optimal",
+          "gap_abs": 0.0,
+          "gap_rel": 0.0,
+          "objective": -1810.087551986,
+          "result": "Optimal solution found",
+          "source": "cbc_log"
+        },
+        "state": "proven_optimal",
+        "status": "Optimal"
+      },
+      "scoring_mode": "precision_first",
+      "selected_rule_ids": [
+        5897,
+        5751,
+        5712
+      ],
+      "source": "ilp",
+      "union_coverage": 5154,
+      "union_good": 4921,
+      "union_indicators": 26,
+      "union_leakage_cap": 356,
+      "union_objective": "rows",
+      "union_positives": 233,
+      "union_ratio": "NPV",
+      "union_ratio_floor": "19/20",
+      "union_rows": 5154,
+      "union_support_floor": 125,
+      "union_weight": "rows"
+    }
+  },
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-11-30T05:29:49+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261129_203014",
+    "started_utc": "2026-11-30T04:30:14+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "split": 42
+  }
+}

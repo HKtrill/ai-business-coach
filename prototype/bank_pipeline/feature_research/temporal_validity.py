@@ -993,7 +993,12 @@ def _lag_consistent_fit(bank: StateBank, X, yv, T, rule, tr_rows, ev_rows, cellu
         raise AssertionError(f"{rule} does not encode every predicted row")
     M_fit = _matrix(cellular, enc_tr, tr_rows)[use]
     sc = StandardScaler().fit(M_fit)
-    model = LogisticRegression(**settings["lr_kwargs"]).fit(sc.transform(M_fit), yv[fit_rows])
+    model = LogisticRegression(**settings["lr_kwargs"])
+    if settings.get("stabilize_balanced_saga", False):
+        from glass_pipeline.lr.penalty import fit_balanced_saga
+        model = fit_balanced_saga(model, sc.transform(M_fit), yv[fit_rows])
+    else:
+        model.fit(sc.transform(M_fit), yv[fit_rows])
     scores = model.predict_proba(sc.transform(_matrix(cellular, enc_ev, ev_rows)))[:, 1]
     return {"known": int(known.sum()), "fit_rows": fit_rows, "scores": scores,
             "state_day": enc_ev["state_day"],

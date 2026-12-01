@@ -1,0 +1,6 @@
+# ----------------------
+# Generated research artifacts
+# ----------------------
+# Preserve tracked scientific evidence while excluding generated
+# JSON records from language statistics and collapsing their PR diffs.
+prototype/bank_pipeline/research_logs/**/*.json linguist-generated=true

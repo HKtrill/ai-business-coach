@@ -1,0 +1,1804 @@
+{
+  "ablations": "unavailable; no ablation producers fitted",
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "feature_research/binning_candidates.py": "e3aa479fb4fcdf1d7431779b990524a79c3b80852f932b47a05a7e79bfae55bb",
+      "feature_research/holdout_producers.py": "d6ce978cf7d016e1091bccf4abffc7f5cad6fd49ace8d01dc1800695f408e191",
+      "feature_research/router_outer.py": "9333687d5460a5099805fc525e7481e961181de59a635a3118c24bf98f44ceee",
+      "feature_research/router_r3.py": "e7d9f8ae4b0ca28e1d3102a98297ff2404f60a07f07a6e6352780ff7b9653419",
+      "feature_research/router_r4.py": "d673bce5d2c2441d5dea483d6e02959554a4c30b8c4c9ef62a4c8de966343dca",
+      "feature_research/training_research.ipynb": "e47d8c4999bff167b0054dd18154d906111d34b72ff0f914dd21db8cc6e7f05e",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage2/obligations.py": "7630f02fc725637bff96b76f91a799715223a112f61353a32bd3afb307d49a0e",
+      "stage2_binning/evidence.py": "c646438b9ecf2f381a7e419e37a21f91b5302c67f36e83be892c9665c706a51e",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/g13.py": "180359f3d2901b401f82c11579ebdc51ddd35d5cd5538815a865f0c2e63d74e9",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "ca9443da7521da78b8c0197a5a7b415c88a8f364",
+    "tree": {
+      "code_sha256": "ff8b9b6cf0d492b2b1fa4c64b252b7132d28f980c1bc31b82c553ca04fbef575",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 509
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "b2c891d3cce8eafec89235a0e26765d4ec1fb1d4d11832fc8c91b0e0b072ec3f",
+  "cumulative": {
+    "blackbox": {
+      "cbc_phases": 0,
+      "complete_fits": 15,
+      "failed_fits": 0,
+      "forest_fits": 555,
+      "m3_repeats": 0,
+      "ranker_fits": 0,
+      "remaining": {
+        "fits": 15,
+        "forest_fits": 555,
+        "seconds": 6013.211402000012
+      },
+      "seconds": 1186.7885979999883,
+      "selection_attempts": 0
+    },
+    "glass": {
+      "cbc_phases": 144,
+      "complete_fits": 9,
+      "failed_fits": 0,
+      "forest_fits": 0,
+      "m3_repeats": 8,
+      "ranker_fits": 59,
+      "remaining": {
+        "cbc_phases": 696,
+        "fits": 21,
+        "seconds": 34740.2845174,
+        "selection_attempts": 348
+      },
+      "seconds": 8459.715482599999,
+      "selection_attempts": 72
+    }
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "labels": "82242957b57c6beddb115ac633a3a0b3ffcc251e3ea9f5d46a5934fac6f9ac66",
+  "matched_route_counts": {
+    "pass1": {
+      "pass1": 7858,
+      "pass2": 601,
+      "uncertain": 3200
+    },
+    "pass2": {
+      "pass1": 3,
+      "pass2": 5494,
+      "uncertain": 1166
+    },
+    "uncertain": {
+      "pass1": 5981,
+      "pass2": 2174,
+      "uncertain": 6473
+    }
+  },
+  "parent": "13b061be5177f1dfbb7dfc72f03fbb338852904fde4c98f1421afd0b77e1d8d1",
+  "procedure": "reference and finalist share each verified outer producer",
+  "production": null,
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-11-30T06:01:17+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261129_203014",
+    "started_utc": "2026-11-30T04:30:14+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "split": 42
+  },
+  "sources": {
+    "outer_blackbox0_attempt1": "846bf128f170fd55934987ca392569138bc9f9e4021ad25f4b0a129af40102f3",
+    "outer_blackbox0_finish": "aab21d8c8f8a997d9ab75d9fc02bf9545e5f2e967d60ebf2e234de27f5f74be5",
+    "outer_blackbox0_fit": "efbb2e770af187f519991a77d62292a904ea0d7009642c2c49ecede670f8d60a",
+    "outer_blackbox0_start": "78d4858ad13d4d940222b327d5e8d2299ebaeb582e1f7a8f36f7cd5eeba9eda0",
+    "outer_blackbox1_attempt1": "0ee7fe0bba321da49c5532fd4f7200b76dbcb17d1002cb52cad662fb93db14ca",
+    "outer_blackbox1_finish": "936451c998fa2fef6ce4a0c67f2b45571b716e4d89cd6145b7aef5f088886a55",
+    "outer_blackbox1_fit": "d27b400ecbf0eda5eed80041addce564886ac8fc00c6e38ba0472230c8543879",
+    "outer_blackbox1_start": "7ef43d4400ab05247f619ebf6287f632fc719e501e716c7401b0408e9c5f1dbf",
+    "outer_blackbox2_attempt1": "908a11dbb7935b50906e763a625c86ab975c0931152e60b3fe0a0ab7db89f919",
+    "outer_blackbox2_finish": "8e86080d7a1e8c13e928312849566fd6983564325c777e5d04815a4d0f857b7c",
+    "outer_blackbox2_fit": "e76e97b759c17d0e01333bdc59e9543bea5b325f8baaa3c64fa6577424644d25",
+    "outer_blackbox2_start": "fa46d4daa95edc67b0d3af31af25f97c1ccd2fa9194608c7ff04b3f205ff1953",
+    "outer_blackbox3_attempt1": "9114a713de7d8c4631b3d91d1fe3a62e8f93b21ed7ba4fcb81f6d46ca6c9fc23",
+    "outer_blackbox3_finish": "ea030fb433cdfb4c1ec7c6648488830009a68c665e21db741d4cb837928929f9",
+    "outer_blackbox3_fit": "04ac1860affe438131ab3c6f03e09bd564cd3c3a16dae9509838a79f0e27eec8",
+    "outer_blackbox3_start": "03e9703b3ef8557394f28167f3030bde63e5dc3f397e7c5f9251057a17eba9c0",
+    "outer_blackbox4_attempt1": "44788fcb5c9424672a2272e42e482944b2e81465edd6a29e211a60b986504bcb",
+    "outer_blackbox4_finish": "eaa3b796fe8ea33e01dab6c7b4ec4749674d383bbc905e5b6f2613f6b4923905",
+    "outer_blackbox4_fit": "c357f443945d4fc54aa58730ea04100e376d41af95f2319c99b788cd580e8d77",
+    "outer_blackbox4_start": "62aa114b01a9a9f6847580cbfd842e7dfef4ebf766b60948a6c5b15bd4295f68",
+    "outer_glass0_attempt1": "846bf128f170fd55934987ca392569138bc9f9e4021ad25f4b0a129af40102f3",
+    "outer_glass0_attempt2": "846bf128f170fd55934987ca392569138bc9f9e4021ad25f4b0a129af40102f3",
+    "outer_glass0_finish": "4fd3ed4d284288014ee99258bee0e155c70b0da69fd11cb3eb8b40a08eba4d6c",
+    "outer_glass0_fit": "0492a8abdee4d804aabca3ad8939450c00680bc064de57f5f5963bf654bd2d5a",
+    "outer_glass0_original": "7d368adef35146b480e985c38888dd06e2b3f3950723704c51a5d48461b887e8",
+    "outer_glass0_repeated": "f936d202f1ca2e0e88601ded8e723fad507f7b45e2b0936123499a5c4cc452e2",
+    "outer_glass0_selection1": "915a0d37f6759e8e4776fcdb0dba5acc10812b71ae052d4d46ffcf72fc9bd469",
+    "outer_glass0_selection10": "eaa4ad2b3f3e203cc2740cea5a144cfeb521c4ae616752094c8b22b1ebb43cc2",
+    "outer_glass0_selection11": "76cc73d88f0ba0bb74fe07991e7ed75f337d91ca0e977c90c14e0efbe46a6a8a",
+    "outer_glass0_selection12": "9d0dd196e6882a4258daded9e4d161deeef147016fe4cfd3ac87a37610972c57",
+    "outer_glass0_selection13": "cea9fb35a4e9aa20b700ac972890603c70d9f0a740b299ff7974f7cab173ad76",
+    "outer_glass0_selection14": "d924429eb382a162377be984dc23c4795f06ce29fff4d68e1f85e95d5549c6a7",
+    "outer_glass0_selection2": "67463716c496bcdd79396733dfa6459d9b94b0b28b1c83a57ed5756f0b34d73d",
+    "outer_glass0_selection3": "c014f7143b500e42047125446e90e212a2ad432b61e32ee0bc554f4a07eb8e3f",
+    "outer_glass0_selection4": "56fc8f345df628e33456617b2a0df44d5b66a1ae2106c86df09e1bcdb982f3bb",
+    "outer_glass0_selection5": "5c5d4c54fffe01daf7c69b4ed2a4a20bdf0bdb099574aa79e9e8a723f2501073",
+    "outer_glass0_selection6": "46ff555bf9019d9c5b970585a0538482e0a2c69a1ed0889c879f12ffb42d679b",
+    "outer_glass0_selection7": "b72ac34b0c199bbfb09cc92de71b037cdd0f3a4bbb2938e816bc4a9ae1566ffe",
+    "outer_glass0_selection8": "9ebd7b4d99db7eba6fbb9f906a4ea775373c8d7ceafe4c8153d2a6c1bc196da8",
+    "outer_glass0_selection9": "ac9b3ed5d5c02baaf290f0d5639a0994aeae9b065a2ef208e08e72cdf7c895c8",
+    "outer_glass0_start": "06857e133d5b76178908db6c0872cbfecf1ffbedef867c3f0604fcd9c3b20a4e",
+    "outer_glass1_attempt1": "0ee7fe0bba321da49c5532fd4f7200b76dbcb17d1002cb52cad662fb93db14ca",
+    "outer_glass1_finish": "7f42beaa1b7434c0a5f25cfcdfce164469d44ebde26dbad72421b5eda6c012e7",
+    "outer_glass1_fit": "c248a7b11da4d07da0ed2d39a9c9d41ea9bd963536a330f378a26ba15fa60691",
+    "outer_glass1_original": "58b67a27e6b31a24dab143a95677fb4b656b1a09f06e7390d10cc5eaafca5086",
+    "outer_glass1_selection1": "7a31cc938e5d614184345c276557b63547ac1be833f419460684e553bbd6389c",
+    "outer_glass1_selection2": "b741e4e272dbe711791a403f8ff9b2f17bc51eafd20b9562955f05d198d3f873",
+    "outer_glass1_selection3": "e54ad5dd4c8196effc293214c63e343f47017331f33ed94dd37c92f34ca265f2",
+    "outer_glass1_selection4": "5258d857869117fceb5aff13a79d06b80e550f81ce787084fff56d47f72f5b03",
+    "outer_glass1_selection5": "ccc33b693146a44c4f4eadd97adae10cb56dea4473f13da7b85e0b22b229a48f",
+    "outer_glass1_selection6": "05db37657e404f73ec1f292f1cacef6a078a6de56e063dc1394dceb3f02a4d1e",
+    "outer_glass1_selection7": "ce91e877e496cb0c004cbeb9c2350f3b61f70c3a3d963093313212bbbcbdc802",
+    "outer_glass1_start": "dd9f7a3c2edf7758067979e125d027cbaac086744abee3b471de3bbc25b2d9f3",
+    "outer_glass2_attempt1": "908a11dbb7935b50906e763a625c86ab975c0931152e60b3fe0a0ab7db89f919",
+    "outer_glass2_attempt2": "908a11dbb7935b50906e763a625c86ab975c0931152e60b3fe0a0ab7db89f919",
+    "outer_glass2_finish": "11e1fdebc015cca4c340655da6dbd749ce1f5161bd30d0236670bfe8c2a8b6e1",
+    "outer_glass2_fit": "b4126dad719ae32481ad30d6448e81d583ebf191f9d45527fb22ffb42c8fa409",
+    "outer_glass2_original": "66f4f52a1e02cc1e613f8be699b6d3b50b62ed3691422db740be2f5ff5cf77da",
+    "outer_glass2_repeated": "0e8d7365cdda82fce3c80764515f7cc6389367386b5eae083bbebae449724cdf",
+    "outer_glass2_selection1": "37db2547c98483474c1ea4aec5a8877b053ca7d0510092a7dac5104ae6f422c2",
+    "outer_glass2_selection10": "50db9838a7b781b4e9e76b6d3b3fb906903057d6cadf1f89b7224c6c6cb8e46c",
+    "outer_glass2_selection11": "7d0ee1be718d0a830ea6499eecc75dfb2b33ed183cc166e7c2fc773b5f885e2e",
+    "outer_glass2_selection12": "230970b57a20ab0213682be72168e28d385ede0f94ed2ca0cfbce3c8e74ff0ff",
+    "outer_glass2_selection13": "05d335c5f9cf7d62a3cf890afa32aadc0ea389f6afa7db0e5ce44d9181792895",
+    "outer_glass2_selection14": "13c0583a82bdebf99c43aa56f1e6578ed3dd1e9302e472f83eb36295ca87e3e3",
+    "outer_glass2_selection2": "1d13fe1d5aa71e5eb6f989d80903ddf13c0651c8ec8c193529a921cc9b2c1484",
+    "outer_glass2_selection3": "f34ed4dc2254ba2462af40792d555c92f8166d42d1a564edb5dfc94c20ff4e20",
+    "outer_glass2_selection4": "0b4f911db128e3910840efe700051479b9641eef8bc8a046050656f8dd253290",
+    "outer_glass2_selection5": "3dba1e92fcb6c3b1578682c963732d9ad9ece69c85e16318cd69b5fbb7843c56",
+    "outer_glass2_selection6": "fa6de9b36fd8896eb2069da9f203e19dba008ae64d55e6a3d4808191cd082be0",
+    "outer_glass2_selection7": "f0d75766ebdd6c07d184eace79aba188e5280f5558e5853f90094efcb03fceba",
+    "outer_glass2_selection8": "7db944d431824bf5df1055a5ec602096b75cb24a75294ca3e61c421b430b091c",
+    "outer_glass2_selection9": "8838144a61fd134b230c05e43e3eaaf910c1a4bf92621e3fe396a80cc95abda6",
+    "outer_glass2_start": "35916c2a8552c0ca46c8c0c972c039dea234df5aef93099075f86b39134b9b93",
+    "outer_glass3_attempt1": "9114a713de7d8c4631b3d91d1fe3a62e8f93b21ed7ba4fcb81f6d46ca6c9fc23",
+    "outer_glass3_attempt2": "9114a713de7d8c4631b3d91d1fe3a62e8f93b21ed7ba4fcb81f6d46ca6c9fc23",
+    "outer_glass3_finish": "7e18784cb5bdb322998c9c9b3bd65f479efd0689e1d3e469dee557f048c529af",
+    "outer_glass3_fit": "30af3e00ff9db07c2d4b7065f81a46aeef28c477196d8cbd8edc9feb34566942",
+    "outer_glass3_original": "9bee05dccec31409866ddda737a1403f616aa317d812b2061e86a1cd49d3a0a4",
+    "outer_glass3_repeated": "6cfb1b47ee98a68c7db78e2385349c12c718538ae2e1c1b6119befff6e3c569f",
+    "outer_glass3_selection1": "52dbd4e7386312eca12ba69122fba3e95d6dd9a7f3632f8457cd6bd7c490da31",
+    "outer_glass3_selection10": "6ebd7a5d09e9261c3725c5c9a59b823febbc0699feb78c814b78c35449ca82b7",
+    "outer_glass3_selection11": "1f48fbda4585a40ed6a4fe4f284853b9f3de0f3e264fa105f44ea893af640a69",
+    "outer_glass3_selection12": "51e0ac4cdcd656265fa2a29ddac17f3d6f2a681f01420e6ce90f1a460916dfbd",
+    "outer_glass3_selection13": "89eea35ea49460b7d12d29bd6236744411d892ddfee7279ac53eae0d8e94a6d8",
+    "outer_glass3_selection14": "0e800568020a505778636df42aaa8b9bda7aa0a8dd7b5e6fb3ab56bdfd35fa0c",
+    "outer_glass3_selection2": "50d32621bd9b27884bf76c973c2518fe86bc8f4960533d82abbb71dfad73f8e6",
+    "outer_glass3_selection3": "8e70cf0163b5de0150b3af89f665fbdbb7364054ea79ad801c1c726841e8a0fa",
+    "outer_glass3_selection4": "4a952112596b9629e56a0b0530b843fcf55f6ff501a59fbf5fafc45dae23faea",
+    "outer_glass3_selection5": "a62109aedb518164f5e4a09f71fd45368723533fecba2197eaa46e93cf630fba",
+    "outer_glass3_selection6": "218d049dc0310b16949fd27bb3edee6bd0100b6451c9c8b52fb5a65fa697ef0a",
+    "outer_glass3_selection7": "121f4bd28ff589938190a3e178ab271c6de78461cf1cb4c16e9322062a645c0c",
+    "outer_glass3_selection8": "a519ceed41f56763202336b54613f3a14844aec5a8a65ba6f2603960055f6df1",
+    "outer_glass3_selection9": "a69cc06dea13f981d495965117ee70055df808fb51ee5b9ae605be3f0edb0adf",
+    "outer_glass3_start": "785e4330239968687ad1611af0f3c902cfba4a469b70af845348227f4ef4f77c",
+    "outer_glass4_attempt1": "44788fcb5c9424672a2272e42e482944b2e81465edd6a29e211a60b986504bcb",
+    "outer_glass4_attempt2": "44788fcb5c9424672a2272e42e482944b2e81465edd6a29e211a60b986504bcb",
+    "outer_glass4_finish": "ae53e94aa80f529256a55d30bbad256fa8d4061857216273b2aedc0dddf5ae31",
+    "outer_glass4_fit": "f618179fc73af68545f33a3b367c4ad2c342068c4c66124509be10d5e5448fcf",
+    "outer_glass4_original": "9101f9f4929a02f78718da2a2fd45a434495d1af69bc536fce0b8eafe9ed44d7",
+    "outer_glass4_repeated": "b7c8e678da3a0a589966ac4443914811c7dae096dce10500c6c7d35250bd8257",
+    "outer_glass4_selection1": "295cd5185d0a85472cb83f0cb8af04d1c87f4de684779d69ed2153f7496ea815",
+    "outer_glass4_selection10": "254a72fa3fd0d7ad962b2b08e9e4ae8a93f8f73ca14f993dca9b7d105610ccf2",
+    "outer_glass4_selection11": "fda7d2d9e6f561d763e681fb6279f406d99cd1a05fa79e0908a6e600885a5909",
+    "outer_glass4_selection12": "77051050dbce475ce57b7334f5a3cdbdd22b0b4af4f97f08e722ae777596c2f5",
+    "outer_glass4_selection13": "b454cd5e5e16ad697bba7e5f02a91df33c9c06fb27f49863fc18eca9bedeb67d",
+    "outer_glass4_selection14": "3c841550ab61bdaf9cf03d5d69cb4d0a042db0a8ff84185393d223dc37a36f12",
+    "outer_glass4_selection2": "8b30a73c641630f64fc1e2c1fad425004f4e5685f224d5b0ddbf1c2edab2e3d3",
+    "outer_glass4_selection3": "3349515b3b55c4065c8d491006231fb973a5e2c1360cca3284ab0820ac7e090b",
+    "outer_glass4_selection4": "d8965e3a20b64fcdefe4ea60c78adeaf9bf8acf85d0020ee925294fa632903af",
+    "outer_glass4_selection5": "0e6259e0b2af29187bc939e65741be50a2209d9ec287f09f6098d4859028f8bc",
+    "outer_glass4_selection6": "e0bad4d995d4cde002bc298118db3dc370e88d650e04bdff93d06086d657f30e",
+    "outer_glass4_selection7": "1bccb0ef04e84a7e498ac461c703ba191937e0f0de0eea1a429f45f732f6550e",
+    "outer_glass4_selection8": "a6e6876b8323e95f624cadae61fd5ab38929d8498c809761f8b65a028073b6cf",
+    "outer_glass4_selection9": "23cd7ff413f68ee47db04e8535a39d009dd0f2ff4f4a1a8ece1fb70addf64eda",
+    "outer_glass4_start": "4b364e308005a6b622ccf43003cf92a6a2f616387282d96850458b793e87540e",
+    "outer_plan": "7118e51f02996b082df8eb72e039992f573f21ef394fbea93e3ed4840d61e43c"
+  },
+  "summaries": {
+    "blackbox": {
+      "endpoints": {
+        "pass1": {
+          "absolute_coverage_95": [
+            0.4148103186646434,
+            0.42525037936267074
+          ],
+          "disposition": "rejected",
+          "effect": 0.0,
+          "effect_sd": 0.0,
+          "fold_coverage_sd": 0.03413346698549564,
+          "level": 0.99375,
+          "margin": 0.005,
+          "paired_interval": [
+            0.0,
+            0.0
+          ],
+          "per_fold_effect": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported": true
+        },
+        "pass2": {
+          "absolute_coverage_95": [
+            0.24649468892261,
+            0.25538694992412747
+          ],
+          "disposition": "rejected",
+          "effect": 0.0,
+          "effect_sd": 0.0,
+          "fold_coverage_sd": 0.0065139122426930525,
+          "level": 0.99375,
+          "margin": 0.005,
+          "paired_interval": [
+            0.0,
+            0.0
+          ],
+          "per_fold_effect": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported": true
+        }
+      },
+      "folds": [
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 134,
+            "pass1_rows": 3071,
+            "pass2_positives": 487,
+            "pass2_rows": 1639,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2937,
+              "positive": 134
+            },
+            "pass2": {
+              "negative": 1152,
+              "positive": 487
+            },
+            "uncertain": {
+              "negative": 1759,
+              "positive": 121
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 1880,
+              "status": "defined",
+              "value": 0.2852807283763278
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 4710,
+              "status": "defined",
+              "value": 0.7147192716236722
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 134,
+              "status": "defined",
+              "value": 0.18059299191374664
+            },
+            "pass1_npv": {
+              "denominator": 3071,
+              "numerator": 2937,
+              "status": "defined",
+              "value": 0.9563660045587756
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 3071,
+              "status": "defined",
+              "value": 0.4660091047040971
+            },
+            "pass2_precision": {
+              "denominator": 1639,
+              "numerator": 487,
+              "status": "defined",
+              "value": 0.29713239780353873
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1639,
+              "status": "defined",
+              "value": 0.24871016691957512
+            },
+            "pass2_remainder_rate": {
+              "denominator": 3519,
+              "numerator": 1639,
+              "status": "defined",
+              "value": 0.46575731741972154
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 3071,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2937,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-391/61420",
+              "shortfall_float": -0.006366004558775643,
+              "status": "satisfied",
+              "value": 0.9563660045587756
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 134,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "227/7420",
+              "shortfall_float": 0.03059299191374663,
+              "status": "violated",
+              "value": 0.18059299191374664
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1639,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 487,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "47/16390",
+              "shortfall_float": 0.002867602196461257,
+              "status": "violated",
+              "value": 0.29713239780353873
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": true,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 94,
+            "pass1_rows": 2517,
+            "pass2_positives": 501,
+            "pass2_rows": 1660,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2423,
+              "positive": 94
+            },
+            "pass2": {
+              "negative": 1159,
+              "positive": 501
+            },
+            "uncertain": {
+              "negative": 2266,
+              "positive": 147
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2413,
+              "status": "defined",
+              "value": 0.3661608497723824
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 4177,
+              "status": "defined",
+              "value": 0.6338391502276176
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 94,
+              "status": "defined",
+              "value": 0.12668463611859837
+            },
+            "pass1_npv": {
+              "denominator": 2517,
+              "numerator": 2423,
+              "status": "defined",
+              "value": 0.9626539531187922
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2517,
+              "status": "defined",
+              "value": 0.3819423368740516
+            },
+            "pass2_precision": {
+              "denominator": 1660,
+              "numerator": 501,
+              "status": "defined",
+              "value": 0.30180722891566264
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1660,
+              "status": "defined",
+              "value": 0.251896813353566
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4073,
+              "numerator": 1660,
+              "status": "defined",
+              "value": 0.4075619936164989
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2517,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2423,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-637/50340",
+              "shortfall_float": -0.012653953118792213,
+              "status": "satisfied",
+              "value": 0.9626539531187922
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 94,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "-173/7420",
+              "shortfall_float": -0.023315363881401617,
+              "status": "satisfied",
+              "value": 0.12668463611859837
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1660,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 501,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "-3/1660",
+              "shortfall_float": -0.0018072289156626507,
+              "status": "satisfied",
+              "value": 0.30180722891566264
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": true,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 109,
+            "pass1_rows": 2809,
+            "pass2_positives": 491,
+            "pass2_rows": 1635,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2700,
+              "positive": 109
+            },
+            "pass2": {
+              "negative": 1144,
+              "positive": 491
+            },
+            "uncertain": {
+              "negative": 2004,
+              "positive": 142
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2146,
+              "status": "defined",
+              "value": 0.32564491654021244
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 4444,
+              "status": "defined",
+              "value": 0.6743550834597876
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 109,
+              "status": "defined",
+              "value": 0.14690026954177898
+            },
+            "pass1_npv": {
+              "denominator": 2809,
+              "numerator": 2700,
+              "status": "defined",
+              "value": 0.9611961552153792
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2809,
+              "status": "defined",
+              "value": 0.42625189681335357
+            },
+            "pass2_precision": {
+              "denominator": 1635,
+              "numerator": 491,
+              "status": "defined",
+              "value": 0.3003058103975535
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1635,
+              "status": "defined",
+              "value": 0.248103186646434
+            },
+            "pass2_remainder_rate": {
+              "denominator": 3781,
+              "numerator": 1635,
+              "status": "defined",
+              "value": 0.43242528431631844
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2809,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2700,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-629/56180",
+              "shortfall_float": -0.01119615521537914,
+              "status": "satisfied",
+              "value": 0.9611961552153792
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 109,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "-23/7420",
+              "shortfall_float": -0.0030997304582210243,
+              "status": "satisfied",
+              "value": 0.14690026954177898
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1635,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 491,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "-1/3270",
+              "shortfall_float": -0.0003058103975535168,
+              "status": "satisfied",
+              "value": 0.3003058103975535
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 111,
+            "pass1_rows": 2578,
+            "pass2_positives": 494,
+            "pass2_rows": 1724,
+            "positives": 743,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2467,
+              "positive": 111
+            },
+            "pass2": {
+              "negative": 1230,
+              "positive": 494
+            },
+            "uncertain": {
+              "negative": 2150,
+              "positive": 138
+            }
+          },
+          "population_positives": 743,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2288,
+              "status": "defined",
+              "value": 0.3471927162367223
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 4302,
+              "status": "defined",
+              "value": 0.6528072837632777
+            },
+            "pass1_leakage_share": {
+              "denominator": 743,
+              "numerator": 111,
+              "status": "defined",
+              "value": 0.14939434724091522
+            },
+            "pass1_npv": {
+              "denominator": 2578,
+              "numerator": 2467,
+              "status": "defined",
+              "value": 0.9569433669511249
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2578,
+              "status": "defined",
+              "value": 0.39119878603945374
+            },
+            "pass2_precision": {
+              "denominator": 1724,
+              "numerator": 494,
+              "status": "defined",
+              "value": 0.2865429234338747
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1724,
+              "status": "defined",
+              "value": 0.261608497723824
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4012,
+              "numerator": 1724,
+              "status": "defined",
+              "value": 0.42971086739780656
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2578,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2467,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-179/25780",
+              "shortfall_float": -0.006943366951124903,
+              "status": "satisfied",
+              "value": 0.9569433669511249
+            },
+            {
+              "comparison": "<=",
+              "denominator": 743,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 111,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "-9/14860",
+              "shortfall_float": -0.0006056527590847914,
+              "status": "satisfied",
+              "value": 0.14939434724091522
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1724,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 494,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "29/2155",
+              "shortfall_float": 0.01345707656612529,
+              "status": "violated",
+              "value": 0.2865429234338747
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 114,
+            "pass1_rows": 2867,
+            "pass2_positives": 491,
+            "pass2_rows": 1611,
+            "positives": 743,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2753,
+              "positive": 114
+            },
+            "pass2": {
+              "negative": 1120,
+              "positive": 491
+            },
+            "uncertain": {
+              "negative": 1974,
+              "positive": 138
+            }
+          },
+          "population_positives": 743,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2112,
+              "status": "defined",
+              "value": 0.3204855842185129
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 4478,
+              "status": "defined",
+              "value": 0.6795144157814871
+            },
+            "pass1_leakage_share": {
+              "denominator": 743,
+              "numerator": 114,
+              "status": "defined",
+              "value": 0.15343203230148048
+            },
+            "pass1_npv": {
+              "denominator": 2867,
+              "numerator": 2753,
+              "status": "defined",
+              "value": 0.9602371817230555
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2867,
+              "status": "defined",
+              "value": 0.43505311077389985
+            },
+            "pass2_precision": {
+              "denominator": 1611,
+              "numerator": 491,
+              "status": "defined",
+              "value": 0.3047796399751707
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1611,
+              "status": "defined",
+              "value": 0.24446130500758725
+            },
+            "pass2_remainder_rate": {
+              "denominator": 3723,
+              "numerator": 1611,
+              "status": "defined",
+              "value": 0.43271555197421435
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2867,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2753,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-587/57340",
+              "shortfall_float": -0.010237181723055459,
+              "status": "satisfied",
+              "value": 0.9602371817230555
+            },
+            {
+              "comparison": "<=",
+              "denominator": 743,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 114,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "51/14860",
+              "shortfall_float": 0.0034320323014804845,
+              "status": "violated",
+              "value": 0.15343203230148048
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1611,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 491,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "-77/16110",
+              "shortfall_float": -0.004779639975170702,
+              "status": "satisfied",
+              "value": 0.3047796399751707
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        }
+      ],
+      "new_fold_violations": 0,
+      "pooled": {
+        "all_satisfied": false,
+        "contract_fingerprint": "0817825b9eecbd11",
+        "contract_id": "pr37-stage2-primary",
+        "counts": {
+          "pass1_positives": 562,
+          "pass1_rows": 13842,
+          "pass2_positives": 2464,
+          "pass2_rows": 8269,
+          "positives": 3712,
+          "rows": 32950
+        },
+        "decisions_by_class": {
+          "pass1": {
+            "negative": 13280,
+            "positive": 562
+          },
+          "pass2": {
+            "negative": 5805,
+            "positive": 2464
+          },
+          "uncertain": {
+            "negative": 10153,
+            "positive": 686
+          }
+        },
+        "population_positives": 3712,
+        "population_rows": 32950,
+        "population_status": "ok",
+        "ratios": {
+          "abstain_rate": {
+            "denominator": 32950,
+            "numerator": 10839,
+            "status": "defined",
+            "value": 0.32895295902883154
+          },
+          "coverage": {
+            "denominator": 32950,
+            "numerator": 22111,
+            "status": "defined",
+            "value": 0.6710470409711684
+          },
+          "pass1_leakage_share": {
+            "denominator": 3712,
+            "numerator": 562,
+            "status": "defined",
+            "value": 0.15140086206896552
+          },
+          "pass1_npv": {
+            "denominator": 13842,
+            "numerator": 13280,
+            "status": "defined",
+            "value": 0.9593989307903482
+          },
+          "pass1_rate": {
+            "denominator": 32950,
+            "numerator": 13842,
+            "status": "defined",
+            "value": 0.42009104704097117
+          },
+          "pass2_precision": {
+            "denominator": 8269,
+            "numerator": 2464,
+            "status": "defined",
+            "value": 0.2979804087555932
+          },
+          "pass2_rate": {
+            "denominator": 32950,
+            "numerator": 8269,
+            "status": "defined",
+            "value": 0.25095599393019724
+          },
+          "pass2_remainder_rate": {
+            "denominator": 19108,
+            "numerator": 8269,
+            "status": "defined",
+            "value": 0.4327506803433117
+          }
+        },
+        "results": [
+          {
+            "comparison": ">=",
+            "denominator": 13842,
+            "limit": "19/20",
+            "metric": "pass1_npv",
+            "numerator": 13280,
+            "obligation": "pass1_npv_floor",
+            "shortfall": "-1301/138420",
+            "shortfall_float": -0.009398930790348215,
+            "status": "satisfied",
+            "value": 0.9593989307903482
+          },
+          {
+            "comparison": "<=",
+            "denominator": 3712,
+            "limit": "3/20",
+            "metric": "pass1_leakage_share",
+            "numerator": 562,
+            "obligation": "pass1_leakage_ceiling",
+            "shortfall": "13/9280",
+            "shortfall_float": 0.0014008620689655172,
+            "status": "violated",
+            "value": 0.15140086206896552
+          },
+          {
+            "comparison": ">=",
+            "denominator": 8269,
+            "limit": "3/10",
+            "metric": "pass2_precision",
+            "numerator": 2464,
+            "obligation": "pass2_precision_floor",
+            "shortfall": "167/82690",
+            "shortfall_float": 0.0020195912444068206,
+            "status": "violated",
+            "value": 0.2979804087555932
+          }
+        ],
+        "scope": "routing",
+        "stage": "evaluation"
+      }
+    },
+    "glass": {
+      "endpoints": {
+        "pass1": {
+          "absolute_coverage_95": [
+            0.3487101669195751,
+            0.35899848254931715
+          ],
+          "disposition": "comparable",
+          "effect": 0.0,
+          "effect_sd": 0.0,
+          "fold_coverage_sd": 0.027471180496747346,
+          "level": 0.99375,
+          "margin": 0.005,
+          "paired_interval": [
+            0.0,
+            0.0
+          ],
+          "per_fold_effect": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported": true
+        },
+        "pass2": {
+          "absolute_coverage_95": [
+            0.19808801213960547,
+            0.2063133535660091
+          ],
+          "disposition": "comparable",
+          "effect": 0.0,
+          "effect_sd": 0.0,
+          "fold_coverage_sd": 0.021937425073124572,
+          "level": 0.99375,
+          "margin": 0.005,
+          "paired_interval": [
+            0.0,
+            0.0
+          ],
+          "per_fold_effect": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported": true
+        }
+      },
+      "folds": [
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 114,
+            "pass1_rows": 2169,
+            "pass2_positives": 436,
+            "pass2_rows": 1528,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2055,
+              "positive": 114
+            },
+            "pass2": {
+              "negative": 1092,
+              "positive": 436
+            },
+            "uncertain": {
+              "negative": 2701,
+              "positive": 192
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2893,
+              "status": "defined",
+              "value": 0.43899848254931717
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 3697,
+              "status": "defined",
+              "value": 0.5610015174506828
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 114,
+              "status": "defined",
+              "value": 0.15363881401617252
+            },
+            "pass1_npv": {
+              "denominator": 2169,
+              "numerator": 2055,
+              "status": "defined",
+              "value": 0.9474412171507607
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2169,
+              "status": "defined",
+              "value": 0.3291350531107739
+            },
+            "pass2_precision": {
+              "denominator": 1528,
+              "numerator": 436,
+              "status": "defined",
+              "value": 0.28534031413612565
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1528,
+              "status": "defined",
+              "value": 0.23186646433990896
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4421,
+              "numerator": 1528,
+              "status": "defined",
+              "value": 0.34562316218050215
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2169,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2055,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "37/14460",
+              "shortfall_float": 0.002558782849239281,
+              "status": "violated",
+              "value": 0.9474412171507607
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 114,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "27/7420",
+              "shortfall_float": 0.0036388140161725067,
+              "status": "violated",
+              "value": 0.15363881401617252
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1528,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 436,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "14/955",
+              "shortfall_float": 0.014659685863874346,
+              "status": "violated",
+              "value": 0.28534031413612565
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 79,
+            "pass1_rows": 2133,
+            "pass2_positives": 407,
+            "pass2_rows": 1368,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2054,
+              "positive": 79
+            },
+            "pass2": {
+              "negative": 961,
+              "positive": 407
+            },
+            "uncertain": {
+              "negative": 2833,
+              "positive": 256
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 3089,
+              "status": "defined",
+              "value": 0.4687405159332322
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 3501,
+              "status": "defined",
+              "value": 0.5312594840667678
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 79,
+              "status": "defined",
+              "value": 0.10646900269541779
+            },
+            "pass1_npv": {
+              "denominator": 2133,
+              "numerator": 2054,
+              "status": "defined",
+              "value": 0.9629629629629629
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2133,
+              "status": "defined",
+              "value": 0.3236722306525038
+            },
+            "pass2_precision": {
+              "denominator": 1368,
+              "numerator": 407,
+              "status": "defined",
+              "value": 0.29751461988304095
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1368,
+              "status": "defined",
+              "value": 0.20758725341426404
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4457,
+              "numerator": 1368,
+              "status": "defined",
+              "value": 0.3069329145164909
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2133,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2054,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-7/540",
+              "shortfall_float": -0.012962962962962963,
+              "status": "satisfied",
+              "value": 0.9629629629629629
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 79,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "-323/7420",
+              "shortfall_float": -0.04353099730458221,
+              "status": "satisfied",
+              "value": 0.10646900269541779
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1368,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 407,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "17/6840",
+              "shortfall_float": 0.0024853801169590645,
+              "status": "violated",
+              "value": 0.29751461988304095
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 121,
+            "pass1_rows": 2559,
+            "pass2_positives": 390,
+            "pass2_rows": 1150,
+            "positives": 742,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2438,
+              "positive": 121
+            },
+            "pass2": {
+              "negative": 760,
+              "positive": 390
+            },
+            "uncertain": {
+              "negative": 2650,
+              "positive": 231
+            }
+          },
+          "population_positives": 742,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2881,
+              "status": "defined",
+              "value": 0.43717754172989376
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 3709,
+              "status": "defined",
+              "value": 0.5628224582701062
+            },
+            "pass1_leakage_share": {
+              "denominator": 742,
+              "numerator": 121,
+              "status": "defined",
+              "value": 0.16307277628032346
+            },
+            "pass1_npv": {
+              "denominator": 2559,
+              "numerator": 2438,
+              "status": "defined",
+              "value": 0.952715904650254
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2559,
+              "status": "defined",
+              "value": 0.3883156297420334
+            },
+            "pass2_precision": {
+              "denominator": 1150,
+              "numerator": 390,
+              "status": "defined",
+              "value": 0.3391304347826087
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1150,
+              "status": "defined",
+              "value": 0.17450682852807284
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4031,
+              "numerator": 1150,
+              "status": "defined",
+              "value": 0.2852890101711734
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2559,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2438,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-139/51180",
+              "shortfall_float": -0.0027159046502540055,
+              "status": "satisfied",
+              "value": 0.952715904650254
+            },
+            {
+              "comparison": "<=",
+              "denominator": 742,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 121,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "97/7420",
+              "shortfall_float": 0.01307277628032345,
+              "status": "violated",
+              "value": 0.16307277628032346
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1150,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 390,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "-9/230",
+              "shortfall_float": -0.0391304347826087,
+              "status": "satisfied",
+              "value": 0.3391304347826087
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": false,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 123,
+            "pass1_rows": 2446,
+            "pass2_positives": 413,
+            "pass2_rows": 1378,
+            "positives": 743,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2323,
+              "positive": 123
+            },
+            "pass2": {
+              "negative": 965,
+              "positive": 413
+            },
+            "uncertain": {
+              "negative": 2559,
+              "positive": 207
+            }
+          },
+          "population_positives": 743,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2766,
+              "status": "defined",
+              "value": 0.4197268588770865
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 3824,
+              "status": "defined",
+              "value": 0.5802731411229135
+            },
+            "pass1_leakage_share": {
+              "denominator": 743,
+              "numerator": 123,
+              "status": "defined",
+              "value": 0.1655450874831763
+            },
+            "pass1_npv": {
+              "denominator": 2446,
+              "numerator": 2323,
+              "status": "defined",
+              "value": 0.9497138184791496
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2446,
+              "status": "defined",
+              "value": 0.37116843702579666
+            },
+            "pass2_precision": {
+              "denominator": 1378,
+              "numerator": 413,
+              "status": "defined",
+              "value": 0.2997097242380261
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1378,
+              "status": "defined",
+              "value": 0.20910470409711684
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4144,
+              "numerator": 1378,
+              "status": "defined",
+              "value": 0.3325289575289575
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2446,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2323,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "7/24460",
+              "shortfall_float": 0.0002861815208503679,
+              "status": "violated",
+              "value": 0.9497138184791496
+            },
+            {
+              "comparison": "<=",
+              "denominator": 743,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 123,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "231/14860",
+              "shortfall_float": 0.015545087483176312,
+              "status": "violated",
+              "value": 0.1655450874831763
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1378,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 413,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "1/3445",
+              "shortfall_float": 0.00029027576197387516,
+              "status": "violated",
+              "value": 0.2997097242380261
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        },
+        {
+          "all_satisfied": true,
+          "contract_fingerprint": "0817825b9eecbd11",
+          "contract_id": "pr37-stage2-primary",
+          "counts": {
+            "pass1_positives": 106,
+            "pass1_rows": 2352,
+            "pass2_positives": 403,
+            "pass2_rows": 1239,
+            "positives": 743,
+            "rows": 6590
+          },
+          "decisions_by_class": {
+            "pass1": {
+              "negative": 2246,
+              "positive": 106
+            },
+            "pass2": {
+              "negative": 836,
+              "positive": 403
+            },
+            "uncertain": {
+              "negative": 2765,
+              "positive": 234
+            }
+          },
+          "population_positives": 743,
+          "population_rows": 6590,
+          "population_status": "ok",
+          "ratios": {
+            "abstain_rate": {
+              "denominator": 6590,
+              "numerator": 2999,
+              "status": "defined",
+              "value": 0.45508345978755693
+            },
+            "coverage": {
+              "denominator": 6590,
+              "numerator": 3591,
+              "status": "defined",
+              "value": 0.5449165402124431
+            },
+            "pass1_leakage_share": {
+              "denominator": 743,
+              "numerator": 106,
+              "status": "defined",
+              "value": 0.1426648721399731
+            },
+            "pass1_npv": {
+              "denominator": 2352,
+              "numerator": 2246,
+              "status": "defined",
+              "value": 0.9549319727891157
+            },
+            "pass1_rate": {
+              "denominator": 6590,
+              "numerator": 2352,
+              "status": "defined",
+              "value": 0.35690440060698025
+            },
+            "pass2_precision": {
+              "denominator": 1239,
+              "numerator": 403,
+              "status": "defined",
+              "value": 0.3252623083131558
+            },
+            "pass2_rate": {
+              "denominator": 6590,
+              "numerator": 1239,
+              "status": "defined",
+              "value": 0.1880121396054628
+            },
+            "pass2_remainder_rate": {
+              "denominator": 4238,
+              "numerator": 1239,
+              "status": "defined",
+              "value": 0.29235488437942425
+            }
+          },
+          "results": [
+            {
+              "comparison": ">=",
+              "denominator": 2352,
+              "limit": "19/20",
+              "metric": "pass1_npv",
+              "numerator": 2246,
+              "obligation": "pass1_npv_floor",
+              "shortfall": "-29/5880",
+              "shortfall_float": -0.004931972789115646,
+              "status": "satisfied",
+              "value": 0.9549319727891157
+            },
+            {
+              "comparison": "<=",
+              "denominator": 743,
+              "limit": "3/20",
+              "metric": "pass1_leakage_share",
+              "numerator": 106,
+              "obligation": "pass1_leakage_ceiling",
+              "shortfall": "-109/14860",
+              "shortfall_float": -0.007335127860026918,
+              "status": "satisfied",
+              "value": 0.1426648721399731
+            },
+            {
+              "comparison": ">=",
+              "denominator": 1239,
+              "limit": "3/10",
+              "metric": "pass2_precision",
+              "numerator": 403,
+              "obligation": "pass2_precision_floor",
+              "shortfall": "-313/12390",
+              "shortfall_float": -0.02526230831315577,
+              "status": "satisfied",
+              "value": 0.3252623083131558
+            }
+          ],
+          "scope": "routing",
+          "stage": "evaluation"
+        }
+      ],
+      "new_fold_violations": 0,
+      "pooled": {
+        "all_satisfied": true,
+        "contract_fingerprint": "0817825b9eecbd11",
+        "contract_id": "pr37-stage2-primary",
+        "counts": {
+          "pass1_positives": 543,
+          "pass1_rows": 11659,
+          "pass2_positives": 2049,
+          "pass2_rows": 6663,
+          "positives": 3712,
+          "rows": 32950
+        },
+        "decisions_by_class": {
+          "pass1": {
+            "negative": 11116,
+            "positive": 543
+          },
+          "pass2": {
+            "negative": 4614,
+            "positive": 2049
+          },
+          "uncertain": {
+            "negative": 13508,
+            "positive": 1120
+          }
+        },
+        "population_positives": 3712,
+        "population_rows": 32950,
+        "population_status": "ok",
+        "ratios": {
+          "abstain_rate": {
+            "denominator": 32950,
+            "numerator": 14628,
+            "status": "defined",
+            "value": 0.4439453717754173
+          },
+          "coverage": {
+            "denominator": 32950,
+            "numerator": 18322,
+            "status": "defined",
+            "value": 0.5560546282245827
+          },
+          "pass1_leakage_share": {
+            "denominator": 3712,
+            "numerator": 543,
+            "status": "defined",
+            "value": 0.1462823275862069
+          },
+          "pass1_npv": {
+            "denominator": 11659,
+            "numerator": 11116,
+            "status": "defined",
+            "value": 0.9534265374388884
+          },
+          "pass1_rate": {
+            "denominator": 32950,
+            "numerator": 11659,
+            "status": "defined",
+            "value": 0.3538391502276176
+          },
+          "pass2_precision": {
+            "denominator": 6663,
+            "numerator": 2049,
+            "status": "defined",
+            "value": 0.3075191355245385
+          },
+          "pass2_rate": {
+            "denominator": 32950,
+            "numerator": 6663,
+            "status": "defined",
+            "value": 0.2022154779969651
+          },
+          "pass2_remainder_rate": {
+            "denominator": 21291,
+            "numerator": 6663,
+            "status": "defined",
+            "value": 0.31294913343666336
+          }
+        },
+        "results": [
+          {
+            "comparison": ">=",
+            "denominator": 11659,
+            "limit": "19/20",
+            "metric": "pass1_npv",
+            "numerator": 11116,
+            "obligation": "pass1_npv_floor",
+            "shortfall": "-799/233180",
+            "shortfall_float": -0.0034265374388884125,
+            "status": "satisfied",
+            "value": 0.9534265374388884
+          },
+          {
+            "comparison": "<=",
+            "denominator": 3712,
+            "limit": "3/20",
+            "metric": "pass1_leakage_share",
+            "numerator": 543,
+            "obligation": "pass1_leakage_ceiling",
+            "shortfall": "-69/18560",
+            "shortfall_float": -0.0037176724137931035,
+            "status": "satisfied",
+            "value": 0.1462823275862069
+          },
+          {
+            "comparison": ">=",
+            "denominator": 6663,
+            "limit": "3/10",
+            "metric": "pass2_precision",
+            "numerator": 2049,
+            "obligation": "pass2_precision_floor",
+            "shortfall": "-167/22210",
+            "shortfall_float": -0.0075191355245384965,
+            "status": "satisfied",
+            "value": 0.3075191355245385
+          }
+        ],
+        "scope": "routing",
+        "stage": "evaluation"
+      }
+    }
+  },
+  "work": {
+    "blackbox": {
+      "fits": 5,
+      "forests": 185,
+      "phases": 0,
+      "seconds": 386.8787864999904,
+      "selections": 0
+    },
+    "glass": {
+      "fits": 9,
+      "forests": 54,
+      "phases": 126,
+      "seconds": 5064.346330299995,
+      "selections": 63
+    }
+  }
+}

@@ -66,3 +66,20 @@ def penalty_kwargs(penalty: Optional[str], l1_ratio: Optional[float] = None) -> 
     if penalty == "elasticnet":
         kw["l1_ratio"] = float(l1_ratio)
     return kw
+
+
+def fit_balanced_saga(model, X, y):
+    """Fit the same penalized objective with maximum per-example weight one.
+
+    Dividing every weight by m and multiplying C by m scales the complete
+    penalized objective by 1/m. Fit a clone to preserve the caller's C.
+    """
+    from sklearn.base import clone
+    from sklearn.utils.class_weight import compute_sample_weight
+
+    if model.solver != "saga" or model.class_weight != "balanced":
+        raise ValueError("Weight rescaling requires balanced SAGA")
+    weights = compute_sample_weight("balanced", y)
+    maximum = float(weights.max())
+    scaled = clone(model).set_params(class_weight=None, C=model.C*maximum)
+    return scaled.fit(X, y, sample_weight=weights/maximum)

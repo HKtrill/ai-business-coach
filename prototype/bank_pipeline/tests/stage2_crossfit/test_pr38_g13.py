@@ -316,3 +316,191 @@ def test_the_audit_refuses_bins_the_arms_were_not_fitted_on(fits):
         G.audit_fold(X_tr, y_tr, fold=0, glass=g.glass, glass_bins=wrong)
     with pytest.raises(ValueError, match="at least one"):
         G.audit_fold(X_tr, y_tr, fold=0)
+
+
+def test_r3_cuts_exclude_validation_and_bind_both_router_inputs(fold_data):
+    from feature_research import router_r3 as r3
+
+    X, y, _ = fold_data
+    plan = _inner(y, k=3)
+    for k in range(3):
+        fit, valid = plan != k, plan == k
+        original = r3.partition(X[fit], y[fit], X[valid], y[valid])
+        # Reverse the evaluation order, replace its feature values with fitting rows' values and flip its labels.
+        index = X[valid].index[::-1]
+        query = X[fit].iloc[:len(index)].set_axis(index)
+        assert not query.equals(X[valid].loc[index])
+        revised = r3.partition(X[fit], y[fit], query, 1-y[valid].loc[index])
+        assert original["eval_label_fp"] != revised["eval_label_fp"]
+        for name, item in original["procedures"].items():
+            other = revised["procedures"][name]
+            assert item["fit"] == other["fit"]
+            assert item["independent_cut"] == (name == r3.bc.SENSITIVITY["name"] and item["fit"]["feasible"])
+            if item["fit"]["feasible"]:
+                assert item["fit_bins"] == other["fit_bins"]
+                assert item["contract_digest"] == other["contract_digest"]
+                assert item["evaluation_bins"] != other["evaluation_bins"]
+        assert len(set(a["contract_digest"] for a in original["procedures"].values()
+                       if a["fit"]["feasible"])) == sum(a["fit"]["feasible"] for a in original["procedures"].values())
+    with pytest.raises(ValueError, match="rows"):
+        r3.partition(X, y, X, y)
+
+
+def test_r3_receipt_refuses_changed_scope_cut_or_router_settings(monkeypatch):
+    from copy import deepcopy
+    from feature_research import router_r3 as r3
+
+    # Exercise the writer -> reader handoff with synthetic partitions and no pins or fits.
+    from types import SimpleNamespace
+    X = pd.DataFrame({"x": np.arange(75)})
+    y = pd.Series(np.arange(75) % 2)
+    side = r3.bc.BD.stage2_side(X, y)
+    population = dict(shared_fold_fingerprint=side.fold_fingerprint,
+                      train_label_fingerprint=r3.label_fingerprint(X.index, y))
+    parent = dict(content_sha256="baseline", population=population, tables_sha256={})
+    candidate = dict(content_sha256="candidate", sensitivity=dict(summary=[], persists={}))
+    monkeypatch.setattr(r3, "parents", lambda: (parent, candidate))
+    monkeypatch.setattr(r3, "frozen_routes", lambda *args: {})
+    monkeypatch.setattr(r3.records, "start_run", lambda **kw: "synthetic")
+    monkeypatch.setattr(r3.records, "write_run_record", lambda run, name, data: dict(data, run=dict(run_id=run)))
+
+    def screen(x, labels, query, scoring):
+        procedures = {}
+        for name, scope in r3.SCOPES.items():
+            cuts = [0.1, 0.2, 0.3]
+            digest = r3.records.content_digest(dict(base=r3.binning_identity()["sha256"],
+                                                    reference=scope, procedure=name, cuts=cuts))
+            procedures[name] = dict(reference_scope=scope, independent_cut=name == r3.bc.SENSITIVITY["name"],
+                                    contract_digest=digest, fit=dict(feasible=True, procedure=name,
+                                                                    cuts=cuts, fit_rows=len(x)))
+        return dict(fit_rows=len(x), procedures=procedures)
+
+    monkeypatch.setattr(r3, "partition", screen)
+    record = r3.run(SimpleNamespace(X_train=X, y_train=y, identities=population))
+    monkeypatch.setattr(r3.records, "read_run_record", lambda *a, **kw: current)
+    current = deepcopy(record)
+    assert r3.read("synthetic")["cut_engineer_fits"] == 15
+    for change in ("cuts", "scope", "settings"):
+        current = deepcopy(record)
+        item = current["folds"][0]["screens"][0]["procedures"]["gap_placed"]
+        if change == "cuts":
+            item["fit"]["cuts"][0] += 0.01
+        elif change == "scope":
+            item["independent_cut"] = True
+        else:
+            current["settings"]["rf_config"] = {}
+        with pytest.raises(ValueError, match="Incompatible"):
+            r3.read("synthetic")
+
+
+def test_r4_filter_preserves_unrelated_rules_and_selected_union_order():
+    from feature_research import router_r4 as r4
+
+    segments = [[("nsd_hot", 1)], [("nsd_hot", 1), ("eci_warm", 1)],
+                [("nsd_hot", 1), ("eci_warm", 0)], [("eci_warm", 0)], [("nsd_hot", 0)]]
+    rules = [types.SimpleNamespace(rule_id=i, segment=frozenset(s)) for i, s in enumerate(segments)]
+    kept = r4.restrict(rules, [{"literals": ["nsd_hot"]}])
+    assert [r.rule_id for r in kept] == [1, 3, 4]
+    X = pd.DataFrame({"nsd_hot": [1,1,0,0], "eci_warm": [1,0,1,0]})
+    rows, counts = r4.recount(kept, X, pd.Series([1,1,0,1]))
+    assert [r["marginal"] for r in rows] == [1,2,1]
+    assert [r["unique"] for r in rows] == [1,1,1]
+    assert counts["routed_positives"] == sum(r["marginal_correct"] for r in rows) == 3
+
+
+def test_r4_rf_trigger_reconstructs_global_band_with_f31_strips():
+    from feature_research import router_r4 as r4
+
+    plan = np.repeat([0,1,2], 40)
+    y = np.tile([1,1]+[0]*38, 3)
+    rem = np.tile([True,True]+[False]*38, 3)
+    strips = [dict(inner_fold=j, strip_a=dict(rows=0, positives=0),
+                   strip_b=dict(rows=0, positives=0)) for j in range(3)]
+    assert not r4.rf_trigger(rem, y, plan, strips)[1]
+    for j in range(2):
+        strips[j]["strip_a"] = dict(rows=1, positives=1)
+    folds, trigger = r4.rf_trigger(rem, y, plan, strips)
+    assert trigger and [r["rate_shortfall"] for r in folds] == [True,True,False]
+    assert folds[0]["counts"]["routed_rows"] == 39 and folds[0]["nested_t1_counts"]["routed_rows"] == 38
+
+
+def test_r4_remainder_requires_exact_fitting_rows_cut_path_and_order(fold_data):
+    from feature_research import router_r4 as r4
+
+    X, y, eng = fold_data
+    bins = G.bin_source(eng.transform(X))
+    plan = _inner(y)
+    rem = np.arange(len(y)) % 3 != 0
+    ev = dict(train_label_fingerprint=r4.r3.label_fingerprint(X.index,y), n_train=len(y),
+              train_positives=int(y.sum()), fit_status={"accepted": True},
+              inner_feature_pathway=dict(pathway="fold_label_excluded", plan_fingerprint=r4.plan_fingerprint(plan),
+                                         base_bins_fingerprint=r4.frame_fingerprint(bins)),
+              isolation=dict(inner_features_match_the_fit=True, held_out_rows_in_fit=0, remainder_held_out_rows=0),
+              remainder=dict(index=X.index[rem].tolist(), rows=int(rem.sum()), positives=int(y[rem].sum())))
+    np.testing.assert_array_equal(r4.remainder(ev,bins,y,plan), rem)
+    for changed in (bins.iloc[::-1], bins.iloc[:,::-1]):
+        with pytest.raises(ValueError, match="remainder"):
+            r4.remainder(ev,changed,y,plan)
+    ev["remainder"]["index"].reverse()
+    with pytest.raises(ValueError, match="remainder"):
+        r4.remainder(ev,bins,y,plan)
+
+
+def test_r4_empty_pass2_pool_records_real_selector_infeasibility():
+    from feature_research import router_r4 as r4
+
+    cfg = R.primary_settings("fold_label_excluded")
+    glass = R.GlassRouterPipeline(cfg.glass_config, rule_logger=R.RuleLogger(enabled=False))
+    X = pd.DataFrame(np.zeros((100,29), int), columns=r4.r3.RF_FEATURES_BINARY)
+    result = r4.solve(glass, [], X, pd.Series([0,1]*50), cfg.contract)
+    assert result["counts"]["routed_rows"] == 0
+    assert not result["fit_eligible"]
+    assert result["attempts"][0]["cbc_phases"] == 0
+
+
+def test_r4_cost_verification_recounts_reuse_repeats_and_failed_attempts(monkeypatch):
+    from copy import deepcopy
+    from feature_research import router_r4 as r4
+
+    # Two CBC phases in the initial solve, one in its M3 repetition.
+    log = [dict(report=dict(source="ilp", lexicographic_guarantee="UNPROVEN", phase1={}, phase2={}),
+                cbc_phases=2), dict(report=dict(phase1={}), cbc_phases=1)]
+    solved = dict(attempts=log)
+    g = dict(identical_pool_reused=True, reference=solved, candidate=solved, ranker_fits=1,
+             selection_attempts=2, cbc_phases=3)
+    rf = dict(triggered=True, fits=2, options=[dict(forest_fits=37), dict(forest_fits=3, stop={})],
+              forest_fits=40)
+    prior = r4.r3.allocation(r4.reg.policy())
+    parent = dict(settings={}, cost=prior, content_sha256="parent", base_contract=dict(sha256="contract"))
+    binding = dict(r3=r4.PARENT, parent="parent", policy=r4.reg.DIGEST, settings={}, prior_cost=prior,
+                   contract="contract")
+    ledger = {"r4_plan": dict(binding, content_sha256=r4.records.content_digest(binding))}
+    folds = []
+    for k in range(5):
+        ids = {}
+        for arm, data, policy_arm in zip(r4.ARMS, (g, rf), r4.r3.ARMS):
+            name = f"r4_{arm}{k}"
+            ids[arm] = name
+            budget = prior[policy_arm]["policy"]
+            available = budget["hours_max"]*3600*(1-10/budget["cap"])-k
+            ledger[name+"_start"] = dict(outer=k, arm=arm, seconds_available=available, **r4.reservation(arm))
+            ledger[name] = dict(outer=k, arm=arm, content_sha256=name, result=deepcopy(data))
+        folds.append(dict(outer=k, records=ids, elapsed=dict.fromkeys(r4.ARMS, 1), glass="unrestricted",
+                          rf="PR35 reference", contract="contract", production=None, combined=False,
+                          rf_triggered=True, settings_sha256=r4.records.content_digest({})))
+    costs = r4.empty_costs()
+    costs["glass"].update(ranker_fits=5, selection_attempts=10, m3_repeats=5, cbc_phases=15)
+    costs["blackbox"].update(complete_fits=10, forest_fits=200, failed_fits=5)
+    summary = dict(run=dict(run_id="test"), binding=binding, folds=folds, seconds=dict.fromkeys(r4.ARMS, 5),
+                   costs=costs, outer_reserve_per_arm=10)
+    ledger[r4.NAME] = summary
+    monkeypatch.setattr(r4.r3, "read", lambda _: parent)
+    monkeypatch.setattr(r4.records, "read_run_record", lambda run, name, root: ledger[name])
+    assert r4.read("test") == summary
+    for obj, key in [(costs["glass"], "m3_repeats"), (costs["blackbox"], "failed_fits"),
+                     (ledger["r4_glass1_start"], "max_forests"), (ledger["r4_glass0"]["result"], "cbc_phases"),
+                     (summary, "outer_reserve_per_arm"), (summary["seconds"], "blackbox")]:
+        obj[key] += 1
+        with pytest.raises(ValueError):
+            r4.read("test")
+        obj[key] -= 1
