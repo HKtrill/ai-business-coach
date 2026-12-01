@@ -220,7 +220,16 @@ def test_the_review_document_holds_the_current_generated_tables(stage3_dag_trans
     old, current = stage3_dag_transition
     field = "| Stage 3 feature DAG implementation (LF SHA-256 over its modules) | "
     assert historical.count(field + old + " ") == 1
-    assert historical.replace(field + old + " ", field + current + " ") == FI.render_markdown()
+    expected = historical.replace(field + old + " ", field + current + " ")
+
+    # PR 44: reviewed Stage 2 research consumer.
+    anchor = "| evidence | direct | `stage2_binning/runner.py` | `RFFeatureEngineer` |"
+    addition = "| research | direct | `feature_research/router_r3.py` | `RFFeatureEngineer` |"
+    assert expected.count(anchor) == 1
+    assert addition not in expected
+    expected = expected.replace(anchor, addition + "\n" + anchor)
+
+    assert expected == FI.render_markdown()
 
 
 def test_dag_pin_detects_a_further_source_edit(stage3_dag_transition, monkeypatch):

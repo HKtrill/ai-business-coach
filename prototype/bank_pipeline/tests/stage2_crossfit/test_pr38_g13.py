@@ -326,8 +326,11 @@ def test_r3_cuts_exclude_validation_and_bind_both_router_inputs(fold_data):
     for k in range(3):
         fit, valid = plan != k, plan == k
         original = r3.partition(X[fit], y[fit], X[valid], y[valid])
-        # Change evaluation features and flip all evaluation labels.
-        revised = r3.partition(X[fit], y[fit], X[valid].iloc[::-1], 1-y[valid].iloc[::-1])
+        # Reverse the evaluation order, replace its feature values with fitting rows' values and flip its labels.
+        index = X[valid].index[::-1]
+        query = X[fit].iloc[:len(index)].set_axis(index)
+        assert not query.equals(X[valid].loc[index])
+        revised = r3.partition(X[fit], y[fit], query, 1-y[valid].loc[index])
         assert original["eval_label_fp"] != revised["eval_label_fp"]
         for name, item in original["procedures"].items():
             other = revised["procedures"][name]

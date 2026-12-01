@@ -1,0 +1,107 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "blackbox_pipeline/models/xgb/shared_protocol.py": "9f0c28f7f6d8906d56d145ca8879cf48fc4fde85fc1956aabc68a3e95cb82952",
+      "feature_research/binning_candidates.py": "e3aa479fb4fcdf1d7431779b990524a79c3b80852f932b47a05a7e79bfae55bb",
+      "feature_research/f10_evaluation.py": "ca1bc80cd9ba9f0e20d7318af41b01852d0ec98ced8479e152a8c4bd7374684e",
+      "feature_research/f10_registration.py": "f1c08f331154e457111ac11b8b40cccb8386f7fca23609442988167c8d593486",
+      "feature_research/holdout_producers.py": "d6ce978cf7d016e1091bccf4abffc7f5cad6fd49ace8d01dc1800695f408e191",
+      "feature_research/interaction_selection.py": "eda02c083e0a34148826e0556479de675325e2ac7a4cf8fb6d02a020f373c26c",
+      "feature_research/router_outer.py": "9333687d5460a5099805fc525e7481e961181de59a635a3118c24bf98f44ceee",
+      "feature_research/router_r3.py": "e7d9f8ae4b0ca28e1d3102a98297ff2404f60a07f07a6e6352780ff7b9653419",
+      "feature_research/router_r4.py": "d673bce5d2c2441d5dea483d6e02959554a4c30b8c4c9ef62a4c8de966343dca",
+      "feature_research/stage1_optimization.py": "095a06447867f00ec050d15a2037ff8428e5a2321b83b0d75cdaaf9d5c704536",
+      "feature_research/stage1_screens.py": "0cc58ac2318dd7b12949765aeea55b04fc3639ce18bc85bff513268f2914ca98",
+      "feature_research/stage3_optimization.py": "384dead69f7e03c8799d5fcfc43075a9ecf745c31888446833cb894375aeb32d",
+      "feature_research/stage3_r5.py": "6bd71cbb7fc4e94dd7fef34b79deac7cd461a8f1cde4b8aa5105abde02ae3f11",
+      "feature_research/stage3_r6.py": "d33e234b2c10fa77d90f93255a6f6cf3b72d0d07c2b35adbd15018ef4f1d7840",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/stage3_weighting.py": "043418f58f5a19ff0410f7678005dfec0ce6f2737bec1281dc5bb47febc5e19d",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "b700d2d3b014e2bdc0d55c6253fa77f59e56d12b033214c3ac86056b812745bd",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "feature_research/upstream_baselines.py": "2244e66f97d9290f3338127971c767624ad0f9b53b688c31acf4c84e631dff05",
+      "feature_research/voter_diagnostics.py": "f1bb1257b72fb2f2303335216f730fb16520b71927ecf329bd00bb1f334629e2",
+      "glass_pipeline/ebm/estimator.py": "b1a5e064ef55aa4e4a70de265ca3f6febddc317e97c7343f87c8e98b8152e8bc",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage2/obligations.py": "7630f02fc725637bff96b76f91a799715223a112f61353a32bd3afb307d49a0e",
+      "shared/stage3/calibration.py": "d6eb86d8b2bcf1474fef9f1876ca8788087b56629f8872b526acbc0689ce409d",
+      "shared/stage3/data.py": "522340ef58cb10705752db6212398315e86fe03d4df58f7d74cf6987ba48d743",
+      "shared/stage3/evaluation.py": "501b10bb048b8d2ccc5d7e58b63ba40e636260bf930cea94fb2661b60de35b7d",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873",
+      "shared/stage3/thresholding.py": "188a00f7b9bcb52e2868a7500aa6ef54e4b908f9c3628578471e7412bcd688ca",
+      "shared/stage3/tuning.py": "c71a054dca6be616bea7dd0b4124aa19c1169476ff98b1c94aa7619bf4d98dc8",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc",
+      "stage1_calibration/evidence.py": "37f432f9d98a959d7d5ef1397e41660fa850798aa00edcd8efc9aa50bba63d3c",
+      "stage2_binning/evidence.py": "c646438b9ecf2f381a7e419e37a21f91b5302c67f36e83be892c9665c706a51e",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/g13.py": "180359f3d2901b401f82c11579ebdc51ddd35d5cd5538815a865f0c2e63d74e9",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "52c20e91605e02a52b4ea3f6196f6c931e15fdae",
+    "tree": {
+      "code_sha256": "797966dfd0b0dc8df17eae62b86cf4c83874593757b3806334d5ef0032ac5bf6",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 515
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "18fa5edbb75ea6912e4d7063ea15c24bff86fc2621293663cb7f12b155b73021",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "planned_fits": {
+    "formula": 0,
+    "producer": 0,
+    "stage4_reproduction": 5,
+    "transfer": 0
+  },
+  "prior_incomplete": [],
+  "registration": {
+    "content_sha256": "f443f0bf0b3a4e537a70bb99f0e28dd3b37271ee5e71f60f571efb8fa2078f67",
+    "implementation": "every file bound by the registration is unchanged (notebook excepted)",
+    "protocol_sha256": "0687dbae2a5016fbad33b2eb1bf17728af623b8d87759bf408ca08de012d5566",
+    "run_id": "c6_20261130_131706"
+  },
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-11-30T23:12:32+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c6_20261130_151231",
+    "started_utc": "2026-11-30T23:12:31+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4402,
+    "meta_xgb": 42
+  }
+}
