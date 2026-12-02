@@ -1,3 +1,6 @@
 # Full predictive streams and the crash journal stay beside their tracked receipts.
 */nested_predictions.npz
 */predictive_attempts.jsonl
+# Commit 4 extension: detailed sweep arrays stay beside their tracked, digest-bearing records.
+*/landscape_locks.npz
+*/operating_landscape.npz

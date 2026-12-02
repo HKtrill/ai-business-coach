@@ -90,6 +90,9 @@ calibration, tuning, and model selection.
   dispositions, frozen-policy stability and the training-only simulated holdout. Cell 11 reads the
   expansion decision and recovered GLASS record. The [PR 43 research log and handoff](../research_logs/pr43/README.md)
   identifies the accepted runs, archive dependencies and PR 44–45 decision requirements.
+- **PR 45 Stage 4:** Cells 26–27 read the sealed full-coverage predictions and the registered operating
+  policies. Cell 28 reads the Commit 4 extension (`feature_research.arbiter_landscape`) and draws its
+  figures through `feature_research.operating_figures`.
 - **Boundaries:** training rows only. Selection rules are registered before any test evaluation.
   It produces candidate configurations; regeneration happens in PR 45, not here. G 8 and B 8–9
   also stay in the cascades: they are the accepted training path, and Training Research studies

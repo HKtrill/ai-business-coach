@@ -191,14 +191,16 @@ def authenticate(record):
                    'Predictive seal provenance')
 
 
-def fitting_local(run_id, arm, k):
+def fitting_local(run_id, arm, k, *, include_policy_inputs=False):
     """Expose just this fitting pool to Commit 4; never open its held-out outcomes."""
     record = runner.records.read_run_record(run_id,runner.NAME,root=reg.ROOT)
     authenticate(record)
     manifest = record['predictions']
     locks = record['folds'][f'{arm}.{k}']['locks']
     wanted = {f'inner_{name}.{k}' for name in ('row','label','fold')}
-    prefixes = tuple(f"{arm}.{k}.{lock['inner_key']}." for lock in locks.values() if lock['disposition']=='eligible')
+    prefixes = tuple(f"{arm}.{k}.{lock['inner_key']}."
+                     for lock in locks.values() if 'inner_key' in lock
+                     and (include_policy_inputs or lock['disposition']=='eligible'))
     wanted.update(key for key in (*manifest['arrays'],*record['aliases']) if key.startswith(prefixes))
     result = {}
     with np.load(reg.ROOT/run_id/manifest['file'],allow_pickle=False) as z:
@@ -209,6 +211,8 @@ def fitting_local(run_id, arm, k):
             return value
         verify_selection(record,arm,k,read)
         result = {key:read(key) for key in wanted}
+        if include_policy_inputs:
+            result['stage1_proba'] = read(arm+'.stage1_proba')[read('outer_fold')!=k]
     return locks, result
 
 
