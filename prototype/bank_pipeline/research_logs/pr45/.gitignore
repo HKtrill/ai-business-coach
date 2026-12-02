@@ -1,0 +1,3 @@
+# Full predictive streams and the crash journal stay beside their tracked receipts.
+*/nested_predictions.npz
+*/predictive_attempts.jsonl
