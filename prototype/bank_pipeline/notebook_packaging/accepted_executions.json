@@ -15,7 +15,7 @@
    "current": "c5_20261124_223143/feature_research"
   },
   "prototype/bank_pipeline/feature_research/training_research.ipynb": {
-   "current": "c6_20261130_151231/training_research"
+   "current": "c6_20261202_230202/training_research"
   },
   "prototype/churn_pipeline/notebooks/BestRulesWins_GlassBox_Meta.ipynb": {
    "current": null,
@@ -237,6 +237,23 @@
      "content_sha256": "29d4989523401d1144e32c161368be3d8dbaf99c1c1b97adef91ad70ef093d44"
     }
    }
+  },
+  "c6_20261202_230202/training_research": {
+   "notebook": "prototype/bank_pipeline/feature_research/training_research.ipynb",
+   "run_id": "c6_20261202_230202",
+   "description": "PR 45 Commit 6: the final clean-kernel Windows execution of the complete Training Research Notebook (Cells 1-33), accepted against the Commit 6 artifact_freeze record",
+   "source": {
+    "file": "c6_20261202_230202_training_research_executed.ipynb"
+   },
+   "sha256": null,
+   "acceptance": {
+    "record": "prototype/bank_pipeline/research_logs/pr45/c6_20261202_230202/artifact_freeze.json",
+    "require": {
+     "run/run_id": "c6_20261202_230202",
+     "content_sha256": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666"
+    },
+    "run_id_in_outputs": true
+   }
   }
  },
  "snapshots": {
@@ -263,6 +280,12 @@
    "directory": "pr44_executed_notebooks",
    "executions": [
     "c6_20261130_151231/training_research"
+   ]
+  },
+  "pr45": {
+   "directory": "pr45_executed_notebooks",
+   "executions": [
+    "c6_20261202_230202/training_research"
    ]
   }
  }

@@ -1,0 +1,94 @@
+{
+  "candidate_fits": 0,
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "de54a1cb5c168f8f871ccc73b487e97bbcaa8b2d70f15fea3a3afeb2a7cc9f4d",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "05b72c87907aeda74a12dcec4dc59c1b8f466e8a",
+    "tree": {
+      "code_sha256": "a733f7fc3d8e779d8cc68e8464f5b753dbbb9852a64691a4abb2cbff637945c8",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 530
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "a1dfc446cecc98f6d73e9f480fd6de61d917ef08f963ca95ebb8ab28fa31fbde",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "outcomes": "No new candidate, policy or outcome has been computed.",
+  "parents": {
+    "pr45/c3_20261202_013515/full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+    "pr45/c3_20261202_013515/predictive_seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+    "pr45/c4_20261202_111406/operating_evaluation": "f999b0c84aaf630848dec428c51857ae9977ac80692db2409ffc8c44f5569a9f",
+    "pr45/c4_20261202_111406/operating_handoff": "734edaf99649f02199d30ed2691aa21d0c8bd59ee7c5c4a6fb2f448a553ffbf3",
+    "pr45/c4_20261202_111406/operating_locks": "752146aa7f4b1e99774e1654cf31fd0bf27dc5f018aa43ab1731ab5ee3bdabb7",
+    "pr45/c4_20261202_130211/landscape_locks": "156e38510efc0023156a6dee9a620aaf7fbafbda6ceb13005480a63583e68ba2",
+    "pr45/c4_20261202_130211/operating_landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d"
+  },
+  "protocol": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+  "provenance": "Commit 4 (c4_20261202_111406) and Step 4B (c4_20261202_130211) training-side results, including outer rows already examined, informed every hypothesis, candidate and procedure here. Step 5A results are nested, post hoc refinements on previously examined data: they support Step 5B selection but are not independent confirmation of those findings.",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-02T23:34:48+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261202_153448",
+    "started_utc": "2026-12-02T23:34:48+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4505
+  },
+  "supplement": {
+    "canonical_sha256": "5c3777876b9271316adb2db7283943d82ecd19a09b32c41180ee9d255856ba6e",
+    "id": "pr45.stage4.supplement",
+    "path": "research_logs/pr45/stage4_supplement_v1_1.json",
+    "supersedes": {
+      "canonical_sha256": "2c29396cde955e0ab8a8205028567bed667d9785c1fdf4a7cc87fc7be895860f",
+      "path": "research_logs/pr45/stage4_supplement_v1.json",
+      "version": "1.0.0"
+    },
+    "version": "1.1.0"
+  }
+}

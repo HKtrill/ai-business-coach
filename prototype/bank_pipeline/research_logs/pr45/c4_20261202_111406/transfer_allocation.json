@@ -1,0 +1,122 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "77e55b73eb4f396afa6f48fe2990801c6baa0accb7bed863ab296b0315eb909c",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "feature_research/voter_diagnostics.py": "f1bb1257b72fb2f2303335216f730fb16520b71927ecf329bd00bb1f334629e2",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "727cdbf940415d73fc491e6c8aea15e30b03724e",
+    "tree": {
+      "code_sha256": "567a56edc158154a174db0c1b8e4a9654830ae26a56eba01565509dcf9124897",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 525
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "1617be2aa9bd9f4d50d3304911c3941415e7abfc83bb086367be72803377bb81",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evaluation": "f999b0c84aaf630848dec428c51857ae9977ac80692db2409ffc8c44f5569a9f",
+  "fallback": "Only independently cleared alternatives remain available after the first-ranked check.",
+  "format": "pr42.research_record/1",
+  "history": {
+    "compatibility": "PR43 used v1 locks. Its Meta configuration was fixed. Its formula cells used the full fitting-pool arbiter only. Neither record contains the complete PR45 fold-replica and cut-transfer factorial. Linear was absent.",
+    "holdouts": {
+      "blackbox": "416ab0a324d07fc08d120c62b697810b69ca5a404c667625bafaa7c788e816c7",
+      "glass": "971f8a374ad2ae4b4ddbb595c5fc5e63690e17b8c03991d78eec662e9f72fed3"
+    },
+    "rule_identities": [
+      "5707",
+      "5708",
+      "5727",
+      "5736",
+      "5738",
+      "5751",
+      "5783",
+      "5785",
+      "5790",
+      "5791",
+      "5794",
+      "5804",
+      "5815",
+      "5817",
+      "5821",
+      "5833",
+      "5844",
+      "5849",
+      "5877",
+      "5879",
+      "5888",
+      "5970",
+      "6067",
+      "6080",
+      "6161",
+      "6247",
+      "6254",
+      "6312",
+      "6443",
+      "6575",
+      "6654",
+      "6706"
+    ],
+    "rules": {
+      "eligible": false,
+      "reason": "No compatible PR 44 fitting-local ledger of rule-specific first issues in two inner folds with >=100 each. Inner Pass 1 selections and remainder or union counts do not identify those observations. PR 43 inner gates apply to its simulated fitting population only."
+    },
+    "stability": "0969cbc371b1edb20ec4188c9ebf0921a73091a6790d490fccd8747a43314ad4"
+  },
+  "native_transfer": "Historical v1 summaries alone leave the native freeze unresolved. Replay native GLASS if the allocated formula pool supplies its missing replicas.",
+  "order": {
+    "blackbox": [],
+    "glass": []
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-02T19:14:18+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261202_111406",
+    "started_utc": "2026-12-02T19:14:06+00:00"
+  },
+  "seeds": {
+    "paired": 4503,
+    "transfer": 4504
+  }
+}

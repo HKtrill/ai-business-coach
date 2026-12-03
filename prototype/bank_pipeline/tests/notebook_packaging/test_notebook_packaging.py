@@ -698,6 +698,25 @@ def test_registering_refuses_a_listed_run_a_pinned_template_or_a_missing_descrip
                               description="x")
 
 
+def test_a_first_run_of_a_new_kind_is_registered_against_its_own_record(world):
+    """--record: a pinned template lends only the notebook and copy name; the record pins run and content."""
+    _new_run(world, record=False)
+    _record(world["bank"] / "logs" / "r3" / "freeze.json", {"run": {"run_id": "r3"}, "content_sha256": "c" * 64})
+    _rewrite(world, lambda m: m["executions"]["r2/alpha"].update(sha256=_sha(world["files"]["r2_alpha_executed.ipynb"])))
+    record = "prototype/bank_pipeline/logs/r3/freeze.json"
+    _register(world, current=True, snapshots=["pry"], record=record, apply=True)
+    man = NP.load_manifest(world["man_path"])
+    e = man["executions"]["r3/alpha"]
+    assert man["snapshots"]["pry"] == {"directory": "pry_executed_notebooks", "executions": ["r3/alpha"]}
+    assert e["acceptance"] == {"record": record, "require": {"run/run_id": "r3", "content_sha256": "c" * 64},
+                               "run_id_in_outputs": True} and e["sha256"] is None
+    with pytest.raises(NP.PackagingError, match="no snapshot"):              # only a first run creates one
+        _register(world, "r4", snapshots=["prz"])
+    with pytest.raises(NP.PackagingError, match="must name run r4"):
+        _new_run(world, "r4", record=False)
+        _register(world, "r4", record=record)
+
+
 def test_registering_keeps_a_crlf_manifest_crlf(world):
     _new_run(world)
     # Path.write_text already wrote CRLF on Windows: normalise to LF first, or each line would end in CR CR LF.

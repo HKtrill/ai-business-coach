@@ -90,12 +90,18 @@ calibration, tuning, and model selection.
   dispositions, frozen-policy stability and the training-only simulated holdout. Cell 11 reads the
   expansion decision and recovered GLASS record. The [PR 43 research log and handoff](../research_logs/pr43/README.md)
   identifies the accepted runs, archive dependencies and PR 44–45 decision requirements.
+- **PR 45 Stage 4:** Cells 26–27 read the sealed full-coverage predictions and the registered operating
+  policies. Cell 28 reads the Commit 4 extension (`feature_research.arbiter_landscape`) and draws its
+  figures through `feature_research.operating_figures`. Cell 29 reads Step 5A. Cells 30–33 read Commit 2's
+  upstream adoption, Step 5B's selection, crossover and transfer, Step 5C's baseline and comparison
+  registration, and the Commit 6 full-population fit and artifact freeze (`feature_research.arbiter_freeze`).
+  Each PR 45 cell reads the accepted run named by its `PR45_*` variable and fits nothing.
 - **Boundaries:** training rows only. Selection rules are registered before any test evaluation.
   It produces candidate configurations; regeneration happens in PR 45, not here. G 8 and B 8–9
   also stay in the cascades: they are the accepted training path, and Training Research studies
   alternatives to them.
 
-### 2.3 GLASS Cascade (PR 46)
+### 2.3 GLASS Cascade (PR 47)
 
 **Responsibilities:** the final interpretable cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
@@ -112,9 +118,9 @@ inference behavior, diagnostics, and presentation.
 - **Modules:** `glass_pipeline/{lr,glass_router,ebm,glass_arbiter}/`, `shared/stage1/`–`shared/stage4/`,
   `shared/{stage_io,validation,pinned_artifacts,notebook_switches}.py`, `data/`.
 - **Boundaries:** presents the final architecture. Research and comparison cells move to
-  Training Research and Comparative Analysis in PR 46, subject to section 4.
+  Training Research and Comparative Analysis in PR 47, subject to section 4.
 
-### 2.4 Black-Box Cascade (PR 46)
+### 2.4 Black-Box Cascade (PR 47)
 
 **Responsibilities:** the final black-box cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
@@ -130,7 +136,7 @@ inference behavior, diagnostics, and presentation.
 - **Modules:** `blackbox_pipeline/models/{mlp,rf_router,xgb,meta_xgb}/`, `shared/`, `data/`.
 - **Boundaries:** as 2.3.
 
-### 2.5 Comparative Analysis (PR 47–50)
+### 2.5 Comparative Analysis (PR 49–52)
 
 **Responsibilities:** cascade comparisons, standalone baselines, matched operating conditions,
 robustness analysis, statistical evaluation, and paper figures.
@@ -163,7 +169,7 @@ and Meta-XGB's Stage 4 cross-fit; seed 42 (`tests/parity/test_notebook_protocol_
 
 Feature Research → Training Research (feature contract versions) → GLASS and Black-Box Cascades
 (registered configurations, regenerated in PR 45) → Comparative Analysis (frozen manifests from
-the PR 46 freeze).
+the PR 47 freeze).
 
 ---
 
@@ -224,8 +230,8 @@ registers them.
 | Feature-engineering copies | `shared/stage2/feature_engineering.py` keeps self-contained copies of `feature_research/feature_engineering/{crisis,integrals,derivatives,temporal,prior,overlap}.py`, which Stage 3 imports directly. The two agree in sample but differ on held-out rows at rounded bin edges, and in how they treat non-finite values | Decided in PR 42 Step 6A (`research_logs/pr42/feature_contract_recommendations.md`, section 6): one production-owned implementation under `shared/`, imported by Stages 2 and 3, with `feature_research.feature_engineering` kept as compatibility aliases for the class paths pickled in Stage 3 artifacts. Any move changes accepted feature values or recorded identities | PR 45, with the first adopted Stage 2 or Stage 3 contract revision; if none is adopted, keep both |
 | Research threshold and abstention helpers | `feature_research/model_training/glass_arbiter/{thresholds,arbiter}.py` vs `glass_pipeline/glass_arbiter/meta_stage.py` and `shared/stage4/protocol.py` | `find_recall_threshold` is an identical copy. The research `tune_min_confidence` applies the same F2-under-coverage rule over a fixed grid, while production searches every distinct confidence value. Stage 4 policy research may change both | PR 43 |
 | Training helper overlap | `feature_research/model_training/rf/trainer.py` vs `glass_pipeline/glass_router/rf/rf_training.py` (`_build_pipe`, `_normalize_params`) | Small private helpers; research trainers are the Training Research starting point | PR 43 |
-| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 46 |
-| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 46 |
+| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 47 |
+| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 47 |
 
 ---
 
@@ -246,7 +252,7 @@ PR 42, Step 6B. A notebook exists in three forms:
 | G, B | `c6_20261116_194111_{glass,blackbox}_executed.ipynb`, the PR 39 Phase 1 reproduction (each notebook run top to bottom in a fresh kernel; written by `phase1_reproduction` through the `upstream_regeneration.vehicle` path) | `C:\Users\phill\projects\pr39_c6_notebooks\` (outside the repository) | `research_logs/pr39/c6_20261116_194111/phase1_freeze.json`: `passed`, and the executed copy's SHA-256 |
 | E | the outputs committed in PR 36 (commit `42753db`, Git blob `266860ba…`) | Git | `research_logs/pr42/c4_20261123_081749/binning_drift.json` pins the blob and its LF SHA-256 |
 | F | one copy per accepted PR 42 run (`research_logs/pr42/feature_contract_recommendations.md`, section 1), named `<run_id>_feature_research_executed.ipynb` except the first three (below). The current one is the manifest's `current` for F: Step 6C's final run once it is registered | `C:\Users\phill\projects\notebook_outputs\pr42\` (outside the repository) | the run's record in `research_logs/pr42/<run_id>/`, intact against its sidecar, with the run id in the notebook's saved outputs |
-| `feature_research/training_research.ipynb` (PR 43) | none yet; PR 43 Step 6B adds the accepted copy | — | listed with the reason it has none |
+| `feature_research/training_research.ipynb` | one copy per PR's final clean-kernel run, named `<run_id>_training_research_executed.ipynb`: PR 43 `c2_20261126_231759`, PR 44 `c6_20261130_151231`, PR 45 its Commit 6 freeze run. The current one is the latest | `C:\Users\phill\projects\notebook_outputs\` (outside the repository) | the run's record (`nested_references`, `f10_evaluation` or `artifact_freeze`): its run id and content digest |
 | `prototype/churn_pipeline/notebooks/*.ipynb` | none | — | listed with the reason they have none |
 
 The validation commands of the first three PR 42 runs named their copies differently (Step 6C). The records
@@ -264,7 +270,7 @@ named `<run_id>_feature_research_executed.ipynb`.
 
 G and B have had cell edits since PR 39 Commit 6 (PR 41's cleanup), so their executed copies are of the
 notebooks as Phase 1 froze them (tag `phase1-baseline-2026-11-17`). A newer accepted execution, such as
-PR 46's, replaces them.
+PR 47's, replaces them.
 
 **Archives** (`python -m notebook_packaging`, run from `prototype/bank_pipeline/`). Archives are written
 outside the repository and are never tracked. The root `.gitignore` also ignores their names, executed and
@@ -301,10 +307,12 @@ one is placed in the repository by hand.
   snapshot member excluded with a reason is reported as excluded, not as a failure.
 - `build` and `snapshot <name>`: write the archives. A snapshot's `MANIFEST.json` (`not_included`) and
   `README.md` list its excluded runs with their reasons and acceptance records.
-- `register <run_id> --like <execution> --description <text> [--current] [--snapshot <name>]`: lists a new run
+- `register <run_id> --like <execution> --description <text> [--current] [--snapshot <name>] [--record <path>]`: lists a new run
   of the same kind as an accepted execution. Its id, executed-copy name, acceptance record and required record
   values are the template's with the run id replaced. It is written only if the run is accepted now (record
-  intact and confirming it, copy found, complete and naming the run), and only with `--apply`.
+  intact and confirming it, copy found, complete and naming the run), and only with `--apply`. A PR's first run,
+  with no earlier run of its kind, adds `--record <path>`: it is accepted against that record's run id and content
+  digest instead, and a snapshot it names that does not exist yet is created with it.
 - `exclude <snapshot> <execution> --reason <text>`: records that a snapshot member's executed copy is not
   available. It is refused while the copy is found and accepted in the folders given, or while the run is a
   notebook's current execution. It writes only with `--apply`.

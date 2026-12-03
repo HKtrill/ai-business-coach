@@ -1,0 +1,18 @@
+{
+  "version": "1.0.1",
+  "base_version": "1.0.0",
+  "base_digest": "2c2ef21582608f6b2d149e8b7be10458e0b8ebd3314de2220554c63551a9cd0e",
+  "parent_run": "c3_20261201_152829",
+  "parent_content_sha256": "aa76679e23fd9a45dcb295931c90e6ad562ffc94745f675ff6b603e0e9080364",
+  "clarifications": {
+    "transfer": {
+      "challenger_precedence": "Before opening new transfer results, exclude failed non-transfer gates and challengers with a known transfer failure. Rank the remaining primary GLASS challengers using endpoints.final_ties on locked outer evidence, provisionally treating transfer as pending. If every listed tie-break ties, use normalized before Linear. Freeze this order. Assign the single additional GLASS transfer pool to the first-ranked challenger only if it lacks clearance and the existing trigger permits a check. If the first-ranked challenger already has clearance, select it without spending the pool. If its check fails, is unavailable or remains inconclusive, the other challenger can be selected only with otherwise qualifying evidence and clearance from already compatible evidence. Never reassign the pool, fit a second challenger, or change the order using transfer outcomes. Otherwise apply the qualified native-reference fallback, including its full-coverage policy when needed; unsupported native transfer leaves the freeze unresolved."
+    },
+    "endpoints": {
+      "direct_glass_role": "The direct normalized-versus-Linear intervals in final_ties are secondary selection aids, used only to order two challengers that independently meet the primary non-transfer gates. Use the same paired draws and nominal two-sided 1-0.05/6 interval level for both endpoints. This comparison has no primary family slot. The intervals are descriptive after qualification and carry no simultaneous coverage guarantee with the six primary intervals. They support the registered simplicity tie-break and priority order only. Do not claim confirmatory head-to-head superiority or equivalence or use them to rescue a failed primary contrast."
+    },
+    "policy": {
+      "inner_support_scope": "Within each outer training partition, derive each prescription's single numeric deferral cut on pooled inner OOF predictions. Apply the identical candidate class and deferral cuts to the pool and separately to each of its three held-out inner folds. At both levels require total retention >=0.50, each true-class retention >=0.50, at least 20 issued observations of each true class, and effective recall at least the original full-coverage comparator's recall on those same rows minus 0.02. An undefined denominator or any failed level makes the point ineligible. Use this same eligibility test for base candidates, the full-coverage fallback, the conditional-search trigger and all expanded points. Inner loss gain and tie-breaking still use pooled inner OOF evidence. Report diagnostic grid points even when ineligible. Apply endpoints.safeguards independently on locked outer actions: per-fold absolute floors and the existing pooled comparative safeguards."
+    }
+  }
+}

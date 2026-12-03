@@ -1,0 +1,54 @@
+{
+  "id": "pr45.stage4.selection",
+  "version": "1.0.0",
+  "parents": {
+    "protocol": "Protocol 1.0.1 (registration digest feature_research.arbiter_registration.DIGEST): endpoints.margins, endpoints.decision, endpoints.safeguards, endpoints.final_ties, transfer and budget.later apply unless stated here.",
+    "supplement": {
+      "version": "1.1.0",
+      "canonical_sha256": "5c3777876b9271316adb2db7283943d82ecd19a09b32c41180ee9d255856ba6e"
+    },
+    "step5a": {
+      "registration": ["c5_20261202_153448", "a1dfc446cecc98f6d73e9f480fd6de61d917ef08f963ca95ebb8ab28fa31fbde"],
+      "refinement_locks": ["c5_20261202_153537", "15f6ee41e55751eb283aed968d418b3a69640c81a57089d636b13025935dbbfe"],
+      "refinement_evaluation": ["c5_20261202_153537", "8cc8ef086fda784d6f9b2b86d26626026744affb3174f9a4e8f2edb68af71de8"]
+    }
+  },
+  "provenance": "Written on 2026-12-02 after the authoritative Step 5A results had been examined. Protocol 1.0.1 and supplement 1.1.0 left four questions open for Step 5B. Each was put to the research owner as two readings of the registered text, with their consequences for the examined results, and the owner chose one; the choices are recorded below. No threshold, margin, target or budget is changed, and no tolerance is added. The outcomes these choices produce are known in advance and are not independent confirmation.",
+  "examined_outcomes": [
+    "Partial AURC of the implied-threshold distance, primary policy, candidate minus native reference: GLASS Linear +0.0114 (every fold +0.008 to +0.013); black-box Linear +0.0257; GLASS normalized -0.0124.",
+    "Commit 3 AP: GLASS Linear improved (+0.016 [0.010, 0.023] at the six-test level). Step 5A matched-recall loss: GLASS Linear noninferior (+0.0089, fold SD 0.0090); GLASS normalized comparable; black-box Linear comparable.",
+    "Native primary policies against native Commit 3 recall minus 0.02: GLASS formula 0.6730 vs 0.6740; black-box Meta 0.5943 vs 0.5958. Deferral alone (same profile at 2% vs 0%) lowers effective recall by 0.000 for both.",
+    "Outer compliance: 3 of 63 policies; no primary policy."
+  ],
+  "decisions": {
+    "partial_aurc": "Hard safeguard. Protocol endpoints.safeguards limits a challenger's partial AURC to the comparator's plus 0.005. For two-cut policies it is measured on the supplement's confidence, the distance from the implied class threshold, for the candidate's primary policy against the native reference's primary policy (fold-weighted point estimate, as Step 5A recorded it).",
+    "endpoint": "Promotion uses the supplement's matched-recall loss endpoint only: the primary policy contrast (recall-oriented, B = 0.02) with its registered verdict. The Commit 3 AP results are reported but do not count as a Step 5B endpoint.",
+    "own_recall": "The registered adoption safeguard is the native-recall reading: pooled outer effective recall of a policy >= that model's sealed Commit 3 full-coverage effective recall minus 0.02. The deferral-only effect (below) is reported separately for PR 48 and is not an adoption criterion.",
+    "outer_compliance": "Reported diagnostic, not an adoption gate. Supplement 1.1.0 registered it as reporting. Adoption gates are recall matching for the primary contrast, the protocol safeguards and transfer clearance. Every compliance failure is kept and carried to Step 5C."
+  },
+  "selection": {
+    "pairs": "Primary pairs of supplement 1.1.0: GLASS Linear and normalized formula against the original formula; black-box Linear against searched Meta.",
+    "safeguards": "On the candidate's primary policy, against the native reference's primary policy on the same rows: every outer fold meets the floors (coverage >= 0.50, each class retention >= 0.50, >= 20 retained of each class); pooled positive retention, negative retention and effective recall each no lower than the reference's minus 0.02; own native recall (decisions.own_recall); partial AURC (decisions.partial_aurc); for probability claims (Linear), unweighted 10-bin ECE <= 0.05 and Brier <= the same rows' Stage 1 Brier + 0.005, pooled and in every outer fold. Formula and Meta scores make no probability claim.",
+    "disposition": "In order: missing or infeasible evidence, or a primary contrast that is not recall-matched, is inconclusive; any safeguard failure is rejected; a worse verdict is rejected; improved qualifies, subject to transfer clearance; comparable is comparable, and the native reference wins comparability (on GLASS the original formula, per protocol endpoints.final_ties); noninferior or inconclusive is not promoted. Several qualifying GLASS challengers follow protocol endpoints.final_ties. Without a qualifying challenger the native reference is retained.",
+    "native_policy": "The selected procedure's registered primary policy (recall-oriented, B = 0.02) is adopted only if it meets the outer-fold floors and own native recall. Otherwise the procedure falls back to its native full-coverage decision as sealed in Commit 3 (formula: native vote; Meta: raw score >= its sealed full-coverage class cut), which then becomes the adopted operating policy. The primary policy remains the registered experimental configuration, with its failure recorded.",
+    "presets": "Balanced and precision-oriented profiles at B = 0.02 remain candidate presets. They are adoptable only under the same safeguards; their recall offsets of 0.10 and 0.20 sit below the native-recall floor by design. A preset is deployment-validated only if it is adopted and its own transfer is cleared.",
+    "linear": "Rejected or not promoted for adoption, Linear (L0; no routing variant advanced) is kept as a research comparator for PR 48, to be evaluated across the comprehensive coverage grid beside the selected procedures and historical abstention mechanisms."
+  },
+  "deferral_only": "For every Step 5A policy with a review band: the policy against the same model with the same call threshold u and no review band, in which band rows (l < s < u) are auto-rejected instead of deferred. Calls are identical, so effective recall is unchanged and must agree exactly. Reported on outer rows, pooled and per fold: coverage, review-inclusive recall, retained accuracy, negative predictive value, negative retention, band positives (missed positives sent to review instead of auto-rejected) and band negatives, and loss at review costs 0.10, 0.25 and 0.50. Descriptive, kept beside the native-recall finding for PR 48, never a selection criterion.",
+  "transfer": {
+    "allocation": "One registered pool per upstream (protocol budget.later), spent on the selected procedure. If the selection retains the native reference, the pool is spent on it, which also settles the native transfer freeze Commit 4 left unresolved.",
+    "procedures": {
+      "formula": "Original formula (recall 0.70, alpha 0.50) on the PR43 fitting pool: three inner fits (seed-42 three-fold plan) whose OOF stream must equal the PR43 locked fitting-OOF digest; the PR43 full-pool formula, reused, whose held-out streams must equal the PR43 locked digests; five fold replicas on the pool's Stage 3 folds.",
+      "meta": "Searched Meta-XGBoost: the twelve registered PR43 proposals, three inner fits each on the pool (seed-42 three-fold plan), chosen by mean inner F2 at 0.5 with ties to the earliest proposal; one full-pool refit of the winner and its full-coverage class cut from the registered thresholds; five fold replicas of the winner. The pool's chosen proposal is compared with the five nested selections; matched partitions are recorded, and with none matched clearance is withheld for the unmatched specification."
+    },
+    "policies": "Locked on the pool's inner OOF predictions before any held-out score or label: the adopted native full-coverage decision and the recall-oriented, balanced and precision-oriented profiles at B = 0.02 (supplement policy rules, R_ref the native full-coverage effective recall on the same rows). Fold-local locks use each replica's validation fold, its three seed-42 subfolds as support and the same rules.",
+    "assessment": "Protocol transfer.factorial and transfer.clearance through feature_research.arbiter_transfer.transfer_statistics (seed 4504, 12,000 replicates): upstream fold-average versus full-refit inputs at a fixed arbiter, fold replicas versus the full-pool arbiter at fixed inputs, the joint contrast, and per replica fold the fold-local lock against the pooled lock on the full-refit stream, plus the fold-local lock on the fully averaged stream against deployment. A two-cut policy's call and auto-reject cuts are selected jointly and a mixed pair need not form a valid policy, so both are replaced together; Meta's full-coverage decision replaces its class cut; the formula's native vote learns no cut. Each policy receives its own transfer status from these criteria; clearance applies only to the matched specification and that policy. Separately, each policy's full-refit effective recall is compared with the full-refit native full-coverage recall minus 0.02, the own-recall adoption safeguard on held-out rows. It is reported beside the transfer status and is required for deployment validation, but it does not decide transfer clearance, since the preset recall offsets fail it by design.",
+    "fits": "Per upstream: protocol per-partition caps (formula 4, trees 42) plus five replica fits; 1800 seconds. Formula on GLASS: 3 inner + 5 replicas. Meta on black-box: 36 inner + 1 full + 5 replicas."
+  },
+  "crossover": {
+    "cells": "The four controlled cells (GLASS and black-box upstream x original formula and searched raw Meta) at full coverage, from the sealed Commit 3 streams.",
+    "contrasts": "Within-upstream Meta minus formula, within-arbiter GLASS minus black-box and the difference of differences. AP from the authenticated Commit 3 full-coverage record. Full-coverage loss and the secondary metrics from the sealed decisions with protocol endpoints.uncertainty draws (seed 4503, 12,000 replicates, outer fold x true class) at 95%. Normalized GLASS against the original formula and raw Meta is reported separately.",
+    "roles": "Crossover cells keep their controlled roles. Selected-architecture results, Linear, routing variants and operating profiles are identified by their registered roles and are not substituted into the crossover. The frozen PR39 crossover and PR43 v1 outcomes are preserved as recorded."
+  },
+  "records": "Run 1 (fit-free): selection, then crossover. Run 2: transfer_locks (+ transfer_locks.npz), written and authenticated before any held-out score or label; transfer_evaluation (+ transfer_evaluation.npz); step5b_handoff. Fit-free replay must reproduce every record and archive digest on the authoritative platform."
+}

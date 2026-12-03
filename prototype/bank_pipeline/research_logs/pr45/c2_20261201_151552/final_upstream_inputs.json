@@ -1,0 +1,148 @@
+{
+  "block_cache_sha256": "8755876ce20ad3d6595cae2b294438207d4f01e0d631e13c4be7e9dd24917039",
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "66ca91169977c2afafb3e894e1a6cae324744264",
+    "tree": {
+      "code_sha256": "a6377902f7c53749bc106dec0548b45c8689dc59ff458dddae7cc46f17279883",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 516
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+  "decision": "reuse all six",
+  "ebm_pairs": [
+    [
+      "campaign",
+      "emp_var_rate_sigmoid_slope"
+    ],
+    [
+      "euribor3m_sigmoid_slope",
+      "economic_curvature_intensity"
+    ],
+    [
+      "prior_x_stress",
+      "decay_x_density"
+    ]
+  ],
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "feature_contracts": {
+    "stage1": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513",
+    "stage2": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+    "stage3": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83"
+  },
+  "format": "pr42.research_record/1",
+  "frozen_inputs": {
+    "content_sha256": "0bd27b22411bd6ba1905c7c24716c78bb02388985b9698001d117dd2ebabe284",
+    "file_sha256": "9c1c0a252f5ac485e1d81fe581ef7acbc1c1c2e3aab923e4c029077bb23db255",
+    "run_id": "c2_20261125_111609"
+  },
+  "population": {
+    "router_split_fingerprint": "fc3e73a5ef91aea4",
+    "shared_fold_fingerprint": "8aea082fcaf371b7",
+    "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+    "stage_io_attestation": "research_logs/pr39/c4_20261115_204125/run_record.json (identities.population.stage_io_split_fingerprint)",
+    "stage_io_split_fingerprint": "d6cddadc3439",
+    "train_label_fingerprint": "b984d2a50527",
+    "train_positive_rate": 0.11265553869499241,
+    "train_positives": 3712,
+    "train_rows": 32950
+  },
+  "pr44_baseline": "2d672becfba63f6d100911d3463855675da8eb232060fdcd6aad922d25c5f32f",
+  "r5_plan": "3e902529bdf1ed02e580cc862a8815650ee54c04bded9966009c516286d62f66",
+  "regeneration_fits": 0,
+  "roles": {
+    "stage1.lr": {
+      "bytes": 942344,
+      "path": "models/lr/lr_calibrated_20261115_204501.joblib",
+      "sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c"
+    },
+    "stage1.mlp": {
+      "bytes": 949675,
+      "path": "models/mlp/stage1_mlp_20261116_094252_602977.joblib",
+      "sha256": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70"
+    },
+    "stage2.glass_router": {
+      "bytes": 2481389,
+      "path": "models/pr38/c3_20261112_153333/primary/glass_router/glass_router_pr38_primary_c3_20261112_153333.joblib",
+      "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+    },
+    "stage2.rf_router": {
+      "bytes": 4158905,
+      "path": "models/pr38/c3_20261112_153333/primary/rf_router/rf_router_pr38_primary_c3_20261112_153333_20261113_035911_620368.joblib",
+      "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+    },
+    "stage3.ebm": {
+      "bytes": 8296795,
+      "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+      "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+    },
+    "stage3.xgb": {
+      "bytes": 10720121,
+      "path": "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.joblib",
+      "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+    }
+  },
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-01T23:15:54+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c2_20261201_151552",
+    "started_utc": "2026-12-01T23:15:52+00:00"
+  },
+  "saga": {
+    "activated": false,
+    "artifact_sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c",
+    "cap": 5000,
+    "iterations": 19,
+    "source": "accepted Step 2A Windows pinned full fit"
+  },
+  "seeds": {
+    "split_and_fold_seed": 42
+  },
+  "source_records": {
+    "research_logs/pr39/c4_20261115_204125/artifact_manifest.json": "c3c95d5b02e75592e49fca80a14788ba48a934b071733caeb5c1b705f8a954c3",
+    "research_logs/pr39/c4_20261115_204125/run_record.json": "86125c55f32147b7ded5ef9ce6c6c99be1101b226c7c8a09d8c3e5d79bc3a18a",
+    "research_logs/pr39/c4_20261115_204125/upstream_acceptance.json": "a2fa2ffd98342e6d1976ea5d70a96b7d63237c24b7f6df57ba45667d9d8aec07",
+    "research_logs/pr39/c5_20261116_153459/crossover_baseline.json": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c"
+  },
+  "tables_sha256": {
+    "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+    "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+  },
+  "upstream_run": "c4_20261115_204125",
+  "versioned_sidecars": {
+    "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.json": "d48a99ec9c6970b623b96377897ed50bc5bd49d02fdf9568f9109226490d9b3e",
+    "models/ebm/ebm_stage3_20261116_001529_813890.json": "b024670ddc9be6abf65d72a6439597260ee24fc21197121f82acbf0539e23ce8",
+    "models/mlp/stage1_mlp_20261116_094252_602977_metadata.json": "28d6c284f055621959ea16e0ce33cfe6071164b2d8dfe7db972d1a843262c504",
+    "models/mlp/stage1_mlp_20261116_094252_602977_threshold_sweep.csv": "c5d816ac412ca3cc0396a07714a1e4d6fbbd95e905b6a0dff5a778ececc4887c",
+    "models/mlp/stage1_mlp_20261116_094252_602977_training_history.csv": "58b10de205d98e1060f7e051919beac7108216e8edd9578463d863bff1760b62",
+    "models/mlp/stage1_mlp_20261116_094252_602977_tuning_trials.csv": "ad902565f892d5a9431496fbb649e2026fb10a47a4e262280a5e9258a18c1277"
+  }
+}

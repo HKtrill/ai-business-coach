@@ -69,12 +69,14 @@ PR 36 calibration (audit F16 / F19)
 import numpy as np
 import pandas as pd
 import warnings
+from sklearn.base import clone
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 from typing import Dict, Optional, Tuple
 
 from .base_stage  import BaseLRStage
-from .penalty     import penalty_kwargs
+from .penalty     import fit_balanced_saga, penalty_kwargs
 from .tuning      import run_optuna_tuning
 from .evaluation  import compute_metrics, plot_evaluation
 from .artifacts   import save_artifact
@@ -86,8 +88,6 @@ from shared.stage1.oof_calibration import (STAGE1_CALIBRATION_FAMILY, Stage1Cali
                                            calibrate_oof)
 from shared.stage1.labels import check_labels
 from shared.metrics import metrics_table as _metrics_table
-
-warnings.filterwarnings("ignore")
 
 
 class CalibratedLRStage(BaseLRStage):
@@ -127,6 +127,7 @@ class CalibratedLRStage(BaseLRStage):
         pruner_warmup_steps: int = 2,
         threshold_beta: float = 2.0,
         threshold_grid: Tuple[float, float, float] = (0.05, 0.50, 0.01),
+        stabilize_balanced_saga: bool = False,
     ) -> None:
         super().__init__(random_state=random_state)
 
@@ -142,6 +143,8 @@ class CalibratedLRStage(BaseLRStage):
         self.pruner_warmup_steps   = pruner_warmup_steps
         self.threshold_beta        = threshold_beta
         self.threshold_grid        = threshold_grid
+        self.stabilize_balanced_saga = stabilize_balanced_saga
+        self.saga_full_fit_ = None
 
         # Fitted state unique to this stage
         self.calibrated_model    = None
@@ -184,6 +187,8 @@ class CalibratedLRStage(BaseLRStage):
             "threshold_beta":        self.threshold_beta,
             "threshold_grid":        tuple(self.threshold_grid),
             "random_state":          self.random_state,
+            **({"stabilize_balanced_saga": True, "saga_full_fit": self.saga_full_fit_}
+               if self.stabilize_balanced_saga else {}),
             "oof_preprocessing":     self.oof_preprocessing_,
         }
 
@@ -270,8 +275,8 @@ class CalibratedLRStage(BaseLRStage):
             self.best_params = {"C": 1.0, "penalty": "l2", "class_weight": "balanced"}
             print("\n✅ Skipping tuning — using default parameters")
 
-        self.model = LogisticRegression(**lr_kwargs)
-        self.model.fit(X_scaled, y_train)
+        fold_template = LogisticRegression(**lr_kwargs)
+        self.model = self._fit_standardized_full_model(fold_template, X_scaled, y_train)
 
         # 2. Calibration: nested out-of-fold family selection (F16), per-fold
         #    preprocessing in every calibration fold (F19).
@@ -279,7 +284,7 @@ class CalibratedLRStage(BaseLRStage):
         print("🔧 PROBABILITY CALIBRATION (nested out-of-fold)")
         print("=" * 60)
         calibration = calibrate_oof(
-            self.model, designs, X_train, y_train,
+            fold_template, designs, X_train, y_train,
             cv_folds=self.cv_folds, random_state=self.random_state,
             method=self.calibration_requested, X_raw=X_train_raw, n_jobs=-1,
         )
@@ -303,6 +308,32 @@ class CalibratedLRStage(BaseLRStage):
 
         self.fitted = True
         return self
+
+    def _fit_standardized_full_model(self, model, X_scaled, y):
+        """The selected full refit. Calibration clones the original fold template."""
+        with warnings.catch_warnings():
+            warnings.simplefilter("always", ConvergenceWarning)
+            warnings.simplefilter("always", RuntimeWarning)
+            model.fit(X_scaled, y)
+            if not self.stabilize_balanced_saga:
+                return model
+            iterations = int(model.n_iter_.max())
+            self.saga_full_fit_ = {"iterations": iterations, "cap": model.max_iter,
+                                   "activated": False}
+            if iterations < model.max_iter:
+                return model
+            # The scaler and all verification rows belong to this fitting population.
+            corrected = fit_balanced_saga(model, X_scaled, y)
+            double = fit_balanced_saga(clone(model).set_params(max_iter=2 * model.max_iter),
+                                       X_scaled, y)
+            delta = float(np.max(np.abs(corrected.predict_proba(X_scaled)[:, 1]
+                                        - double.predict_proba(X_scaled)[:, 1])))
+            if (corrected.n_iter_.max() >= model.max_iter or double.n_iter_.max() >= double.max_iter
+                    or not delta <= 0.001):
+                raise ValueError("Balanced SAGA full-fit correction failed its stability check")
+            self.saga_full_fit_.update(activated=True, corrected_iterations=int(corrected.n_iter_.max()),
+                                       double_iterations=int(double.n_iter_.max()), max_probability_change=delta)
+            return corrected
 
     def _fit_threshold_cv(self, designs, proba_oof: pd.Series, y: pd.Series,
                           index: pd.Index) -> None:
@@ -508,6 +539,7 @@ def train_lr_stage(
     output_dir: str = "./models/lr",
     X_train_raw: Optional[pd.DataFrame] = None,
     calibration_method: str = STAGE1_CALIBRATION_FAMILY,
+    stabilize_balanced_saga: bool = False,
 ) -> Tuple["CalibratedLRStage", Dict]:
     """
     Train the production calibrated LR stage on GLOBAL_SPLIT data.
@@ -517,6 +549,8 @@ def train_lr_stage(
     required for the target-encoded LR features (refit per fold, audit F3).
     ``calibration_method``: the shared Stage 1 family by default (PR 39,
     Step 2A); ``"auto"`` is for diagnostics only.
+    ``stabilize_balanced_saga``: verify the correction only for a capped,
+    standardized final full fit. Tuning and OOF fits retain their own weights.
 
     Returns
     -------
@@ -533,6 +567,7 @@ def train_lr_stage(
         tune_hyperparameters=True,
         calibration_method=calibration_method,
         optimize_threshold=True,
+        stabilize_balanced_saga=stabilize_balanced_saga,
         cv_folds=10,
     )
     stage.fit(X_train, y_train, X_train_raw=X_train_raw)

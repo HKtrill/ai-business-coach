@@ -1,0 +1,196 @@
+{
+  "id": "pr45.stage4",
+  "version": "1.0.0",
+  "scope": "Prospective training-only selection, conditional on the upstream OOF producers. One architecture per upstream. No test data. Fully nested upstream refitting is PR 50. Amendments require a new immutable version before new outcomes and separate reporting.",
+  "boundary": {
+    "entry": "feature_research.final_upstream_inputs.verified_inputs",
+    "run": "c2_20261201_151552",
+    "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+    "tables_sha256": {
+      "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+      "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+    },
+    "registration": "Authenticate the accepted Windows receipt now. Before scoring, authenticate it again, open both live tables through entry, compare their ordered digests and six producer identities to the receipt. No new upstream fits."
+  },
+  "historical_policy": {
+    "version": "pr43.stage4_policy/1.0.0",
+    "canonical_sha256": "42f457df53baa0b52739f99097ae7da2d9d1bc32794351c8ef5dd8b7328051ba",
+    "dispositions": "Normalized formula advanced only on GLASS. Corrected Linear rejected on both upstreams despite lower whole-system loss. Keep the v1 operating search and verdicts identifiable."
+  },
+  "contrasts": {
+    "primary": [
+      [
+        "glass",
+        "normalized",
+        "formula"
+      ],
+      [
+        "glass",
+        "linear_selected",
+        "formula"
+      ],
+      [
+        "blackbox",
+        "linear_selected",
+        "meta_raw"
+      ]
+    ],
+    "secondary": "Report original formula and searched raw Meta on each upstream: within-upstream arbiter differences, within-arbiter upstream differences and paired difference of differences. Preserve the PR39 frozen cells separately. Normalized vs raw Meta and GLASS Linear vs raw Meta are secondary benchmarking contrasts. No secondary result promotes an architecture.",
+    "diagnostic": "Fixed accepted-parameter Meta, alternate search objective, voter complementarity, matched coverage, policy component substitutions and fixed-action cost sensitivities. Route coefficients and policy extensions belong to their single parent selected procedure; no extra primary tests.",
+    "choice": "Candidates eligible for deployment are the native reference and its primary challengers. One winner per upstream; the four original controls remain independently reportable."
+  },
+  "endpoints": {
+    "predictive": "All-row average precision (sklearn average_precision_score), higher better. Formula native ranking; Meta raw ranking; Linear positive-class score. Report ROC-AUC, precision, recall, F1/F2, confusion and exclusive correct/incorrect voter counts at full coverage. Freeze full-coverage classification cuts on inner OOF. Do not interpret formula scores or uncorrected class-weighted outputs as calibrated event probabilities.",
+    "operating": "Primary whole-system loss (issued FP + 2*issued FN + 0.25*deferred)/all rows, lower better. Compare complete locked policies. Positive benefit = reference loss minus candidate loss; for AP = candidate AP minus reference AP.",
+    "uncertainty": {
+      "family": "3 primary contrasts x 2 endpoints = 6 simultaneous two-sided Bonferroni percentile CIs; alpha 0.05/6 per interval. Unavailable slots stay in family. Secondary descriptive 95% intervals.",
+      "replicates": 12000,
+      "seed": 4503,
+      "unit": "Sample paired row IDs with replacement within outer-fold x true-label strata, preserving stratum sizes. Identical draws across models, policies and endpoints. Recompute pooled AP on each draw, and mean per-row loss differences. Report all five unweighted fold benefits and sample SD (ddof=1); pooled estimates row-weighted. Conditional intervals exclude upstream/time variability and do not account for overlapping training folds.",
+      "structural_null": "For normalized-vs-original AP verify exact equality of rank vectors; record [0,0] and retain its multiplicity slot. Compare each policy to its same-upstream native reference under the same PR45 operating search. Also report each model at full coverage to isolate the policy effect."
+    },
+    "margins": {
+      "loss": 0.005,
+      "ap": 0.005,
+      "partial_aurc": 0.005,
+      "max_class_retention_drop": 0.02,
+      "max_effective_recall_drop": 0.02,
+      "max_brier_increase": 0.005,
+      "max_ece": 0.05
+    },
+    "basis": "Loss and partial risk margin reuse five error-cost units per thousand contacts from v1. Half an AP point is the preregistered minimum ranking gain worth added complexity. Two percentage points caps exclusion or missed subscriber action. These are design tolerances, not estimates of bank costs.",
+    "decision": "For each endpoint, improved = lower CI > margin and pooled benefit > fold SD; comparable = whole CI inside closed +/-margin; noninferior = lower CI >= -margin. Reject material harm if upper CI < -margin. Promote only with improvement on either endpoint, noninferiority on the other, all safeguards and transfer clearance. Both comparable gives comparable. Hard safeguard failure rejects, missing required evidence/failed fit/unsupported or other unresolved result is inconclusive. Inconclusive/challenger tie retains native reference.",
+    "safeguards": "Every outer issued set: total and each class retention >=0.50, >=20 retained of each class. Pooled neither class retention nor effective recall may fall >0.02 vs comparator. Within-model deferral also may reduce effective recall by at most 0.02 vs its full coverage. Partial AURC increase <=0.005. All probability-claim outputs: unweighted 10 equal-width bin ECE <=0.05 and Brier <= same-upstream Stage 1 Brier+0.005 and comparator Brier+0.005 where valid. Report unweighted log loss, Brier, ECE and saturation for valid probabilities, with all boundary rows retained; expose raw weighted scores separately. Linear identity from unweighted logistic or nondecreasing sigmoid required for a probability claim. Balanced Linear without correction is ranking-only. No probability-based preference across invalid scales.",
+    "final_ties": "If multiple GLASS challengers qualify vs native, prefer normalized vote over Linear when their direct paired AP and loss intervals both lie within +/-0.005 (use the six-test interval level conservatively). Otherwise choose lower locked pooled loss, then higher AP, then fewer free slopes. Original formula wins comparability vs a challenger. GLASS candidates require additive contribution and routing trace; Linear slopes nonnegative. If a challenger fails transfer, fall back to the qualified native procedure at full coverage if needed. Explicitly mark unsupported deployment claims; do not silently pass a failing native safeguard."
+  },
+  "predictors": {
+    "formula": "stage4_nested.Formula, recall 0.70, hybrid alpha 0.50, learn both voter cuts and weights on fitting rows. Use native ranking, class decision and winning confidence; ties vote negative. For GLASS only, stage4_comparators.normalized on exactly this fitted object and original raw frame. Use returned decision/confidence and identical ranking (AP contrast structurally zero); retain signed terms as diagnostic only. No recall/alpha search.",
+    "meta": "stage4_nested.MetaXGB and meta_features. Same ordered 12 distinct proposals as PR43 nested reference, seed 42, max 24 attempts. Class balancing per fit. Select highest mean three-fold F2 at raw >=0.5, ties earliest proposal. Use raw score as ranking/operating score. One-factor objective diagnostic: least unweighted inner OOF log loss on same proposals; retain separately. One fixed PR39-parameter diagnostic per upstream, never enter as an extra proposal. Neither diagnostic competes for deployment.",
+    "linear": {
+      "solver": "Reuse linear_arbiter.cuts/evidence/ridge/logits, clipped logits epsilon 1e-6, routed term zero on uncertain, free intercept and nonnegative slopes. PR43 optimizer/tolerances; class-balanced alternative uses mean weighted log loss normalized by sum of fitting-local weights. Sigmoid uses corrected nondecreasing PlattCalibrator. Any failed solver, nonfinite score/coefficient, negative slope, invalid calibrator or missing fold makes that configuration ineligible; log and count, no silent substitution.",
+      "baseline": "Global unit-weight ridge, lambda 0.01, identity. Base objective is penalized logistic loss; F2-at-0.5 is a search ranking, never a differentiable fitting objective.",
+      "one_factor": "Six single settings including baseline: unit/identity lambda [0.001,0.01,0.1,1]; balanced/identity at 0.01; unit/nondecreasing sigmoid at 0.01. Use pooled inner average precision as threshold-free advancement criterion; equal AP resolved by lower full-coverage inner cost then baseline, unit weighting, identity, penalty list order. Report choice by mean-fold F2 at 0.5 on same four raw penalties as objective-only diagnostic. For calibration only, allow a Brier gain >=0.005 with no AP drop >0.005, since monotone maps preserve ranking.",
+      "combine": "Compare each factor against baseline using fitting-local OOF only. Require AP gain >=0.005 (or calibration exception) and no full-coverage loss increase >0.005 at that variant's inner-selected classification cut. If >=2 distinct factors qualify, try exactly one combination of best qualifying level per factor; all other levels baseline. Eligible global pool = baseline, passing single changes, and combination if it passes same baseline gate. Choose by AP tie rule. Sigmoid vs identity on same ranking also prefers sigmoid if Brier gain >=0.005 at eligible loss. All comparisons retain complete inner fold support.",
+      "route": "Only test one route-specific counterpart of selected global, same penalty/weight/calibration and one shared intercept. Reuse anchored unit shrinkage and nonnegative state slopes. Require PR43 fitting-local route_trigger using independent inner OOF: >=20 positives and negatives in every compared state, between-state slope gap >=0.5 with same ordering in >=2 inner folds. Require >=20 of each class in each state in pooled inner evaluation. Advance only if AP gain >=0.005, full-coverage loss gain >=0.005 and positive loss gain in >=2 of 3 held-out inner folds vs selected global. Otherwise retain global. No rule-specific predictors.",
+      "ordering": "Use 1e-12 absolute tolerance for numerical ties. Order eligible settings by decreasing pooled AP; among tied scores, the sigmoid exception applies only to otherwise identical base logits, then lower full-coverage cost, global before route, fewer changed factors, unit before balanced, identity before sigmoid, lambda order as listed. When a route extension passes its separate incremental gate use it. If the reference linear baseline fails or any required decision cannot be evaluated, mark the Linear contrast inconclusive."
+    }
+  },
+  "nesting": {
+    "partition": "stage4_nested.nested_folds: five shared outer folds, three stratified inner folds seed 42; three subfolds seed 43 within each inner training split for supervised calibration. Preserve Stage 1 tenfold and Stage 2/3 fivefold producer columns. Stage 4 learns conditional on these fixed OOF inputs.",
+    "order": [
+      "Verify data and registration, split by stored row IDs. Each inner fit learns its own cut, preprocessing, balancing and model. Score its held-out inner rows once per configuration.",
+      "For each inner calibration fold learn a map only from subfold OOF scores within its training rows. For outer refit learn final map from inner OOF scores for the locked base specification. Store both raw and mapped outputs. No evaluation labels enter any transform.",
+      "Run all predictor, expansion and policy decisions solely on pooled inner OOF rows. Refit chosen specification on outer training rows. Archive all candidate-specific locks, base scores and provenance. A score-only refit must not receive evaluation labels.",
+      "Commit 3B may report prespecified full-coverage outer metrics after sealing predictive configurations and inner streams for every fold. Commit 4 receives only fitting-local inputs to its selector. Apply this immutable policy to the sealed inner streams for every fold; write all five decision locks before joining any outer labels or unblinding any selective results. No choice or retry depends on full-coverage outer performance.",
+      "Pool one locked action per row. Report fixed candidates and complete inner-selected procedure separately. Commit 5 applies the registered architecture rule; its selected outer estimate is post-selection, not an independent generalization estimate. Reapply identical inner procedure on all training rows for deployment."
+    ],
+    "failure": "All arms share the same evaluation rows. A missing prediction/fit makes that contrast unavailable; never drop failed rows/folds. No outer-triggered expansion, seed change, relaxation or selective rerun. Infrastructure retry only with identical inputs/config and an auditable failed attempt within cap."
+  },
+  "policy": {
+    "prescribed_coverage": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      1.0
+    ],
+    "min_deploy_coverage": 0.5,
+    "review_cost": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "thresholds": [
+      0.1,
+      0.2,
+      0.3333333333333333,
+      0.5
+    ],
+    "full": "Formula uses its native class decision. For scalar positive-class scores select class cut from listed thresholds by minimum full-coverage inner FP+2FN, then higher recall then listed order; positive at equality. Keep this cut as full-coverage comparator.",
+    "coverage": "Confidence = native winning vote for both formulas, absolute distance to selected class cut for scalar models. For each prescription on inner OOF select largest observed confidence cut giving coverage >= target, keep all equal values together (>=); use 0 for full coverage. Apply numeric cuts unchanged on outer rows; report attained coverage and deviations. The 30% and 40% points are PR48 diagnostics. At each g, matched outer-fold comparison requires exactly ceil(g*N) for every arm; otherwise give bracketing counts and NA. Never use outer ranks for deployment.",
+    "selection": "Evaluate full coverage and every deployable grid prescription on inner OOF. Enforce absolute coverage/support floors and effective recall >= own full-coverage recall minus 0.02. Choose minimum primary loss, ties higher coverage then smaller deferral cut then threshold order. Use full coverage unless selective gain >=0.005. No feasible supported full policy: record unavailable. Cost 0.10 and 0.50 rescore identical actions only; zero separately reoptimized policies.",
+    "conditional": "If no feasible base selective point improves inner loss by >=0.005 and full coverage is supported, allow one joint grid over the four class cuts x deployable grid for scalar models; same confidence, retain only if >=0.005 benefit vs base winner, with identical floors and full-coverage recall guard anchored to original full comparator. Under the same trigger for formulas only, try abs(sum signed vote contributions) as a single alternative confidence ranking with original decision fixed. Prefer original on ties. No learned rejector.",
+    "report": "Record predictive score, probability validity, class cut and decision, confidence, deferral cut, issued decision separately. All/retained precision, recall, F1/F2 and confusion counts, coverage and both class retentions, retained prevalence, retained TP/all positives, correct/incorrect deferred and loss at all costs. Undefined denominator = NA with counts. Within each fold risk=(issued FP+2FN)/issued N at each attainable whole tie group. Use stage4_policy.risk_curve and v1 minimum-coverage step integral on [0.50,1.00], normalized by 0.50, row-weight folds. For attribution replay fixed predictions changing only class cut, confidence or deferral cut in this order; record intermediate actions, no secondary promotion.",
+    "confidence_ties": "For the 1.0 prescription force cut zero even if minimum observed confidence is positive. At equal joint loss and coverage prefer the base ranking then smaller deferral cut then earlier class cut. For each prescription show realized class retention and support even when a point is diagnostic or infeasible."
+  },
+  "budget": {
+    "unit": "One upstream x one outer fitting partition. Ten partitions in 3B. Single thread, seed 42; all unique fits, failed/stopped attempts and map fits charged once; exact cache hits recorded separately. Commit 4 cut enumeration uses zero model fits.",
+    "per_partition": {
+      "formula_fits": 4,
+      "meta_tree_fits": 42,
+      "linear_ridge_planned": 25,
+      "linear_ridge_cap": 62,
+      "sigmoid_planned": 4,
+      "sigmoid_cap": 10
+    },
+    "accounting": "Cold reference formula: 3 inner+1 outer, normalized shares all. Meta: 12*3 inner, <=2 distinct outer objective winners, fixed diagnostic 3+1; 42 maximum. Linear: five base ridge configurations*3 inner, plus 9 calibration subfits for base, plus one global outer = 25 planned. Up to 12 extra ridge fits for one combination (3 inner+9 sub); up to 24 for one calibrated route plus global anchors; one extra outer anchor/route fit gives 62. Sigmoid screens: 3 inner maps per calibrated base/combination/route plus 1 outer map =10. Reuse identical anchors. If route selected, global outer serves as its anchor. No calibration of formula or Meta in primary procedure.",
+    "ten_partition_cold": {
+      "planned_upper_no_expansion": {
+        "formula": 40,
+        "trees": 420,
+        "ridge": 250,
+        "maps": 40
+      },
+      "maximum": {
+        "formula": 40,
+        "trees": 420,
+        "ridge": 620,
+        "maps": 100
+      }
+    },
+    "warm": "If all PR43 original/fixed Meta and objective-variant streams have verified compatible inner/outer coverage, zero new trees; otherwise debit only missing fits to same cap. All ten original formula fits/groups may reuse accepted sufficient fit records after exact score reconstruction. Linear expected new fits depend on cached subfold logits, weights and maps. Missing reusable archives do not license broader search.",
+    "seconds": {
+      "per_partition": 600,
+      "all_predictive": 6000,
+      "policy_per_partition": 180,
+      "policy_total": 1800,
+      "paired_reporting": 7200,
+      "transfer_per_upstream": 1800,
+      "pooled_deployment_per_upstream": 600
+    },
+    "basis": "PR43 accepted c2 nested runtime was about 20-22 seconds for a searched Meta partition; 4B used 171 subfits+9 outer fits in 161s; corrected Linear study took 23s. Caps allow cross-fit IO and slower Windows hardware. Stop launching fits at first count or cumulative wall deadline; interrupted/overrun family is inconclusive. Preserve native reference when verified, log elapsed wall, cached/new/failed counts. No extra success-driven trials.",
+    "later": "Per upstream one final pooled selection under same per-partition caps. Separately allow one transfer fitting pool under those caps plus <=5 locked fold replicas for averaging (max 10 ridge fits incl route anchors, 5 formula or tree fits, 5 maps; use existing fitting-local map scores or count subfits within pool cap). Zero upstream retraining or additional bootstrap refits. Report later allocation separately."
+  },
+  "transfer": {
+    "reuse": "Use PR43 500-refit stability summaries descriptively and stored simulated 20% training holdout (seed 4305, 26360 fit/6590 holdout); validate stage4_holdout.verify and cache identities. A summary from a different policy cannot establish transfer for a new cut. PR43 holdout has been inspected historically; treat transfer as sensitivity.",
+    "trigger": "Only a decision-relevant otherwise qualifying policy with a missing exact transfer contrast may consume one registered transfer pool per upstream. Gate selects whether to verify transport, never to tune or alter the candidate. Use compatible verified historical upstream holdout caches only. If missing, report unresolved. Exclude all holdout rows from fitting, inner selection and threshold/mapping construction. Lock before release of held-out scores/labels. Compare the registered procedure rebuilt on the fitting pool; if that pool selects a different specification, report instability and withhold clearance for the unmatched specification.",
+    "factorial": "On identical holdout IDs compare upstream fold-average vs full-refit inputs at fixed arbiter and fixed cuts; separately compare fold-replica vs full fitting-pool arbiter at fixed upstream and cuts. Record aggregation (average scalar scores and formula signed margins/terms before actions; average route inputs with PR43 convention). For cut transfer, apply pooled locked class/deferral cuts versus fold-local locks to the same prediction stream; report both one-at-a-time contrasts. Keep full and OOF producer identities separate. No holdout-derived cut. Record 2x2 cells, denominators, gross 0->1/1->0 class and retain/defer flips by class, net changes and realized risk/coverage.",
+    "clearance": "Require complete matched contrast and supported floors for proposed production actions. For each required isolated contrast and joint deployment-vs-fold reference: absolute coverage and either class retention shifts <0.05, absolute loss shift <0.005 and effective recall drop <=0.02; both gross flip fractions <=0.10. Report paired stratified 95% intervals using seed 4504 and all rows. Crossing a threshold blocks transfer; an interval crossing the respective allowed boundary or missing cell is inconclusive. Do not average away opposing flips. Use compatible native fallback, or report unresolved freeze if even reference transfer lacks support.",
+    "rules": "PR44 Step 5B.2 found zero eligible independent first-issued symbolic confidence transfers. Keep original router confidence semantics and list unsupported rules. No rule-specific extension or new rule fits authorized."
+  },
+  "reuse": {
+    "sources": {
+      "pr39": "c4 manifest and c5 crossover referenced by accepted final receipt: frozen historical cells and deployment settings only",
+      "pr42": "Temporal limitations retained; no feature revision",
+      "pr43_nested": "Four original crossover streams, fitted formula cuts/weights, ordered proposals, candidate inner archives and verified folds; reconstruct only missing compatible scores",
+      "pr43_linear": "Corrected global/route fits and calibrated streams only if exact configuration/subfit provenance matches; v1 selection and dispositions remain historical",
+      "pr43_comparators": "Controlled normalized decisions, fixed Meta and threshold-free objective diagnostics; reapply PR45 policy on qualifying streams",
+      "pr43_stability_holdout": "Stability and isolated transfer evidence only where the factor, locks, population and predictions coincide",
+      "pr44": "Final F10 reference and independent rule evidence, no conditional XGB or rule-confidence adoption",
+      "pr45": "Commit 2 signed-content receipt and actual verified inputs before fitting"
+    },
+    "match": [
+      "producer SHAs and ordered table digests",
+      "ordered row/label IDs, fitting/evaluation partitions including every subfold",
+      "candidate, objective, weights, preprocessor, calibration, seeds and numerical implementation/file digest or demonstrated numerical parity",
+      "raw score meaning, precision, probability validity and score/decision/confidence/cut definitions",
+      "selection, gate, tie rule and loss identical for reuse of decisions; if only scores qualify recompute policy"
+    ],
+    "retention": "Use PR43 NPZ/JSON conventions and referenced archive hashes. Keep fit/eval IDs or digest plus reproducible partition indices, labels, stages' fold IDs, ordered inner OOF and outer row scores, pre/post calibration and validity, route/base rates, formula signed terms, pre-deferral class actions, all eligible policy input/confidence streams, subfold OOF map inputs and every inner finalist including expansion evidence. Per fit store parent/config/code hashes, preprocessing, coefficients/anchors, fitted voter weights/cuts, maps, class/confidence/deferral locks, trial order, failures, time and cache references. Store lock digests before outer joins. Commit 4 reads sealed inner data to select and outer data to score; Commit 5 reuses the four verified original streams. No duplicate historical arrays."
+  },
+  "parents": {
+    "pr43/c2_20261125_142638/nested_references": "85db12425eb5ddbdb9a3d6df307d4d4d7cc63a8ea82976fda6804e68e756386e",
+    "pr43/c2_20261125_142638/nested_runtime": "80f0d11864326f6fd3e77fcdae8260f378f76caf574e70422fd8dd166df21965",
+    "pr43/c3_20261125_163120/voter_diagnostics": "b5ab3779cb5f74557ce7cb7a81e37a8c4be3a469d883a33e0f9b116e875ce8ba",
+    "pr43/c4_20261125_181030/linear_arbiter": "e0a464b259da2aace61471b6ab004be733016e35524d3adb7df25d035f959815",
+    "pr43/c4_20261125_220626/stage4_comparators": "509270be711b616fc5b31c21462ae18de3df09b46bad5772b3fd9b5f31d9b61d",
+    "pr43/c5_20261125_224854/frozen_stability": "0969cbc371b1edb20ec4188c9ebf0921a73091a6790d490fccd8747a43314ad4",
+    "pr43/c5_20261126_104038/holdout_blackbox": "416ab0a324d07fc08d120c62b697810b69ca5a404c667625bafaa7c788e816c7",
+    "pr43/c5_20261126_184203/holdout_glass": "971f8a374ad2ae4b4ddbb595c5fc5e63690e17b8c03991d78eec662e9f72fed3",
+    "pr44/c5_20261129_224417/router_rule_evidence": "338e7424020c0df8a9f8a594eea3ed5d5137fb0cdd876e0f7b9614ea4c7075e6",
+    "pr44/c6_20261130_151231/f10_evaluation": "29d4989523401d1144e32c161368be3d8dbaf99c1c1b97adef91ad70ef093d44"
+  }
+}
