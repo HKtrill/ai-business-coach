@@ -416,6 +416,65 @@ def tables(record):
     return dict(inventory=inventory, quality=quality, points=points, frontier=frontier, deciles=deciles)
 
 
+# ----------------------------------------------------------------------------- Step 5A supplement
+PROFILE_MARK = dict(recall_oriented='o', balanced='s', precision_oriented='D')
+
+
+def routing_coefficients(locks):
+    """Step 5A routing-indicator coefficients of every inner and outer fit, by upstream and specification."""
+    fig, axes = _figure(1, 2, 'Routing-indicator coefficients: 15 inner and 5 outer fits per specification',
+                        width=5, height=3.2)
+    for ax, arm in zip(axes[0], ('glass', 'blackbox')):
+        x = 0
+        ticks = []
+        for spec, names in (('L1', ('uncertain',)), ('L2s', ('pass1', 'pass2')), ('L2u', ('pass1', 'pass2'))):
+            for i, name in enumerate(names):
+                values = [beta[4 + i] for key, part in locks['partitions'].items() if key.startswith(arm)
+                          for beta in part['variants'][spec]['coefficients'].values()]
+                ax.plot(np.full(len(values), x) + np.linspace(-.15, .15, len(values)), values, 'o', markersize=5,
+                        color=COLOR['linear'], alpha=.8 if spec != 'L2u' else .45)
+                ticks.append((x, f'{spec}\n{name}'))
+                x += 1
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_xticks(*zip(*ticks))
+        _style(ax, None, 'Coefficient (log-odds)' if arm == 'glass' else None, f'{arm} upstream')
+    fig.text(.01, -.04, 'L2s constrains Pass 1 <= 0 and Pass 2 >= 0; L2u (faded) is unrestricted and diagnostic. '
+             'Voter slopes and intercepts are in the refinement records.', fontsize=7, color=MUTED)
+    return fig
+
+
+def profile_policies(evaluation, landscape_arrays=None):
+    """Locked Step 5A profile policies (2% review budget) on outer rows; optional Step 4B exact frontier."""
+    fig, axes = _figure(1, 2, 'Profile policies at a 2% review budget: achieved outer effective recall and loss',
+                        width=5, height=3.6)
+    for ax, arm in zip(axes[0], ('glass', 'blackbox')):
+        for name in CANDIDATES[arm]:
+            stream = evaluation['streams'].get(f'{arm}.{name}', {})
+            if landscape_arrays is not None:
+                x, y = frontier(landscape_arrays, f'{arm}.{name}', 'recall_loss')
+                ax.plot(x, y, color=COLOR[name], linestyle=DASH[name], linewidth=1, alpha=.5)
+            for profile, marker in PROFILE_MARK.items():
+                ev = stream.get('policies', {}).get(profile, {}).get('0.02', {})
+                if 'pooled' in ev:
+                    ax.plot(ev['pooled']['effective_recall'], ev['pooled']['loss'], marker=marker, markersize=8,
+                            color=COLOR[name], markeredgecolor='white', markeredgewidth=1.5, linestyle='none')
+                    if name == 'formula':
+                        ax.axvline(ev['outer']['target']['pooled_requested'], color=MUTED, linewidth=.8,
+                                   linestyle=(0, (1, 2)))
+        ax.set_xlim(.4, .75)
+        ax.set_ylim(.15, .3)
+        _style(ax, 'Achieved effective recall (outer)', 'Loss (review cost 0.25)' if arm == 'glass' else None,
+               f'{arm} upstream')
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=COLOR[n], linestyle=DASH[n], linewidth=2, label=LABEL[n]) for n in CANDIDATES['glass']]
+    handles += [Line2D([], [], marker=m, color=MUTED, linestyle='none', markersize=7, label=p.replace('_', '-'))
+                for p, m in PROFILE_MARK.items()]
+    fig.legend(handles=handles, loc='outside lower center', ncol=4, fontsize=8, frameon=False, title_fontsize=7,
+               title='Markers: fitting-local locks scored once on outer rows. Dotted verticals: positive-weighted requested targets. '
+                     'Thin lines: Step 4B exact frontiers (exploratory).')
+    return fig
+
+
 FIGURES = (accuracy_by_threshold, coverage_by_threshold, classification_by_threshold, accuracy_by_coverage,
            precision_recall_by_coverage, loss_by_coverage, deferred_outcomes, risk_coverage, pareto)
 

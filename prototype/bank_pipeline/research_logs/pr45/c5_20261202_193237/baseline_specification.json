@@ -1,0 +1,1187 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "de54a1cb5c168f8f871ccc73b487e97bbcaa8b2d70f15fea3a3afeb2a7cc9f4d",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "05b72c87907aeda74a12dcec4dc59c1b8f466e8a",
+    "tree": {
+      "code_sha256": "7637d316f3062da4acc02815d95715892908175d40a11dd691b959242e9eb359",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 534
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+  "developer_configuration": "documentation/developer_configuration.md",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evidence": {
+    "examined": "Every PR 45 Stage 4 result (Commits 3-5) was examined during development on the training side and the PR 43 simulated holdout.",
+    "independent": "No genuinely independent data exists for this dataset.",
+    "test_split": "The 8,238-row test split was exposed in earlier PRs; no PR 45 Stage 4 result has been computed on it."
+  },
+  "fits": 0,
+  "format": "pr42.research_record/1",
+  "full_coverage": {
+    "blackbox.formula": {
+      "ap": 0.4170844437138741,
+      "f1": 0.3716876361847192,
+      "f2": 0.5212317154910696,
+      "loss": 0.3037025796661609,
+      "precision": 0.25145030908226346,
+      "recall": 0.7122844827586207,
+      "roc_auc": 0.7927200663372653
+    },
+    "blackbox.linear": {
+      "ap": 0.42207206327712105,
+      "f1": 0.48744042251706815,
+      "f2": 0.5005555849515847,
+      "loss": 0.17599393019726858,
+      "precision": 0.4670451740311034,
+      "recall": 0.509698275862069,
+      "roc_auc": 0.7951333758942661
+    },
+    "blackbox.meta": {
+      "ap": 0.40714176413852043,
+      "f1": 0.4866418307610431,
+      "f2": 0.556719107690809,
+      "loss": 0.18965098634294386,
+      "precision": 0.40225233151504486,
+      "recall": 0.6158405172413793,
+      "roc_auc": 0.7915037046955308
+    },
+    "glass.formula": {
+      "ap": 0.392490129667477,
+      "f1": 0.3888595365687976,
+      "f2": 0.5281935616157474,
+      "loss": 0.2802124430955994,
+      "precision": 0.2701059033238964,
+      "recall": 0.6939655172413793,
+      "roc_auc": 0.7867853859806321
+    },
+    "glass.linear": {
+      "ap": 0.4087031081247045,
+      "f1": 0.46153846153846156,
+      "f2": 0.45166402535657685,
+      "loss": 0.17954476479514417,
+      "precision": 0.4789915966386555,
+      "recall": 0.4453125,
+      "roc_auc": 0.7913642888933509
+    },
+    "glass.meta": {
+      "ap": 0.40453686360369734,
+      "f1": 0.45818901533894113,
+      "f2": 0.5449366790640742,
+      "loss": 0.20855842185128984,
+      "precision": 0.36211481307680277,
+      "recall": 0.6236530172413793,
+      "roc_auc": 0.7893573453948688
+    },
+    "glass.normalized": {
+      "ap": 0.392490129667477,
+      "f1": 0.3932385708797541,
+      "f2": 0.5297917270506397,
+      "loss": 0.2746585735963581,
+      "precision": 0.2750725572396001,
+      "recall": 0.689385775862069,
+      "roc_auc": 0.7867853859806321
+    }
+  },
+  "parents": {
+    "commit3": {
+      "full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+      "predictive_seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+      "run": "c3_20261202_013515"
+    },
+    "commit4_and_step4b": {
+      "pr45/c4_20261202_111406/operating_evaluation": "f999b0c84aaf630848dec428c51857ae9977ac80692db2409ffc8c44f5569a9f",
+      "pr45/c4_20261202_111406/operating_handoff": "734edaf99649f02199d30ed2691aa21d0c8bd59ee7c5c4a6fb2f448a553ffbf3",
+      "pr45/c4_20261202_111406/operating_locks": "752146aa7f4b1e99774e1654cf31fd0bf27dc5f018aa43ab1731ab5ee3bdabb7",
+      "pr45/c4_20261202_130211/landscape_locks": "156e38510efc0023156a6dee9a620aaf7fbafbda6ceb13005480a63583e68ba2",
+      "pr45/c4_20261202_130211/operating_landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d"
+    },
+    "pr39": {
+      "research_logs/pr39/c4_20261115_204125/artifact_manifest.json": "c3c95d5b02e75592e49fca80a14788ba48a934b071733caeb5c1b705f8a954c3",
+      "research_logs/pr39/c4_20261115_204125/run_record.json": "86125c55f32147b7ded5ef9ce6c6c99be1101b226c7c8a09d8c3e5d79bc3a18a",
+      "research_logs/pr39/c4_20261115_204125/upstream_acceptance.json": "a2fa2ffd98342e6d1976ea5d70a96b7d63237c24b7f6df57ba45667d9d8aec07",
+      "research_logs/pr39/c5_20261116_153459/crossover_baseline.json": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c"
+    },
+    "pr43_v1_policy": {
+      "canonical_sha256": "42f457df53baa0b52739f99097ae7da2d9d1bc32794351c8ef5dd8b7328051ba",
+      "dispositions": "Normalized formula advanced only on GLASS. Corrected Linear rejected on both upstreams despite lower whole-system loss. Keep the v1 operating search and verdicts identifiable.",
+      "version": "pr43.stage4_policy/1.0.0"
+    },
+    "protocol": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+    "selection_rules": {
+      "canonical_sha256": "b78a283d93f2ca4eeb92bd7587a83b1c2c2dc2924d9770266805ec57f8b67e3f",
+      "version": "1.0.0"
+    },
+    "step5a": {
+      "refinement_evaluation": [
+        "c5_20261202_153537",
+        "8cc8ef086fda784d6f9b2b86d26626026744affb3174f9a4e8f2edb68af71de8"
+      ],
+      "refinement_locks": [
+        "c5_20261202_153537",
+        "15f6ee41e55751eb283aed968d418b3a69640c81a57089d636b13025935dbbfe"
+      ],
+      "registration": [
+        "c5_20261202_153448",
+        "a1dfc446cecc98f6d73e9f480fd6de61d917ef08f963ca95ebb8ab28fa31fbde"
+      ]
+    },
+    "step5b": {
+      "crossover": [
+        "c5_20261202_174851",
+        "4aac80c57e66fe6dce10e2e608fd6bee6be39460c689c83ad5bf1149b3129eaa"
+      ],
+      "selection": [
+        "c5_20261202_174851",
+        "606418370fa17bab001687cc637a57b0d65b46225e684c39c238c3bc0f2b3038"
+      ],
+      "step5b_handoff": [
+        "c5_20261202_174927",
+        "bdf56c30619d3363f7eea573250766bd9de635fd0931b84269c4148e1e4a0fac"
+      ],
+      "transfer_evaluation": [
+        "c5_20261202_174927",
+        "98ceca1c70dfc556a221c5f1f72f37aa3326863df293da7a311c7c1c730369fa"
+      ],
+      "transfer_locks": [
+        "c5_20261202_174927",
+        "c90029f02b7c5b349bad40c392ae515ed24693eacb8c3ea9bd1e2ee9c27b9492"
+      ]
+    },
+    "supplement": {
+      "canonical_sha256": "5c3777876b9271316adb2db7283943d82ecd19a09b32c41180ee9d255856ba6e",
+      "supersedes": {
+        "canonical_sha256": "2c29396cde955e0ab8a8205028567bed667d9785c1fdf4a7cc87fc7be895860f",
+        "path": "research_logs/pr45/stage4_supplement_v1.json",
+        "version": "1.0.0"
+      },
+      "version": "1.1.0"
+    },
+    "upstream": {
+      "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+      "record": "final_upstream_inputs",
+      "run": "c2_20261201_151552"
+    }
+  },
+  "pr46_handoff": {
+    "abstention": {
+      "budgets": "0, 2% and 5% per class are narrow experimental profiles, not limits on PR 46. At 2% the review band mostly holds rows that would otherwise be correct rejections (deferral_only).",
+      "chow_rule_effective_recall": {
+        "blackbox.0": 0.0,
+        "blackbox.1": 0.0,
+        "blackbox.2": 0.0,
+        "blackbox.3": 0.0,
+        "blackbox.4": 0.0,
+        "glass.0": 0.00101010101010101,
+        "glass.1": 0.0023569023569023568,
+        "glass.2": 0.0023569023569023568,
+        "glass.3": 0.0020208824520040417,
+        "glass.4": 0.001684068710003368
+      },
+      "deferral_only": {
+        "blackbox.meta": {
+          "band_negatives": 357,
+          "band_positives": 60,
+          "effect": {
+            "accuracy": 9.919937953040137e-05,
+            "coverage": -0.012655538694992363,
+            "effective_recall": 0.0,
+            "loss": -0.0004779969650986482,
+            "loss_0.1": -0.0023763277693475138,
+            "loss_0.5": 0.0026858877086494704,
+            "negative_predictive_value": 0.0013669034567440619,
+            "negative_retention": -0.012210137492304485,
+            "precision": 0.0,
+            "review_inclusive_recall": 0.016163793103448287
+          },
+          "policy": {
+            "accuracy": 0.8639535241139765,
+            "coverage": 0.9873444613050076,
+            "effective_recall": 0.5942887931034483,
+            "loss": 0.1813732928679818,
+            "loss_0.1": 0.17947496206373292,
+            "loss_0.5": 0.1845371775417299,
+            "negative_predictive_value": 0.9471239989761217,
+            "negative_retention": 0.9877898625076955,
+            "precision": 0.4253760123409179,
+            "review_inclusive_recall": 0.6104525862068966
+          },
+          "same_call_full_coverage": {
+            "accuracy": 0.8638543247344461,
+            "coverage": 1.0,
+            "effective_recall": 0.5942887931034483,
+            "loss": 0.18185128983308044,
+            "loss_0.1": 0.18185128983308044,
+            "loss_0.5": 0.18185128983308044,
+            "negative_predictive_value": 0.9457570955193776,
+            "negative_retention": 1.0,
+            "precision": 0.4253760123409179,
+            "review_inclusive_recall": 0.5942887931034483
+          }
+        },
+        "glass.formula": {
+          "band_negatives": 55,
+          "band_positives": 2,
+          "effect": {
+            "accuracy": -0.0003175403837347712,
+            "coverage": -0.0017298937784522295,
+            "effective_recall": 0.0,
+            "loss": 0.00031107738998487067,
+            "loss_0.1": 5.1593323217025144e-05,
+            "loss_0.5": 0.000743550834597928,
+            "negative_predictive_value": -3.3898822508815485e-05,
+            "negative_retention": -0.0018811136192625755,
+            "precision": 0.0,
+            "review_inclusive_recall": 0.0005387931034481763
+          },
+          "policy": {
+            "accuracy": 0.7813516553674034,
+            "coverage": 0.9982701062215478,
+            "effective_recall": 0.6729525862068966,
+            "loss": 0.2554855842185129,
+            "loss_0.1": 0.2552261001517451,
+            "loss_0.5": 0.255918057663126,
+            "negative_predictive_value": 0.9503583862379684,
+            "negative_retention": 0.9981188863807374,
+            "precision": 0.29464496343477237,
+            "review_inclusive_recall": 0.6734913793103448
+          },
+          "same_call_full_coverage": {
+            "accuracy": 0.7816691957511381,
+            "coverage": 1.0,
+            "effective_recall": 0.6729525862068966,
+            "loss": 0.25517450682852805,
+            "loss_0.1": 0.25517450682852805,
+            "loss_0.5": 0.25517450682852805,
+            "negative_predictive_value": 0.9503922850604772,
+            "negative_retention": 1.0,
+            "precision": 0.29464496343477237,
+            "review_inclusive_recall": 0.6729525862068966
+          }
+        }
+      },
+      "fallbacks": {
+        "blackbox": "native",
+        "glass": "native"
+      },
+      "native_recall_shortfalls": {
+        "blackbox": {
+          "effective_recall": 0.5942887931034483,
+          "floor": 0.5958405172413793,
+          "met": false,
+          "native": 0.6158405172413793
+        },
+        "glass": {
+          "effective_recall": 0.6729525862068966,
+          "floor": 0.6739655172413793,
+          "met": false,
+          "native": 0.6939655172413793
+        }
+      },
+      "objective_conflict": "Cost-optimal deferral (FP 1, FN 2, review 0.25) removes low-confidence positive calls and lowers effective recall; recall-constrained bands fall among correct rejections.",
+      "open_question": "Whether any mechanism improves retained accuracy and selective risk meaningfully across the 10-100% coverage grid, net of effective recall, class retention and random deferral.",
+      "outer_compliance": {
+        "compliant": [
+          "blackbox.formula.precision_oriented.0",
+          "blackbox.meta.balanced.0",
+          "blackbox.meta.precision_oriented.0"
+        ],
+        "evaluated": 63
+      },
+      "winning_vote_correctness_auroc": {
+        "blackbox.0": {
+          "issued_negative": 0.5934878586504482,
+          "issued_positive": 0.7752366674952053,
+          "pooled": 0.30887356783875314
+        },
+        "blackbox.1": {
+          "issued_negative": 0.5796539873077611,
+          "issued_positive": 0.7757143402943643,
+          "pooled": 0.2975676769098324
+        },
+        "blackbox.2": {
+          "issued_negative": 0.5840480837822211,
+          "issued_positive": 0.7754204649419987,
+          "pooled": 0.2996291675679061
+        },
+        "blackbox.3": {
+          "issued_negative": 0.5847861089615661,
+          "issued_positive": 0.7786870167774513,
+          "pooled": 0.3122385040351444
+        },
+        "blackbox.4": {
+          "issued_negative": 0.5821401155464505,
+          "issued_positive": 0.7803361471997321,
+          "pooled": 0.3025916185581043
+        },
+        "glass.0": {
+          "issued_negative": 0.5847517530254434,
+          "issued_positive": 0.7481891881391565,
+          "pooled": 0.26501083135012043
+        },
+        "glass.1": {
+          "issued_negative": 0.5713871676535235,
+          "issued_positive": 0.7571351403059636,
+          "pooled": 0.25446100994300613
+        },
+        "glass.2": {
+          "issued_negative": 0.5751643965433058,
+          "issued_positive": 0.7514608918137403,
+          "pooled": 0.2736854626232646
+        },
+        "glass.3": {
+          "issued_negative": 0.5756013953025159,
+          "issued_positive": 0.7532593195094383,
+          "pooled": 0.2739564759755918
+        },
+        "glass.4": {
+          "issued_negative": 0.5715898693971105,
+          "issued_positive": 0.7503385518056442,
+          "pooled": 0.27207807822121877
+        }
+      }
+    },
+    "boundaries": "Stages 1-3 frozen; GLASS interpretability and traceable decisions required; PR 46 registers its candidates and criteria before evaluating them and is not limited to the PR 45 mechanisms.",
+    "predictive_arbitration": {
+      "linear_commit3_ap": {
+        "blackbox": {
+          "benefit": 0.014930299138600611,
+          "interval": [
+            0.004073836818953402,
+            0.02555667651918251
+          ],
+          "sd": 0.021392568965969055
+        },
+        "glass": {
+          "benefit": 0.016212978457227523,
+          "interval": [
+            0.010088923265236154,
+            0.022654524886706648
+          ],
+          "sd": 0.006140712006187764
+        }
+      },
+      "linear_improvement_criterion": "not met: matched-recall loss noninferior or comparable, never improved",
+      "linear_matched_recall_loss": {
+        "blackbox": {
+          "balanced": {
+            "benefit": 0.0018133535660091048,
+            "interval": [
+              6.0666413758200666e-05,
+              0.003482580930703098
+            ],
+            "sd": 0.0022400715222496994,
+            "verdict": "not recall-matched"
+          },
+          "recall_oriented": {
+            "benefit": -0.00291350531107739,
+            "interval": [
+              -0.004112291350531122,
+              -0.0017905918057663228
+            ],
+            "sd": 0.0035842646078968025,
+            "verdict": "comparable"
+          }
+        },
+        "glass": {
+          "balanced": {
+            "benefit": 0.0049848254931714716,
+            "interval": [
+              0.0030500758725341415,
+              0.006980304754678827
+            ],
+            "sd": 0.004652152752367383,
+            "verdict": "noninferior"
+          },
+          "recall_oriented": {
+            "benefit": 0.00886949924127466,
+            "interval": [
+              0.005462822458270122,
+              0.012185160596863963
+            ],
+            "sd": 0.008995472094028248,
+            "verdict": "noninferior"
+          }
+        }
+      },
+      "normalized": "comparable",
+      "partial_aurc": {
+        "blackbox.linear": 0.02574728863513687,
+        "glass.linear": 0.011426191324847075,
+        "glass.normalized": -0.012360592282887144
+      },
+      "routing_variants": {
+        "advanced": 0,
+        "max_inner_ap_gain": 5.2521431314678235e-05,
+        "max_inner_loss_gain": 0.0002276176024279264,
+        "threshold": 0.005
+      }
+    },
+    "transfer": {
+      "blackbox_native": {
+        "nested_choices": [
+          2,
+          9,
+          4,
+          2,
+          8
+        ],
+        "pool_choice": 6,
+        "reason": "Pool specification matches no nested selection",
+        "status": "inconclusive"
+      },
+      "glass_native": {
+        "cells": {
+          "average.average": {
+            "coverage": 1.0,
+            "effective_recall": 0.6873315363881402,
+            "loss": 0.2705614567526555
+          },
+          "full.full": {
+            "coverage": 1.0,
+            "effective_recall": 0.7021563342318059,
+            "loss": 0.28148710166919577
+          }
+        },
+        "failing_contrasts": {
+          "average.average -> full.average": {
+            "coverage": 0.0,
+            "decision_flips": 0.02716236722306525,
+            "effective_recall": 0.014824797843665768,
+            "loss": 0.010925644916540212,
+            "negative_retention": 0.0,
+            "positive_retention": 0.0,
+            "retention_flips": 0.0
+          },
+          "average.average -> full.full": {
+            "coverage": 0.0,
+            "decision_flips": 0.02716236722306525,
+            "effective_recall": 0.014824797843665768,
+            "loss": 0.010925644916540212,
+            "negative_retention": 0.0,
+            "positive_retention": 0.0,
+            "retention_flips": 0.0
+          },
+          "average.full -> full.full": {
+            "coverage": 0.0,
+            "decision_flips": 0.027010622154779968,
+            "effective_recall": 0.014824797843665768,
+            "loss": 0.010773899848254932,
+            "negative_retention": 0.0,
+            "positive_retention": 0.0,
+            "retention_flips": 0.0
+          }
+        },
+        "matched_partitions": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "failed"
+      },
+      "policies": {
+        "blackbox": {
+          "balanced": "inconclusive",
+          "native": "inconclusive",
+          "precision_oriented": "inconclusive",
+          "recall_oriented": "inconclusive"
+        },
+        "glass": {
+          "balanced": "failed",
+          "native": "failed",
+          "precision_oriented": "inconclusive",
+          "recall_oriented": "failed"
+        }
+      },
+      "pools": "Both registered pools are spent (GLASS 8 formula fits; black-box 42 Meta-XGBoost fits); never rerun."
+    }
+  },
+  "research_comparators": {
+    "crossover": {
+      "cells": [
+        "glass.formula",
+        "glass.meta",
+        "blackbox.formula",
+        "blackbox.meta"
+      ],
+      "record": "c5_20261202_174851/crossover",
+      "role": "controlled 2 x 2, full coverage",
+      "streams": "c3_20261202_013515/predictive_seal"
+    },
+    "historical_abstention": {
+      "commit4": {
+        "pr45/c4_20261202_111406/operating_evaluation": "f999b0c84aaf630848dec428c51857ae9977ac80692db2409ffc8c44f5569a9f",
+        "pr45/c4_20261202_111406/operating_handoff": "734edaf99649f02199d30ed2691aa21d0c8bd59ee7c5c4a6fb2f448a553ffbf3",
+        "pr45/c4_20261202_111406/operating_locks": "752146aa7f4b1e99774e1654cf31fd0bf27dc5f018aa43ab1731ab5ee3bdabb7",
+        "pr45/c4_20261202_130211/landscape_locks": "156e38510efc0023156a6dee9a620aaf7fbafbda6ceb13005480a63583e68ba2",
+        "pr45/c4_20261202_130211/operating_landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d"
+      },
+      "pr39_crossover": "research_logs/pr39/c5_20261116_153459/crossover_baseline.json",
+      "pr43_v1": {
+        "canonical_sha256": "42f457df53baa0b52739f99097ae7da2d9d1bc32794351c8ef5dd8b7328051ba",
+        "dispositions": "Normalized formula advanced only on GLASS. Corrected Linear rejected on both upstreams despite lower whole-system loss. Keep the v1 operating search and verdicts identifiable.",
+        "version": "pr43.stage4_policy/1.0.0"
+      }
+    },
+    "linear": {
+      "dispositions": {
+        "blackbox": "rejected",
+        "glass": "rejected"
+      },
+      "records": [
+        "c3_20261202_013515/predictive_seal",
+        "c5_20261202_153537/refinement_locks"
+      ],
+      "role": "research comparator for PR 46 and PR 49",
+      "variant": "global Linear Arbiter L0 (unit weights, identity, ridge 0.01), selected in every partition"
+    },
+    "normalized": {
+      "disposition": "comparable",
+      "record": "c3_20261202_013515/predictive_seal",
+      "role": "secondary GLASS comparator"
+    },
+    "operating_profiles": {
+      "record": "c5_20261202_153537/refinement_evaluation",
+      "role": "operating-policy sensitivities"
+    },
+    "routing_variants": {
+      "advanced": [
+        "L0"
+      ],
+      "record": "c5_20261202_153537/refinement_locks",
+      "role": "experimental; no variant advanced",
+      "variants": [
+        "L1",
+        "L2s",
+        "L2u (diagnostic)"
+      ]
+    }
+  },
+  "role": "PR 45 accepted research baseline: the reference for PR 46. Not a deployment-validated architecture and not necessarily the final production Stage 4 architecture.",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-03T03:32:37+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261202_193237",
+    "started_utc": "2026-12-03T03:32:37+00:00"
+  },
+  "seeds": {},
+  "stage4": {
+    "blackbox": {
+      "adopted_policy": {
+        "deployment_validated": false,
+        "name": "native full coverage",
+        "nested_cuts": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "outer_support": true,
+        "pool_cut": 0.5,
+        "pooled_outer": {
+          "accuracy": 0.8536267071320182,
+          "coverage": 1.0,
+          "effective_recall": 0.6158405172413793,
+          "f1": 0.4866418307610431,
+          "f2": 0.556719107690809,
+          "loss": 0.18965098634294386,
+          "precision": 0.40225233151504486
+        },
+        "review_band": null,
+        "rule": "raw score >= the sealed full-coverage class cut",
+        "transfer": "inconclusive"
+      },
+      "confidence": {
+        "adopted": "none: full coverage defers nothing",
+        "two_cut": "distance from the implied class threshold (band midpoint, or the full-coverage cut)",
+        "winning_vote": null
+      },
+      "deployment_validated": false,
+      "policy_rules": {
+        "budgets": [
+          0.0,
+          0.02,
+          0.05
+        ],
+        "nested_cuts": "c5_20261202_153537/refinement_locks partitions.*.policies",
+        "pool_cuts": "c5_20261202_174927/transfer_locks arms.blackbox.locks",
+        "targets": {
+          "balanced": "R_ref - 0.1",
+          "precision_oriented": "R_ref - 0.2",
+          "recall_oriented": "R_ref - 0.02"
+        },
+        "two_cut": "supplement 1.1.0 policy: call s >= u, auto-reject s <= l, review l < s < u; full-coverage policies keep the native tie rule"
+      },
+      "presets": {
+        "balanced": {
+          "budget": 0.02,
+          "deployment_validated": false,
+          "own_recall": {
+            "effective_recall": 0.5460668103448276,
+            "floor": 0.5958405172413793,
+            "met": false,
+            "native": 0.6158405172413793
+          },
+          "profile": "balanced",
+          "recall_offset": 0.1,
+          "status": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "transfer": "inconclusive"
+        },
+        "precision_oriented": {
+          "budget": 0.02,
+          "deployment_validated": false,
+          "own_recall": {
+            "effective_recall": 0.46497844827586204,
+            "floor": 0.5958405172413793,
+            "met": false,
+            "native": 0.6158405172413793
+          },
+          "profile": "precision_oriented",
+          "recall_offset": 0.2,
+          "status": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "transfer": "inconclusive"
+        }
+      },
+      "procedure": {
+        "features": [
+          "stage1_proba",
+          "stage2_proba",
+          "stage2_pass1",
+          "stage2_pass2",
+          "stage2_abstain",
+          "stage3_proba"
+        ],
+        "name": "searched Meta-XGBoost",
+        "nested_choices": [
+          2,
+          9,
+          4,
+          2,
+          8
+        ],
+        "pool_choice": 6,
+        "proposals": "twelve registered PR 43 proposals (c2_20261125_142638/nested_references)",
+        "score": "raw class-balanced score (ranking-only, no probability claim)",
+        "selection": "mean inner F2 at 0.5, ties to the earliest proposal"
+      },
+      "registered_primary": {
+        "budget": 0.02,
+        "deployment_validated": false,
+        "own_recall": {
+          "effective_recall": 0.5942887931034483,
+          "floor": 0.5958405172413793,
+          "met": false,
+          "native": 0.6158405172413793
+        },
+        "pooled_outer": {
+          "accuracy": 0.8639535241139765,
+          "coverage": 0.9873444613050076,
+          "effective_recall": 0.5942887931034483,
+          "f1": 0.4992079656030776,
+          "f2": 0.5572395675457209,
+          "loss": 0.1813732928679818,
+          "negative_retention": 0.9877898625076955,
+          "positive_retention": 0.9838362068965517,
+          "precision": 0.4253760123409179
+        },
+        "profile": "recall_oriented",
+        "status": "registered experimental configuration, not adopted: fails own native recall",
+        "transfer": "inconclusive"
+      },
+      "role": "selected PR 45 research baseline (native reference retained)",
+      "transfer": {
+        "fits": {
+          "counts": {
+            "replica.trees": 5,
+            "trees": 37
+          },
+          "seconds": {
+            "cap": 1800,
+            "pool": 21.437857800046913,
+            "scoring": 0.09178870002506301,
+            "total": 21.529646500071976
+          },
+          "stopped_at": null
+        },
+        "native_freeze": "unresolved",
+        "specification_scope": [],
+        "statuses": {
+          "balanced": "inconclusive",
+          "native": "inconclusive",
+          "precision_oriented": "inconclusive",
+          "recall_oriented": "inconclusive"
+        }
+      }
+    },
+    "glass": {
+      "adopted_policy": {
+        "deployment_validated": false,
+        "name": "native full coverage",
+        "nested_cuts": null,
+        "outer_support": true,
+        "pool_cut": null,
+        "pooled_outer": {
+          "accuracy": 0.7542640364188163,
+          "coverage": 1.0,
+          "effective_recall": 0.6939655172413793,
+          "f1": 0.3888595365687976,
+          "f2": 0.5281935616157474,
+          "loss": 0.2802124430955994,
+          "precision": 0.2701059033238964
+        },
+        "review_band": null,
+        "rule": "positive when positive weighted votes outweigh negative ones (sealed vote decision)",
+        "transfer": "failed"
+      },
+      "confidence": {
+        "adopted": "none: full coverage defers nothing",
+        "two_cut": "distance from the implied class threshold (band midpoint, or the full-coverage cut)",
+        "winning_vote": "retired; historical construction only"
+      },
+      "deployment_validated": false,
+      "policy_rules": {
+        "budgets": [
+          0.0,
+          0.02,
+          0.05
+        ],
+        "nested_cuts": "c5_20261202_153537/refinement_locks partitions.*.policies",
+        "pool_cuts": "c5_20261202_174927/transfer_locks arms.glass.locks",
+        "targets": {
+          "balanced": "R_ref - 0.1",
+          "precision_oriented": "R_ref - 0.2",
+          "recall_oriented": "R_ref - 0.02"
+        },
+        "two_cut": "supplement 1.1.0 policy: call s >= u, auto-reject s <= l, review l < s < u; full-coverage policies keep the native tie rule"
+      },
+      "presets": {
+        "balanced": {
+          "budget": 0.02,
+          "deployment_validated": false,
+          "own_recall": {
+            "effective_recall": 0.5940193965517241,
+            "floor": 0.6739655172413793,
+            "met": false,
+            "native": 0.6939655172413793
+          },
+          "profile": "balanced",
+          "recall_offset": 0.1,
+          "status": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "transfer": "failed"
+        },
+        "precision_oriented": {
+          "budget": 0.02,
+          "deployment_validated": false,
+          "own_recall": {
+            "effective_recall": 0.5061961206896551,
+            "floor": 0.6739655172413793,
+            "met": false,
+            "native": 0.6939655172413793
+          },
+          "profile": "precision_oriented",
+          "recall_offset": 0.2,
+          "status": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "transfer": "inconclusive"
+        }
+      },
+      "procedure": {
+        "configuration": {
+          "alpha": 0.5,
+          "target_recall": 0.7
+        },
+        "learned_per_fit": "voter cuts and weights on the fitting rows (Stage 1 and Stage 3 voter cuts, router vote), routing gate as sealed",
+        "name": "original formula",
+        "nested": {
+          "configurations": "locks.formula.configurations",
+          "record": "c3_20261202_013515/predictive_seal"
+        },
+        "score": "signed weighted vote margin m (ranking-only, no probability claim)"
+      },
+      "registered_primary": {
+        "budget": 0.02,
+        "deployment_validated": false,
+        "own_recall": {
+          "effective_recall": 0.6729525862068966,
+          "floor": 0.6739655172413793,
+          "met": false,
+          "native": 0.6939655172413793
+        },
+        "pooled_outer": {
+          "accuracy": 0.7813516553674034,
+          "coverage": 0.9982701062215478,
+          "effective_recall": 0.6729525862068966,
+          "f1": 0.4099113882507384,
+          "f2": 0.5356377047774251,
+          "loss": 0.2554855842185129,
+          "negative_retention": 0.9981188863807374,
+          "positive_retention": 0.9994612068965517,
+          "precision": 0.29464496343477237
+        },
+        "profile": "recall_oriented",
+        "status": "registered experimental configuration, not adopted: fails own native recall",
+        "transfer": "failed"
+      },
+      "role": "selected PR 45 research baseline (native reference retained)",
+      "transfer": {
+        "fits": {
+          "counts": {
+            "formula": 3,
+            "replica.formula": 5
+          },
+          "seconds": {
+            "cap": 1800,
+            "pool": 1.1786661999649368,
+            "scoring": 1.5921311000129208,
+            "total": 2.7707972999778576
+          },
+          "stopped_at": null
+        },
+        "native_freeze": "failed",
+        "specification_scope": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "statuses": {
+          "balanced": "failed",
+          "native": "failed",
+          "precision_oriented": "inconclusive",
+          "recall_oriented": "failed"
+        }
+      }
+    }
+  },
+  "transfer_pools": "both spent in Step 5B; none used here",
+  "upstream": {
+    "arms": {
+      "blackbox": {
+        "sidecars": {
+          "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.json": "d48a99ec9c6970b623b96377897ed50bc5bd49d02fdf9568f9109226490d9b3e",
+          "models/mlp/stage1_mlp_20261116_094252_602977_metadata.json": "28d6c284f055621959ea16e0ce33cfe6071164b2d8dfe7db972d1a843262c504",
+          "models/mlp/stage1_mlp_20261116_094252_602977_threshold_sweep.csv": "c5d816ac412ca3cc0396a07714a1e4d6fbbd95e905b6a0dff5a778ececc4887c",
+          "models/mlp/stage1_mlp_20261116_094252_602977_training_history.csv": "58b10de205d98e1060f7e051919beac7108216e8edd9578463d863bff1760b62",
+          "models/mlp/stage1_mlp_20261116_094252_602977_tuning_trials.csv": "ad902565f892d5a9431496fbb649e2026fb10a47a4e262280a5e9258a18c1277"
+        },
+        "stage1": {
+          "artifact": {
+            "bytes": 949675,
+            "path": "models/mlp/stage1_mlp_20261116_094252_602977.joblib",
+            "sha256": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70"
+          },
+          "calibration": "as recorded in the pinned MLP sidecar",
+          "contract": {
+            "contract": {
+              "features": [
+                "cellular_downturn",
+                "subscribe_rate_by_euribor_bin",
+                "subscribe_rate_by_dow_month"
+              ],
+              "fingerprint": "d0d8b07f2ca5e81d",
+              "id": "stage1-features",
+              "version": "2.0.0"
+            },
+            "ordered": [
+              "cellular_downturn",
+              "subscribe_rate_by_euribor_bin",
+              "subscribe_rate_by_dow_month"
+            ],
+            "sha256": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513"
+          },
+          "fold_plan": {
+            "fingerprint": "e4da0b4442f71ecf",
+            "n_folds": 10,
+            "seed": 42
+          },
+          "role": "stage1.mlp"
+        },
+        "stage2": {
+          "artifact": {
+            "bytes": 4158905,
+            "path": "models/pr38/c3_20261112_153333/primary/rf_router/rf_router_pr38_primary_c3_20261112_153333_20261113_035911_620368.joblib",
+            "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+          },
+          "binning": {
+            "covers": [
+              "BINNING_STRATEGY",
+              "RF_FEATURES_BINARY"
+            ],
+            "fingerprint": "9cdd79aff9d61101",
+            "id": "stage2-binning",
+            "sha256": "9cdd79aff9d61101949a7e761c6837e13e81036d865c37b5213dca2867912376"
+          },
+          "contract": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+          "evaluation_protocol": [
+            "pr38-stage2-evaluation",
+            "1.0.0",
+            "245a1a68fb68cf4e"
+          ],
+          "feature_pathway": {
+            "pathway": "fold_label_excluded",
+            "record": [
+              "stage2-inner-fold-feature-isolation",
+              "1.0.0",
+              "0d4953ef34d1d3dc"
+            ]
+          },
+          "profile": {
+            "fingerprint": "4e3f9c07e6ecc8ad",
+            "profile_id": "pr37-rf-router-primary",
+            "profile_version": "1.0.0"
+          },
+          "role": "stage2.rf_router",
+          "route_states": [
+            "pass1",
+            "pass2",
+            "uncertain"
+          ],
+          "stage2_contract": [
+            "pr37-stage2-primary",
+            "1.0.0",
+            "0817825b9eecbd11"
+          ],
+          "stage4_inputs": "router_score, route and router_base_rate (route-specific base rate)"
+        },
+        "stage3": {
+          "artifact": {
+            "bytes": 10720121,
+            "path": "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.joblib",
+            "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+          },
+          "contract": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+          "interactions": null,
+          "ordered_features": [
+            "decay_x_density",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "role": "stage3.xgb"
+        }
+      },
+      "glass": {
+        "sidecars": {
+          "models/ebm/ebm_stage3_20261116_001529_813890.json": "b024670ddc9be6abf65d72a6439597260ee24fc21197121f82acbf0539e23ce8"
+        },
+        "stage1": {
+          "artifact": {
+            "bytes": 942344,
+            "path": "models/lr/lr_calibrated_20261115_204501.joblib",
+            "sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c"
+          },
+          "calibration": "sigmoid",
+          "contract": {
+            "contract": {
+              "features": [
+                "cellular_downturn",
+                "subscribe_rate_by_euribor_bin",
+                "subscribe_rate_by_dow_month"
+              ],
+              "fingerprint": "d0d8b07f2ca5e81d",
+              "id": "stage1-features",
+              "version": "2.0.0"
+            },
+            "ordered": [
+              "cellular_downturn",
+              "subscribe_rate_by_euribor_bin",
+              "subscribe_rate_by_dow_month"
+            ],
+            "sha256": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513"
+          },
+          "fold_plan": {
+            "fingerprint": "e4da0b4442f71ecf",
+            "n_folds": 10,
+            "seed": 42
+          },
+          "role": "stage1.lr"
+        },
+        "stage2": {
+          "artifact": {
+            "bytes": 2481389,
+            "path": "models/pr38/c3_20261112_153333/primary/glass_router/glass_router_pr38_primary_c3_20261112_153333.joblib",
+            "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+          },
+          "binning": {
+            "covers": [
+              "BINNING_STRATEGY",
+              "RF_FEATURES_BINARY"
+            ],
+            "fingerprint": "9cdd79aff9d61101",
+            "id": "stage2-binning",
+            "sha256": "9cdd79aff9d61101949a7e761c6837e13e81036d865c37b5213dca2867912376"
+          },
+          "contract": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+          "evaluation_protocol": [
+            "pr38-stage2-evaluation",
+            "1.0.0",
+            "245a1a68fb68cf4e"
+          ],
+          "feature_pathway": {
+            "pathway": "fold_label_excluded",
+            "record": [
+              "stage2-inner-fold-feature-isolation",
+              "1.0.0",
+              "0d4953ef34d1d3dc"
+            ]
+          },
+          "profile": {
+            "fingerprint": "198731d5cdf263f4",
+            "profile_id": "pr37-glass-router-primary",
+            "profile_version": "1.0.0"
+          },
+          "role": "stage2.glass_router",
+          "route_states": [
+            "pass1",
+            "pass2",
+            "uncertain"
+          ],
+          "stage2_contract": [
+            "pr37-stage2-primary",
+            "1.0.0",
+            "0817825b9eecbd11"
+          ],
+          "stage4_inputs": "router_score, route and router_base_rate (route-specific base rate)"
+        },
+        "stage3": {
+          "artifact": {
+            "bytes": 8296795,
+            "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+            "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+          },
+          "contract": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83",
+          "interactions": [
+            [
+              "campaign",
+              "emp_var_rate_sigmoid_slope"
+            ],
+            [
+              "euribor3m_sigmoid_slope",
+              "economic_curvature_intensity"
+            ],
+            [
+              "prior_x_stress",
+              "decay_x_density"
+            ]
+          ],
+          "ordered_features": [
+            "decay_x_density",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "role": "stage3.ebm"
+        }
+      }
+    },
+    "decision": "reuse all six",
+    "feature_contracts": {
+      "stage1": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513",
+      "stage2": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+      "stage3": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83"
+    },
+    "frozen_inputs": {
+      "content_sha256": "0bd27b22411bd6ba1905c7c24716c78bb02388985b9698001d117dd2ebabe284",
+      "file_sha256": "9c1c0a252f5ac485e1d81fe581ef7acbc1c1c2e3aab923e4c029077bb23db255",
+      "run_id": "c2_20261125_111609"
+    },
+    "population": {
+      "router_split_fingerprint": "fc3e73a5ef91aea4",
+      "shared_fold_fingerprint": "8aea082fcaf371b7",
+      "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+      "stage_io_attestation": "research_logs/pr39/c4_20261115_204125/run_record.json (identities.population.stage_io_split_fingerprint)",
+      "stage_io_split_fingerprint": "d6cddadc3439",
+      "train_label_fingerprint": "b984d2a50527",
+      "train_positive_rate": 0.11265553869499241,
+      "train_positives": 3712,
+      "train_rows": 32950
+    },
+    "regeneration_fits": 0,
+    "saga": {
+      "activated": false,
+      "artifact_sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c",
+      "cap": 5000,
+      "iterations": 19,
+      "source": "accepted Step 2A Windows pinned full fit"
+    },
+    "status": "Frozen for PR 46. A change needs a separately justified investigation of an established upstream limitation.",
+    "tables_sha256": {
+      "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+      "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+    }
+  },
+  "version": "1.0.0"
+}

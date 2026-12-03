@@ -1,0 +1,239 @@
+{
+  "arms": {
+    "blackbox": {
+      "adopted_policy": {
+        "deployment_validated": false,
+        "holdout_own_recall": null,
+        "name": "native",
+        "transfer": "inconclusive"
+      },
+      "fits": {
+        "counts": {
+          "replica.trees": 5,
+          "trees": 37
+        },
+        "seconds": {
+          "cap": 1800,
+          "pool": 21.437857800046913,
+          "scoring": 0.09178870002506301,
+          "total": 21.529646500071976
+        },
+        "stopped_at": null
+      },
+      "native_freeze": "unresolved",
+      "presets": {
+        "balanced": {
+          "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "deployment_validated": false,
+          "transfer": "inconclusive"
+        },
+        "precision_oriented": {
+          "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "deployment_validated": false,
+          "transfer": "inconclusive"
+        }
+      },
+      "procedure": "meta",
+      "registered_primary": {
+        "adoption": "registered experimental configuration, not adopted: fails own native recall",
+        "budget": 0.02,
+        "deployment_validated": false,
+        "name": "recall_oriented",
+        "transfer": "inconclusive"
+      },
+      "specification": {
+        "chosen": 6,
+        "matched_outer_partitions": [],
+        "nested_choices": [
+          2,
+          9,
+          4,
+          2,
+          8
+        ],
+        "objective": {
+          "f2_at_0_5": [
+            0.5408909731391507,
+            0.5446876520347042,
+            0.5500225627476846,
+            0.5501160176218772,
+            0.5517053538570954,
+            0.5498086782660897,
+            0.5520658093407281,
+            0.5474036278890795,
+            0.5505704444601167,
+            0.5477857195889212,
+            0.550682310407729,
+            0.5500803004018279
+          ]
+        },
+        "params": {
+          "learning_rate": 0.15242391728466367,
+          "max_depth": 2,
+          "min_child_weight": 13.353819088790582,
+          "n_estimators": 50,
+          "reg_alpha": 0.105260377776104,
+          "reg_lambda": 1.572867419497858,
+          "subsample": 0.7246844304357644
+        },
+        "procedure": "searched Meta-XGBoost"
+      }
+    },
+    "glass": {
+      "adopted_policy": {
+        "deployment_validated": false,
+        "holdout_own_recall": {
+          "effective_recall": 0.7021563342318059,
+          "floor": 0.6821563342318059,
+          "met": true,
+          "native": 0.7021563342318059
+        },
+        "name": "native",
+        "transfer": "failed"
+      },
+      "fits": {
+        "counts": {
+          "formula": 3,
+          "replica.formula": 5
+        },
+        "seconds": {
+          "cap": 1800,
+          "pool": 1.1786661999649368,
+          "scoring": 1.5921311000129208,
+          "total": 2.7707972999778576
+        },
+        "stopped_at": null
+      },
+      "native_freeze": "failed",
+      "presets": {
+        "balanced": {
+          "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "deployment_validated": false,
+          "transfer": "failed"
+        },
+        "precision_oriented": {
+          "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+          "deployment_validated": false,
+          "transfer": "inconclusive"
+        }
+      },
+      "procedure": "formula",
+      "registered_primary": {
+        "adoption": "registered experimental configuration, not adopted: fails own native recall",
+        "budget": 0.02,
+        "deployment_validated": false,
+        "name": "recall_oriented",
+        "transfer": "failed"
+      },
+      "specification": {
+        "configuration": {
+          "alpha": 0.5,
+          "target_recall": 0.7
+        },
+        "full_model": "PR43 full-pool formula (reused)",
+        "matched_outer_partitions": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "procedure": "original formula"
+      }
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "de54a1cb5c168f8f871ccc73b487e97bbcaa8b2d70f15fea3a3afeb2a7cc9f4d",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "05b72c87907aeda74a12dcec4dc59c1b8f466e8a",
+    "tree": {
+      "code_sha256": "b5fb010ab483239629c52ba2a0c26f679ac2b6518197b3a3e0258c24a3164db8",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 532
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "bdf56c30619d3363f7eea573250766bd9de635fd0931b84269c4148e1e4a0fac",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "research_comparators": {
+    "blackbox.linear": {
+      "adoption": "rejected",
+      "reason": "Safeguard failure: partial_aurc",
+      "role": "Research comparator for PR 48 across the comprehensive coverage grid",
+      "variant": "L0 in every partition"
+    },
+    "glass.linear": {
+      "adoption": "rejected",
+      "reason": "Safeguard failure: partial_aurc",
+      "role": "Research comparator for PR 48 across the comprehensive coverage grid",
+      "variant": "L0 in every partition"
+    }
+  },
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-03T01:49:56+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261202_174927",
+    "started_utc": "2026-12-03T01:49:27+00:00"
+  },
+  "seeds": {
+    "inner": 42,
+    "transfer": 4504
+  },
+  "selection": "606418370fa17bab001687cc637a57b0d65b46225e684c39c238c3bc0f2b3038",
+  "step5c": [
+    "Freeze the selected procedures, adopted policies, class cuts and confidence definitions exactly as locked here before PR 46.",
+    "Carry the registered primary experimental policy and the candidate presets as configurable policies with their adoption and transfer status; none is deployment-validated.",
+    "Register PR 48 comparisons across the 10-100% coverage grid for the selected procedures, Linear and normalized comparators and the historical abstention mechanisms, reporting the native-recall finding and the deferral-only effect side by side.",
+    "Apply training cuts unchanged to test and check test-side compliance with training obligations; outer compliance remains a diagnostic."
+  ],
+  "transfer_evaluation": "98ceca1c70dfc556a221c5f1f72f37aa3326863df293da7a311c7c1c730369fa"
+}

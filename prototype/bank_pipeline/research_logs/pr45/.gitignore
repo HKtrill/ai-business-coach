@@ -4,3 +4,9 @@
 # Commit 4 extension: detailed sweep arrays stay beside their tracked, digest-bearing records.
 */landscape_locks.npz
 */operating_landscape.npz
+# Commit 5 Step 5A: variant scores and outer actions stay beside their digest-bearing records.
+*/refinement_locks.npz
+*/refinement_evaluation.npz
+# Commit 5 Step 5B: pool predictions and held-out tree predictions stay beside their digest-bearing records.
+*/transfer_locks.npz
+*/transfer_evaluation.npz

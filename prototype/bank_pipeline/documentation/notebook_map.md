@@ -98,7 +98,7 @@ calibration, tuning, and model selection.
   also stay in the cascades: they are the accepted training path, and Training Research studies
   alternatives to them.
 
-### 2.3 GLASS Cascade (PR 46)
+### 2.3 GLASS Cascade (PR 47)
 
 **Responsibilities:** the final interpretable cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
@@ -115,9 +115,9 @@ inference behavior, diagnostics, and presentation.
 - **Modules:** `glass_pipeline/{lr,glass_router,ebm,glass_arbiter}/`, `shared/stage1/`–`shared/stage4/`,
   `shared/{stage_io,validation,pinned_artifacts,notebook_switches}.py`, `data/`.
 - **Boundaries:** presents the final architecture. Research and comparison cells move to
-  Training Research and Comparative Analysis in PR 46, subject to section 4.
+  Training Research and Comparative Analysis in PR 47, subject to section 4.
 
-### 2.4 Black-Box Cascade (PR 46)
+### 2.4 Black-Box Cascade (PR 47)
 
 **Responsibilities:** the final black-box cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
@@ -133,7 +133,7 @@ inference behavior, diagnostics, and presentation.
 - **Modules:** `blackbox_pipeline/models/{mlp,rf_router,xgb,meta_xgb}/`, `shared/`, `data/`.
 - **Boundaries:** as 2.3.
 
-### 2.5 Comparative Analysis (PR 47–50)
+### 2.5 Comparative Analysis (PR 49–52)
 
 **Responsibilities:** cascade comparisons, standalone baselines, matched operating conditions,
 robustness analysis, statistical evaluation, and paper figures.
@@ -166,7 +166,7 @@ and Meta-XGB's Stage 4 cross-fit; seed 42 (`tests/parity/test_notebook_protocol_
 
 Feature Research → Training Research (feature contract versions) → GLASS and Black-Box Cascades
 (registered configurations, regenerated in PR 45) → Comparative Analysis (frozen manifests from
-the PR 46 freeze).
+the PR 47 freeze).
 
 ---
 
@@ -227,8 +227,8 @@ registers them.
 | Feature-engineering copies | `shared/stage2/feature_engineering.py` keeps self-contained copies of `feature_research/feature_engineering/{crisis,integrals,derivatives,temporal,prior,overlap}.py`, which Stage 3 imports directly. The two agree in sample but differ on held-out rows at rounded bin edges, and in how they treat non-finite values | Decided in PR 42 Step 6A (`research_logs/pr42/feature_contract_recommendations.md`, section 6): one production-owned implementation under `shared/`, imported by Stages 2 and 3, with `feature_research.feature_engineering` kept as compatibility aliases for the class paths pickled in Stage 3 artifacts. Any move changes accepted feature values or recorded identities | PR 45, with the first adopted Stage 2 or Stage 3 contract revision; if none is adopted, keep both |
 | Research threshold and abstention helpers | `feature_research/model_training/glass_arbiter/{thresholds,arbiter}.py` vs `glass_pipeline/glass_arbiter/meta_stage.py` and `shared/stage4/protocol.py` | `find_recall_threshold` is an identical copy. The research `tune_min_confidence` applies the same F2-under-coverage rule over a fixed grid, while production searches every distinct confidence value. Stage 4 policy research may change both | PR 43 |
 | Training helper overlap | `feature_research/model_training/rf/trainer.py` vs `glass_pipeline/glass_router/rf/rf_training.py` (`_build_pipe`, `_normalize_params`) | Small private helpers; research trainers are the Training Research starting point | PR 43 |
-| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 46 |
-| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 46 |
+| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 47 |
+| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 47 |
 
 ---
 
@@ -267,7 +267,7 @@ named `<run_id>_feature_research_executed.ipynb`.
 
 G and B have had cell edits since PR 39 Commit 6 (PR 41's cleanup), so their executed copies are of the
 notebooks as Phase 1 froze them (tag `phase1-baseline-2026-11-17`). A newer accepted execution, such as
-PR 46's, replaces them.
+PR 47's, replaces them.
 
 **Archives** (`python -m notebook_packaging`, run from `prototype/bank_pipeline/`). Archives are written
 outside the repository and are never tracked. The root `.gitignore` also ignores their names, executed and

@@ -1,0 +1,94 @@
+{
+  "id": "pr45.stage4.supplement",
+  "version": "1.0.0",
+  "parent_protocol": {
+    "id": "pr45.stage4",
+    "version": "1.0.1",
+    "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+    "relation": "Separate supplement. Protocol 1.0.1, its Commit 4 dispositions and every accepted record are unchanged and keep their registered roles. No supplementary result promotes, rescues or reinterprets a protocol 1.0.1 outcome."
+  },
+  "provenance": "Commit 4 (c4_20261202_111406) and Step 4B (c4_20261202_130211) training-side results, including outer rows already examined, informed every hypothesis, candidate and procedure here. Step 5A results are nested, post hoc refinements on previously examined data: they support Step 5B selection but are not independent confirmation of those findings.",
+  "parents": {
+    "pr45/c3_20261202_013515/predictive_seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+    "pr45/c3_20261202_013515/full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+    "pr45/c4_20261202_111406/operating_locks": "752146aa7f4b1e99774e1654cf31fd0bf27dc5f018aa43ab1731ab5ee3bdabb7",
+    "pr45/c4_20261202_111406/operating_evaluation": "f999b0c84aaf630848dec428c51857ae9977ac80692db2409ffc8c44f5569a9f",
+    "pr45/c4_20261202_111406/operating_handoff": "734edaf99649f02199d30ed2691aa21d0c8bd59ee7c5c4a6fb2f448a553ffbf3",
+    "pr45/c4_20261202_130211/landscape_locks": "156e38510efc0023156a6dee9a620aaf7fbafbda6ceb13005480a63583e68ba2",
+    "pr45/c4_20261202_130211/operating_landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d"
+  },
+  "boundary": {
+    "population": "The 32,950 training rows, the five shared outer folds and the three inner folds sealed in c3_20261202_013515. No test rows. No upstream fits. Neither registered full-refit transfer pool is spent.",
+    "order": [
+      "Register: authenticate this file and its parents in a separate, fit-free run before any new candidate is computed.",
+      "Fit: per outer training partition, fit only the registered Linear routing variants on fitting rows, within the ridge cap. Outer rows supply features only.",
+      "Lock: select variants and every two-cut policy on fitting-local inner predictions; write and authenticate all locks, fit receipts and scores before reading any outer label.",
+      "Evaluate: apply each lock unchanged to its outer fold once and pool one action per row. Never adjust a cut, a variant or a target after outer outcomes; record infeasible or untransferred prescriptions as they are."
+    ]
+  },
+  "deferral": {
+    "meaning": "A deferred row is sent to human review. The arbiter issues no class decision for it.",
+    "effective_recall": "Issued true positives divided by all positives (deferred positives are not counted as found).",
+    "review_inclusive_recall": "Issued true positives plus deferred positives, divided by all positives. A theoretical recovery ceiling until review effectiveness is established; it never assumes that reviewers identify every deferred positive.",
+    "review_volume": "Deferred rows overall and per true class, as counts and as shares of that class."
+  },
+  "policy": {
+    "score": "Each candidate's native decision score: the signed weighted vote margin m = sum(positive terms) - sum(negative terms) for the original and normalized formula; the probability for the Linear Arbiter; the raw ranking score for searched Meta-XGBoost.",
+    "definition": "A two-cut policy has a call cut u and an auto-reject cut l on that score. Positive call: s >= u. Auto-reject (issued negative): s <= l. Human review: l < s < u. Calls and auto-rejects are classification decisions; review rows receive none.",
+    "ordering_and_ties": "Cuts are observed distinct fitting-local score values with l < u, so every score tie group falls entirely in one region; a missing side is represented as no call or no auto-reject.",
+    "full_coverage": "When the two regions meet (no fitting-local row lies strictly between them) the policy has no review band and keeps the native tie rule: positive at s >= u for scalar scores and at m > l for formula margins, which reproduces the native formula decision at l = 0.",
+    "search": "Exact over every attainable pair of top and bottom distinct-score groups (feature_research.arbiter_landscape.TwoCut), never a grid.",
+    "anchor": "R_ref is the native reference's registered full-coverage effective recall on the same fitting-local inner rows: original formula on GLASS, searched Meta on black-box.",
+    "profiles": {"recall_oriented": 0.02, "balanced": 0.10, "precision_oriented": 0.20},
+    "target": "Effective recall >= R_ref minus the profile offset on the pooled inner rows of the partition, enforced as issued true positives >= ceil(target x positives).",
+    "budgets": {
+      "values": [0.0, 0.02, 0.05],
+      "status": "Experimental review budgets, not established business requirements.",
+      "enforcement": "Per true class on the pooled inner rows: deferred positives <= floor(B x inner positives) and deferred negatives <= floor(B x inner negatives). B = 0 permits only full-coverage policies."
+    },
+    "floors": "Pooled inner rows and each of the three inner folds: coverage >= 0.50, each true-class retention >= 0.50 and >= 20 retained rows of each class.",
+    "objective": "Least whole-system loss (retained FP + 2 x retained FN + 0.25 x deferred) / rows among feasible pairs; ties: more retained rows, then fewer positive calls.",
+    "infeasible": "If no pair meets target, budget and floors, the prescription is recorded as infeasible for that partition and its pooled outer evaluation is unavailable.",
+    "costs": "Every locked policy is rescored at review costs 0.10, 0.25 and 0.50 without reoptimization. These are design tolerances, not empirical business costs."
+  },
+  "candidates": {
+    "streams": {
+      "formula": "Sealed original formula (both upstreams). Native reference on GLASS; crossover cell on black-box.",
+      "normalized": "Sealed normalized formula (GLASS). Registered challenger.",
+      "linear": "Selected Linear Arbiter per partition under the rule below. Registered challenger on both upstreams.",
+      "meta": "Sealed searched Meta-XGBoost (both upstreams). Native reference on black-box; crossover cell on GLASS."
+    },
+    "winning_vote": "Retained as a historical construction; not proposed as an abstention mechanism."
+  },
+  "linear": {
+    "specifications": {
+      "L0": "Existing global Linear Arbiter (unit weights, ridge 0.01, identity map, nonnegative voter slopes): sealed Commit 3 streams and coefficients, reused without fitting.",
+      "L1": "L0 evidence plus a router-abstention indicator 1[route = uncertain], unrestricted sign.",
+      "L2s": "L0 evidence plus 1[pass1] and 1[pass2] with router abstention as reference; pass1 coefficient <= 0 and pass2 coefficient >= 0 (router vote direction).",
+      "L2u": "As L2s with unrestricted indicator signs. Diagnostic only."
+    },
+    "fixed": "Identical predictor definitions and evidence thresholds on both upstreams (the sealed L0 fold cuts); mean unweighted logistic loss with ridge 0.01 on every non-intercept coefficient, indicators included; L-BFGS-B with linear_arbiter.ridge tolerances; voter slopes >= 0; identity probability map.",
+    "reuse": "L0 is reconstructed from its sealed coefficients and must equal the sealed streams exactly. When an L2u fit satisfies the L2s sign constraints, the strictly convex problem has the same optimum, so L2s reuses it without a fit.",
+    "advancement": "Within each partition, a selectable variant (L1 or L2s) advances over L0 only if all three inner fits and the outer fit completed, its pooled inner average precision exceeds L0's by >= 0.005, its pooled inner loss under the balanced profile with B = 0.02 is lower than L0's by >= 0.005, and the registered probability checks pass: unweighted 10-bin ECE <= 0.05 and Brier <= Stage 1 Brier + 0.005 pooled and in each inner fold. If both advance: larger loss gain, then larger AP gain, then L1. Otherwise L0. L2u never advances.",
+    "interpretation": "An unexpected indicator sign is an interpretability finding, not by itself grounds to dismiss predictive information. Report coefficients, directions, magnitudes and fold stability for every variant.",
+    "budget": {
+      "cap": 120,
+      "allocation": "L1 40, L2u 40, L2s up to 40 (10 partitions x 3 inner fits + 1 outer fit), in the order glass then black-box, partitions 0-4, L1, L2u, L2s.",
+      "accounting": "The cap is a hard aggregate across both upstreams. Every launched optimization counts, including failures. No retries. Reuse is recorded and not counted. A fit beyond the cap is never launched; a variant with any missing fit in a partition is unavailable there."
+    }
+  },
+  "comparisons": {
+    "primary": {
+      "contrasts": [["glass", "linear", "formula"], ["glass", "normalized", "formula"], ["blackbox", "linear", "meta"]],
+      "profiles": ["recall_oriented", "balanced"],
+      "budget": 0.02,
+      "endpoint": "Paired whole-system loss at review cost 0.25: reference row loss minus candidate row loss (positive favors the candidate), each arm under its own locked profile policy.",
+      "uncertainty": "12,000 replicates sampling rows with replacement within outer-fold x true-class strata, seed 4505, identical draws for every contrast; percentile intervals at 1 - 0.05/6 for the six primary contrasts; five fold benefits and their SD (ddof 1).",
+      "decision": "Recall-matched only if achieved pooled outer effective recall differs by <= 0.01 and both policies are feasible in every partition; otherwise not recall-matched (inconclusive). Then: improved if lower > 0.005 and benefit > fold SD; comparable if the interval lies within +/-0.005; worse if upper < -0.005; noninferior if lower >= -0.005; otherwise inconclusive."
+    },
+    "descriptive": "95% intervals: the primary pairs at B = 0 (full coverage) and B = 0.05; original formula recall-oriented policy at B = 0.02 versus its Commit 4 selected policy; secondary metrics. Protocol 1.0.1 comparative safeguards are reported beside each policy and do not select."
+  },
+  "mechanisms": "Fit-free on fitting-local inner predictions per partition: winning-vote correctness AUROC pooled and within each issued class, mean confidence and the fitted voter cuts; issued-positive share of Pass 2 rows and false-positive share by route; L0 route calibration in the large with naive route-intercept score statistics (O - E) / sqrt(sum p(1 - p)), ECE and within-route AUROC; positives by L0 probability region and the cost-implied Chow rule. Observations are recorded separately from proposed explanations; a low within-route AUROC is a descriptive discrimination limitation, not an established theoretical ceiling.",
+  "reporting": "Per policy: requested target and achieved inner and outer coverage, effective recall, review-inclusive recall, review volume per class, precision, accuracy, F1/F2, class retention, loss at the three costs, partial AURC of the implied threshold distance, outer per-fold support and protocol 1.0.1 safeguard status. Per variant: inner and outer AP, calibration, coefficients, convergence, warnings and fit receipts.",
+  "records": "Run 1: supplement_registration. Run 2: refinement_locks (fits, receipts, selections, policy locks; archive refinement_locks.npz with scores only), then refinement_evaluation (archive refinement_evaluation.npz with outer actions). Every archive array digest is in its tracked record. Fit-free replay reuses recorded coefficients without optimization and must reproduce every record and archive digest on the authoritative platform."
+}
