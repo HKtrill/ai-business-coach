@@ -164,7 +164,7 @@ Some training-time components, such as Random Forest feature importance, guide s
 
 ## ⚖️ Black-Box Counterpart Cascade
 
-The black-box cascade mirrors GLASS stage for stage. Each stage keeps its GLASS counterpart's inputs, split, folds, operating obligations, and evaluation protocol, and removes one interpretability constraint:
+The black-box cascade (**OPAQUE** in the Phase 2 research documentation) mirrors GLASS stage for stage. Each stage keeps its GLASS counterpart's inputs, split, folds, operating obligations, and evaluation protocol, and removes one interpretability constraint:
 
 | Stage | GLASS | Black-box counterpart | Constraint removed |
 | --- | --- | --- | --- |
@@ -182,7 +182,7 @@ Stage 4 isolates the arbitration question. **Meta-XGB** receives exactly the sam
 - **Out-of-fold hand-offs:** each stage passes OOF training predictions downstream, and scores the held-out test rows with its full-training refit. In-sample predictions are kept for diagnostics only and are rejected by the Stage 4 loader.
 - **Training-only configuration:** thresholds, calibration, trust weights, and abstention cuts are chosen on training data only, and the held-out test split is scored after configuration is frozen. Test-fitted thresholds may be recorded for reference but are never used operationally.
 - **Shared Stage 4 contract:** `shared/stage4/` reads and validates both arms' Stage 1–3 artifacts with the same checks: split identity, row and index alignment, labels, fold provenance, OOF honesty, and router semantics.
-- **Paired statistics (planned, Phase 3):** arm comparisons will use the same held-out rows, paired bootstrap confidence intervals, and McNemar tests. A metric difference will be treated as statistically supported only when its confidence interval excludes zero.
+- **Paired statistics (registered in PR 45):** Stage 4 and cascade comparisons follow the registered [comparison specification](prototype/bank_pipeline/research_logs/pr45/stage4_comparison_v1.json): paired, class-stratified bootstrap intervals on identical rows, Bonferroni-adjusted primary families, and verdicts against practical margins rather than an interval that merely excludes zero. Selective metrics are reported across a 10–100% coverage grid.
 
 ---
 
@@ -279,7 +279,7 @@ Phase 1 implemented, regenerated, and validated both cascades under frozen, pre-
 
 ## 🗺️ Research Roadmap
 
-Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. Its Stage 4 research first examines the existing GLASS Arbiter's confidence margins and abstention objective, then evaluates a proposed **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) as a separately registered experimental candidate; it is not part of the accepted implementation. Phase 3 runs the registered comparisons, standalone baselines, and robustness analyses, and Phase 4 prepares the paper.
+Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. PR 45 froze the Phase 2 research baseline on the training rows: the six retained Stage 1–3 producers, with the original GLASS Arbiter formula and searched Meta-XGB, each issuing native full-coverage decisions. The **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) and the registered abstention policies were evaluated but not adopted, and neither baseline is deployment-validated. PR 46 investigates alternative arbitration and abstention against this baseline and selects the final Stage 4 architecture; PRs 47–48 finalize the cascades and complete Phase 2. Phase 3 (PRs 49–51) runs the registered comparisons, standalone baselines, and robustness analyses, and Phase 4 (PR 52) prepares the paper.
 
 See the detailed implementation and research roadmap: **[Research Roadmap](prototype/bank_pipeline/documentation/research_roadmap.md)**
 
@@ -356,7 +356,7 @@ ai-business-coach/
 └── prototype/
     └── bank_pipeline/
         ├── documentation/         research roadmap, notebook map
-        ├── feature_research/      Feature Research Notebook (PR 42), exploratory notebook, stage trainers
+        ├── feature_research/      Feature Research (PR 42) and Training Research (PRs 43–45) notebooks, exploratory notebook, stage trainers
         ├── glass_pipeline/        GLASS cascade notebook and stages (GLASS Router, GLASS Arbiter)
         ├── blackbox_pipeline/     black-box cascade notebook and stages (RF Router, Meta-XGB)
         ├── shared/                stage I/O, Stage 3 and Stage 4 contracts, validation
@@ -369,7 +369,7 @@ ai-business-coach/
 
 | Form | Where | What it holds |
 | --- | --- | --- |
-| Tracked source notebook | in Git: `glass_pipeline/glass_cascade.ipynb`, `blackbox_pipeline/blackbox_cascade.ipynb`, `feature_research/feature_research.ipynb`, `feature_research/exploratory_feature_research.ipynb` | the code and Markdown; outputs are cleared, as a separate step, once a verified archive holds an accepted executed copy and the current outputs are preserved outside the repository |
+| Tracked source notebook | in Git: `glass_pipeline/glass_cascade.ipynb`, `blackbox_pipeline/blackbox_cascade.ipynb`, `feature_research/feature_research.ipynb`, `feature_research/training_research.ipynb`, `feature_research/exploratory_feature_research.ipynb` | the code and Markdown; outputs are cleared, as a separate step, once a verified archive holds an accepted executed copy and the current outputs are preserved outside the repository |
 | Executed copy | outside the repository, one file per accepted run (`<run_id>_<notebook>_executed.ipynb`; three early PR 42 copies have other names, listed in the notebook map) | the outputs of one fresh-kernel execution; its run's research record identifies it (by SHA-256 or run id) |
 | Published archive | GitHub release assets | `executed_notebooks.zip`: the latest accepted executed copy of each notebook, at the ZIP root (original paths are recorded in `MANIFEST.json`; the download link is above). `prN_executed_notebooks.zip`: one PR's accepted runs, with run ids in the file names |
 
