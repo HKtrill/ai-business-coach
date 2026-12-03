@@ -10,3 +10,5 @@
 # Commit 5 Step 5B: pool predictions and held-out tree predictions stay beside their digest-bearing records.
 */transfer_locks.npz
 */transfer_evaluation.npz
+# Commit 6: fitting-local and in-sample Stage 4 predictions stay beside their digest-bearing record.
+*/full_population_fit.npz

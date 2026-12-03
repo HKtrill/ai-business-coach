@@ -106,12 +106,12 @@ The exploratory extension investigates these limitations without modifying proto
 
 ### Commit 6 — Final Validation, Artifact Freeze, and Handoff
 
-- [ ] Fit the selected PR 45 baseline Stage 4 procedures once on the complete training population wherever compatible full-fit artifacts do not already exist. Apply the registered full-fit calibration, classification and operating-policy procedures without reopening candidate selection. Verify the exact deployable artifacts and preserve their identities separately from the nested research producers.
-- [ ] Run comprehensive regression, integration, real-data, frozen-baseline and clean-kernel validation through the affected production and Training Research Notebook paths. Verify training isolation, loading and replay, calibration and cut semantics, three-state routing, stacking compatibility, locked actions and comparison outputs. Cover the Commit 2 SAGA resolution through this suite and its accepted receipt.
-- [ ] Freeze the PR 45 baseline cascades, research comparators and required comparison streams under new run identifiers. Record reused parent identities, versions, hashes, folds, seeds, environment, training cost, artifact size and available inference-cost evidence. Package the executed research notebook and update the notebook map and research log. Verify that the frozen outputs support the registered comparisons without retraining.
-- [ ] Hand the PR 45 baseline, its research comparators, the comparison specification and the unresolved findings to **PR 46**.
-- [ ] Hand presentation, comparison-ready manifests and tagging, developer configuration, platform/dependency validation and PuLP 4.x solver parity to **PR 47**. Preserve **PR 48** ownership of repository and configuration consolidation and the Joblib/Loky disposition. Keep the resolved Windows notebook warning, PuLP 3.3 deprecations, checksum-protected JSON checkout and Optuna rendering items checked. The optional lightweight GLASS utility remains outside the completion gate.
-- [ ] Hand the remaining work forward:
+- [x] Fit the selected PR 45 baseline Stage 4 procedures once on the complete training population wherever compatible full-fit artifacts do not already exist. Apply the registered full-fit calibration, classification and operating-policy procedures without reopening candidate selection. Verify the exact deployable artifacts and preserve their identities separately from the nested research producers.
+- [x] Run comprehensive regression, integration, real-data, frozen-baseline and clean-kernel validation through the affected production and Training Research Notebook paths. Verify training isolation, loading and replay, calibration and cut semantics, three-state routing, stacking compatibility, locked actions and comparison outputs. Cover the Commit 2 SAGA resolution through this suite and its accepted receipt.
+- [x] Freeze the PR 45 baseline cascades, research comparators and required comparison streams under new run identifiers. Record reused parent identities, versions, hashes, folds, seeds, environment, training cost, artifact size and available inference-cost evidence. Package the executed research notebook and update the notebook map and research log. Verify that the frozen outputs support the registered comparisons without retraining.
+- [x] Hand the PR 45 baseline, its research comparators, the comparison specification and the unresolved findings to **PR 46**.
+- [x] Hand presentation, comparison-ready manifests and tagging, developer configuration, platform/dependency validation and PuLP 4.x solver parity to **PR 47**. Preserve **PR 48** ownership of repository and configuration consolidation and the Joblib/Loky disposition. Keep the resolved Windows notebook warning, PuLP 3.3 deprecations, checksum-protected JSON checkout and Optuna rendering items checked. The optional lightweight GLASS utility remains outside the completion gate.
+- [x] Hand the remaining work forward:
   - the comparison specification to **PR 49**, applied to the final architecture after PR 46;
   - standalone baselines to **PR 50**;
   - chronological and repeated-split robustness, past-only Stage 2/3 constructions and fully nested stacking sensitivity to **PR 51**;
@@ -224,6 +224,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 - [ ] Enforce feature, split, model, and provenance compatibility, and reject stale or mismatched artifacts.
 - [ ] Add targeted tests for comparison loaders and metric calculations.
 - [ ] Implement the comparison questions, metrics, and result schemas registered in PR 45 Step 5C, with any amendment registered in PR 46 before test-side evaluation.
+- [ ] Before any test-side evaluation, register and fit the one crossover arbiter PR 45 did not freeze: searched Meta-XGBoost on the GLASS upstream, on all training rows under the PR 45 full-population procedure. The other three cells are frozen: the GLASS formula and black-box Meta from PR 45 Commit 6, and the formula on the black-box upstream from PR 39.
 
 ### Cascade Comparison
 

@@ -50,6 +50,10 @@ The policy definitions below come from supplement 1.1.0. Effective recall (ER) a
 
 These ranges cover the 2% budget only. No preset has been evaluated across the coverage grid; that evaluation belongs to PR 46.
 
+## Full-population artifacts (Commit 6)
+
+`feature_research.arbiter_freeze` fits each selected procedure once on all training rows and locks every policy above on full-population inner predictions. The artifacts are `models/pr45/<run>/{glass,blackbox}_stage4_baseline.joblib`, identified by SHA-256 in that run's `artifact_freeze` record. GLASS reuses the PR 39 GLASS Arbiter's cuts and weights, which PR 43 reproduced exactly; black-box carries its own full-population Meta-XGBoost choice. Both are loadable and executable through the production scorers. New rows must carry the full-population producers' outputs, scored at the full-population router base rate recorded in each artifact, never a training fold's rate (`arbiter_freeze.score(..., new_rows=True)`). Neither is deployment-validated, and the full-population locks inherit each policy's transfer status.
+
 ## Rules
 
 - No configuration is described as production-ready unless it is deployment-validated. At PR 45, none is.

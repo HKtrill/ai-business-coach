@@ -92,7 +92,10 @@ calibration, tuning, and model selection.
   identifies the accepted runs, archive dependencies and PR 44–45 decision requirements.
 - **PR 45 Stage 4:** Cells 26–27 read the sealed full-coverage predictions and the registered operating
   policies. Cell 28 reads the Commit 4 extension (`feature_research.arbiter_landscape`) and draws its
-  figures through `feature_research.operating_figures`.
+  figures through `feature_research.operating_figures`. Cell 29 reads Step 5A. Cells 30–33 read Commit 2's
+  upstream adoption, Step 5B's selection, crossover and transfer, Step 5C's baseline and comparison
+  registration, and the Commit 6 full-population fit and artifact freeze (`feature_research.arbiter_freeze`).
+  Each PR 45 cell reads the accepted run named by its `PR45_*` variable and fits nothing.
 - **Boundaries:** training rows only. Selection rules are registered before any test evaluation.
   It produces candidate configurations; regeneration happens in PR 45, not here. G 8 and B 8–9
   also stay in the cascades: they are the accepted training path, and Training Research studies
@@ -249,7 +252,7 @@ PR 42, Step 6B. A notebook exists in three forms:
 | G, B | `c6_20261116_194111_{glass,blackbox}_executed.ipynb`, the PR 39 Phase 1 reproduction (each notebook run top to bottom in a fresh kernel; written by `phase1_reproduction` through the `upstream_regeneration.vehicle` path) | `C:\Users\phill\projects\pr39_c6_notebooks\` (outside the repository) | `research_logs/pr39/c6_20261116_194111/phase1_freeze.json`: `passed`, and the executed copy's SHA-256 |
 | E | the outputs committed in PR 36 (commit `42753db`, Git blob `266860ba…`) | Git | `research_logs/pr42/c4_20261123_081749/binning_drift.json` pins the blob and its LF SHA-256 |
 | F | one copy per accepted PR 42 run (`research_logs/pr42/feature_contract_recommendations.md`, section 1), named `<run_id>_feature_research_executed.ipynb` except the first three (below). The current one is the manifest's `current` for F: Step 6C's final run once it is registered | `C:\Users\phill\projects\notebook_outputs\pr42\` (outside the repository) | the run's record in `research_logs/pr42/<run_id>/`, intact against its sidecar, with the run id in the notebook's saved outputs |
-| `feature_research/training_research.ipynb` (PR 43) | none yet; PR 43 Step 6B adds the accepted copy | — | listed with the reason it has none |
+| `feature_research/training_research.ipynb` | one copy per PR's final clean-kernel run, named `<run_id>_training_research_executed.ipynb`: PR 43 `c2_20261126_231759`, PR 44 `c6_20261130_151231`, PR 45 its Commit 6 freeze run. The current one is the latest | `C:\Users\phill\projects\notebook_outputs\` (outside the repository) | the run's record (`nested_references`, `f10_evaluation` or `artifact_freeze`): its run id and content digest |
 | `prototype/churn_pipeline/notebooks/*.ipynb` | none | — | listed with the reason they have none |
 
 The validation commands of the first three PR 42 runs named their copies differently (Step 6C). The records
@@ -304,10 +307,12 @@ one is placed in the repository by hand.
   snapshot member excluded with a reason is reported as excluded, not as a failure.
 - `build` and `snapshot <name>`: write the archives. A snapshot's `MANIFEST.json` (`not_included`) and
   `README.md` list its excluded runs with their reasons and acceptance records.
-- `register <run_id> --like <execution> --description <text> [--current] [--snapshot <name>]`: lists a new run
+- `register <run_id> --like <execution> --description <text> [--current] [--snapshot <name>] [--record <path>]`: lists a new run
   of the same kind as an accepted execution. Its id, executed-copy name, acceptance record and required record
   values are the template's with the run id replaced. It is written only if the run is accepted now (record
-  intact and confirming it, copy found, complete and naming the run), and only with `--apply`.
+  intact and confirming it, copy found, complete and naming the run), and only with `--apply`. A PR's first run,
+  with no earlier run of its kind, adds `--record <path>`: it is accepted against that record's run id and content
+  digest instead, and a snapshot it names that does not exist yet is created with it.
 - `exclude <snapshot> <execution> --reason <text>`: records that a snapshot member's executed copy is not
   available. It is refused while the copy is found and accepted in the folders given, or while the run is a
   notebook's current execution. It writes only with `--apply`.

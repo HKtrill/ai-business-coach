@@ -19,7 +19,7 @@ Commands (run from ``prototype/bank_pipeline``)::
     python -m notebook_packaging snapshot pr42 --executed-dir DIR ... --out-dir OUT [--replace]
     python -m notebook_packaging verify    ARCHIVE.zip [--executed-dir DIR ...] [--extract-to DIR]
     python -m notebook_packaging register  RUN_ID --like EXECUTION --description TEXT [--current]
-                                           [--snapshot NAME] --executed-dir DIR ... [--apply]
+                                           [--snapshot NAME] [--record PATH] --executed-dir DIR ... [--apply]
     python -m notebook_packaging exclude   SNAPSHOT EXECUTION --reason TEXT --executed-dir DIR ... [--apply]
     python -m notebook_packaging clear-outputs --verified-archive ARCHIVE.zip --preserve-dir DIR
                                                --notebook PATH ... [--apply]
@@ -33,7 +33,8 @@ outside the repository. An existing archive is replaced only with ``--replace``.
 
 ``register`` adds a new run of the same kind as a listed execution (its names and required record
 values with the run id replaced), only if that run is accepted now: its record intact and
-confirming it, its executed copy found, complete and naming the run. ``exclude`` records why a
+confirming it, its executed copy found, complete and naming the run. With ``--record`` a PR's first
+run is accepted against its own record (run id and content digest) instead. ``exclude`` records why a
 snapshot member's executed copy is not included, only while it cannot be found or accepted; its
 execution entry and research records stay. Both are dry runs without ``--apply``.
 
@@ -669,13 +670,19 @@ def _manifest_bytes(man_path: Path, man: Mapping[str, Any]) -> bytes:
 
 def register_execution(man_path: Path, like: str, run_id: str, repo: Path, executed_dirs: Sequence[Path], *,
                        description: str, current: bool = False, snapshots: Sequence[str] = (),
-                       apply: bool = False) -> Dict[str, Any]:
+                       record: Optional[str] = None, apply: bool = False) -> Dict[str, Any]:
     """
     Add a new run of the same kind as the accepted execution ``like``: its id, executed-copy name,
     acceptance record and required record values are ``like``'s with the run id replaced. The run
     is added only if it is accepted now, in the folders given (``resolve``: its record intact and
     confirming it, its copy found, complete and naming the run). Optionally it becomes its notebook's
     current execution and joins snapshots. Nothing is written without ``apply``.
+
+    ``record`` (a repository path naming the run) replaces the template's acceptance when a PR's first
+    execution has no earlier one of its kind: the run must be that record's ``run/run_id``, the record's
+    ``content_sha256`` is pinned, and the run id must appear in the saved outputs. Only the notebook and
+    the executed-copy name then come from ``like``, which may be pinned. A snapshot it names that does not
+    exist yet is created as ``<name>_executed_notebooks`` with this run as its first member.
     """
     man = load_manifest(man_path)
     if like not in man["executions"]:
@@ -686,16 +693,26 @@ def register_execution(man_path: Path, like: str, run_id: str, repo: Path, execu
         problems.append(f"run id {run_id!r} is not a new, safe identifier")
     if any(e["run_id"] == run_id and e["notebook"] == tmpl["notebook"] for e in man["executions"].values()):
         problems.append(f"{run_id} is already listed for {tmpl['notebook']}")
-    if "file" not in tmpl["source"] or tmpl.get("sha256"):
+    if "file" not in tmpl["source"] or (tmpl.get("sha256") and record is None):
         problems.append(f"{like}: only an unpinned executed-copy file can serve as a template")
     if not description.strip():
         problems.append("a description of the run is required")
     eid = like.replace(old, run_id)
-    for what, value in (("execution id", like), ("executed-copy name", tmpl["source"].get("file", "")),
-                        ("acceptance record", tmpl["acceptance"]["record"])):
+    named = [("execution id", like), ("executed-copy name", tmpl["source"].get("file", ""))]
+    if record is None:
+        named.append(("acceptance record", tmpl["acceptance"]["record"]))
+    for what, value in named:
         if old not in value:
             problems.append(f"{like}: its {what} {value!r} does not name its run, so it cannot be renamed")
-    unknown = [s for s in snapshots if s not in man.get("snapshots", {})]
+    pinned = None
+    if record is not None:
+        try:
+            pinned = json.loads((repo / record).read_text(encoding="utf-8")).get("content_sha256")
+        except (OSError, ValueError):
+            pinned = None
+        if run_id not in record or not pinned:
+            problems.append(f"acceptance record {record!r} must name run {run_id} and carry its content_sha256")
+    unknown = [s for s in snapshots if s not in man.get("snapshots", {}) and (record is None or not _RUN_ID.match(s))]
     if unknown:
         problems.append(f"no snapshot {unknown} in the manifest")
     if problems:
@@ -704,8 +721,12 @@ def register_execution(man_path: Path, like: str, run_id: str, repo: Path, execu
     entry.update(run_id=run_id, description=description.strip(), sha256=None)
     entry["source"]["file"] = tmpl["source"]["file"].replace(old, run_id)
     acc = entry["acceptance"]
-    acc["record"] = acc["record"].replace(old, run_id)
-    acc["require"] = {k: (run_id if v == old else v) for k, v in acc.get("require", {}).items()}
+    if record is None:
+        acc["record"] = acc["record"].replace(old, run_id)
+        acc["require"] = {k: (run_id if v == old else v) for k, v in acc.get("require", {}).items()}
+    else:
+        entry["acceptance"] = acc = {"record": record, "require": {"run/run_id": run_id, "content_sha256": pinned},
+                                     "run_id_in_outputs": True}
     if run_id not in acc["require"].values() and not acc.get("run_id_in_outputs"):
         raise PackagingError(f"{like}: nothing in its acceptance ties a record or a copy to its run")
     new = json.loads(json.dumps(man))
@@ -713,6 +734,7 @@ def register_execution(man_path: Path, like: str, run_id: str, repo: Path, execu
     if current:
         new["notebooks"][entry["notebook"]]["current"] = eid
     for s in snapshots:
+        new.setdefault("snapshots", {}).setdefault(s, {"directory": f"{s}_executed_notebooks", "executions": []})
         if eid not in new["snapshots"][s]["executions"]:
             new["snapshots"][s]["executions"].append(eid)
     data = _manifest_bytes(man_path, new)
@@ -1114,6 +1136,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--description", required=True)
     p.add_argument("--current", action="store_true", help="make it its notebook's current execution")
     p.add_argument("--snapshot", action="append", default=[], help="add it to this snapshot (repeatable)")
+    p.add_argument("--record", help="the run's acceptance record, when no earlier run of its kind exists")
     dirs(p)
     p.add_argument("--apply", action="store_true", help="write the manifest (default: dry run)")
     p = sub.add_parser("exclude", help="record that a snapshot member's executed copy is not available")
@@ -1185,7 +1208,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 0 if rep["passed"] else 1
         if a.command == "register":
             rep = register_execution(a.manifest, a.like, a.run_id, repo, a.executed_dir, description=a.description,
-                                     current=a.current, snapshots=a.snapshot, apply=a.apply)
+                                     current=a.current, snapshots=a.snapshot, record=a.record, apply=a.apply)
             s = rep["summary"]
             print(f"  accepted  {rep['execution']}  {rep['sha256'][:12]}  code {s['executed_cells']}/{s['code_cells']}"
                   f"  outputs {s['outputs']}  tables {s['tables']}  plots {s['images']}  <- {rep['origin']}")
