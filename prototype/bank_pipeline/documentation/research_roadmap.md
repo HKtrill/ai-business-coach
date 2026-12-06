@@ -41,17 +41,17 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 #### Step 2A — Authenticate inputs and register diagnostics
 
-- [ ] Authenticate the frozen Stage 4 inputs through `training_side`, `training_inputs`, `final_upstream_inputs.verified_inputs()`, the PR 45 seal and existing archive readers. Use fold base rates for OOF rows and the stored full-population rate for new rows; no test loader.
-- [ ] Inventory candidate evidence per arm (scores, routed evidence, disagreement, margins, rule or band identity, compatible Stage 3 inputs) with its alignment, target exposure, new-row availability and inference cost. Missing archival inputs restrict dependent work by name.
-- [ ] Register diagnostic populations, contrasts, subgroup minimums and tie conventions before running them, keeping whole, retained and shared issued populations as separate denominators.
+- [x] Authenticate the frozen Stage 4 inputs through `training_side`, `training_inputs`, `final_upstream_inputs.verified_inputs()`, the PR 45 seal and existing archive readers. Use fold base rates for OOF rows and the stored full-population rate for new rows; no test loader.
+- [x] Inventory candidate evidence per arm (scores, routed evidence, disagreement, margins, rule or band identity, compatible Stage 3 inputs) with its alignment, target exposure, new-row availability and inference cost. Missing archival inputs restrict dependent work by name.
+- [x] Register diagnostic populations, contrasts, subgroup minimums and tie conventions before running them, keeping whole, retained and shared issued populations as separate denominators.
 
 #### Step 2B — Measure stage value and locate recoverable errors
 
-- [ ] Apply the specification's stagewise comparisons (Stages 1 and 3 alone, simple combinations, router then Stage 3, PR 45 arbiters) at native decisions and at cuts matched to the adopted Stage 4 effective recall. Preserve Pass 1 / Pass 2 / uncertain states and record infeasible matches.
-- [ ] Extend the PR 43 `voter_diagnostics` tables with Stage 4 recoveries and regressions by class, route and fold, including joint misses, sole-correct votes and conditional error association.
-- [ ] Bound attainable gains with a hard-selector ceiling and error-first deferral at fixed calls, against full coverage and random deferral. Neither oracle is an available policy.
-- [ ] Screen whether disagreement, support or residual errors vary within posterior bands, reusing PR 45 exact frontiers for the frozen streams. This is screening evidence only.
-- [ ] Publish a decision table per arm naming the supported fusion and review hypotheses, the cheapest competing explanation and any mechanism stopped for lack of headroom or evidence. Every later fit must address a named gap.
+- [x] Apply the specification's stagewise comparisons (Stages 1 and 3 alone, simple combinations, router then Stage 3, PR 45 arbiters) at native decisions and at cuts matched to the adopted Stage 4 effective recall. Preserve Pass 1 / Pass 2 / uncertain states and record infeasible matches.
+- [x] Extend the PR 43 `voter_diagnostics` tables with Stage 4 recoveries and regressions by class, route and fold, including joint misses, sole-correct votes and conditional error association.
+- [x] Bound attainable gains with a hard-selector ceiling and error-first deferral at fixed calls, against full coverage and random deferral. Neither oracle is an available policy.
+- [x] Screen whether disagreement, support or residual errors vary within posterior bands, reusing PR 45 exact frontiers for the frozen streams. This is screening evidence only.
+- [x] Publish a decision table per arm naming the supported fusion and review hypotheses, the cheapest competing explanation and any mechanism stopped for lack of headroom or evidence. Every later fit must address a named gap.
 
 ### Commit 3 — Registered Predictive Arbitration
 
