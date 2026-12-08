@@ -1,0 +1,154 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "b56c674a92897da7f923640f2c8e8cbb275cbf29d5a7472816b2d99604d7ed79",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "locks": {
+    "fallback": "historical native formula, reference only",
+    "local": [
+      {
+        "boundary": "interior",
+        "bracket": {
+          "called": 1275,
+          "cut": 0.436201874406992,
+          "recall": 0.6818181818181818
+        },
+        "called": 1276,
+        "cut": 0.4359188746707231,
+        "recall": 0.6835016835016835,
+        "residual": 0.0,
+        "rows": 5272,
+        "status": "attained",
+        "target": 0.6835016835016835
+      },
+      {
+        "boundary": "interior",
+        "bracket": {
+          "called": 1603,
+          "cut": 0.391330803296746,
+          "recall": 0.6902356902356902
+        },
+        "called": 1606,
+        "cut": 0.39121899191054155,
+        "recall": 0.6919191919191919,
+        "residual": 0.0,
+        "rows": 5272,
+        "status": "attained",
+        "target": 0.6919191919191919
+      },
+      {
+        "boundary": "interior",
+        "bracket": {
+          "called": 1383,
+          "cut": 0.4082452196770336,
+          "recall": 0.67003367003367
+        },
+        "called": 1384,
+        "cut": 0.408106489764773,
+        "recall": 0.6717171717171717,
+        "residual": 0.0,
+        "rows": 5272,
+        "status": "attained",
+        "target": 0.6717171717171717
+      },
+      {
+        "boundary": "interior",
+        "bracket": {
+          "called": 1462,
+          "cut": 0.4122158230347619,
+          "recall": 0.7003367003367004
+        },
+        "called": 1466,
+        "cut": 0.4120582449410333,
+        "recall": 0.702020202020202,
+        "residual": 0.0,
+        "rows": 5272,
+        "status": "attained",
+        "target": 0.702020202020202
+      },
+      {
+        "boundary": "interior",
+        "bracket": {
+          "called": 1610,
+          "cut": 0.3966624718147927,
+          "recall": 0.7222222222222222
+        },
+        "called": 1611,
+        "cut": 0.39657744791147315,
+        "recall": 0.7239057239057239,
+        "residual": 0.0,
+        "rows": 5272,
+        "status": "attained",
+        "target": 0.7239057239057239
+      }
+    ],
+    "operation": "identity, >= cut",
+    "pool": {
+      "boundary": "interior",
+      "bracket": {
+        "called": 7470,
+        "cut": 0.40335106113820135,
+        "recall": 0.6956228956228956
+      },
+      "called": 7473,
+      "cut": 0.40333219937223774,
+      "recall": 0.695959595959596,
+      "residual": 0.0,
+      "rows": 26360,
+      "status": "attained",
+      "target": 0.695959595959596
+    },
+    "producer": "PR43 isolated raw EBM",
+    "review": null
+  },
+  "plan": "c5_20261208_114845",
+  "plan_digest": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:51:05+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  }
+}

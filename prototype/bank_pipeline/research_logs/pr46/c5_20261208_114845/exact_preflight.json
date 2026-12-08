@@ -1,0 +1,100 @@
+{
+  "available": {
+    "freeze_glass": {
+      "models/ebm/ebm_stage3_20261116_001529_813890.joblib": true,
+      "research_logs/pr45/c6_20261202_230202/full_population_fit.npz": true
+    },
+    "freeze_meta": {
+      "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib": true
+    },
+    "pool": {
+      "research_logs/pr43/holdout_cache/glass/stage3_-1/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_-1/scores.npz": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_0/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_0/scores.npz": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_1/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_1/scores.npz": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_2/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_2/scores.npz": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_3/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_3/scores.npz": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_4/receipt.json": true,
+      "research_logs/pr43/holdout_cache/glass/stage3_4/scores.npz": true,
+      "research_logs/pr45/c3_20261202_013515/nested_predictions.npz": true,
+      "research_logs/pr45/c5_20261202_174927/transfer_locks.npz": true
+    }
+  },
+  "checked": [
+    "fixture",
+    "full_reference",
+    "native_meta",
+    "pool",
+    "pool_references",
+    "raw_ebm",
+    "tables"
+  ],
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "errors": {},
+  "format": "pr42.research_record/1",
+  "plan": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+  "producer_files": {
+    "stage1.lr": true,
+    "stage1.mlp": true,
+    "stage2.glass_router": true,
+    "stage2.rf_router": true,
+    "stage3.ebm": true,
+    "stage3.xgb": true
+  },
+  "ready": true,
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:48:47+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  },
+  "table_reader": "producers"
+}

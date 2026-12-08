@@ -1,0 +1,427 @@
+{
+  "allocation": {
+    "estimator_fits": 0,
+    "replicates": 12000,
+    "seconds_per_arm": 7200,
+    "seeds": {
+      "bootstrap": 4504,
+      "split": 4305
+    },
+    "upstream_fits": 0
+  },
+  "archive_paths": {
+    "freeze_glass": [
+      "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+      "research_logs/pr45/c6_20261202_230202/full_population_fit.npz"
+    ],
+    "freeze_meta": [
+      "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib"
+    ],
+    "pool": [
+      "research_logs/pr45/c3_20261202_013515/nested_predictions.npz",
+      "research_logs/pr45/c5_20261202_174927/transfer_locks.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_0/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_0/scores.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_1/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_1/scores.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_2/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_2/scores.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_3/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_3/scores.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_4/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_4/scores.npz",
+      "research_logs/pr43/holdout_cache/glass/stage3_-1/receipt.json",
+      "research_logs/pr43/holdout_cache/glass/stage3_-1/scores.npz"
+    ]
+  },
+  "assessment": "Protocol transfer.factorial and transfer.clearance through feature_research.arbiter_transfer.transfer_statistics (seed 4504, 12,000 replicates): upstream fold-average versus full-refit inputs at a fixed arbiter, fold replicas versus the full-pool arbiter at fixed inputs, the joint contrast, and per replica fold the fold-local lock against the pooled lock on the full-refit stream, plus the fold-local lock on the fully averaged stream against deployment. A two-cut policy's call and auto-reject cuts are selected jointly and a mixed pair need not form a valid policy, so both are replaced together; Meta's full-coverage decision replaces its class cut; the formula's native vote learns no cut. Each policy receives its own transfer status from these criteria; clearance applies only to the matched specification and that policy. Separately, each policy's full-refit effective recall is compared with the full-refit native full-coverage recall minus 0.02, the own-recall adoption safeguard on held-out rows. It is reported beside the transfer status and is required for deployment validation, but it does not decide transfer clearance, since the preset recall offsets fail it by design.",
+  "blackbox": {
+    "fit_parent": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+    "freeze_parent": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666",
+    "full_selections": 0,
+    "procedure": "blackbox.meta",
+    "reuse": {
+      "bytes": 57022,
+      "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+      "schema": "pr45_stage4_baseline/1",
+      "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc",
+      "status": {
+        "adopted_policy": "native full coverage",
+        "deployment_validated": false,
+        "note": "Technically loadable and executable research baseline. Not deployment-validated: a full-population fit does not resolve the native transfer disposition.",
+        "transfer": "inconclusive"
+      }
+    },
+    "sensitivity": 0
+  },
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+  "criteria": {
+    "challenger_precedence": "Before opening new transfer results, exclude failed non-transfer gates and challengers with a known transfer failure. Rank the remaining primary GLASS challengers using endpoints.final_ties on locked outer evidence, provisionally treating transfer as pending. If every listed tie-break ties, use normalized before Linear. Freeze this order. Assign the single additional GLASS transfer pool to the first-ranked challenger only if it lacks clearance and the existing trigger permits a check. If the first-ranked challenger already has clearance, select it without spending the pool. If its check fails, is unavailable or remains inconclusive, the other challenger can be selected only with otherwise qualifying evidence and clearance from already compatible evidence. Never reassign the pool, fit a second challenger, or change the order using transfer outcomes. Otherwise apply the qualified native-reference fallback, including its full-coverage policy when needed; unsupported native transfer leaves the freeze unresolved.",
+    "clearance": "Require complete matched contrast and supported floors for proposed production actions. For each required isolated contrast and joint deployment-vs-fold reference: absolute coverage and either class retention shifts <0.05, absolute loss shift <0.005 and effective recall drop <=0.02; both gross flip fractions <=0.10. Report paired stratified 95% intervals using seed 4504 and all rows. Crossing a threshold blocks transfer; an interval crossing the respective allowed boundary or missing cell is inconclusive. Do not average away opposing flips. Use compatible native fallback, or report unresolved freeze if even reference transfer lacks support.",
+    "factorial": "On identical holdout IDs compare upstream fold-average vs full-refit inputs at fixed arbiter and fixed cuts; separately compare fold-replica vs full fitting-pool arbiter at fixed upstream and cuts. Record aggregation (average scalar scores and formula signed margins/terms before actions; average route inputs with PR43 convention). For cut transfer, apply pooled locked class/deferral cuts versus fold-local locks to the same prediction stream; report both one-at-a-time contrasts. Keep full and OOF producer identities separate. No holdout-derived cut. Record 2x2 cells, denominators, gross 0->1/1->0 class and retain/defer flips by class, net changes and realized risk/coverage.",
+    "reuse": "Use PR43 500-refit stability summaries descriptively and stored simulated 20% training holdout (seed 4305, 26360 fit/6590 holdout); validate stage4_holdout.verify and cache identities. A summary from a different policy cannot establish transfer for a new cut. PR43 holdout has been inspected historically; treat transfer as sensitivity.",
+    "rules": "PR44 Step 5B.2 found zero eligible independent first-issued symbolic confidence transfers. Keep original router confidence semantics and list unsupported rules. No rule-specific extension or new rule fits authorized.",
+    "trigger": "Only a decision-relevant otherwise qualifying policy with a missing exact transfer contrast may consume one registered transfer pool per upstream. Gate selects whether to verify transport, never to tune or alter the candidate. Use compatible verified historical upstream holdout caches only. If missing, report unresolved. Exclude all holdout rows from fitting, inner selection and threshold/mapping construction. Lock before release of held-out scores/labels. Compare the registered procedure rebuilt on the fitting pool; if that pool selects a different specification, report instability and withhold clearance for the unmatched specification."
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "execution_scope": "Full-coverage Stage 4 decisions on caller-aligned upstream outputs",
+  "format": "pr42.research_record/1",
+  "full_population_inputs": {
+    "columns": [
+      "y",
+      "stage1_fold",
+      "stage2_fold",
+      "stage3_fold",
+      "stage1_proba",
+      "route",
+      "router_confidence",
+      "router_score",
+      "router_base_rate",
+      "stage3_raw",
+      "stage3_proba"
+    ],
+    "raw_stream": "glass.stage3_raw",
+    "readers": [
+      "stage_value_inputs.producers",
+      "arbiter_freeze.tables"
+    ]
+  },
+  "glass": {
+    "cache": {
+      "binding": "b5fbf79af1970696e94d41bc33e35fbd2c5554c438e78e3b00fa6284f4980879",
+      "features": [
+        "decay_x_density",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "record": "971f8a374ad2ae4b4ddbb595c5fc5e63690e17b8c03991d78eec662e9f72fed3",
+      "run": "c5_20261126_184203",
+      "settings": {
+        "learning_rate": 0.049940448646421845,
+        "max_bins": 480,
+        "max_interaction_bins": 80,
+        "max_rounds": 2100
+      },
+      "split": {
+        "fit_ids": "3302aeb2de56c3307ee4770c5d4c545f69b3cc0091f0defe9dc7e22096e92f40",
+        "fit_positive": 2970,
+        "fit_rows": 26360,
+        "holdout_ids": "59505438b3f7d40d2445835edc54e8e3dafe0c1a1b69fe5272da83db5706fde3",
+        "holdout_positive": 742,
+        "holdout_rows": 6590
+      },
+      "stage3": [
+        {
+          "base_fits": 6,
+          "checkpoint": "fa864a87880af2b4b681a76436aa79cdad1ffb5d4f7682bdf7aff813a3dc1404",
+          "fit_rows": 21088,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": 0,
+          "seconds": 116.65773269999772,
+          "validation_rows": 5272
+        },
+        {
+          "base_fits": 6,
+          "checkpoint": "1a16236c7489b3f8bc2afa4969ffd11e96572c7c2ccba9539161b153fdf2d343",
+          "fit_rows": 21088,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": 1,
+          "seconds": 54.368418799946085,
+          "validation_rows": 5272
+        },
+        {
+          "base_fits": 6,
+          "checkpoint": "545098d7b7e79190d7f5999c10105331e8460932755141cf794acff00e377fa1",
+          "fit_rows": 21088,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": 2,
+          "seconds": 53.6177139999927,
+          "validation_rows": 5272
+        },
+        {
+          "base_fits": 6,
+          "checkpoint": "2ec7d361bc3ece457308d94f57d6018c6e188afe1a0dd2ed6e252fc3c3276c39",
+          "fit_rows": 21088,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": 3,
+          "seconds": 56.377661200007424,
+          "validation_rows": 5272
+        },
+        {
+          "base_fits": 6,
+          "checkpoint": "f49b1dee6907dd9feaa49012ee439fbf1c0eb87b906f2549c73aa14a6f089778",
+          "fit_rows": 21088,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": 4,
+          "seconds": 62.04333359998418,
+          "validation_rows": 5272
+        },
+        {
+          "base_fits": 1,
+          "checkpoint": "142ea3752a706aff86e68dd4e3576ab0d9cc6ed7fac4431c20307276e3fa3c48",
+          "fit_rows": 26360,
+          "holdout_rows": 6590,
+          "maps": 1,
+          "producer": -1,
+          "seconds": 12.522647799982224,
+          "validation_rows": 0
+        }
+      ]
+    },
+    "cells": "Raw upstream full or mean of five raw replicas. Stage 4 is identity on each, so the two arbiter columns coincide. Compare learned cuts separately.",
+    "clearance": "Record sensitivity for the tested raw procedure and pool lock. A different full-population cut has no exact-lock clearance from this experiment.",
+    "freeze": "One matched cut on all ordered OOF rows independent of transfer outcomes.",
+    "full_selections": 1,
+    "member": "stage3_raw",
+    "procedure": "glass.B",
+    "producer": {
+      "bytes": 8296795,
+      "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+      "role": "stage3.ebm",
+      "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+    },
+    "rule": "Fixed accepted member. Largest observed cut meeting local native formula recall; keep score ties whole. Pool/full targets use archived inner OOF formula decisions; replicas use their archived validation decisions on that Stage 3 validation fold.",
+    "sensitivity": 1,
+    "sources": [
+      "c5_20261202_174927/transfer_locks.npz",
+      "c6_20261202_230202/full_population_fit.npz"
+    ],
+    "stream": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04"
+  },
+  "governing": {
+    "comparison_specification": {
+      "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+      "version": "1.0.0"
+    },
+    "protocol": {
+      "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+      "version": "1.0.1"
+    },
+    "step2b_registration": {
+      "canonical_sha256": "c7c94156866d0f27c643b4a1220b4dc05b859fa8be820c8b1f47ffbaf0c9787a",
+      "version": "1.0.0"
+    },
+    "step2b_supplement": {
+      "canonical_sha256": "d063bde1f5dd2b33b3cbfd9896f8cd3f9fc52e77ba088009a3932f20aa11c81d",
+      "version": "1.1.0"
+    },
+    "step3a_registration": {
+      "canonical_sha256": "c3832be24cc985509b27449bca2acecbdda8ad8e6dd562993a2ea65b51282300",
+      "version": "1.0.0"
+    }
+  },
+  "historical": {
+    "formula": "failed",
+    "meta": {
+      "cut": {
+        "cut": 0.5,
+        "kind": "native"
+      },
+      "full_choice": 6,
+      "historical_transfer": "inconclusive",
+      "inputs": [
+        "stage1_proba",
+        "stage2_proba",
+        "stage2_pass1",
+        "stage2_pass2",
+        "stage2_abstain",
+        "stage3_proba"
+      ],
+      "local_native_locks": [
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        }
+      ],
+      "matched_outer_partitions": [],
+      "nested_choices": [
+        2,
+        9,
+        4,
+        2,
+        8
+      ],
+      "parameters": {
+        "learning_rate": 0.15242391728466367,
+        "max_depth": 2,
+        "min_child_weight": 13.353819088790582,
+        "n_estimators": 50,
+        "reg_alpha": 0.105260377776104,
+        "reg_lambda": 1.572867419497858,
+        "subsample": 0.7246844304357644
+      },
+      "pool_choice": 6,
+      "reason": "Pool specification matches no nested selection",
+      "review": null,
+      "scope": "Same selected configuration and native lock; separately fitted pool and full models.",
+      "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)"
+    },
+    "records": {
+      "step5b_handoff": "bdf56c30619d3363f7eea573250766bd9de635fd0931b84269c4148e1e4a0fac",
+      "transfer_evaluation": "98ceca1c70dfc556a221c5f1f72f37aa3326863df293da7a311c7c1c730369fa",
+      "transfer_locks": "c90029f02b7c5b349bad40c392ae515ed24693eacb8c3ea9bd1e2ee9c27b9492"
+    },
+    "run": "c5_20261202_174927",
+    "spent": [
+      "glass.formula",
+      "blackbox.meta"
+    ]
+  },
+  "implementation": {
+    "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+    "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+    "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+    "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+    "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+    "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+    "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+    "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+  },
+  "own_recall": "Full-refit held-out effective recall must reach the same B full-coverage classifier at its independently applied locked pool cut minus 0.02 for deployment validation.",
+  "population": {
+    "router_split_fingerprint": "fc3e73a5ef91aea4",
+    "shared_fold_fingerprint": "8aea082fcaf371b7",
+    "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+    "stage_io_split_fingerprint": "d6cddadc3439",
+    "train_label_fingerprint": "b984d2a50527",
+    "train_positives": 3712,
+    "train_rows": 32950
+  },
+  "raw_contract": "b455cf4b08c723e74ca4c8469651d03596d4f18562c7f15f2cc2575ca3bf122e",
+  "readiness": "Authenticate both freeze paths and the raw sensitivity inputs before the single spend. A dependency-blocked run seals its preflight disposition without taking the allocation.",
+  "reviewers": "All rows issued; no reviewer, review threshold or confidence gate.",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:48:45+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  },
+  "step5a": {
+    "pins": {
+      "exact_policy_handoff": [
+        "6a97f214ae5ac720bfcdf7d2af492a4e4189d0b6447e414d65549c6fa3202fe5",
+        "44e8a9367e13f775dde1707971a9be518938fb9eaa59cda3470f992182841808"
+      ],
+      "outer_selection": [
+        "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+        "61d8573e17244d0e48e256cf43c9562964d4e8da1c6dd2c3d85834b41efc528e"
+      ]
+    },
+    "run": "c5_20261208_030307"
+  },
+  "stops": "Missing dependencies block the affected operation; missing required cells are inconclusive. Authentication failures stop execution. No replacement or second allocation.",
+  "upstream_receipt": {
+    "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+    "ordered_tables": {
+      "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+      "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+    },
+    "roles": {
+      "stage1.lr": {
+        "bytes": 942344,
+        "path": "models/lr/lr_calibrated_20261115_204501.joblib",
+        "sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c"
+      },
+      "stage1.mlp": {
+        "bytes": 949675,
+        "path": "models/mlp/stage1_mlp_20261116_094252_602977.joblib",
+        "sha256": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70"
+      },
+      "stage2.glass_router": {
+        "bytes": 2481389,
+        "path": "models/pr38/c3_20261112_153333/primary/glass_router/glass_router_pr38_primary_c3_20261112_153333.joblib",
+        "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+      },
+      "stage2.rf_router": {
+        "bytes": 4158905,
+        "path": "models/pr38/c3_20261112_153333/primary/rf_router/rf_router_pr38_primary_c3_20261112_153333_20261113_035911_620368.joblib",
+        "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+      },
+      "stage3.ebm": {
+        "bytes": 8296795,
+        "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+        "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+      },
+      "stage3.xgb": {
+        "bytes": 10720121,
+        "path": "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.joblib",
+        "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+      }
+    },
+    "run": "c2_20261201_151552"
+  }
+}

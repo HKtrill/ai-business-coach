@@ -1,0 +1,224 @@
+{
+  "architecture": "blackbox.meta",
+  "attempted_fits": 0,
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "completed_fits": 0,
+  "content_sha256": "4cd34e25534f28c51bd022e8d8f88d5b4b658a4af0cb3476e4cab74624d7bce3",
+  "deployment_validated": false,
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "exact_artifact_transfer": "inconclusive",
+  "executability": true,
+  "fit_journal": [],
+  "format": "pr42.research_record/1",
+  "freeze": {
+    "cut": 0.5,
+    "executable": true,
+    "fixture": {
+      "coverage": 1,
+      "decisions": "2a52bf46a6e064ba874256095eb7aca73ce6f8affc2b005768df09315cde0209",
+      "inputs": "9c38182d35820f15a692aceaa06690865083a912d04bbc6e2d753687a42a9fd2",
+      "rows": 16,
+      "same_batch_trace": null,
+      "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture",
+      "scores": "9e2ab689341ceb5ca5650f3cbab0f9bc43408068057a63c673014b4ae378cef7"
+    },
+    "model": {
+      "bytes": 57022,
+      "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+      "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+    },
+    "policy": "blackbox_full_coverage.json",
+    "selection": {
+      "scope": "PR45 full-training artifact reused",
+      "specification": {
+        "chosen": 6,
+        "features": [
+          "stage1_proba",
+          "stage2_proba",
+          "stage2_pass1",
+          "stage2_pass2",
+          "stage2_abstain",
+          "stage3_proba"
+        ],
+        "matches": {
+          "nested": [],
+          "step5b_pool": true
+        },
+        "nested_choices": [
+          2,
+          9,
+          4,
+          2,
+          8
+        ],
+        "objective": {
+          "f2_at_0_5": [
+            0.5425219170034138,
+            0.5452028657327067,
+            0.5564420797844454,
+            0.5556049338259651,
+            0.5550920024673628,
+            0.5566554911406287,
+            0.55690135544247,
+            0.5410514005179524,
+            0.5555791342453631,
+            0.5554484484183283,
+            0.5568472494414366,
+            0.5567650192808831
+          ]
+        },
+        "params": {
+          "learning_rate": 0.15242391728466367,
+          "max_depth": 2,
+          "min_child_weight": 13.353819088790582,
+          "n_estimators": 50,
+          "reg_alpha": 0.105260377776104,
+          "reg_lambda": 1.572867419497858,
+          "subsample": 0.7246844304357644
+        },
+        "procedure": "searched Meta-XGBoost",
+        "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+        "step5b_pool_choice": 6
+      }
+    },
+    "sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+    "status": "frozen"
+  },
+  "historical": {
+    "policy": {
+      "deployment_validated": false,
+      "holdout_own_recall": null,
+      "name": "native",
+      "transfer": "inconclusive"
+    },
+    "procedure": "meta"
+  },
+  "historical_pool": "spent",
+  "nested_cuts": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "policy": "full coverage",
+  "pool_cut_equals_artifact_cut": null,
+  "review": null,
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:51:06+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "runtime": {
+    "seconds": 0.05029629997443408,
+    "timeout_at": null,
+    "warnings": []
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  },
+  "transfer": {
+    "scope": {
+      "cut": {
+        "cut": 0.5,
+        "kind": "native"
+      },
+      "full_choice": 6,
+      "historical_transfer": "inconclusive",
+      "inputs": [
+        "stage1_proba",
+        "stage2_proba",
+        "stage2_pass1",
+        "stage2_pass2",
+        "stage2_abstain",
+        "stage3_proba"
+      ],
+      "local_native_locks": [
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        },
+        {
+          "cut": 0.5,
+          "kind": "native"
+        }
+      ],
+      "matched_outer_partitions": [],
+      "nested_choices": [
+        2,
+        9,
+        4,
+        2,
+        8
+      ],
+      "parameters": {
+        "learning_rate": 0.15242391728466367,
+        "max_depth": 2,
+        "min_child_weight": 13.353819088790582,
+        "n_estimators": 50,
+        "reg_alpha": 0.105260377776104,
+        "reg_lambda": 1.572867419497858,
+        "subsample": 0.7246844304357644
+      },
+      "pool_choice": 6,
+      "reason": "Pool specification matches no nested selection",
+      "review": null,
+      "scope": "Same selected configuration and native lock; separately fitted pool and full models.",
+      "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)"
+    },
+    "status": "inconclusive"
+  },
+  "upstream_fits": 0
+}

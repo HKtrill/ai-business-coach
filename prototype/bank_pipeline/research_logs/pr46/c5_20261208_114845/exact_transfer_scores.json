@@ -1,0 +1,177 @@
+{
+  "arrays": {
+    "average.average": {
+      "dtype": "|i1",
+      "sha256": "a0902c104c26941509e9cab71ce5d9b679afcfeac9514fca2e14ed6d4ef30a9f",
+      "shape": [
+        6590
+      ]
+    },
+    "average.full": {
+      "dtype": "|i1",
+      "sha256": "a0902c104c26941509e9cab71ce5d9b679afcfeac9514fca2e14ed6d4ef30a9f",
+      "shape": [
+        6590
+      ]
+    },
+    "fold0.joint_reference": {
+      "dtype": "|i1",
+      "sha256": "19b70e1b517d4a1264543e8f60777d05a6c38ae307c2e40d757878e96615f565",
+      "shape": [
+        6590
+      ]
+    },
+    "fold0.local": {
+      "dtype": "|i1",
+      "sha256": "ed576aab1aa5131086fe6b5cf5a27343a4bc3fc7c1926245a37986fd38185a8a",
+      "shape": [
+        6590
+      ]
+    },
+    "fold1.joint_reference": {
+      "dtype": "|i1",
+      "sha256": "f96a68ea2735df50e8c6798295b2588126cbdd8a68a5bb76bc588fb85f3d349b",
+      "shape": [
+        6590
+      ]
+    },
+    "fold1.local": {
+      "dtype": "|i1",
+      "sha256": "8bcbaf5cb69672904e02835acf5def28938b880b396f2ad54c1081ace3cbd555",
+      "shape": [
+        6590
+      ]
+    },
+    "fold2.joint_reference": {
+      "dtype": "|i1",
+      "sha256": "f5c9783ccba4a52035f4680a5501c0a5431521dfe19c21e90acae96323afc24d",
+      "shape": [
+        6590
+      ]
+    },
+    "fold2.local": {
+      "dtype": "|i1",
+      "sha256": "f6a2332c4f0c5831879e2aad9ad64ccd698cd13cb3047d25e37425daf29c01ad",
+      "shape": [
+        6590
+      ]
+    },
+    "fold3.joint_reference": {
+      "dtype": "|i1",
+      "sha256": "210ccf699a0b3fd1be95f8514453943ebf55141a3dee9acae64ccc90d6bcf4a8",
+      "shape": [
+        6590
+      ]
+    },
+    "fold3.local": {
+      "dtype": "|i1",
+      "sha256": "0e04ed5369807630bd1591cb13ca95a8bed7bc0cf537d66a6f06621bac71454e",
+      "shape": [
+        6590
+      ]
+    },
+    "fold4.joint_reference": {
+      "dtype": "|i1",
+      "sha256": "7eb96628389a6ec3dee4461e508ca1ea81c8375938a0079faf7e477f4be7d66d",
+      "shape": [
+        6590
+      ]
+    },
+    "fold4.local": {
+      "dtype": "|i1",
+      "sha256": "08ceed6f22ec9f4e09d20bd958c1e65c25ba96e0d68b7a7963ce93f4913d06a9",
+      "shape": [
+        6590
+      ]
+    },
+    "full.average": {
+      "dtype": "|i1",
+      "sha256": "2450ff9f0b774ca63b50a8405350fff782ed717d98a2b2b6272bf0b2c9cf5f23",
+      "shape": [
+        6590
+      ]
+    },
+    "full.full": {
+      "dtype": "|i1",
+      "sha256": "2450ff9f0b774ca63b50a8405350fff782ed717d98a2b2b6272bf0b2c9cf5f23",
+      "shape": [
+        6590
+      ]
+    },
+    "own_full_coverage": {
+      "dtype": "|i1",
+      "sha256": "2450ff9f0b774ca63b50a8405350fff782ed717d98a2b2b6272bf0b2c9cf5f23",
+      "shape": [
+        6590
+      ]
+    },
+    "raw_average": {
+      "dtype": "<f8",
+      "sha256": "48a4030563b64260c2b21e24f7ee005abeb9b3fc0aa7e7fdb42c32e14cd5fa21",
+      "shape": [
+        6590
+      ]
+    },
+    "raw_full": {
+      "dtype": "<f8",
+      "sha256": "48f40d104d8cb97eb8616f9074a1cc53c01029ea72e0b1a24e24f24c454b7866",
+      "shape": [
+        6590
+      ]
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "2b8246631611a4ff5aa59e277807401cc140a26ab850564b7c54032136e62902",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "locks": "b56c674a92897da7f923640f2c8e8cbb275cbf29d5a7472816b2d99604d7ed79",
+  "rows": "59505438b3f7d40d2445835edc54e8e3dafe0c1a1b69fe5272da83db5706fde3",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:51:05+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  }
+}
