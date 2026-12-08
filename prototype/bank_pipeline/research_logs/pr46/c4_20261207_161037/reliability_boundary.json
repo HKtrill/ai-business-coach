@@ -1,0 +1,514 @@
+{
+  "blackbox": {
+    "T_k": [
+      0.6195286195286195,
+      0.6198653198653199,
+      0.6138047138047138,
+      0.6143482654092287,
+      0.6180532165712361
+    ],
+    "effective_recall": 0.6158405172413793,
+    "inner": [
+      {
+        "cut": 0.5,
+        "decisions_match": true,
+        "partition": 0,
+        "rows": 26360,
+        "scores_paired": true,
+        "sha256": "d755f4963822d0dd026bdb42b08f14e1330f06a17ed4bc27687e3958c0cfdd58",
+        "source": "blackbox.0.meta_fixed.inner.ranking"
+      },
+      {
+        "cut": 0.5,
+        "decisions_match": true,
+        "partition": 1,
+        "rows": 26360,
+        "scores_paired": true,
+        "sha256": "6baa8c0201debd29be0addaba0240ce5aed2c64bf7188b21067d63082d01c8dd",
+        "source": "blackbox.1.meta.inner.ranking"
+      },
+      {
+        "cut": 0.5,
+        "decisions_match": true,
+        "partition": 2,
+        "rows": 26360,
+        "scores_paired": true,
+        "sha256": "af3ce34e7d006382cff7020936ed9c04dc317fb6e636adb84495192b714c999e",
+        "source": "blackbox.2.meta.inner.ranking"
+      },
+      {
+        "cut": 0.5,
+        "decisions_match": true,
+        "partition": 3,
+        "rows": 26360,
+        "scores_paired": true,
+        "sha256": "2768b5618edc02886eef763baaaaf4b3597bed4fd410a804dca14d4532313647",
+        "source": "blackbox.3.meta_fixed.inner.ranking"
+      },
+      {
+        "cut": 0.5,
+        "decisions_match": true,
+        "partition": 4,
+        "rows": 26360,
+        "scores_paired": true,
+        "sha256": "266c281f99faff4d7c5ed32f542f1e6ad92958d7066c1c70e159ec4a7445d640",
+        "source": "blackbox.4.meta.inner.ranking"
+      }
+    ],
+    "outer_decisions_match": true
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/predictive_registration.py": "616a2c82977d456bcb426c4ab08ed497ae5165c2bac4d4511f28a507f3de94e1",
+      "feature_research/reliability_registration.py": "9fc87843bc0ec3da4f04f9f4c183c00e6c0050d7d50d368323b21c9e2bc27a29",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "research_logs/pr46/stage_value_supplement_v1.json": "60ec5fedff668ef5c490927493e14ea034696a171aaa17a8d733363ee8b14553",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "9b61b3cb16179ec7638e414c3350d65076a8d9b3",
+    "tree": {
+      "code_sha256": "4fbd4892daa0cc9a2dac1ac0b8340f45becbb349e3c82d12894d16c146804a22",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 548
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "0e77d810ae5fa30b527b5d7a156b1f37dca8139479a4d42c090a24f3937998cb",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "fits": {
+    "calibration_fits": 0,
+    "classifier_subfits": 0,
+    "estimator_fits": 0,
+    "test_rows_read": 0,
+    "upstream_fits": 0
+  },
+  "format": "pr42.research_record/1",
+  "glass": {
+    "F_inner": [
+      {
+        "aligned": true,
+        "finite": true,
+        "rows": 26360
+      },
+      {
+        "aligned": true,
+        "finite": true,
+        "rows": 26360
+      },
+      {
+        "aligned": true,
+        "finite": true,
+        "rows": 26360
+      },
+      {
+        "aligned": true,
+        "finite": true,
+        "rows": 26360
+      },
+      {
+        "aligned": true,
+        "finite": true,
+        "rows": 26360
+      }
+    ],
+    "F_outer_finite": true,
+    "T_k": [
+      0.6986531986531986,
+      0.6882154882154882,
+      0.6962962962962963,
+      0.6921522398113843,
+      0.6965308184573931
+    ],
+    "confidence_is_distance": true,
+    "cuts": [
+      0.4046974855259348,
+      0.40866324074891264,
+      0.40534354316457416,
+      0.4046974855259348,
+      0.40280706174110587
+    ],
+    "decision_is_locked_cut": true,
+    "effective_recall": 0.6945043103448276,
+    "formula_effective_recall": 0.6939655172413793,
+    "routes": true,
+    "score_is_stage3_raw": true
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-08T00:10:37+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261207_161037",
+    "started_utc": "2026-12-08T00:10:37+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_folds": 42
+  },
+  "status": "authenticated",
+  "step2a": {
+    "restrictions": [],
+    "run": "c2_20261205_142337"
+  },
+  "step3b": {
+    "archives": {
+      "evaluation": 58,
+      "predictions": 84
+    },
+    "arrays": {
+      "glass.0.C.inner.inf.eta": "243c175f01a99cf773298a468375791a314751264f9fced1b4af9061b8c787bb",
+      "glass.1.C.inner.inf.eta": "b4666ed0cf77bb766a978f26d82407706a5faf21b22bf744e505960095e4e138",
+      "glass.2.C.inner.inf.eta": "54f867cf218f73fa96177370f8930a93fdbab24f161414e9475d4896a3f48d48",
+      "glass.3.C.inner.inf.eta": "625a37d620d38ddce2185c7178acdb5b0756497e877b3f57b205e97dc13ed6aa",
+      "glass.4.C.inner.inf.eta": "ce345a7ad3e159308026af922ad5372bdcb245780a6121fe9e5febf1c3038454",
+      "glass.B.confidence": "d049b4598205aa2adfc9e7cbeaa876eed7f24b98cda4b5efcf13dc1fab94a52c",
+      "glass.B.decision": "ea40d8f246b750b18e286b878ea0522d81759847b866c88bc850cc26372c3ca2",
+      "glass.B.score": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04",
+      "glass.F.outer.eta": "e7fc146a5d22e0e3fecc2253536f01190712b4dd8adfb35bf27e91a3fb0d7cdb"
+    },
+    "authenticated": true,
+    "execution_complete": true,
+    "records": {
+      "arbitration_evaluation": "afd3df24bbc78e9ce68648763bf5558bd20d8082b3960a84591a88dd06e2c2fd",
+      "arbitration_fits": "befff51ed000e6d59f2f8f85fdea89450e514de69a61c36f204bcc1e3b1e9562",
+      "arbitration_handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+      "arbitration_plan": "27767582429aad438ac9df1c6fca04313c729d97be0e5760acdac16a1978625e",
+      "step3b_fit_runtime": "1f32ad9e0ae75b7e465a5ff456dd01f1c01841695edeba141844d097bcff40a9",
+      "step3b_runtime": "338fb64e86e7051e63b0299c96ea6ec7c981684a8de168fdda18c9d9b0261322"
+    },
+    "replayed": false,
+    "run": "c3_20261207_001604"
+  },
+  "subfits": {
+    "fits": 0,
+    "inputs": {
+      "blackbox": [
+        "y",
+        "stage1_proba",
+        "router_score",
+        "route",
+        "stage3_proba"
+      ],
+      "glass": [
+        "y",
+        "stage1_proba",
+        "stage3_proba",
+        "router_score",
+        "route",
+        "router_base_rate"
+      ]
+    },
+    "partitions": [
+      {
+        "formula": {
+          "confidence": "457d292f9bda7c41cb9941269820816ee5ee7cbd61d97a6399fa67e2bfc98dfe",
+          "decision": "252c5ff70a784b3f30114003f8b162cb713ca8569312600900faa8c88096758c",
+          "ranking": "c4ce57c8f0f0818b9aa36a392c7bcd0682d1efcdef8166f97b6c33cbe2a6b544",
+          "terms": "ab32be2c28969e33f86661be7a1da0d63ab02983132814e4a77cad09935bf8b0"
+        },
+        "half_folds": {
+          "cells": [
+            {
+              "fold": 0,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 0,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 1,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 1,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 0,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            }
+          ],
+          "sha256": "11ddae9eb416c98d3058ed5ceb832bd3cb135e3cb3cf6dd6cf639637926c3d17"
+        },
+        "meta": "d755f4963822d0dd026bdb42b08f14e1330f06a17ed4bc27687e3958c0cfdd58",
+        "partition": 0
+      },
+      {
+        "formula": {
+          "confidence": "632560937b8b75d892f98d191a2e6a962d9e0d09b2c06ba854419e0112d0438d",
+          "decision": "ffbc2bb7ce0828345b754eadc394ae0014a5199be5043fcef72c3d7002eee5e2",
+          "ranking": "d6c8f69037644a9b74d22460e4f0c4c71ac6f317ee38598114a56458c50a10cc",
+          "terms": "c8b99f4743eb5028979fd8761721182040f7d0b53e39fe60c0acc9d4c5d6965d"
+        },
+        "half_folds": {
+          "cells": [
+            {
+              "fold": 0,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 0,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 1,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 1,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 0,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            }
+          ],
+          "sha256": "334cd435fda45ace846b8b11cb4ac51453f2653248eed263203bc8a5742fa492"
+        },
+        "meta": "6baa8c0201debd29be0addaba0240ce5aed2c64bf7188b21067d63082d01c8dd",
+        "partition": 1
+      },
+      {
+        "formula": {
+          "confidence": "d942dd8881dcac2f877000f9df405e25ba817f9902d53e5ad03e7672b2d1f535",
+          "decision": "1b67731b8f43430f0e72794e3299d8144ff2391ca25e58c5d28b5516f6ee33e1",
+          "ranking": "9ec8a1fbcdd7b534d0018c4090bf8a3bd1defa86c164e26f309a4b859ef4ee4e",
+          "terms": "12bde56bcd623a1bfee12ceb61dfbf05ca0005bcd2e42cd0941d4a4e63ad0807"
+        },
+        "half_folds": {
+          "cells": [
+            {
+              "fold": 0,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 0,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 1,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 1,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 0,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            }
+          ],
+          "sha256": "4557d7bf22d019502f77d20328fdbe0a28f31a409ffe0d615d17ce10de94146a"
+        },
+        "meta": "af3ce34e7d006382cff7020936ed9c04dc317fb6e636adb84495192b714c999e",
+        "partition": 2
+      },
+      {
+        "formula": {
+          "confidence": "484f1a7ab221aafe2ce6ab3cb4c7efcca0434ced0840afa7df6ba40a1e4bbbc8",
+          "decision": "f95e213ee435ea8cd00e382d05943adb540b0f3a2ef6e37b68bd4ec8a8cfad7b",
+          "ranking": "8f3e6952704850b204d6d0ddda99f3fdd9350e76dccfc8cf6bd38da6262881ef",
+          "terms": "ac5a90389cca020bc4077b45d393b6d497d1c76a4046a121fb94f6c68e67f157"
+        },
+        "half_folds": {
+          "cells": [
+            {
+              "fold": 0,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 0,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 1,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 1,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 0,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 1,
+              "positives": 494,
+              "rows": 4393
+            }
+          ],
+          "sha256": "e0949bd379c15806c6dfe9da171fe50246aeaae002ada526060da6497ec17d22"
+        },
+        "meta": "2768b5618edc02886eef763baaaaf4b3597bed4fd410a804dca14d4532313647",
+        "partition": 3
+      },
+      {
+        "formula": {
+          "confidence": "d9db7f2dab5d5d2ec0d4af4ae916d92831154fb3e309418df837bdf75dd8f4e5",
+          "decision": "4375a49d6a5eba86453d402742356e3afc5f51a004f0930f3d5e300f2a25034c",
+          "ranking": "c643794a39bca4696eb169af718f1f7bc80ef613c3c034e87e4c90f6b4f9d08b",
+          "terms": "1926f193eb1728c31b5a1be5a2118d57ca3b8b09a04f75f4cb5f249d1a89e98c"
+        },
+        "half_folds": {
+          "cells": [
+            {
+              "fold": 0,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 0,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 1,
+              "half": 0,
+              "positives": 495,
+              "rows": 4394
+            },
+            {
+              "fold": 1,
+              "half": 1,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 0,
+              "positives": 495,
+              "rows": 4393
+            },
+            {
+              "fold": 2,
+              "half": 1,
+              "positives": 494,
+              "rows": 4393
+            }
+          ],
+          "sha256": "3c223c0e7dd172d55474dfe19ad9ba944e2b8ea805a694650fb85cc528c27743"
+        },
+        "meta": "266c281f99faff4d7c5ed32f542f1e6ad92958d7066c1c70e159ec4a7445d640",
+        "partition": 4
+      }
+    ]
+  }
+}
