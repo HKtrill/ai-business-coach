@@ -1,0 +1,628 @@
+{
+  "caps": {
+    "blackbox": 300,
+    "glass": 300,
+    "transfer_between_arms": "none, before or after outcomes"
+  },
+  "claim": "Fit-free, outcome-free registration of the Step 4B procedure, with the authentication of its inputs and the raw Stage 3 serving-path receipt. It selects, adopts and freezes nothing.",
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/predictive_registration.py": "616a2c82977d456bcb426c4ab08ed497ae5165c2bac4d4511f28a507f3de94e1",
+      "feature_research/reliability_registration.py": "9fc87843bc0ec3da4f04f9f4c183c00e6c0050d7d50d368323b21c9e2bc27a29",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "research_logs/pr46/stage_value_supplement_v1.json": "60ec5fedff668ef5c490927493e14ea034696a171aaa17a8d733363ee8b14553",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "9b61b3cb16179ec7638e414c3350d65076a8d9b3",
+    "tree": {
+      "code_sha256": "4fbd4892daa0cc9a2dac1ac0b8340f45becbb349e3c82d12894d16c146804a22",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 548
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "constants": {
+    "EPS": 1e-06,
+    "bootstrap": {
+      "chunk": 250,
+      "replicates": 12000,
+      "seed": 4506
+    },
+    "caps": {
+      "primary": "1/50",
+      "sensitivity": "1/20"
+    },
+    "costs": {
+      "fn": 2.0,
+      "fp": 1.0
+    },
+    "fallback_gain": 0.005,
+    "fine_grid": [
+      "97/100",
+      "1",
+      31
+    ],
+    "grid": {
+      "negative": [
+        "0",
+        "1/400",
+        "1/200",
+        "3/400",
+        "1/100",
+        "1/80",
+        "3/200",
+        "7/400",
+        "1/50",
+        "9/400",
+        "1/40",
+        "11/400",
+        "3/100"
+      ],
+      "positive": [
+        "0",
+        "1/200",
+        "1/100",
+        "3/200",
+        "1/50",
+        "1/40",
+        "3/100",
+        "7/200",
+        "1/25",
+        "9/200",
+        "1/20",
+        "11/200",
+        "3/50",
+        "13/200",
+        "7/100",
+        "3/40",
+        "2/25"
+      ]
+    },
+    "historical_grid": 91,
+    "inner_seed": 42,
+    "kappas": [
+      "inf",
+      100.0,
+      10.0
+    ],
+    "primary_cost": 0.25,
+    "primary_reviewer": "perfect",
+    "recall_tolerance": 0.01,
+    "review_costs": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "reviewers": {
+      "equal_90": [
+        0.9,
+        0.9
+      ],
+      "perfect": [
+        1.0,
+        1.0
+      ],
+      "specific_95": [
+        0.8,
+        0.95
+      ]
+    },
+    "row_trace": {
+      "flags": 2,
+      "numeric": 16,
+      "text": 2
+    },
+    "signs": {
+      "0": 1,
+      "1": -1
+    },
+    "solver": {
+      "max_halvings": 40,
+      "max_iter": 100,
+      "step_tol": 1e-10
+    }
+  },
+  "content_sha256": "8dfe1c8fa46ecec92a8816fbffdd349d6bf71a92468cf88670a5c6d9746db22b",
+  "eligibility": {
+    "blackbox": {
+      "components": {
+        "control": {
+          "directions": [
+            "R7_review_objective"
+          ],
+          "gaps": [
+            "G3"
+          ],
+          "inputs": [
+            "issued_class",
+            "meta_score"
+          ],
+          "kind": "control"
+        },
+        "raw": {
+          "directions": [],
+          "gaps": [],
+          "inputs": [
+            "issued_class",
+            "meta_score"
+          ],
+          "kind": "fit-free"
+        }
+      },
+      "inputs": [
+        "issued_class",
+        "meta_score"
+      ],
+      "rich": [],
+      "stopped": [
+        "R4_raw_stage3_evidence",
+        "R5_residual_correction",
+        "R6_independent_reliability"
+      ],
+      "stops": {
+        "added_evidence_blocks": true,
+        "hard_selection_among_upstream_decisions": false,
+        "reliability_estimation": false,
+        "review_under_primary_safeguards": false
+      },
+      "used": [
+        "R7_review_objective"
+      ]
+    },
+    "glass": {
+      "components": {
+        "control": {
+          "directions": [
+            "R6_independent_reliability",
+            "R7_review_objective"
+          ],
+          "gaps": [
+            "G3"
+          ],
+          "inputs": [
+            "issued_class",
+            "stage3_raw"
+          ],
+          "kind": "control"
+        },
+        "frozen": {
+          "directions": [],
+          "gaps": [],
+          "inputs": [
+            "issued_class",
+            "stage3_proba"
+          ],
+          "kind": "fit-free"
+        },
+        "pooled": {
+          "directions": [],
+          "gaps": [],
+          "inputs": [
+            "issued_class",
+            "stage3_raw"
+          ],
+          "kind": "reused"
+        },
+        "raw": {
+          "directions": [],
+          "gaps": [],
+          "inputs": [
+            "issued_class",
+            "stage3_raw"
+          ],
+          "kind": "fit-free"
+        },
+        "regions": {
+          "directions": [
+            "R6_independent_reliability"
+          ],
+          "gaps": [
+            "G3"
+          ],
+          "inputs": [
+            "issued_class",
+            "stage3_raw",
+            "route"
+          ],
+          "kind": "regions"
+        }
+      },
+      "inputs": [
+        "issued_class",
+        "route",
+        "stage3_proba",
+        "stage3_raw"
+      ],
+      "rich": [
+        "regions"
+      ],
+      "stopped": [],
+      "stops": {
+        "added_evidence_blocks": false,
+        "hard_selection_among_upstream_decisions": false,
+        "reliability_estimation": false,
+        "review_under_primary_safeguards": false
+      },
+      "used": [
+        "R6_independent_reliability",
+        "R7_review_objective"
+      ]
+    }
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "family": {
+    "chains": {
+      "blackbox.review": [],
+      "glass.reliability": [
+        "glass.reliability_operational"
+      ],
+      "glass.review": [
+        "glass.joint"
+      ]
+    },
+    "labels": [
+      "operational_reliability_value",
+      "promotion",
+      "reliability_incremental_value",
+      "review_value"
+    ],
+    "level": 0.008333333333333333,
+    "slots": [
+      "glass.review",
+      "blackbox.review",
+      "glass.reliability"
+    ]
+  },
+  "fits": {
+    "calibration_fits": 0,
+    "classifier_subfits": 0,
+    "estimator_fits": 0,
+    "test_rows_read": 0,
+    "upstream_fits": 0
+  },
+  "format": "pr42.research_record/1",
+  "governing": {
+    "comparison_specification": {
+      "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+      "version": "1.0.0"
+    },
+    "protocol": {
+      "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+      "version": "1.0.1"
+    },
+    "step2b_registration": {
+      "canonical_sha256": "c7c94156866d0f27c643b4a1220b4dc05b859fa8be820c8b1f47ffbaf0c9787a",
+      "version": "1.0.0"
+    },
+    "step2b_supplement": {
+      "canonical_sha256": "d063bde1f5dd2b33b3cbfd9896f8cd3f9fc52e77ba088009a3932f20aa11c81d",
+      "version": "1.1.0"
+    },
+    "step3a_registration": {
+      "canonical_sha256": "c3832be24cc985509b27449bca2acecbdda8ad8e6dd562993a2ea65b51282300",
+      "version": "1.0.0"
+    }
+  },
+  "handoff": {
+    "blackbox": {
+      "carried": null
+    },
+    "glass": {
+      "carried": "B",
+      "cuts": [
+        0.4046974855259348,
+        0.40866324074891264,
+        0.40534354316457416,
+        0.4046974855259348,
+        0.40280706174110587
+      ],
+      "members": [
+        "stage3_raw",
+        "stage3_raw",
+        "stage3_raw",
+        "stage3_raw",
+        "stage3_raw"
+      ]
+    }
+  },
+  "parents": {
+    "pr45": {
+      "final_upstream_inputs": {
+        "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+        "run": "c2_20261201_151552"
+      },
+      "full_coverage": {
+        "content_sha256": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+        "run": "c3_20261202_013515"
+      },
+      "predictive_seal": {
+        "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+        "run": "c3_20261202_013515"
+      }
+    },
+    "step2a": {
+      "diagnostic_registration": "b03b22c89a21a99741ae76b4e090b4d0b6b685a9c5d0b911f6e247bd8e8b436f",
+      "evidence_inventory": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+      "input_boundary": "b6951ee83ff86e2ffde4aff05426f99892d04bb60e2f41a414676fd1a717d2e8",
+      "run": "c2_20261205_142337"
+    },
+    "step2b": {
+      "decision_table": "65cb722650d316435bb22cd4119fd52bb96b9dd4c2631f5138f0efc4c4d9b289",
+      "headroom": "5a0e00faa289b03e0fbe069d52182c5e1db3bb8d50a6044ae347168e6702fccb",
+      "run": "c2_20261205_190212",
+      "stage_value": "f16e28194806609ad8d86e34c094eb3bb41cd603c4381029c946b9f9e1f9b3dc",
+      "step2b_runtime": "fa0124e38037f815543f751b83b316bc04c18954aee4062a9ffac9837bbe480f",
+      "voter_recovery": "05d0e8cd243fee6623d3a3f0fc8c2b7bec0cc7611046db100ba1912b325823e0"
+    },
+    "step3a": {
+      "content_sha256": "2dd13389131fea1b8fc7a8ff641c94c7798c78c950efdae87b0ed6565598864a",
+      "record_sha256": "9a441a54a8b1644a47b53954f409b2ce44ea96d804a72e452e52c6c8df4b9404",
+      "run": "c3_20261206_193423"
+    },
+    "step3b": {
+      "arbitration_evaluation": "afd3df24bbc78e9ce68648763bf5558bd20d8082b3960a84591a88dd06e2c2fd",
+      "arbitration_fits": "befff51ed000e6d59f2f8f85fdea89450e514de69a61c36f204bcc1e3b1e9562",
+      "arbitration_handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+      "arbitration_plan": "27767582429aad438ac9df1c6fca04313c729d97be0e5760acdac16a1978625e",
+      "run": "c3_20261207_001604",
+      "step3b_fit_runtime": "1f32ad9e0ae75b7e465a5ff456dd01f1c01841695edeba141844d097bcff40a9",
+      "step3b_runtime": "338fb64e86e7051e63b0299c96ea6ec7c981684a8de168fdda18c9d9b0261322"
+    }
+  },
+  "population": {
+    "router_split_fingerprint": "fc3e73a5ef91aea4",
+    "shared_fold_fingerprint": "8aea082fcaf371b7",
+    "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+    "stage_io_split_fingerprint": "d6cddadc3439",
+    "train_label_fingerprint": "b984d2a50527",
+    "train_positives": 3712,
+    "train_rows": 32950
+  },
+  "raw_contract": {
+    "arms": [
+      "glass"
+    ],
+    "bound": {
+      "glass.stage3_raw": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04"
+    },
+    "checks": [
+      "identity",
+      "inference_path",
+      "oof_alignment",
+      "features",
+      "reproduction",
+      "raw_vs_calibrated",
+      "typing",
+      "reload",
+      "invalid_inputs",
+      "trace",
+      "stage4_compatibility"
+    ],
+    "claims": [
+      "mathematical_traceability",
+      "frozen_artifact_reproducibility",
+      "numerical_batch_invariance",
+      "deployment_stability"
+    ],
+    "extension": [
+      "stage1_proba",
+      "stage3_proba",
+      "route",
+      "router_score",
+      "router_base_rate",
+      "stage3_raw"
+    ],
+    "level": "records; no artifact or archive opened",
+    "observations": [
+      "batch_sensitivity"
+    ],
+    "producer": {
+      "bytes": 8296795,
+      "role": "stage3.ebm",
+      "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+    }
+  },
+  "registration": {
+    "canonical_sha256": "20dd79af660317d80f1da2d82daa379dc886d25741386c4db4dcc3b994fe7944",
+    "file": "research_logs/pr46/reliability_policy_v1_1.json",
+    "id": "pr46_reliability_policy",
+    "version": "1.1.0"
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-08T00:10:37+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261207_161037",
+    "started_utc": "2026-12-08T00:10:37+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_folds": 42
+  },
+  "subfits": {
+    "formula": {
+      "alpha": 0.5,
+      "target_recall": 0.7
+    },
+    "half_seed": 43,
+    "meta": {
+      "0": "cdf5f176c762d723e87995ce23e5fd30840c62c905acf3c0e1b77189d60d47dc",
+      "1": "bcba0a1f445b568f15d410e0e673ea37455d2bf2cdb9b77f35f0d14b9f0eb3c1",
+      "2": "dd3c811dabb298f5c2c13b80c0e91df18443af45b5bfdeb69498262d16862fa0",
+      "3": "cdf5f176c762d723e87995ce23e5fd30840c62c905acf3c0e1b77189d60d47dc",
+      "4": "a83e5c50873f6707127d172a8ddaf559d843f6064fcfbe039af470cab8f5ba5d"
+    },
+    "per_partition": {
+      "blackbox": {
+        "reproduction": 3,
+        "single": 3
+      },
+      "glass": {
+        "half": 6,
+        "reproduction": 3,
+        "single": 3
+      }
+    },
+    "reproduction": {
+      "blackbox": {
+        "exact": [
+          "decision",
+          "ranking"
+        ],
+        "tolerance": 0.0
+      },
+      "glass": {
+        "exact": [
+          "decision"
+        ],
+        "tolerance": 1e-12
+      }
+    },
+    "scores": {
+      "checks": [
+        "alignment",
+        "row_identity",
+        "finite",
+        "unit_interval",
+        "reconstruction"
+      ],
+      "levels": [
+        "outer_evaluation",
+        "outer_training",
+        "inner_training",
+        "inner_validation"
+      ]
+    }
+  },
+  "targets": {
+    "blackbox": {
+      "R_ref": 0.6158405172413793,
+      "T_k": [
+        0.6195286195286195,
+        0.6198653198653199,
+        0.6138047138047138,
+        0.6143482654092287,
+        0.6180532165712361
+      ],
+      "reference": "blackbox.meta"
+    },
+    "glass": {
+      "R_ref": 0.6939655172413793,
+      "T_k": [
+        0.6986531986531986,
+        0.6882154882154882,
+        0.6962962962962963,
+        0.6921522398113843,
+        0.6965308184573931
+      ],
+      "reference": "glass.formula"
+    }
+  },
+  "tree": {
+    "blackbox": {
+      "control": {
+        "inner": 15,
+        "outer": 5,
+        "total": 20
+      },
+      "meta_inner_calls": {
+        "inner": 15,
+        "outer": 0,
+        "total": 15
+      },
+      "meta_reproduction": {
+        "inner": 15,
+        "outer": 0,
+        "total": 15
+      },
+      "total": 50
+    },
+    "glass": {
+      "control": {
+        "inner": 15,
+        "outer": 5,
+        "total": 20
+      },
+      "formula_reproduction": {
+        "inner": 15,
+        "outer": 0,
+        "total": 15
+      },
+      "formula_targets": {
+        "inner": 45,
+        "outer": 0,
+        "total": 45
+      },
+      "pooled": {
+        "reused": 20,
+        "total": 0
+      },
+      "regions": {
+        "cache_hits": {
+          "inner": 15,
+          "outer": 5
+        },
+        "inner": 30,
+        "outer": 5,
+        "total": 35
+      },
+      "total": 115
+    }
+  }
+}

@@ -1,0 +1,1599 @@
+{
+ "id": "pr46_reliability_policy",
+ "version": "1.1.0",
+ "scope": "PR 46 Commit 4, Step 4A: the prospective decision-reliability, review-policy and promotion procedure that Step 4B executes, registered before any Step 4B reliability fit, policy selection or outcome. Training side only. Stages 1-3 stay frozen at the accepted PR 45 Commit 2 producer boundary and the classifier calls stay fixed at the Commit 3 handoff (GLASS: the carried raw EBM classifier B at its locked matched cuts; OPAQUE: the PR 45 Meta-XGBoost reference at its native cut). This file registers the classifier streams, eligible evidence, reliability target and estimators, classifier-call lineage with its classifier subfits and disclosed inherited dependences, reviewer scenarios, review-policy family and selection, endpoints, primary family, safeguards, promotion rule, fit allocation, traceability, the completion of the raw Stage 3 new-row contract, the Step 4B reporting and replay schema, and the Commit 5 handoff. Version 1.1.0 adds the bounded classifier subfits that give every training-side call complete new-layer label isolation (lineage.subfits). It selects, adopts and freezes nothing.",
+ "revision": {
+  "version": "1.1.0",
+  "supersedes": "the unregistered drafts of version 1.0.0 (canonical cf9219c37766969e047114d233ec64038833186e75033501faf12765b3c96097 and, after review, 299aaba735a6e152cc474d897b87d5377add1446f4b0ced79e9436d1e4e2e4b2), which disclosed the training-call exposures instead of closing them; neither was registered, sealed or committed",
+  "changes": [
+   "GLASS training-side matching targets from bounded deterministic formula subfits (lineage.subfits.glass)",
+   "OPAQUE inner-training calls from fixed-configuration Meta subfits (lineage.subfits.blackbox)",
+   "reproduction gates for both arms before any reliability fit (lineage.subfits.reproduction)",
+   "the exact fit tree: GLASS 115 and OPAQUE 50 of 300 (budget.tree)",
+   "the exposure table: no training-side call's new-layer lineage reaches its own fold or the validation fold (lineage.exposure)",
+   "the score source of every reliability level, paired with its call: OPAQUE inner-training rankings from the same cached subfit outputs as their calls (lineage.scores)",
+   "the raw contract trace on like-for-like engineered inputs at the unchanged 1e-9, with the numerical batch sensitivity recorded apart (raw_stage3_contract.checks.trace, raw_stage3_contract.observations) and the deferred Phase 3 numerical-stability task (deferred.numerical_stability)"
+  ],
+  "drafts": [
+   {
+    "canonical_sha256": "402df48d635dd254b2493c7c22513f5da7eef166e07eafd1cc5f84601d570390",
+    "revision": "Step 4A Revision 2",
+    "status": "delivered for review; superseded by Revision 3 (score lineage); never registered or sealed"
+   },
+   {
+    "canonical_sha256": "9641dc5732afe379ef7e9602cdf93b5b981a33c5ff6e2f07f43e27a4910583c9",
+    "revision": "Step 4A Revision 3",
+    "status": "applied and run on Windows (Python 3.14.3): the raw contract preflight failed on the trace check alone (0.0023317845303449103 against 1e-9) and the wrapper refused registration (exit 2); nothing registered or sealed. Superseded by Revision 4. Evidence: pr46_step4a_20261207_133223_evidence.zip, kept outside the repository."
+   }
+  ],
+  "unchanged": "the reliability formulation, estimators, evidence blocks, review objective and margins, the endpoint family, multiplicity and safeguards, the attribution and negative-side-bound corrections and the failed-contract authorization"
+ },
+ "boundaries": [
+  "No test row is loaded, read or evaluated. No new row is scored by a Commit 4 policy.",
+  "No Stage 1-3 producer is refitted, recalibrated, regenerated or substituted. Raw scores are never reconstructed from calibrated probabilities. The PR 45 references and the Commit 3 carried classifier are not re-searched or re-cut, and their accepted outer calls, cuts and configurations are unchanged. Step 4B refits the PR 45 formula and each partition's sealed Meta configuration only on fitting-row subsets, to construct training-side calls and to reproduce sealed inner predictions (lineage.subfits); no refit replaces an accepted call.",
+  "The accepted Commit 2 and Commit 3 records, the PR 45 records and every historical sidecar stay unchanged. No completed experiment is reopened.",
+  "No estimator, offset, shrinkage setting, review threshold, cut or operating point is chosen using outer-fold labels or outcomes. Every partition is locked before its evaluation labels are read.",
+  "Step 4A executes no reliability fit, classifier subfit, policy selection or operating-policy evaluation. Its Windows run authenticates records, archives, the subfit references and the raw Stage 3 serving path, and records the half-folds.",
+  "Changing anything registered here requires a new version, registered before any outcome it governs."
+ ],
+ "governing": {
+  "comparison_specification": {
+   "file": "research_logs/pr45/stage4_comparison_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75"
+  },
+  "protocol": {
+   "files": [
+    "research_logs/pr45/stage4_protocol_v1.json",
+    "research_logs/pr45/stage4_protocol_v1_0_1.json"
+   ],
+   "version": "1.0.1",
+   "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+   "adjudication": "feature_research.arbiter_refinement.verdict, unchanged"
+  },
+  "step2b_registration": {
+   "file": "research_logs/pr46/stage_value_diagnostics_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "c7c94156866d0f27c643b4a1220b4dc05b859fa8be820c8b1f47ffbaf0c9787a"
+  },
+  "step2b_supplement": {
+   "file": "research_logs/pr46/stage_value_supplement_v1.json",
+   "version": "1.1.0",
+   "canonical_sha256": "d063bde1f5dd2b33b3cbfd9896f8cd3f9fc52e77ba088009a3932f20aa11c81d"
+  },
+  "step3a_registration": {
+   "file": "research_logs/pr46/predictive_arbitration_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "c3832be24cc985509b27449bca2acecbdda8ad8e6dd562993a2ea65b51282300"
+  }
+ },
+ "parents": {
+  "step2a": {
+   "run": "c2_20261205_142337",
+   "input_boundary": "b6951ee83ff86e2ffde4aff05426f99892d04bb60e2f41a414676fd1a717d2e8",
+   "evidence_inventory": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+   "diagnostic_registration": "b03b22c89a21a99741ae76b4e090b4d0b6b685a9c5d0b911f6e247bd8e8b436f"
+  },
+  "step2b": {
+   "run": "c2_20261205_190212",
+   "stage_value": "f16e28194806609ad8d86e34c094eb3bb41cd603c4381029c946b9f9e1f9b3dc",
+   "voter_recovery": "05d0e8cd243fee6623d3a3f0fc8c2b7bec0cc7611046db100ba1912b325823e0",
+   "headroom": "5a0e00faa289b03e0fbe069d52182c5e1db3bb8d50a6044ae347168e6702fccb",
+   "decision_table": "65cb722650d316435bb22cd4119fd52bb96b9dd4c2631f5138f0efc4c4d9b289",
+   "step2b_runtime": "fa0124e38037f815543f751b83b316bc04c18954aee4062a9ffac9837bbe480f"
+  },
+  "step3a": {
+   "run": "c3_20261206_193423",
+   "content_sha256": "2dd13389131fea1b8fc7a8ff641c94c7798c78c950efdae87b0ed6565598864a",
+   "record_sha256": "9a441a54a8b1644a47b53954f409b2ce44ea96d804a72e452e52c6c8df4b9404"
+  },
+  "step3b": {
+   "run": "c3_20261207_001604",
+   "arbitration_plan": "27767582429aad438ac9df1c6fca04313c729d97be0e5760acdac16a1978625e",
+   "arbitration_fits": "befff51ed000e6d59f2f8f85fdea89450e514de69a61c36f204bcc1e3b1e9562",
+   "arbitration_evaluation": "afd3df24bbc78e9ce68648763bf5558bd20d8082b3960a84591a88dd06e2c2fd",
+   "arbitration_handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+   "step3b_fit_runtime": "1f32ad9e0ae75b7e465a5ff456dd01f1c01841695edeba141844d097bcff40a9",
+   "step3b_runtime": "338fb64e86e7051e63b0299c96ea6ec7c981684a8de168fdda18c9d9b0261322"
+  },
+  "pr45": {
+   "final_upstream_inputs": {
+    "run": "c2_20261201_151552",
+    "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7"
+   },
+   "predictive_seal": {
+    "run": "c3_20261202_013515",
+    "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+    "file": "nested_predictions.npz"
+   },
+   "full_coverage": {
+    "run": "c3_20261202_013515",
+    "content_sha256": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a"
+   }
+  }
+ },
+ "population": {
+  "train_rows": 32950,
+  "train_positives": 3712,
+  "train_label_fingerprint": "b984d2a50527",
+  "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+  "shared_fold_fingerprint": "8aea082fcaf371b7",
+  "router_split_fingerprint": "fc3e73a5ef91aea4",
+  "stage_io_split_fingerprint": "d6cddadc3439"
+ },
+ "dispositions": {
+  "rule": "Copied from the accepted Step 2B decision table and checked against it on every registration and verification. Nothing here reinterprets a disposition. Every Commit 4 fit names the direction and gap it addresses.",
+  "glass": {
+   "R1_simple_reference": "advance (mandatory fit-free Commit 3 control)",
+   "R2_alternative_fusion": "advance",
+   "R3_dynamic_voter_selection": "advance",
+   "R4_raw_stage3_evidence": "advance",
+   "R5_residual_correction": "advance",
+   "R6_independent_reliability": "advance",
+   "R7_review_objective": "not stopped by the objective",
+   "R8_rule_identity": "deferred"
+  },
+  "blackbox": {
+   "R1_simple_reference": "advance (mandatory fit-free Commit 3 control)",
+   "R2_alternative_fusion": "advance",
+   "R3_dynamic_voter_selection": "advance",
+   "R4_raw_stage3_evidence": "stop",
+   "R5_residual_correction": "stop",
+   "R6_independent_reliability": "stop",
+   "R7_review_objective": "not stopped by the objective",
+   "R8_rule_identity": "deferred"
+  },
+  "gaps": {
+   "glass": {
+    "G1": "supported",
+    "G2": "supported",
+    "G3": "supported",
+    "G4": "not supported",
+    "H1_stage4_value": "not supported",
+    "H2_fusion": "supported",
+    "H3_reliability": "supported",
+    "H4_review_objective": "not supported"
+   },
+   "blackbox": {
+    "G1": "supported",
+    "G2": "not supported",
+    "G3": "supported",
+    "G4": "not supported",
+    "H1_stage4_value": "not supported",
+    "H2_fusion": "supported",
+    "H3_reliability": "not supported",
+    "H4_review_objective": "not supported"
+   }
+  },
+  "screens": {
+   "glass": {
+    "E1_disagreement": "negative",
+    "E2_opposition": "negative",
+    "E3_router_support": "negative",
+    "E4_probability_gap": "negative",
+    "C_y": "positive",
+    "C_e": "positive"
+   },
+   "blackbox": {
+    "E1_disagreement": "negative",
+    "E2_opposition": "negative",
+    "E3_router_support": "negative",
+    "E4_probability_gap": "negative",
+    "C_y": "negative",
+    "C_e": "negative"
+   }
+  },
+  "stops": {
+   "glass": {
+    "added_evidence_blocks": false,
+    "hard_selection_among_upstream_decisions": false,
+    "reliability_estimation": false,
+    "review_under_primary_safeguards": false
+   },
+   "blackbox": {
+    "added_evidence_blocks": true,
+    "hard_selection_among_upstream_decisions": false,
+    "reliability_estimation": false,
+    "review_under_primary_safeguards": false
+   }
+  }
+ },
+ "directions": {
+  "rule": "How each direction is used in Commit 4. A component may use only advancing (R6) or not-stopped (R7) directions of its arm; a stopped direction is used by no component of that arm. R1-R5 belong to Commit 3, which is closed.",
+  "glass": {
+   "R1_simple_reference": "Commit 3 (closed): its carried result, B, is the classifier stream",
+   "R2_alternative_fusion": "Commit 3 (closed): not reopened",
+   "R3_dynamic_voter_selection": "Commit 3 (closed): not reopened",
+   "R4_raw_stage3_evidence": "Commit 3 (closed): stage3_raw is the carried classifier score; Commit 4 completes its new-row contract (raw_stage3_contract)",
+   "R5_residual_correction": "Commit 3 (closed): no correction of the calls",
+   "R6_independent_reliability": "instantiated: the score-only control and the router-state regions (reliability.estimators), gate H3, gaps G2 and G3",
+   "R7_review_objective": "instantiated: reviewer scenarios, review costs, capacity sensitivity and the review-policy family (review), gate G4 not stopping it",
+   "R8_rule_identity": "deferred: no rule or band identity enters Commit 4"
+  },
+  "blackbox": {
+   "R1_simple_reference": "Commit 3 (closed): not carried",
+   "R2_alternative_fusion": "Commit 3 (closed): not carried",
+   "R3_dynamic_voter_selection": "Commit 3 (closed): not reopened",
+   "R4_raw_stage3_evidence": "stopped: stage3_raw enters no OPAQUE component",
+   "R5_residual_correction": "stopped: no correction of the calls",
+   "R6_independent_reliability": "stopped (Step 2B): no added evidence and no richer estimator",
+   "R7_review_objective": "instantiated: the score-only control of the reference's own score, reviewer scenarios, review costs, capacity sensitivity and the review-policy family (review), gate G4 not stopping it",
+   "R8_rule_identity": "deferred: no rule or band identity enters Commit 4"
+  }
+ },
+ "commit3": {
+  "handoff": {
+   "glass": {
+    "carried": "B",
+    "members": [
+     "stage3_raw",
+     "stage3_raw",
+     "stage3_raw",
+     "stage3_raw",
+     "stage3_raw"
+    ],
+    "cuts": [
+     0.4046974855259348,
+     0.40866324074891264,
+     0.40534354316457416,
+     0.4046974855259348,
+     0.40280706174110587
+    ],
+    "decision": "member score >= its fitting-local matched cut of the partition",
+    "operating_point": "matched effective recall (the per-partition locked cut, never re-chosen)",
+    "probability_claim": false,
+    "streams": [
+     "glass.B.score",
+     "glass.B.decision"
+    ],
+    "raw_stage3_contract": "required: GLASS stage3_raw new-row extension (Commit 4)"
+   },
+   "blackbox": {
+    "carried": null,
+    "baseline": "blackbox: the PR 45 reference stream and its native calls"
+   }
+  },
+  "accepted": {
+   "glass": {
+    "formula": {
+     "ap": 0.39249,
+     "loss": 0.280212,
+     "effective_recall": 0.694,
+     "partial_aurc": 0.315769
+    },
+    "B": {
+     "ap": 0.41689,
+     "loss": 0.271168,
+     "effective_recall": 0.6945,
+     "partial_aurc": 0.25301
+    },
+    "route_b": "qualified through noninferior simplification (matched-loss point estimate improved; Bonferroni lower bound not above the 0.005 superiority margin)",
+    "lam": [
+     "inf",
+     "inf",
+     "inf",
+     "1.0",
+     "inf"
+    ]
+   },
+   "blackbox": {
+    "meta": {
+     "ap": 0.407142,
+     "loss": 0.189651
+    },
+    "routes": "neither qualified (partial-AURC safeguard failed)",
+    "lam": [
+     "0.01",
+     "0.01",
+     "0.01",
+     "0.1",
+     "0.01"
+    ]
+   }
+  },
+  "implications": [
+   "GLASS R6 advanced on one positive screen: C_e, stage3_raw ordering the PR 45 formula's errors within its calibration ties. Commit 3 made stage3_raw the classifier score itself, so that information now belongs to the score-only control (the classifier's own score, calibrated by issued class) and cannot be credited to a richer estimator.",
+   "A distinct richer GLASS hypothesis therefore needs decision-time evidence outside stage3_raw. Of the R6 evidence list, stage3_raw is now B's own score and stage4_reference contains the calibrated Stage 3 score; the router block and voter_disagreement remain. No accepted screen has tested either against B's calls: E1-E4 screened the formula, whose score already contained the voters' votes. The registration tests the router block alone (evidence.excluded.voter_disagreement).",
+   "Commit 3's anchored fusion selected the anchor alone in four of five partitions: the voters add no global additive log-odds information to stage3_raw for the class decision. The registered rich test is therefore distinct in estimand (the error probability of fixed calls, issued class by issued class) and in form (cell offsets, not a global additive term), and its prior support is weak. A negative result is a registered, legitimate outcome.",
+   "B's 19.9% lower partial AURC than the formula is selective-risk evidence over coverage 0.5-1. The 2% capacity admits review only near coverage 0.98, where the review value of an issued positive is mostly the value of not issuing it (review.decomposition)."
+  ]
+ },
+ "arms": {
+  "glass": {
+   "label": "GLASS",
+   "streams": {
+    "B": {
+     "role": "carried classifier; reliability target",
+     "score": "stage3_raw",
+     "semantics": "raw EBM positive-class probability before calibration (class-weighted training): ranking evidence, no probability claim; its logit is the EBM additive score",
+     "decision": "stage3_raw >= cut_k, the Step 3B locked matched cut of partition k (handoff cuts); never re-chosen",
+     "cut_rule": "stage_value_inputs.matched_cut on the partition's fitting rows with target T_k (Step 2B)",
+     "source": "stage3_raw: the Step 2A bound array glass.stage3_raw (read_boundary); decisions: Step 3B archive glass.B.decision, required equal to the cut applied to the bound scores",
+     "operating_point": "matched effective recall at full coverage"
+    },
+    "formula": {
+     "role": "PR 45 adopted arm (comparator only; no reliability fit)",
+     "score": "signed weighted vote margin; ranking-only",
+     "decision": "sealed native full-coverage vote (glass.formula outer decision)",
+     "source": "Step 2A bound stream glass.formula",
+     "operating_point": "native, adopted in PR 45"
+    }
+   },
+   "R_ref": 0.6939655172413793,
+   "interpretability": "intrinsic: every reliability estimate, offset and review action is traceable (traceability)"
+  },
+  "blackbox": {
+   "label": "OPAQUE",
+   "streams": {
+    "meta": {
+     "role": "PR 45 adopted reference and reliability target (nothing carried)",
+     "score": "raw class-balanced Meta-XGBoost score; ranking-only, no probability claim",
+     "decision": "score >= 0.5, the sealed class cut of every partition (seal locks); native",
+     "source": "Step 2A bound stream blackbox.meta (outer); sealed inner decisions (bound) and sealed inner rankings authenticated against the PR 45 seal manifest; inner-training rankings and decisions from the single-fold subfits (lineage.scores)",
+     "operating_point": "native full coverage, adopted in PR 45"
+    }
+   },
+   "R_ref": 0.6158405172413793,
+   "parity": "Not handicapped: the strongest accepted reference keeps its native calls at full capacity, the same score-only control, policy family, capacity, recall floor, selection, endpoints and safeguards as GLASS, and its own 300-fit ceiling; budget is never transferred between arms. No richer estimator is instantiated because R6 is stopped."
+  }
+ },
+ "components": {
+  "rule": "Each reliability component names its directions, gaps, inputs and fits per partition. A component may use only directions its arm advances (R6) or does not stop (R7), only gaps the decision table supports and only inputs registered for its arm in evidence.inputs, each reliability-eligible in the Step 2A inventory. Ablations name no direction: they fit nothing new and are never promoted.",
+  "glass": {
+   "control": {
+    "role": "score-only issued-class control",
+    "kind": "control",
+    "directions": [
+     "R6_independent_reliability",
+     "R7_review_objective"
+    ],
+    "gaps": [
+     "G3"
+    ],
+    "inputs": [
+     "issued_class",
+     "stage3_raw"
+    ],
+    "inner": 3,
+    "outer": 1
+   },
+   "regions": {
+    "role": "rich: router-state regions on the control anchor",
+    "kind": "regions",
+    "directions": [
+     "R6_independent_reliability"
+    ],
+    "gaps": [
+     "G3"
+    ],
+    "hypothesis": "H3_reliability",
+    "inputs": [
+     "issued_class",
+     "stage3_raw",
+     "route"
+    ],
+    "kappas": [
+     "inf",
+     100.0,
+     10.0
+    ],
+    "inner": 3,
+    "outer": 1
+   },
+   "pooled": {
+    "role": "ablation: Commit 3 F folded at the calls",
+    "kind": "reused",
+    "directions": [],
+    "gaps": [],
+    "inputs": [
+     "issued_class",
+     "stage3_raw"
+    ],
+    "reused": {
+     "inner": 3,
+     "outer": 1
+    }
+   },
+   "raw": {
+    "role": "ablation: the score as a probability",
+    "kind": "fit-free",
+    "directions": [],
+    "gaps": [],
+    "inputs": [
+     "issued_class",
+     "stage3_raw"
+    ]
+   },
+   "frozen": {
+    "role": "ablation: the frozen calibrated score",
+    "kind": "fit-free",
+    "directions": [],
+    "gaps": [],
+    "inputs": [
+     "issued_class",
+     "stage3_proba"
+    ]
+   }
+  },
+  "blackbox": {
+   "control": {
+    "role": "score-only issued-class control",
+    "kind": "control",
+    "directions": [
+     "R7_review_objective"
+    ],
+    "gaps": [
+     "G3"
+    ],
+    "inputs": [
+     "issued_class",
+     "meta_score"
+    ],
+    "inner": 3,
+    "outer": 1
+   },
+   "raw": {
+    "role": "ablation: the score as a probability",
+    "kind": "fit-free",
+    "directions": [],
+    "gaps": [],
+    "inputs": [
+     "issued_class",
+     "meta_score"
+    ]
+   }
+  }
+ },
+ "evidence": {
+  "rule": "Every input of every reliability estimate is listed with its block, semantics, eligibility, source, fitting-local and new-row availability, target exposure, inference cost and control. Eligibility is the Step 2A inventory's reliability use, checked on registration. Nothing else enters.",
+  "inputs": {
+   "issued_class": {
+    "arms": [
+     "glass",
+     "blackbox"
+    ],
+    "block": "decision",
+    "semantics": "d, the fixed classifier call; stratifies every estimate (issued-class calibration)",
+    "eligibility": "the reliability target is defined per call",
+    "source": "the classifier stream",
+    "fitting_local": "training-side calls (lineage)",
+    "new_rows": "the classifier at its locked cut",
+    "exposure": "none beyond the call's own lineage",
+    "cost": "a comparison",
+    "control": "itself (every estimate is issued-class)"
+   },
+   "stage3_raw": {
+    "arms": [
+     "glass"
+    ],
+    "block": "scores",
+    "inventory": "stage3_raw",
+    "semantics": "B's own score: x = logit(clip(stage3_raw, EPS, 1 - EPS)), the EBM additive log-odds; enters every GLASS estimate as the score term",
+    "eligibility": "conditional: as predictive. The condition is met: R4 advanced, Commit 3 carried it as the classifier score, and raw_stage3_contract completes the new-row extension before Step 4B",
+    "source": "Step 2A bound array glass.stage3_raw (sha256 aede9291...)",
+    "fitting_local": "available on every training row (OOF)",
+    "new_rows": "Stage3Artifact.refit[serving_model].predict_proba_raw (raw_stage3_contract)",
+    "exposure": "OOF on the shared five folds; inherited F39 dependence",
+    "cost": "zero incremental (already computed for the call)",
+    "control": "it is the score of the control: no estimate is credited for it"
+   },
+   "route": {
+    "arms": [
+     "glass"
+    ],
+    "block": "routing",
+    "inventory": "route",
+    "semantics": "router state: pass1 (the router's high-NPV negative population), pass2 (its high-precision positive population) or uncertain (its intrinsic uncertain population); crossed with the issued class it defines six reliability regions",
+    "eligibility": "reliability: eligible (inventory). The R6 evidence list names this block through router_confidence; the coarser route state is used instead (excluded.router_confidence)",
+    "source": "stage2.glass_router OOF, Step 2A bound table column route",
+    "fitting_local": "every training row",
+    "new_rows": "full-population router; in the Commit 6 contract (arbiter_freeze.CONTRACT)",
+    "exposure": "producing-fold router rules learned from other folds' labels (F39); no label of the row",
+    "cost": "a lookup",
+    "control": "regions at kappa = inf (the score-only control)"
+   },
+   "stage3_proba": {
+    "arms": [
+     "glass"
+    ],
+    "block": "scores",
+    "inventory": "stage3_proba",
+    "semantics": "the frozen fold-local isotonic calibration of stage3_raw (ties); read only by the frozen ablation, folded at B's calls",
+    "eligibility": "reliability: eligible (inventory)",
+    "source": "Step 2A bound array glass.stage3_proba",
+    "fitting_local": "every training row (OOF)",
+    "new_rows": "full-population Stage 3 producer (arbiter_freeze.CONTRACT)",
+    "exposure": "OOF; fold-local maps fitted on inner OOF scores and labels (F39)",
+    "cost": "zero incremental",
+    "control": "descriptive ablation only"
+   },
+   "meta_score": {
+    "arms": [
+     "blackbox"
+    ],
+    "block": "margins",
+    "inventory": "stage4_reference",
+    "semantics": "the reference's own raw class-balanced score; x = logit(clip(score, EPS, 1 - EPS)) is the control's score term",
+    "eligibility": "reliability: eligible (inventory); it is the classifier's own score, so no added evidence block is used (stops.added_evidence_blocks holds)",
+    "source": "Step 2A bound stream blackbox.meta (outer), the sealed inner rankings and the single-fold subfit rankings (lineage.scores.blackbox)",
+    "fitting_local": "outer-training and inner-validation rows: the sealed inner OOF rankings; inner-training rows: the rankings of the single-fold subfits that make their calls (lineage.scores.blackbox)",
+    "new_rows": "Commit 6 full-population Meta artifact (unchanged)",
+    "exposure": "Meta inner subfits and candidate selection used other inner folds' labels (lineage.dependence)",
+    "cost": "zero incremental",
+    "control": "it is the score of the control"
+   }
+  },
+  "ablations": {
+   "stage3_proba": {
+    "arms": [
+     "glass"
+    ],
+    "semantics": "the frozen fold-local isotonic calibration of stage3_raw (upstream; ties); folded at B's calls",
+    "role": "descriptive ablation (frozen calibration)",
+    "source": "Step 2A bound array glass.stage3_proba",
+    "fits": 0
+   },
+   "F": {
+    "arms": [
+     "glass"
+    ],
+    "semantics": "the Commit 3 anchor-only model F: a pooled logistic calibration of logit(stage3_raw) on labels; folded at B's calls",
+    "role": "pooled-calibration ablation (isolates issued-class composition from miscalibration)",
+    "source": "Step 3B archive glass.F.outer.eta and glass.<k>.C.inner.inf.eta, authenticated by predictive_arbitration.authenticate",
+    "fits": 0,
+    "reuse": "sealed Commit 3 fits reused by authenticated digest, never refitted"
+   },
+   "raw": {
+    "arms": [
+     "glass",
+     "blackbox"
+    ],
+    "semantics": "the classifier score itself read as a probability and folded at the call (uncalibrated)",
+    "role": "miscalibration ablation",
+    "fits": 0
+   }
+  },
+  "distinctions": {
+   "issued_class": "used by every estimate (issued-class calibration and regions)",
+   "raw_ebm_ranking": "B's score: the control's score term; never a rich input",
+   "calibrated_probabilities": "stage3_proba (frozen) and F (pooled) are ablations only",
+   "score_relative_confidence": "B's |stage3_raw - cut| (and Meta's |score - 0.5|): the historical native ordering of the landscape; within an issued class every control ordering equals it",
+   "router_derived_evidence": "route state only (regions); rule precision, router score and base rate excluded",
+   "voter_disagreement": "excluded (excluded.voter_disagreement)",
+   "empirical_support_and_historical_reliability": "cell support follows stage_value.supported_cell; the router's historical rule precision is never read as B's reliability",
+   "original_dataset_features": "excluded (stage3_feature_block, stage1_and_stage2_inputs)",
+   "exact_rule_identity": "excluded: R8 deferred"
+  },
+  "excluded": {
+   "stage1_proba": "R6 reaches Stage 1 only through voter_disagreement; see that entry.",
+   "voter_disagreement": "Eligible, but its E1, E2 and E4 screens were negative and Commit 3 gave Stage 1 no incremental log-odds over stage3_raw. Adding a second weak block would split one compact test and need a fitting-local Stage 1 vote cut. Excluded; the Stage 1 voter's reliability contribution is a registered limitation, not tested in Commit 4.",
+   "voter_votes": "as voter_disagreement",
+   "router_confidence": "Eligible, but it is the producing fold router's in-sample rule precision (optimistic, selected rules): Pr(Y | rule), not Pr(B errs | rule). Its 33 values approach rule identity (R8, deferred) and it depends on the base-rate rule. The route state keeps the router's populations without these.",
+   "router_score": "as router_confidence (a deterministic transform of rule precision)",
+   "router_base_rate": "ineligible (encodes fold identity; constant on new rows)",
+   "stage4_reference": "GLASS: the formula margin mixes the calibrated Stage 3 score (score information) with the voters, so an estimate using it could be credited for the score. It is the comparator, not an input.",
+   "calibration_residual": "ineligible as computed (retrospective)",
+   "rule_or_band_identity": "R8 deferred",
+   "rule_or_band_proxy": "ineligible",
+   "stage3_feature_block": "original features: conditional on a fitting-local construction and no supporting gate; not used",
+   "stage1_and_stage2_inputs": "as stage3_feature_block",
+   "stage4_comparators": "comparators only",
+   "fold_identities": "ineligible",
+   "labels_and_errors": "the target only (reliability.target)",
+   "blackbox_added_blocks": "OPAQUE stops added evidence blocks (Step 2B stops); R6 stopped"
+  }
+ },
+ "reliability": {
+  "target": "e = 1[y != d] for the fixed call d of the classifier stream; q = Pr(e = 1 | d, evidence)",
+  "semantics": "d is a deterministic function of the classifier score, so conditioning on (d, score) is conditioning on the score. On the same information p = Pr(y = 1) is q for d = 0 and 1 - q for d = 1 (review_reliability.positive_probability). The estimator supplies p directly; no separate probability estimator is fitted. Proper scores of q for e equal those of p for y row by row. stage3_raw is never read as a posterior.",
+  "validity": "q (and p) are probability claims: validated by the registered calibration safeguards (safeguards.probability) and reported with log loss, Brier, 10-bin ECE and reliability bins per issued class and pooled.",
+  "ladder": {
+   "glass": [
+    "raw (fold of stage3_raw; fit-free)",
+    "frozen (fold of stage3_proba; fit-free, descriptive)",
+    "pooled (fold of Commit 3 F; reused sealed fits)",
+    "control (issued-class calibration; fitted)",
+    "regions (control + router-state offsets; fitted)"
+   ],
+   "blackbox": [
+    "raw (fold of the Meta score; fit-free)",
+    "control (issued-class calibration; fitted)"
+   ],
+   "attribution": {
+    "miscalibration": "pooled vs raw (GLASS); control vs raw (OPAQUE, combined with class composition)",
+    "class_composition": "control vs pooled (GLASS)",
+    "better_use_of_the_score": "the control's policies vs the native |score - cut| ordering (same score, same calls)",
+    "incremental_value": "regions vs control on identical calls (family slot glass.reliability): the incremental value of the router-state regions relative to the registered score-only procedure. The offsets are fitted at a two-parameter logistic anchor and the route correlates with the score, so a gain can include correction of the anchor's score-dependent misspecification within route cells. It is not attributed to conditional router information beyond the score, which would need a stronger conditional-information attribution than this registration establishes. The 0.005 margin is a practical-relevance threshold, not evidence that the misspecification is negligible. The control's residual-calibration diagnostics are reported beside the offsets (endpoints.reliability.secondary).",
+    "cuts_or_issued_decisions": "prediction-only contrast at full coverage (B vs the formula, Commit 3); never credited to reliability"
+   }
+  },
+  "estimators": {
+   "EPS": 1e-06,
+   "x": "logit(clip(score, EPS, 1 - EPS)); clipped rows are flagged and counted",
+   "control": {
+    "kinds": "control",
+    "form": "logit q = alpha_d + beta_d x, one unpenalized logistic fit per issued class on that class's training-side calls and errors",
+    "signs": {
+     "1": -1,
+     "0": 1
+    },
+    "sign_rule": "beta_1 < 0 and beta_0 > 0: q falls with distance from the cut on both sides. Within an issued class the control orders rows exactly as the classifier score. A violated sign is a fit failure (no rescue).",
+    "parameters": 4
+   },
+   "regions": {
+    "kinds": "regions",
+    "arms": [
+     "glass"
+    ],
+    "form": "logit q = alpha_d + beta_d x + delta_(d, route): the control is the fixed anchor, fitted first on the same rows",
+    "cells": "issued class x router state: six regions, a partition of the rows (no overlap)",
+    "offset": "delta maximizes the cell log-likelihood minus kappa / 2 delta^2 (Gaussian prior centred on the control); one-dimensional Newton, strictly concave",
+    "kappa": [
+     "inf",
+     100.0,
+     10.0
+    ],
+    "kappa_meaning": "prior precision of each log-odds offset (prior SD 0, 0.1, 0.32); inf is the control itself and costs no fit",
+    "support": "stage_value.supported_cell (the Step 2B registered rule): at least 30 rows, 5 errors and 5 correct calls in the cell's fitting rows; otherwise delta = 0",
+    "fallback": "an unsupported cell keeps delta = 0 (the control) and is flagged; every cell exists, so there is no unseen region",
+    "count_analogy": "to first order delta = (O - E) / (V + kappa), with O the cell's errors, E the control's expected errors and V their information: the logit-scale analogue of q_g = (e_g + kappa q_prior) / (n_g + kappa)",
+    "parameters": "4 (anchor) + at most 6 offsets",
+    "additivity": "log-odds only, never probabilities"
+   },
+   "solver": {
+    "method": "Newton with step halving (two-parameter control); Newton (offsets)",
+    "max_iter": 100,
+    "step_tol": 1e-10,
+    "max_halvings": 40,
+    "random_state": "none (deterministic)"
+   },
+   "failure": "no convergence, a non-finite coefficient, an issued class with only errors or only correct calls, or a wrong slope sign: FitFailure; the model is unavailable in that fold or partition",
+   "kappa_selection": "pooled inner OOF log loss of the error forecast over the partition's fitting rows; ties within 1e-12 go to the larger kappa (inf first); a kappa with a failed inner fit is excluded. The selected estimate (possibly the control) is the GLASS primary estimate."
+  }
+ },
+ "lineage": {
+  "outer": "Five partitions k = the shared five-fold stage3_fold (8aea082fcaf371b7). F_k: rows with outer fold != k; E_k: outer fold == k.",
+  "inner": "Three inner folds per partition: the sealed PR 45 inner folds inner_fold.<k> bound by Step 2A, equal to stage4_nested.nested_folds (seed 42).",
+  "classifier_subfits": {
+   "glass": "B is fit-free. The accepted outer cut_k = stage_value_inputs.matched_cut(stage3_raw[F_k], y[F_k], T(F_k)), with T(F_k) the effective recall of the PR 45 formula's sealed inner decisions on F_k (review_reliability.matched_on), is recomputed and required equal to the Step 3B locked cut. Training-side cuts use the matching targets of lineage.subfits.glass.",
+   "blackbox": "The sealed PR 45 Meta inner OOF fits (each partition's lock folds.blackbox.<k>.locks.meta, cut 0.5): their decisions are required equal to ranking >= 0.5 (review_reliability.meta_calls) and serve, with those rankings, as outer-training and inner-validation calls and scores. Inner-training calls and scores come from the fixed-configuration subfits of lineage.subfits.blackbox (lineage.scores)."
+  },
+  "calls": {
+   "outer_evaluation": "E_k: glass d = 1[stage3_raw >= cut_k] (= the Step 3B archive glass.B.decision); blackbox d = the sealed outer Meta decision. These are the accepted outer calls, unchanged.",
+   "outer_training": "F_k rows of inner fold j: glass d = 1[stage3_raw >= cut*(F_k \\ I_j)] with the matching target T*(F_k \\ I_j) of lineage.subfits.glass; blackbox: the sealed inner decision",
+   "inner_training": "the inner fit validated on fold v trains on folds a != v: glass rows of fold a are called at cut*(I_b), b the third fold, with T*(I_b) from the half-fold subfits of I_b; blackbox rows of fold a are called and scored by the fixed-configuration Meta subfit fitted on fold b only",
+   "inner_validation": "rows of fold v carry their outer_training calls (glass cut*(F_k \\ I_v); blackbox the sealed inner decision)"
+  },
+  "targets": "e = 1[y != d] at each level's calls. Evaluation labels of E_k enter no fit, cut, selection or lock.",
+  "fitting_populations": "inner fits: the two training folds of F_k; outer fits: all of F_k; control and regions share their population and calls",
+  "calibration_populations": "the control is the calibration: no separate calibration subset",
+  "hyperparameter_selection": "kappa on pooled inner OOF of F_k (reliability.estimators.kappa_selection)",
+  "review_selection": "on pooled inner OOF (q, d, y) of F_k under the registered constraints in the pool and in every inner fold (review.selection)",
+  "outer_scoring": "the outer fit scores E_k at the outer calls; the lock (cut, estimator, thresholds) is written before any E_k label is read (locks_before_labels)",
+  "label_release": "E_k labels are read only after all five partitions of both arms are locked and sealed",
+  "nesting_cost": "GLASS: 7 fit-free matched-cut operations per partition (3 two-fold cuts, 3 one-fold cuts, cut_k recomputed) behind 6 matching targets, and 9 formula subfits; OPAQUE: 3 fixed-configuration Meta subfits; both arms: 3 reproduction refits per partition. No accepted call, cut or configuration is refitted or re-chosen.",
+  "subfits": {
+   "purpose": "Close the new-layer exposure that version 1.0.0 disclosed: every training-side call is constructed from labels outside its own inner fold and outside the inner validation fold. The subfits build training-side calls and verify reproduction only; none replaces an accepted call, cut or configuration.",
+   "glass": {
+    "procedure": "stage4_comparators.FORMULA.fit(stage4_nested.FORMULA, rows[train]) scored by arbiter_predictors.formula(model, rows, normalized=False): the path of the sealed PR 45 formula subfits (arbiter_predictive.controls); review_reliability.formula_subfit",
+    "configuration": {
+     "target_recall": 0.7,
+     "alpha": 0.5
+    },
+    "inputs": "the authenticated Step 2A GLASS table (y, stage1_proba, stage3_proba, router_score, route, router_base_rate) of the partition's fitting rows, in sealed order",
+    "per_partition": {
+     "single": 3,
+     "half": 6,
+     "reproduction": 3
+    },
+    "roles": {
+     "single": "single.x: fitted on inner fold x only; scores the two other folds",
+     "half": "half.b.h: fitted on half h of inner fold b only; scores the other half of fold b",
+     "reproduction": "reproduction.j: fitted on the sealed inner training set (the folds other than j); scores fold j (reproduction gate only)"
+    },
+    "targets": {
+     "outer_training": "T*(F_k \\ I_j): effective recall on F_k \\ I_j of the decisions on fold a by single.b and on fold b by single.a ({a, b} the folds other than j); cut*(F_k \\ I_j) = matched_cut(stage3_raw, y, T*) on F_k \\ I_j",
+     "single": "T*(I_b): effective recall on I_b of the decisions on half h by half.b.(1 - h); cut*(I_b) = matched_cut on I_b",
+     "code": "review_reliability.glass_calls"
+    },
+    "sharing": "each single-fold subfit serves the two outer-training targets that contain its fold; every subfit is fitted once per partition"
+   },
+   "blackbox": {
+    "procedure": "stage4_nested.MetaXGB fitted on rows[train] with MetaXGBEstimator(random_state=42, n_jobs=1) and balanced weights of the fitted rows, scored by positive_proba; decision = ranking >= the lock cut: the path of the sealed PR 43/45 Meta subfits; review_reliability.meta_subfit",
+    "configuration": "each partition's sealed lock folds.blackbox.<k>.locks.meta (candidate, cut 0.5, inner_key, params), read from the bound PR 45 seal record and fixed: no proposal or cut is re-selected",
+    "configurations": {
+     "0": "cdf5f176c762d723e87995ce23e5fd30840c62c905acf3c0e1b77189d60d47dc",
+     "1": "bcba0a1f445b568f15d410e0e673ea37455d2bf2cdb9b77f35f0d14b9f0eb3c1",
+     "2": "dd3c811dabb298f5c2c13b80c0e91df18443af45b5bfdeb69498262d16862fa0",
+     "3": "cdf5f176c762d723e87995ce23e5fd30840c62c905acf3c0e1b77189d60d47dc",
+     "4": "a83e5c50873f6707127d172a8ddaf559d843f6064fcfbe039af470cab8f5ba5d"
+    },
+    "candidates": [
+     2,
+     9,
+     4,
+     2,
+     8
+    ],
+    "inputs": "the authenticated Step 2A OPAQUE table (y and the six stage4_nested.meta_features channels) of the partition's fitting rows, in sealed order",
+    "per_partition": {
+     "single": 3,
+     "reproduction": 3
+    },
+    "roles": {
+     "single": "single.x: fitted on inner fold x only; calls the third fold for the inner fits validated on neither x nor that fold",
+     "reproduction": "reproduction.j: fitted on the sealed inner training set; scores fold j (reproduction gate only)"
+    },
+    "calls": "inner[v]: rows of fold a called and scored by single.b (b the third fold) and rows of fold b by single.a; decisions and rankings are one cached output (review_reliability.blackbox_calls)"
+   },
+   "half_folds": {
+    "rule": "shared.stage3.data.FoldPlan.build(y[I_b], 2, 43): two stratified halves of every inner fold, rows in the partition's sealed order (review_reliability.half_folds)",
+    "seed": 43,
+    "recorded": "the Step 4A boundary records every partition's half-fold digest and cell counts"
+   },
+   "identities": "review_reliability.subfit_identity: procedure, configuration and the training rows (index, labels and inputs). Equal identities are one fit, charged once; the Step 4B journal records every identity with its rows, seconds and status.",
+   "reproduction": {
+    "order": "first in Step 4B, before any matching target, training-side call or reliability fit; its receipt is written before any of them",
+    "rule": "review_reliability.reproduce: every sealed inner subfit refitted on its own training rows must reproduce its sealed inner predictions on its fold. A refit that fails (fitting or scoring), a missing or misshapen column and a malformed sealed configuration fail the gate; none raises.",
+    "glass": {
+     "columns": [
+      "decision",
+      "ranking",
+      "confidence",
+      "terms"
+     ],
+     "exact": [
+      "decision"
+     ],
+     "tolerance": 1e-12,
+     "configurations": "the fitted lr and ebm cuts and weights against the sealed folds.glass.<k>.locks.formula.configurations[j], within the tolerance",
+     "reference": "glass.<k>.formula.inner.* in the PR 45 seal (stage4_nested precedent: formula cuts and weights within 1e-12)"
+    },
+    "blackbox": {
+     "columns": [
+      "decision",
+      "ranking"
+     ],
+     "exact": [
+      "decision",
+      "ranking"
+     ],
+     "tolerance": 0.0,
+     "reference": "blackbox.<k>.meta.inner.ranking in the PR 45 seal and the bound inner decisions (stage4_nested precedent: Meta OOF exact)"
+    },
+    "use": "verification only: a reproduction refit never enters a call, target, estimate or policy"
+   },
+   "failure": {
+    "reproduction": "any failed reproduction of an arm stops that arm before its first matching target or reliability fit: every reliability estimate, policy and slot of the arm is inconclusive, the arm keeps its accepted full-coverage calls (GLASS: B at its matched cuts; OPAQUE: the Meta native calls), and no fallback construction is used. A correction needs a new registration version before any reliability fit of that arm.",
+    "subfit": "a failed subfit (any exception of the registered procedure, in fitting or in scoring, recorded with its type and message) makes every target or call it serves unavailable: the affected level of that partition is unavailable (failures.calls). Each subfit fits and scores its whole registered scoring set once, before any use, so a failure reaches all its uses. An OPAQUE subfit output that fails the score checks (lineage.scores) is a failed subfit."
+   },
+   "isolation": {
+    "statement": "complete new-layer label isolation: no label of a training-side call's own inner fold or of the inner validation fold enters the call, its score, its matched cut, its matching target or any subfit behind them, in either arm",
+    "verified": "test_pr46_reliability_registration: every fold's labels perturbed through the complete construction with the real formula and Meta procedures (OPAQUE rankings and decisions), and the registered exposure table by channel"
+   }
+  },
+  "scores": {
+   "rule": "Every reliability fit and evaluation reads the score and the call of the same classifier construction, row by row: x = logit(clip(score, EPS, 1 - EPS)), d, and e = 1[y != d]. A score is never paired with another construction's call.",
+   "checks": [
+    "alignment",
+    "row_identity",
+    "finite",
+    "unit_interval",
+    "reconstruction"
+   ],
+   "check_rule": "review_reliability.paired_scores: one-dimensional score and call aligned with the level's rows, a finite score in [0, 1], a 0/1 call, and the call reconstructed exactly as score >= the locked cut. An isolated subfit output also carries the identifiers of the rows it scored, required equal to the partition's rows (review_reliability.blackbox_calls).",
+   "glass": {
+    "outer_evaluation": {
+     "score": "stage3_raw on E_k",
+     "call": "1[stage3_raw >= cut_k], the Step 3B archive glass.B.decision (Step 4A boundary)"
+    },
+    "outer_training": {
+     "score": "stage3_raw on the rows of fold j",
+     "call": "1[stage3_raw >= cut*(F_k \\ I_j)] (review_reliability.glass_calls)"
+    },
+    "inner_training": {
+     "score": "stage3_raw on the rows of fold a",
+     "call": "1[stage3_raw >= cut*(I_b)] (review_reliability.glass_calls)"
+    },
+    "inner_validation": {
+     "score": "stage3_raw on the rows of fold v",
+     "call": "its outer-training call, 1[stage3_raw >= cut*(F_k \\ I_v)]"
+    },
+    "pairing": "fit-free: the score is the array the calls threshold, so every call is reconstructed exactly from it at its level's cut (glass_calls receipts carry the cuts); stage3_raw is authenticated as the Step 3B archive score (Step 4A boundary) and on new rows by raw_stage3_contract"
+   },
+   "blackbox": {
+    "outer_evaluation": {
+     "score": "the sealed outer Meta ranking (Step 2A stream blackbox.meta; the outer fit on F_k)",
+     "call": "the sealed outer Meta decision; paired at 0.5 (Step 4A boundary)"
+    },
+    "outer_training": {
+     "score": "the sealed inner ranking blackbox.<k>.meta.inner.ranking (PR 45 seal; the subfit on F_k \\ I_j)",
+     "call": "the bound sealed inner decision of the same subfit; paired at 0.5 (review_reliability.meta_calls, Step 4A boundary)"
+    },
+    "inner_training": {
+     "score": "the ranking of single.b on the rows of fold a (blackbox_calls scores.inner[v])",
+     "call": "the decision of the same single.b output at the locked cut 0.5 (blackbox_calls inner[v])"
+    },
+    "inner_validation": {
+     "score": "the sealed inner ranking on the rows of fold v",
+     "call": "the bound sealed inner decision of the same subfit (blackbox_calls outer and scores.outer)"
+    },
+    "cached": "each single-fold subfit is fitted once and scores its registered rows once; its rankings and decisions are that one output, so the scores cost no additional fit or scoring"
+   },
+   "failure": {
+    "sealed": "a sealed score and call that fail the checks are refused: the Step 4A boundary does not authenticate, and nothing is registered or fitted",
+    "isolated": "an isolated subfit output that fails the checks is a failed subfit (lineage.subfits.failure.subfit): the levels it serves are unavailable"
+   },
+   "verified": "test_pr46_reliability_registration: rankings and decisions perturbed together through the real Meta construction; every check refused or journaled as registered; one fit and one scoring per subfit"
+  },
+  "exposure": {
+   "scope": "Which inner folds' labels reach each training-side call, and its score, by channel (an OPAQUE score comes from the same subfit as its call; GLASS's score, stage3_raw, reads no label). Inherited dependences are not folds; they are listed under dependence.inherited.",
+   "roles": {
+    "j": "the called fold of an outer_training call",
+    "o": "the other inner fold(s) of the level",
+    "v": "the inner validation fold",
+    "a": "the called fold of an inner_training call",
+    "b": "the third inner fold of an inner_training call"
+   },
+   "channels": {
+    "direct": "labels the call construction consumes itself: GLASS, the rows of its matched cut and of its recall target; OPAQUE, none",
+    "reference": "labels of the subfits whose decisions the call uses: GLASS, the formula subfits behind its matching target; OPAQUE, the Meta subfit that makes the call"
+   },
+   "rows": [
+    {
+     "arm": "glass",
+     "level": "outer_training",
+     "called": "j",
+     "validation": null,
+     "direct": [
+      "o"
+     ],
+     "reference": [
+      "o"
+     ]
+    },
+    {
+     "arm": "glass",
+     "level": "inner_training",
+     "called": "a",
+     "validation": "v",
+     "direct": [
+      "b"
+     ],
+     "reference": [
+      "b"
+     ]
+    },
+    {
+     "arm": "glass",
+     "level": "inner_validation",
+     "called": "v",
+     "validation": "v",
+     "direct": [
+      "o"
+     ],
+     "reference": [
+      "o"
+     ]
+    },
+    {
+     "arm": "blackbox",
+     "level": "outer_training",
+     "called": "j",
+     "validation": null,
+     "direct": [],
+     "reference": [
+      "o"
+     ]
+    },
+    {
+     "arm": "blackbox",
+     "level": "inner_training",
+     "called": "a",
+     "validation": "v",
+     "direct": [],
+     "reference": [
+      "b"
+     ]
+    },
+    {
+     "arm": "blackbox",
+     "level": "inner_validation",
+     "called": "v",
+     "validation": "v",
+     "direct": [],
+     "reference": [
+      "o"
+     ]
+    }
+   ],
+   "exposed": {
+    "called": "never, in either arm",
+    "validation": "never, in either arm",
+    "outer_evaluation": "never: E_k's labels reach no call, fit, cut, selection or lock"
+   },
+   "verified": "test_pr46_reliability_registration: for every row, perturbing each role's labels through each channel changes the called fold's calls (and OPAQUE's scores) exactly when the role is listed"
+  },
+  "dependence": {
+   "inherited": {
+    "F39": "Upstream stacking, not removable at Stage 4: the Stage 2-3 inputs of every fitting row come from producers fitted with outer-evaluation labels, and Stage 1 (ten folds) producers of evaluation rows saw other evaluation rows (stage4_nested.LIMITATIONS). It reaches every Stage 4 quantity in both arms, the outer evaluation included; no Stage 4 construction changes it.",
+    "configuration_selection": "Distinct from subfit isolation, inherited and not removed. OPAQUE's lock (proposal and cut 0.5) was selected in PR 45 on pooled inner predictions of F_k, so every OPAQUE training-side call, sealed or new, uses a configuration that the called and validation folds' labels helped choose. GLASS's formula configuration is the accepted PR 39 one, and Commit 3 chose B's matching rule on these rows. Removing it needs the searched procedure re-run on every training set (lineage.resolution). The outer calls are unaffected: their selection used F_k only.",
+    "examined": "Step 2B examined the pooled outcomes of the stage3.b member and Step 3B evaluated B on these rows; the reliability targets, estimators and policies are new, but the classifier is not prospective. Confirmation belongs to the PR 49 test side."
+   },
+   "new": "none: the matching-target and inner-training subfit channels of version 1.0.0 are closed (lineage.subfits)",
+   "population_sizes": "Disclosed. GLASS: outer-training targets come from formula fits on one inner fold (about 8,790 rows and 990 positives) and single-fold targets from half folds (about 4,390 rows and 495 positives), whereas the accepted outer target comes from the two-fold sealed subfits (about 17,570 rows); the matched cuts use two folds, one fold and F_k (26,360 rows) as before, on the same score. OPAQUE: inner-training calls come from Meta fits on one inner fold, its inner-validation calls from the two-fold sealed subfits and its outer calls from the outer fit on F_k. The inner control therefore learns the errors of smaller-sample classifiers, which can shift its calibration level; within an issued class its ordering is the score's own, so selection is affected only through thresholds pooled across inner folds.",
+   "affected": {
+    "estimands": [
+     "no estimate carries a new-layer exposure",
+     "every estimate carries the inherited dependences and the disclosed population sizes"
+    ],
+    "selection": [
+     "GLASS kappa selection and both arms' review-policy selection run on inner OOF estimates free of new-layer exposure, under the inherited configuration selection and ordinary selection optimism"
+    ],
+    "unaffected": [
+     "the accepted outer calls, unchanged",
+     "the isolation of E_k: its labels enter no fit, cut, selection or lock"
+    ]
+   },
+   "conclusions": {
+    "permitted": [
+     "outer endpoints, safeguards, verdicts and promotion as fitting-local development evidence about the registered procedure",
+     "the new layer's lineage described as isolated from each training call's own fold and from the inner validation fold (lineage.subfits.isolation)",
+     "contrasts on identical calls (regions vs control)"
+    ],
+    "not_permitted": [
+     "describing the cascade as fully nested (F39) or the classifiers as prospective (configuration selection, examined rows)",
+     "reading OPAQUE's subfit isolation as freedom from configuration selection",
+     "reading inner-OOF selection scores as independent estimates: they carry the inherited dependences, ordinary selection optimism and the population-size differences",
+     "claims of independent generalization"
+    ]
+   }
+  },
+  "seeds": {
+   "inner_folds": 42,
+   "half_folds": 43,
+   "bootstrap": 4506,
+   "estimation": "deterministic (no random state); the formula is deterministic; Meta subfits use MetaXGBEstimator(random_state=42, n_jobs=1)"
+  },
+  "resolution": {
+   "version_1_0": "Version 1.0.0 disclosed the exposures: no compatible sealed subfits exist (three inner subfits per stream, each trained on two of the three inner folds; inner-inner predictions only for the ridge candidates; PR 43's Meta subfold predictions never stored).",
+   "glass": "Adopted: bounded deterministic formula subfits, 45 for the matching targets and 15 for reproduction, within the GLASS cap (115 of 300).",
+   "blackbox": {
+    "searched_nesting": "Excluded: re-running the searched Meta procedure (12 proposals with inner selection) on every training set needs about 1,100 Meta fits.",
+    "fixed_configuration": "Adopted: 15 fixed-configuration Meta subfits close the subfit channel with the same fitting and selection support as GLASS; with 15 reproduction refits, 50 OPAQUE fits of 300.",
+    "disjoint_partition": "Evaluated, not adopted. Confining OPAQUE's reliability fitting and selection to one sealed inner fold per partition costs no fit but leaves about 8,790 rows (990 positives, 7,800 negatives, 1,520 issued positives, 1,290 errors) per partition: 19 reviewable positives, 155 reviewable negatives and at most 9 deferred true positives for selection at the 2% capacity, and about 6, 51 and 3 in each of its three selection sub-folds, against the pooled inner OOF of F_k (about 2,970 positives: 59 and 467 reviewable, 29 deferrable; 19, 155 and 9 per inner fold) that GLASS keeps. That would handicap OPAQUE, and the configuration selection would remain (about 185 Meta fits to remove)."
+   },
+   "decision": "Complete new-layer label isolation in both arms within the caps; F39, the inherited configuration selection and examined rows stay disclosed.",
+   "status": {
+    "rule": "An arm whose isolation or support could not be obtained within its cap would be registered limited or inconclusive, with restricted promotion and claims.",
+    "glass": "not limited: complete new-layer isolation with the pooled inner support of F_k",
+    "blackbox": "not limited: complete new-layer (subfit) isolation with the same pooled inner support as GLASS, within the cap. Its inherited configuration selection restricts claims (dependence.conclusions.not_permitted) but not promotion: promotion reads outer endpoints on E_k, whose labels entered no selection.",
+    "in_step4b": "A failed reproduction gate makes that arm inconclusive (failures.reproduction); a failed subfit makes the levels it serves unavailable (failures.subfit)."
+   }
+  }
+ },
+ "review": {
+  "costs": {
+   "fp": 1,
+   "fn": 2,
+   "review": [
+    0.1,
+    0.25,
+    0.5
+   ],
+   "primary": 0.25
+  },
+  "reviewers": {
+   "perfect": [
+    1.0,
+    1.0
+   ],
+   "equal_90": [
+    0.9,
+    0.9
+   ],
+   "specific_95": [
+    0.8,
+    0.95
+   ],
+   "order": "[sensitivity, specificity]",
+   "primary": "perfect",
+   "basis": "The perfect reviewer is the PR 45 whole-system loss, so the registered objective is unchanged. The two imperfect scenarios rescore the identical locked actions; no scenario-specific policy is selected and no scenario is chosen after outcomes."
+  },
+  "losses": {
+   "realized": "row loss: issued FP 1, issued FN 2; a reviewed row c + 2 y (1 - s) + (1 - y)(1 - t) on its realized label (review_reliability.row_loss)",
+   "scenario_expected": "decision-time: c + 2 p (1 - s) + (1 - p)(1 - t) with the estimate p (review_reliability.expected); traced, never an endpoint",
+   "automatic_expected": "issued positive q, issued negative 2 q (= 1 - p and 2 p)",
+   "benefit": "automatic minus review; within an issued class increasing in q for every registered scenario (d = 1: t + 2(1 - s) > 0; d = 0: 2 s + (1 - t) > 0)"
+  },
+  "ordering": {
+   "primary": "class-conditional: within each issued class rows are ordered by q, with a separate threshold per issued class. Within a class, error probability, expected automatic cost and expected benefit of review under every scenario are increasing transforms of q, so they define the same review sets; across classes they differ, and no exchange rate between classes is assumed: the two thresholds are selected jointly under the per-true-class capacity.",
+   "reason": "The question is whether the estimate finds costly errors within the small admissible review population of each class. Under two class capacities (and the recall floor) the constrained optimum reviews each issued class above its own threshold (Lagrangian argument), which a pooled single threshold cannot express.",
+   "landscape": "pooled expected automatic cost (q for d = 1, 2 q for d = 0), i.e. the primary scenario's expected benefit plus c; its confidence 2 minus that cost is retained first, whole tie groups. The one pooled ordering of the coverage grids and of partial AURC.",
+   "alternatives": "Not locked: the pooled error-probability ordering ranks an issued positive above an issued negative of equal q although the negative's error costs twice as much, and a scenario-specific benefit ordering would require choosing a scenario. Within a class both coincide with the primary ordering; across classes the primary policy's two thresholds replace any exchange rate."
+  },
+  "recall": {
+   "effective": "issued TP / all positives; a reviewed true positive is not issued (the constraint)",
+   "review_inclusive": "(issued TP + s x reviewed positives) / all positives, per scenario; reported, never a constraint or a substitute for effective recall",
+   "floor": "Selection: in the pool and in every inner fold, the effective-recall drop caused by review, against the same rows' own full-coverage calls, is at most 0.01. This is the comparison specification's recall-matching tolerance, so the selector targets the gate its contrasts are judged by (PR 45 review M4). It is tighter than, and implies on those rows, protocol 1.0.1's own-recall floor of 0.02.",
+   "tolerance": 0.01
+  },
+  "capacity": {
+   "primary": "1/50",
+   "sensitivity": "1/20",
+   "rule": "reviewed true positives <= floor(budget x P) and reviewed true negatives <= floor(budget x Q) on the row set considered (Step 2B S2 integer arithmetic, review_reliability.caps): the inherited 0.02 class-retention safeguard read as a capacity",
+   "denominators": "pooled outer: P = 3,712, Q = 29,238 (74 and 584 at 2%); per fold and per inner fold: that set's own P and Q",
+   "executable": "the capacity is outcome-dependent and is never an inference-time predicate: thresholds are selected on fitting rows where it holds, then applied to evaluation rows, where compliance is measured on rows the selection never saw. No policy uses the unknown class of a row."
+  },
+  "family": {
+   "grid": {
+    "positive": [
+     "k/200 for k = 0..16 (0 to 8% of issued positives)"
+    ],
+    "negative": [
+     "k/400 for k = 0..12 (0 to 3% of issued negatives)"
+    ],
+    "pairs": 221,
+    "values": {
+     "positive": [
+      "0/200",
+      "1/200",
+      "2/200",
+      "3/200",
+      "4/200",
+      "5/200",
+      "6/200",
+      "7/200",
+      "8/200",
+      "9/200",
+      "10/200",
+      "11/200",
+      "12/200",
+      "13/200",
+      "14/200",
+      "15/200",
+      "16/200"
+     ],
+     "negative": [
+      "0/400",
+      "1/400",
+      "2/400",
+      "3/400",
+      "4/400",
+      "5/400",
+      "6/400",
+      "7/400",
+      "8/400",
+      "9/400",
+      "10/400",
+      "11/400",
+      "12/400"
+     ]
+    }
+   },
+   "thresholds": "per issued class c and fraction f: m = floor(f x n_c) on the selection rows; tau_c is the smallest observed q with #{q >= tau_c} <= m, whole tie groups (review at most m rows); inf when no tie group fits (review_reliability.thresholds). Recorded as null when infinite.",
+   "action": "review an issued positive at q >= tau_1 and an issued negative at q >= tau_0; every other row keeps its call (review_reliability.review_mask)"
+  },
+  "selection": {
+   "rows": "pooled inner OOF of F_k: each row's outer_training call and its inner OOF estimate",
+   "objective": "least pooled whole-system loss at c = 0.25 with the perfect reviewer",
+   "constraints": "capacity 1/50, recall floor and protocol support floors (coverage >= 0.5, each class retention >= 0.5, >= 20 retained of each class), in the pool and in every inner fold (protocol 1.0.1 inner_support_scope)",
+   "ties": "within 1e-12: fewer reviewed rows, then the smaller positive fraction, then the smaller negative fraction",
+   "fallback": "full coverage (no review) unless the selected pair improves the pooled inner loss by at least 0.005 (protocol policy.selection); recorded as fallback",
+   "fallback_gain": 0.005,
+   "infeasible": "if not even no review meets the floors: infeasible, no review locked, the partition's policy contrasts unavailable",
+   "implementation": "review_reliability.select"
+  },
+  "application": "The locked thresholds are applied unchanged to E_k's outer estimates; attained review volume, composition and compliance are reported per fold and pooled.",
+  "policies": {
+   "primary": {
+    "glass": "the GLASS primary estimate (kappa selected; possibly the control), capacity 1/50",
+    "blackbox": "the control, capacity 1/50"
+   },
+   "control_policy": {
+    "glass": "the control, capacity 1/50: registered operational control, reported, never promoted"
+   },
+   "capacity_sensitivity": "each arm's primary estimate, capacity 1/20, same floor and fallback: reported, never promoted, never rescues a failed primary",
+   "scenarios": "reviewers equal_90 and specific_95 and costs 0.10 and 0.50 rescore the identical primary actions; zero separately optimized policies",
+   "historical_procedure": "each estimate's landscape ordering under the PR 45 reference procedure (91-grid selection on inner OOF, floors, own recall - 0.02, fallback 0.005): descriptive locks for comparability, never promoted"
+  },
+  "grids": {
+   "historical": "the comparison specification's 91 coverage prescriptions 0.10-1.00 (stage_value.GRID), preserved unchanged; g < 0.5 diagnostic only",
+   "supplementary": {
+    "values": "g = k/1000 for k = 970..1000 (31 points)",
+    "points": 31,
+    "purpose": "resolve the capacity-admissible high-coverage region (the 2% capacity admits coverage near 0.98 only), where the 91-point grid has three points",
+    "rules": "fitting-local tie-preserving locks (arbiter_landscape.prescribe) on inner OOF, applied unchanged to outer rows; descriptive; no promotion, selection or preset is read from it"
+   },
+   "orderings": "the landscape ordering of every estimate, and the native |score - cut| ordering"
+  },
+  "decomposition": {
+   "counterfactuals": "review-disabled (the same calls, no review: full coverage) and PR 45 auto-reject (the same reviewed rows issued negative; review_reliability.auto_reject), for every locked policy",
+   "call_rate": "An issued positive with error probability q gains q - c from review and 3 q - 2 from auto-rejection; they differ by 2(1 - q) - c, a few hundredths for error-dense calls (for example 0.03 at q = 0.86). Review of issued positives is therefore reported against auto-rejection and against an equal-volume score band (the same number of issued positives nearest the cut, per fold; descriptive matching), separating a changed error ordering from a lower positive-call rate.",
+   "components": "issued-positive and issued-negative parts of every gain reported separately"
+  },
+  "bounds": {
+   "negative_side": "Review restricted to issued negatives (tau_1 = inf) can gain at most floor(0.02 P) (2 - c) / N = 74 x 1.75 / 32,950 = 0.0039 at c = 0.25 (0.0043 at c = 0.10, 0.0034 at c = 0.50) for any estimate: below the 0.005 margin (0.0098 under the 5% sensitivity capacity, which is never promotable). The bound does not cover every review that preserves effective recall: reviewing false positives also leaves effective recall unchanged and is limited only by the true-negative capacity (the safeguarded oracle, 0.017223, reviews 584 false positives and 74 false negatives and defers no true positive). A policy that clears the margin therefore reviews issued positives, and it spends effective recall only through the true positives it defers.",
+   "positive_side": "With at most floor(0.01 P) = 37 deferred true positives, the issued-positive part alone clears 0.005 only if at least 86% of the reviewed issued positives are errors (0.75 f / (1 - f) - 0.25 >= 0.005 N / 37). True positives found among reviewed issued negatives lower that requirement: to about 84% if the remaining 37 positives of capacity are found at a 20% hit rate, and never below about 80% even if every reviewed issued negative were a positive. Fit-free arithmetic from the registered constants, not a prediction; the verdict needs the lower interval bound, not the point estimate, above 0.005."
+  }
+ },
+ "endpoints": {
+  "orientation": "every contrast is a benefit, positive favoring the candidate (comparison specification contrasts.orientation)",
+  "reliability": {
+   "primary": {
+    "name": "glass.reliability",
+    "estimate": "the GLASS primary estimate (regions, kappa selected) vs the control, on identical calls of every outer row",
+    "metric": "pooled outer log loss (nats) of the error forecast, equivalently of p for y",
+    "benefit": "control minus regions",
+    "margin": 0.005,
+    "rule": "arbiter_refinement.verdict with matched = True and gap = 0 (identical calls)",
+    "reason": "a strictly proper, local score: its expected improvement is the incremental value of the regions over the score-only procedure on identical calls (reliability.ladder.attribution.incremental_value); 0.005 is the registered PR 45/46 practical margin on every endpoint scale"
+   },
+   "secondary": [
+    "log loss, Brier and 10-bin ECE per issued class and pooled, with 95% intervals",
+    "within-issued-class error AUROC (correctness AUROC)",
+    "calibration intercept and slope per issued class",
+    "the ladder contrasts (pooled vs raw, control vs pooled, control vs raw)",
+    "fold values and fold SD",
+    "cell support, errors, expected errors, offsets and fallbacks",
+    "the control's residual calibration (observed / expected errors) by fitting-local score quintile within each issued class, beside the region offsets (descriptive: it qualifies a glass.reliability result and cannot establish attribution)",
+    "partial AURC (0.5-1) and high-coverage partial AURC (0.97-1) of each ordering"
+   ]
+  },
+  "operational": {
+   "review": {
+    "name": "<arm>.review",
+    "candidate": "the primary policy (calls fixed, review by the locked thresholds)",
+    "reference": "the same calls without review (review-disabled; the procedure's own no-review control)",
+    "metric": "whole-system loss at c = 0.25, perfect reviewer",
+    "margin": 0.005,
+    "rule": "arbiter_refinement.verdict; recall-matched only if the pooled effective recall gap is at most 0.01"
+   },
+   "joint": {
+    "name": "glass.joint",
+    "candidate": "B with its primary policy",
+    "reference": "the adopted PR 45 GLASS arm: the formula's native full-coverage calls",
+    "metric": "whole-system loss at c = 0.25, perfect reviewer",
+    "margin": 0.005,
+    "rule": "arbiter_refinement.verdict at matched effective recall (gap at most 0.01)"
+   },
+   "reliability_operational": {
+    "name": "glass.reliability_operational",
+    "candidate": "B with its primary policy",
+    "reference": "B with the control policy",
+    "metric": "whole-system loss at c = 0.25, perfect reviewer",
+    "margin": 0.005,
+    "rule": "arbiter_refinement.verdict (recall-matched gap at most 0.01)"
+   },
+   "blackbox_joint": "OPAQUE's carried reference is its PR 45 arm, so its review contrast is also its joint contrast",
+   "prediction_only": "B vs the formula at full coverage: the Commit 3 contrast, re-reported from the sealed arrays, never re-tested or credited to review"
+  },
+  "folds": "fold benefit = the benefit on that fold's rows; SD with ddof 1 over the five fold benefits",
+  "secondary": [
+   "every operational quantity of reporting.required at the primary policy, the control policy and the sensitivities, 95% intervals on the shared draws"
+  ]
+ },
+ "family": {
+  "m": 3,
+  "slots": [
+   "glass.review",
+   "blackbox.review",
+   "glass.reliability"
+  ],
+  "chains": {
+   "glass.review": [
+    "glass.joint"
+   ],
+   "blackbox.review": [],
+   "glass.reliability": [
+    "glass.reliability_operational"
+   ]
+  },
+  "labels": {
+   "review_value": {
+    "requires": [
+     "<arm>.review"
+    ],
+    "verdict": "improved"
+   },
+   "promotion": {
+    "glass": [
+     "glass.review",
+     "glass.joint",
+     "safeguards"
+    ],
+    "blackbox": [
+     "blackbox.review",
+     "safeguards"
+    ]
+   },
+   "reliability_incremental_value": {
+    "requires": [
+     "glass.reliability"
+    ],
+    "verdict": "improved",
+    "meaning": "incremental value over the registered score-only procedure, not conditional router information beyond the score"
+   },
+   "operational_reliability_value": {
+    "requires": [
+     "glass.reliability",
+     "glass.reliability_operational"
+    ],
+    "verdict": "improved"
+   }
+  },
+  "level": "Bonferroni: two-sided percentile intervals at 1 - 0.05/3 (quantiles 0.008333 and 0.991667). Commit 5 adjudicates the family with Bonferroni.",
+  "testing": "Each companion is tested only after its slot has passed, at the slot's level 0.05/3, in chain order. Each label is an intersection-union claim. Bonferroni across the three chains plus fixed sequence within each controls the familywise error at 0.05; companions add no promotion opportunity. No failed, unavailable or inconclusive predecessor may be bypassed; later contrasts are still reported as secondary (95%).",
+  "inactive": "An unavailable, infeasible or failed slot stays in the family as inconclusive.",
+  "draws": "The Step 2B shared index: 12,000 replicates, seed 4506, rows resampled within outer fold x true class (chunks of 250), identical for every contrast. Per-row quantities that are not multiples of 1/4 (log loss, scenario losses) enter as float64 replicate functions, never float32 columns. No draws x rows x grid array and no all-pairs distance is formed."
+ },
+ "safeguards": {
+  "rule": "Protocol 1.0.1 safeguards on pooled point estimates of locked outer evidence, plus the registered deferral-value safeguard. A failed safeguard is reported and blocks promotion; it is not infeasible.",
+  "support": "every outer fold: coverage >= 0.5, each class retention >= 0.5 and >= 20 retained of each class",
+  "class_retention": "pooled outer reviewed true positives <= floor(0.02 x 3,712) = 74 and reviewed true negatives <= floor(0.02 x 29,238) = 584 (class-retention drop <= 0.02); per-fold compliance is a reported diagnostic (PR 45 Step 5B)",
+  "effective_recall": "pooled drop <= 0.02 against the procedure's own full coverage and against the PR 45 arm",
+  "partial_aurc": "partial AURC (stage4_policy.risk_curve at c = 0.25, floor 0.5) of the primary estimate's landscape ordering minus that of the reference's ordering (own native |score - cut| for the review slot; the formula's sealed confidence for glass.joint) at most 0.005",
+  "probability": "the primary estimate's p: unweighted 10-bin ECE <= 0.05 and Brier <= the same arm's Stage 1 Brier + 0.005, pooled outer",
+  "deferral_value": "the primary policy's pooled loss must not exceed its PR 45 auto-reject counterfactual's: reviewing must not cost more than rejecting the same rows"
+ },
+ "promotion": {
+  "glass": "glass.review and glass.joint improved and every safeguard met: B with its primary policy is promoted to Commit 5 as the GLASS review candidate.",
+  "blackbox": "blackbox.review improved and every safeguard met: the Meta reference with its primary policy is promoted to Commit 5 as the OPAQUE review candidate.",
+  "otherwise": "the arm keeps its full-coverage calls (GLASS: B at its matched cuts; OPAQUE: the Meta native calls); the policy stays a registered experimental configuration with its failures recorded",
+  "separation": "A reliability label without promotion, or promotion without a reliability label, are distinct conclusions and are reported as such.",
+  "commit5": "Commit 5 adjudicates with the comparison specification and protocol 1.0.1 unchanged; nothing here adopts, freezes or deploys."
+ },
+ "failures": {
+  "calls": "an infeasible matched cut (T(S) undefined or unattainable) makes the affected level of that partition unavailable; its estimates and policies are unavailable",
+  "inner_fit": "that estimate is unavailable in that inner fold; a kappa with a failed inner fit is excluded from selection; a failed control inner fit makes the partition's estimates unavailable",
+  "outer_fit": "the estimate is unavailable in that partition; pooled endpoints and dependent slots are inconclusive",
+  "policy": "an infeasible selection locks no review; the partition's policy contrasts are unavailable",
+  "reproduction": "lineage.subfits.failure.reproduction: the arm stops before its first matching target or reliability fit; its slots are inconclusive; its accepted full-coverage calls stand",
+  "subfit": "lineage.subfits.failure.subfit: the targets or calls a failed subfit serves are unavailable, so the affected level of that partition is unavailable",
+  "contract": "a failed raw_stage3_contract receipt blocks every GLASS fit of Step 4B under this version; OPAQUE is unaffected. A failed receipt is sealed only with explicit authorization (raw_stage3_contract.receipt).",
+  "cap": "on reaching a fit or time cap no further fit is launched; the stop is recorded and affected slots are inconclusive; neither budget nor time is extended or reassigned",
+  "no_rescue": "no relaxation, re-search, replacement, extra trial or retry after any outcome"
+ },
+ "conditional_methods": {
+  "rule": "Registered only with a distinct hypothesis, a calibration subset, a target and an exchangeability unit. None qualifies; each omission is recorded.",
+  "omitted": {
+   "replica_spread": "B is fit-free (no replicas to disagree); OPAQUE's inner replicas would add evidence outside the stopped R6 branch.",
+   "conformal": "Its guarantee needs exchangeable calibration and test rows; F39 dependence and examined rows break it, and a calibration subset would take rows from the compact estimator without a distinct hypothesis.",
+   "risk_controlled_selection": "Its distribution-free risk bound has the same exchangeability requirement; the registered capacity is already a constraint. No guarantee is claimed."
+  }
+ },
+ "budget": {
+  "unit": "One estimator optimization: a reliability fit (fit_control on one row set, both issued classes, or fit_regions at one finite kappa on one row set) or one classifier subfit (the formula or a fixed-configuration Meta fit on one training row set, lineage.subfits). Failed and stopped attempts are charged once. Matched cuts, matching targets, threshold selection, kappa selection, folding, ablations and metrics are fit-free. An exact reuse (equal review_reliability.fit_identity or subfit_identity) is a cache hit and is not charged.",
+  "partitions": 5,
+  "inner_folds": 3,
+  "tree": {
+   "glass": {
+    "control": {
+     "inner": 15,
+     "outer": 5,
+     "total": 20
+    },
+    "regions": {
+     "inner": 30,
+     "outer": 5,
+     "total": 35,
+     "cache_hits": {
+      "inner": 15,
+      "outer": 5
+     }
+    },
+    "pooled": {
+     "total": 0,
+     "reused": 20
+    },
+    "formula_targets": {
+     "inner": 45,
+     "outer": 0,
+     "total": 45
+    },
+    "formula_reproduction": {
+     "inner": 15,
+     "outer": 0,
+     "total": 15
+    },
+    "total": 115
+   },
+   "blackbox": {
+    "control": {
+     "inner": 15,
+     "outer": 5,
+     "total": 20
+    },
+    "meta_inner_calls": {
+     "inner": 15,
+     "outer": 0,
+     "total": 15
+    },
+    "meta_reproduction": {
+     "inner": 15,
+     "outer": 0,
+     "total": 15
+    },
+    "total": 50
+   }
+  },
+  "subfits": {
+   "glass": {
+    "formula_targets": {
+     "roles": [
+      "single",
+      "half"
+     ],
+     "role": "classifier subfits: matching targets (lineage.subfits.glass)"
+    },
+    "formula_reproduction": {
+     "roles": [
+      "reproduction"
+     ],
+     "role": "classifier subfits: reproduction gate"
+    }
+   },
+   "blackbox": {
+    "meta_inner_calls": {
+     "roles": [
+      "single"
+     ],
+     "role": "classifier subfits: inner-training calls (lineage.subfits.blackbox)"
+    },
+    "meta_reproduction": {
+     "roles": [
+      "reproduction"
+     ],
+     "role": "classifier subfits: reproduction gate"
+    }
+   }
+  },
+  "tree_rule": "the planned maximum: a regions outer fit is charged only where a finite kappa is selected, so charged fits never exceed the tree",
+  "caps": {
+   "glass": 300,
+   "blackbox": 300,
+   "transfer_between_arms": "none, before or after outcomes"
+  },
+  "unused": {
+   "glass": 185,
+   "blackbox": 250,
+   "rule": "Unallocated, not a reserve: it cannot buy estimators, settings, retries or controls."
+  },
+  "seconds": {
+   "fits_per_arm": 1800,
+   "evaluation": 3600,
+   "total": 7200,
+   "roadmap_ceiling_per_arm": 10800,
+   "checks": "before every fit and between bootstrap chunks"
+  },
+  "fit_free": [
+   "training-side calls: GLASS 7 matched-cut operations and 6 matching targets per partition (35 and 30); OPAQUE sealed decisions checked",
+   "half-folds: 3 per partition (fit-free splits)",
+   "kappa selection: 5 per GLASS run",
+   "review selection: 221 grid pairs x (pool + 3 inner folds) per estimate and capacity",
+   "landscape: 122 prescriptions per ordering",
+   "counterfactuals, ablations, traces and the shared bootstrap"
+  ],
+  "basis": "Synthetic timing: a control fit on 26,000 rows takes milliseconds; one partition's selection takes under a second; at the partition sizes (4,394, 8,787 and 17,573 training rows) a formula subfit takes under 0.25 s and a Meta subfit at the five sealed configurations under 0.5 s, so the 90 classifier subfits take about a minute. The Step 3B bootstrap of a comparable contrast set took minutes. The caps allow for slower Windows hardware."
+ },
+ "traceability": {
+  "glass": {
+   "row_trace": {
+    "numeric": 16,
+    "text": 2,
+    "flags": 2,
+    "fields": [
+     "score",
+     "cut",
+     "decision",
+     "x",
+     "alpha",
+     "beta",
+     "c_control",
+     "delta",
+     "eta",
+     "q",
+     "p",
+     "auto_cost",
+     "review_cost",
+     "benefit",
+     "threshold",
+     "review"
+    ],
+    "text_fields": [
+     "route",
+     "region"
+    ],
+    "flag_fields": [
+     "clipped",
+     "region_fallback"
+    ]
+   },
+   "covers": "(1) the call: score, locked cut, decision; (2) the evidence: x, route and region; (3) the estimate: alpha_d, beta_d, c_control = alpha_d + beta_d x, delta, eta = c_control + delta, q = expit(eta); (4) the mapping p; (5) expected automatic cost, expected review cost at the primary scenario and their difference; (6) the ordering score q, the class threshold and the action. Contributions add on the log-odds scale only.",
+   "reconstruction": "review_reliability.reconstruct: bound to the lock digest, every field replayed from the lock and the rows with exact numerical equality (numpy.array_equal), plus the trace's own additivity, link, mapping, decision rule and action rule. Required on every outer row of every partition for the primary and control policies.",
+   "tables": "every regions fit records per cell: rows, errors, expected errors, information, offset, support flag and iterations, and its anchor identity (fallback lineage)",
+   "raw_score": "stage3_raw itself decomposes through the EBM's additive terms (raw_stage3_contract.trace)"
+  },
+  "blackbox": {
+   "row_trace": "the same fields with an empty route and region and delta = 0",
+   "disclosure": "the frozen Meta-XGBoost's capacity is unchanged; the reliability layer adds four coefficients"
+  },
+  "margins": "The descriptive log-odds margins of Commit 3 (including -inf) are never reliability scores; every ordering here is q or an expected cost computed from it."
+ },
+ "raw_stage3_contract": {
+  "rule": "Completes the Step 3A raw_stage3_contract (validation.commit4) before the GLASS reliability procedure advances: every GLASS fit of Step 4B requires a passed receipt from the Step 4A run. Opens only the pinned EBM artifact and the training rows; reads no test field; fits nothing.",
+  "arms": [
+   "glass"
+  ],
+  "producer": {
+   "role": "stage3.ebm",
+   "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+   "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631",
+   "bytes": 8296795
+  },
+  "bound": {
+   "array": "glass.stage3_raw",
+   "sha256": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04",
+   "rows": 32950,
+   "dtype": "<f8"
+  },
+  "checks": {
+   "identity": "pinned bytes (shared.pinned_artifacts.read_verified) and the role pin of the Step 2A boundary; a Stage3Artifact of the EBM family",
+   "inference_path": "refit[serving_model] is a shared.stage3.estimator.Stage3ServingModel: predict_proba_raw = the model's positive-class probability of engineer(X_raw); predict_proba_calibrated = the calibrator applied to it",
+   "oof_alignment": "oof[proba] in index_train order has the bound digest, and index_train equals the training rows' order; y_train equals the training labels",
+   "features": "serving_model.features equals the artifact's features and the PR 44 R5 baseline contract features (final_upstream_inputs)",
+   "reproduction": "predict_proba_raw(X_train) equals refit[train_proba] exactly (in-sample identity; nothing is fitted on it)",
+   "raw_vs_calibrated": "predict_proba_calibrated(X_train) equals refit[train_proba_calibrated] and the calibrator applied to the raw path, exactly",
+   "typing": "float64, one value per row, finite, in [0, 1]; EPS-clipped rows counted",
+   "reload": "a second load of the verified bytes, and a joblib round trip of the serving model, reproduce the raw path exactly",
+   "invalid_inputs": "the Stage 4 raw-score extension refuses a non-DataFrame, an empty frame, a duplicated index, missing training columns, and non-finite or out-of-range outputs; the production pipeline's own handling of a missing value is recorded, not changed",
+   "trace": "the additive identity on like-for-like engineered inputs, within 1e-9, in two batches (reliability_registration.raw_trace). Full batch: the training rows engineered as one batch, the representation of the full-training reproduction, whose model probabilities must equal the reproduced raw scores exactly; on its first 256 rows in index_train order, logit(raw) equals the EBM intercept plus the sum of the term contributions (eval_terms) of those same engineered rows. Sample batch: the first 256 raw rows engineered as their own batch; the serving path's probabilities equal the model's on that representation exactly, and the same identity holds. The check passes only if both hold. Revision 3 compared full-batch probabilities with the terms of the separately engineered sample batch, mixing inputs that can differ with the batch size; that cross-batch comparison is now recorded under observations.batch_sensitivity, not tested.",
+   "stage4_compatibility": "the extension adds stage3_raw to arbiter_refinement.INPUTS for a GLASS classifier reading it and keeps arbiter_freeze.CONTRACT's full-population router base-rate rule unchanged (the regions read the route state only)"
+  },
+  "prohibited": [
+   "reconstructing raw scores from calibrated probabilities or calibration maps",
+   "substituting another producer, the fold-mean test scores or a retrained model",
+   "reading index_test, y_test, refit[test_*], fold_mean or threshold[test_oracle]"
+  ],
+  "observations": {
+   "batch_sensitivity": "the first 256 training rows engineered in the full batch and in the sample batch, compared: engineered values (rows, features, positions, largest absolute difference, largest ULP distance), EBM term contributions (rows, terms, positions), probabilities, and the cross-batch gap |logit(full-batch raw) - sample-batch additive| that Revision 3 tested. Recorded with the receipt; never a pass condition and never a batch-invariance clearance."
+  },
+  "claims": {
+   "mathematical_traceability": "supported when the trace passes: the same-input additive identity (checks.trace)",
+   "frozen_artifact_reproducibility": "supported when reproduction and reload pass: exact full-training raw probabilities (checks.reproduction, checks.reload)",
+   "numerical_batch_invariance": "not established: engineered values can depend on the inference batch size (observations.batch_sensitivity; limitations)",
+   "deployment_stability": "requires further investigation (deferred.numerical_stability)"
+  },
+  "clearance": "a passed receipt makes the frozen training-side streams eligible for the registered conditional development research; it is not a deployment or batch-invariance clearance",
+  "receipt": "record raw_stage3_contract in the Step 4A run: status passed only if every check holds; each check is reported with its evidence, and the observations are recorded beside them. A failed receipt is sealed only through register(..., allow_failed_contract=True) (CLI --allow-failed-contract), given after review; without it the registration writes nothing (exit code 2), so a sealed failed receipt records that the authorization was given."
+ },
+ "reporting": {
+  "records": {
+   "run": "one write-once c4_* run under research_logs/pr46",
+   "reliability_plan": "binding to this registration and the Step 4A run, folds, half-folds, the subfit plan, the planned tree and the draws; written before any fit",
+   "reliability_fits": "first the reproduction receipts and the subfit journal (identities, rows, seconds, status) with the call receipts and matched cuts, then per arm and partition: the fit journal (identities, coefficients, iterations, failures, cache hits, seconds), region tables, kappa selection with inner log losses, review selections with every grid pair's feasibility and loss, locks and their digests; written before any evaluation label is read",
+   "reliability_evaluation": "reliability endpoints and ladder, operational contrasts with verdicts, chains, labels, safeguards, promotion, the landscape, decomposition and counterfactuals, scenarios and sensitivities, headroom, traces and reconstruction, runtime and inference cost",
+   "reliability_handoff": "per arm: the promotion decision or full-coverage fallback, labels and the Commit 5 obligations",
+   "runtime": "step4b_runtime: seconds, warnings and stops; outside replay",
+   "archive": "reliability_predictions.npz beside the records (Git-ignored): training-side calls with the identity of the subfit behind each, inner and outer estimates, review masks and replicates, each digest listed in the records"
+  },
+  "required": [
+   "every estimate's log loss, Brier, ECE, reliability bins and error AUROC per issued class and pooled",
+   "review-only (fixed calls), prediction-only (full coverage) and joint contrasts",
+   "review-disabled and PR 45 auto-reject counterfactuals of every locked policy",
+   "the 91-prescription grid and the supplementary grid for every ordering, every point with support and failed safeguards",
+   "each stream at its registered operating point (B matched; formula and Meta native)",
+   "coverage, both class retentions, review volume and composition per fold and pooled",
+   "effective recall and review-inclusive recall per scenario",
+   "whole-system loss at costs 0.10, 0.25, 0.50 and every reviewer scenario",
+   "errors found per 100 reviews and correct decisions lost to review, by issued class",
+   "unrestricted and capacity-safeguarded oracle headroom (Step 2B D5 oracle) and captured headroom",
+   "partial AURC (0.5-1) and high-coverage partial AURC (0.97-1)",
+   "paired intervals on the shared draws, fold values and SD",
+   "historical references, read and never recomputed: the PR 45 operating landscape through arbiter_landscape.read where Step 2A recorded it available, and the PR 45 registered primary two-cut policies from their records",
+   "failures, fallbacks, infeasible points and stops"
+  ],
+  "reuse": [
+   "arbiter_operating.summary and floors",
+   "arbiter_landscape.tie_curve, prescribe, quality and measures",
+   "arbiter_refinement.verdict",
+   "stage4_policy.risk_curve and partial_aurc",
+   "stage_value.Replicates, _caps, oracle_path and _headroom",
+   "stage_value_inputs.matched_cut, apply_cut and oracle",
+   "predictive_arbitration.authenticate and run_records"
+  ],
+  "tiers": {
+   "outer": "locked_outer",
+   "inner": "fitting_local",
+   "family": "registered_comparison",
+   "landscape": "locked grid points; descriptive matching tier descriptive_frontier"
+  },
+  "no_policy": "The landscape, counterfactuals and reliability endpoints are produced and authenticated even when no policy qualifies.",
+  "presets": "No landscape point, supplementary-grid point, capacity sensitivity or reviewer scenario becomes a preset or an adopted policy.",
+  "verification": "--verify replays every fit and selection deterministically and must reproduce every content and array digest; --authenticate checks records and archive without replay.",
+  "notebook": "No notebook change in Step 4A or 4B. Commit 6 adds the PR 46 cells, reading these records only."
+ },
+ "handoff": {
+  "step4b": [
+   "Authenticate this registration and its Step 4A run (reliability_registration --verify) before any fit. GLASS fits additionally require a passed raw_stage3_contract receipt; OPAQUE does not read stage3_raw and does not depend on it.",
+   "Read the Step 2A boundary (stage_value.boundary), the Step 3B records and archive (predictive_arbitration.authenticate), the sealed Meta inner rankings and the sealed formula inner predictions through their accepted readers; nothing is reconstructed.",
+   "Run the reproduction gates first and write their receipts before any matching target, training-side call or reliability fit; a failed gate stops that arm (lineage.subfits.failure).",
+   "Construct the training-side calls with review_reliability.glass_calls and blackbox_calls from formula_subfit and meta_subfit, recording every subfit identity; the accepted outer calls stay as sealed. Every reliability fit and evaluation reads the score source registered for its level (lineage.scores): OPAQUE inner-training scores are blackbox_calls scores, never sealed rankings.",
+   "Reuse review_reliability and the listed utilities; add only the Step 4B executor.",
+   "Write the plan, then the fits, then the evaluation and handoff. Stop at the promotion decision."
+  ],
+  "commit5": [
+   "the promotion decisions and labels of both arms with the family evidence",
+   "the GLASS raw-score new-row extension receipt for any freeze that reads stage3_raw, with its batch-sensitivity observation and raw_stage3_contract.claims",
+   "the deferred Phase 3 numerical-stability task (deferred.numerical_stability), unresolved in PR 46",
+   "the inherited F39 dependence, the inherited configuration selection, the examined-row limitations and the population-size disclosures with their permissible conclusions (lineage.dependence.conclusions)"
+  ]
+ },
+ "limitations": [
+  "Training-side OOF evidence conditional on the frozen producers and fixed splits; intervals exclude upstream refit and temporal variability. Not independent generalization.",
+  "F39 and the inherited configuration selection (lineage.dependence.inherited) are disclosed, not removed. The new-layer exposures of version 1.0.0 are closed (lineage.subfits).",
+  "GLASS matching targets and OPAQUE inner-training calls come from classifier subfits on one inner fold or half a fold, smaller than the sealed two-fold subfits and the outer fits (lineage.dependence.population_sizes).",
+  "B was selected in Commit 3 on these rows; only the reliability layer is prospective.",
+  "The rich GLASS test uses one evidence block (router state). The Stage 1 voter's reliability value is not tested; a negative result says nothing about rule identity (R8) or original features.",
+  "Region offsets assume a constant log-odds shift within an issued class; an effect confined to the neighbourhood of the cut is diluted.",
+  "Inner fits use two thirds of the fitting rows, so thresholds selected on inner OOF estimates transfer with a small shift, which the outer compliance report exposes.",
+  "Five folds make the fold-SD condition noisy; it can withhold an improvement whose interval clears the margin.",
+  "Under the 2% capacity, review restricted to issued negatives cannot reach the 0.005 margin (review.bounds); a policy that reaches it reviews issued positives, which must be error-dense (at least 86% errors from the issued-positive part alone).",
+  "A glass.reliability improvement is incremental value over the registered score-only procedure: the route offsets can absorb score-dependent misspecification of the two-parameter control, so it is not evidence of conditional router information beyond the score (reliability.ladder.attribution.incremental_value).",
+  "Numerical batch sensitivity of the frozen Stage 3 feature engineering (README, Step 4A finding): on Windows, decay_x_density differed by one to three ULPs between the full training batch and a 256-row batch for seven of 256 compared rows, and two of them crossed EBM bin boundaries. Mathematical traceability and frozen artifact reproducibility are supported; numerical batch invariance is not established and deployment stability needs further investigation (raw_stage3_contract.claims, deferred.numerical_stability). The observation is not generalized beyond the evaluated sample, and it is not target leakage, a failure of EBM explainability or evidence of batch-local normalization."
+ ],
+ "deferred": {
+  "numerical_stability": {
+   "phase": "Phase 3; not authorized in PR 46",
+   "finding": "README.md, Step 4A finding; raw_stage3_contract.observations.batch_sensitivity of the Step 4A run; the Windows evidence pr46_step4a_20261207_133223_evidence.zip, raw_trace_diagnostic.log and raw_bin_diagnostic.log, kept outside the repository",
+   "mechanism": {
+    "established": [
+     "different inference batch sizes produce machine-precision differences in decay_x_density",
+     "two observations cross discrete EBM bin boundaries",
+     "their additive contributions change discontinuously",
+     "a cross-batch trace therefore fails",
+     "both same-batch additive reconstructions hold to machine precision"
+    ],
+    "hypothesis": "batch-size-dependent floating-point accumulation in the KDE weighted reduction (weights @ y_ref; integrals.py, derivatives.py), where decay_x_density = joint_economic_decay x neighborhood_subscription_density; not isolated on Windows"
+   },
+   "scope": [
+    "isolation of the exact floating-point accumulation mechanism",
+    "deterministic or controlled row-wise KDE reductions",
+    "batch-size invariance",
+    "singleton inference",
+    "row-order invariance",
+    "sensitivity near EBM bin boundaries",
+    "effects on classification, reliability estimation and abstention decisions",
+    "regression validation against the historical feature and prediction streams"
+   ],
+   "preferred_candidate": {
+    "method": "an explicit fixed-precision contract (rounding) for decay_x_density",
+    "compare_decimal_places": [
+     10,
+     12,
+     15
+    ],
+    "applied": "identically in training, validation and inference",
+    "evaluate": [
+     "feature distributions",
+     "predictive performance",
+     "EBM bin assignments",
+     "numerical batch invariance",
+     "symbolic predicate stability"
+    ],
+    "rationale": "distinctions at the eighteenth decimal place have no demonstrated predictive meaning; computational precision is not statistical precision",
+    "caveat": "rounding is not assumed to guarantee universal numerical invariance"
+   },
+   "alternative": "deterministic row-wise KDE accumulation, such as np.sum(weights * y_ref, axis=1), if rounding proves insufficient",
+   "arms": "equivalent feature-precision contracts for GLASS and OPAQUE wherever applicable",
+   "proportionality": "no classification change or measurable predictive degradation has been established; the investigation stays proportionate to the observed impact",
+   "required_before": "any claim of batch-independent deployment behaviour",
+   "preserved": "the finding is kept even if the correction proves operationally negligible",
+   "not_in_pr46": [
+    "modifying the frozen feature engineering, rounding or KDE accumulation",
+    "modifying or regenerating the EBM artifact or refitting upstream models",
+    "changing accepted OOF scores, cuts, estimators, policies, endpoints, lineage or fit allocations"
+   ]
+  }
+ }
+}

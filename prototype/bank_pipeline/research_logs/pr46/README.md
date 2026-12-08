@@ -135,3 +135,103 @@ Failures and stops follow the registered conventions and are never retried, resc
 - A fit cap or time cap stops the arm's remaining partitions, and a bootstrap stop leaves every contrast inconclusive. A run with a stop is partial (`complete: false`). It is not a completed registered evaluation. Its completed evidence stays authenticated, and the stop is recorded with its scope.
 
 The results are training-side nested OOF evidence, conditional on the frozen Stage 1–3 producers, with the inherited F39 dependence. They are not independent generalization evidence. Carrying a classifier is not adoption: Commit 5 adjudicates. Commit 4 starts from `arbitration_handoff`. There is no notebook change in Step 3B.
+
+## Commit 4, Step 4A — prospective reliability and review-policy registration
+
+`research_logs/pr46/reliability_policy_v1_1.json` (version 1.1.0) registers the procedure that Step 4B executes, before any Step 4B reliability fit, policy selection or outcome. Its canonical SHA-256 is pinned in `feature_research/reliability_registration.py` (`REGISTRATION_SHA256`). It binds the four governing files of Step 3A, the Step 3A registration, the accepted Step 2A, 2B, 3A and 3B records and the PR 45 receipts, and copies the Step 2B dispositions, gaps, screens and stops unchanged. The mathematics is `feature_research/review_reliability.py`.
+
+What it fixes:
+- **Calls stay fixed.** GLASS uses the carried raw EBM classifier B (`stage3_raw` at the five locked matched cuts of the Commit 3 handoff). OPAQUE uses the PR 45 Meta-XGBoost reference at its native cut of 0.5. No accepted call, cut or configuration is refitted or re-chosen. The PR 45 formula is GLASS's comparator and the source of its matching targets.
+- **Target and probabilities.** The target is `e = 1[y != d]` and its estimate is `q = Pr(e = 1 | d, evidence)`. Because the call is a function of the score, `p = q` for an issued negative and `1 - q` for an issued positive, so no separate probability estimator is needed. `stage3_raw` is never read as a posterior.
+- **Estimators.**
+  - The score-only control is an issued-class logistic calibration of the classifier's own score logit, with registered slope signs. Within a class it orders rows exactly as the score.
+  - GLASS's one rich method, the router-state regions, adds one log-odds offset per issued class and router state (pass1, pass2, uncertain) on that anchor. Each offset has a Gaussian prior of precision `kappa`, selected from {inf, 100, 10} by inner log loss. `kappa = inf` is the control. A cell outside the Step 2B support rule keeps the control.
+  - Ablations: the raw score, the frozen calibrated score and the reused Commit 3 F. They separate miscalibration and issued-class composition from the regions' incremental value. OPAQUE has the control and the raw ablation only, because R6 is stopped.
+- **Classifier-call lineage (version 1.1).** Every training-side call is built only from labels outside its own inner fold and outside the inner validation fold: complete new-layer label isolation, in both arms.
+  - GLASS: B's training-side cuts are matched to targets cross-fitted inside their own row set by the PR 45 formula (single-fold subfits for the outer-training targets, half-fold subfits for the single-fold targets). The accepted outer cuts keep the sealed targets.
+  - OPAQUE: outer-training and inner-validation calls and scores are the sealed Meta inner decisions and rankings; inner-training calls and scores come from one output of Meta subfits on one inner fold at each partition's sealed configuration (no proposal or cut re-selected). Every reliability level reads the score and the call of the same construction, checked for alignment, row identity, finiteness, [0, 1] and exact reconstruction at the cut (`lineage.scores`).
+  - A reproduction gate refits every sealed inner subfit of both arms first and requires the sealed predictions (formula within 1e-12, Meta exactly). A failure stops that arm before any reliability fit; its slots are inconclusive and its accepted full-coverage calls stand.
+  - Still inherited and disclosed (`lineage.dependence`): F39, OPAQUE's configuration selection on F_k, B's selection in Commit 3, and the smaller training sizes of the new subfits. The disjoint-partition alternative was evaluated and not adopted: it would cut OPAQUE's selection support to a third (19 reviewable positives per partition).
+- **Review policy.** Each issued class has its own threshold on `q`. They are selected on pooled inner OOF rows from a grid of 17 x 13 review fractions. The constraints hold in the pool and in every inner fold: the 2% per-true-class capacity, a review-induced effective-recall drop of at most 0.01 and the protocol floors. The objective is the PR 45 loss at review cost 0.25 with the perfect reviewer, and full coverage is kept unless the gain is at least 0.005. Reviewer scenarios 0.90/0.90 and 0.80/0.95, costs 0.10 and 0.50 and a 5% capacity are sensitivities on identical or separately locked actions. They are never promoted.
+- **Primary family (m = 3, Bonferroni 0.05/3).**
+  - `glass.review` (B with review vs B without review), followed by `glass.joint` (vs the adopted PR 45 formula).
+  - `blackbox.review` (Meta with review vs Meta, its PR 45 arm).
+  - `glass.reliability` (log loss of the regions vs the control on identical calls), followed by `glass.reliability_operational`. An improvement is incremental value over the score-only procedure, not conditional router information beyond the score.
+  - Margins are 0.005, and verdicts come from `arbiter_refinement.verdict` with the 0.01 recall-matching rule. Promotion needs the review slot (and, for GLASS, the joint companion) improved and every safeguard met. The safeguards include a deferral-value safeguard: review must not cost more than auto-rejecting the same rows.
+- **Budget.** GLASS 115 (55 reliability fits, 45 formula subfits, 15 reproduction refits) and OPAQUE 50 (20 reliability fits, 15 Meta subfits, 15 reproduction refits) against caps of 300, with Commit 3 F's 20 sealed fits reused. Time caps total 7,200 s.
+
+From `prototype/bank_pipeline`:
+
+1. `python -m feature_research.reliability_registration --check` authenticates the registration, its governing files, the parents, the handoff, eligibility, the fit tree, the family, the code constants and the classifier subfits (against the code and the sealed PR 45 locks). It reads tracked records only and writes nothing.
+2. `--register` (Windows) also:
+   - authenticates the sealed evidence Step 4B reads: the Step 2A boundary, the Step 3B records and archive, B's decisions rebuilt from `stage3_raw` and the cuts, Commit 3 F's inner and outer predictions, the Meta inner rankings and calls and the formula inner predictions in the PR 45 seal (the reproduction references), and it records every partition's half-folds;
+   - completes the raw Stage 3 new-row contract on the pinned EBM artifact and the training rows: identity, serving path, OOF alignment, features, exact in-sample reproduction, raw-to-calibrated consistency, typing, reload, invalid inputs, the EBM additive trace on like-for-like engineered inputs (full training batch and a 256-row batch, each against itself, at 1e-9) and Stage 4 compatibility. The numerical batch sensitivity of the engineering is recorded beside the checks (`observations.batch_sensitivity`), never as a pass condition.
+
+   It writes one `c4_*` run with `reliability_registration`, `reliability_boundary` and `raw_stage3_contract`, then verifies it. It refuses to seal a failed contract (exit code 2, nothing written) unless `--allow-failed-contract` is given after review. A sealed failure blocks every GLASS fit of Step 4B; OPAQUE does not depend on it.
+3. `--verify RUN_ID` recomputes all three records. `--authenticate RUN_ID` checks them without recomputation. `--boundary` and `--contract` print the Windows receipts without writing. `--tree` prints the fit tree.
+
+Step 4A fits nothing (no reliability fit and no classifier subfit), selects no policy, evaluates no outcome and reads no test field. There is no notebook change.
+
+### Step 4A finding: numerical batch sensitivity of the frozen Stage 3 engineering
+
+The first authoritative Windows preflight (Python 3.14.3; evidence `pr46_step4a_20261207_133223_evidence.zip`, kept with the PR 46 evidence outside the repository) failed the raw contract on the trace check alone: 0.0023317845303449103 against 1e-9, with every other check passing, including exact reproduction of all 32,950 raw training probabilities. Nothing was registered. Two fit-free training-side diagnostics (`raw_trace_diagnostic.log`, `raw_bin_diagnostic.log`) found the cause:
+
+- **The check mixed inputs.** It compared the logits of probabilities from engineering all training rows with the additive terms of the first 256 rows engineered as their own batch. On identical engineered inputs the additive identity holds to 1.3e-15 in both batches, the native and serving probabilities agree exactly, and the margin and inverse-link reconstructions agree to 9e-16 and 1.7e-16. The corrected check (`raw_trace`) compares like-for-like inputs at the unchanged 1e-9.
+- **The engineering is batch-sensitive at machine precision.** Of the 256 rows and 13 engineered features, seven rows differed between the two batches, all in `decay_x_density` (= `joint_economic_decay` × `neighborhood_subscription_density`), by one to three ULPs (largest 1.7e-18). Five stayed in their EBM bins. Two crossed a bin boundary, changing only the `decay_x_density` contribution:
+
+| Position | Full batch | 256-row batch | Bin boundary | Bin, full → sample | Contribution, full minus sample |
+|---:|---:|---:|---:|---|---:|
+| 64 | 1.8120429281075531e-06 | 1.8120429281075533e-06 | 1.8120429281075533e-06 | 8 → 9 | -0.0003748380211672231 |
+| 87 | 0.007719652374517468 | 0.007719652374517466 | 0.007719652374517467 | 108 → 107 | 0.002331784530345049 |
+
+  Position 87 is the failed check's maximum. Across the two batches the probabilities differed by at most 0.00058.
+- **Mechanism.** Established: the batch size changes `decay_x_density` at machine precision, two rows cross discrete EBM bin boundaries, their contributions change discontinuously, and a cross-batch trace therefore fails while both same-batch reconstructions hold. Hypothesis, not isolated on Windows: batch-size-dependent floating-point accumulation in the KDE weighted reduction (`weights @ y_ref` in `integrals.py` and `derivatives.py`). This is not target leakage, not a failure of EBM explainability and not evidence of batch-local normalization, and it is not generalized beyond the evaluated sample.
+- **What is and is not supported** (`raw_stage3_contract.claims`). Mathematical traceability and frozen artifact reproducibility are supported. Numerical batch invariance is not established, and deployment stability needs further investigation. A passed contract makes the frozen training-side streams eligible for the conditional development research of Step 4B; it is not a deployment or batch-invariance clearance. No classification change or measurable predictive degradation has been established.
+- **Deferred to Phase 3** (`deferred.numerical_stability`; not authorized in PR 46): isolating the accumulation mechanism; deterministic or controlled row-wise KDE reductions; batch-size, singleton and row-order invariance; sensitivity near EBM bin boundaries; effects on classification, reliability estimation and abstention; regression against the historical feature and prediction streams. The preferred candidate is an explicit fixed-precision contract for `decay_x_density`, comparing rounding at 10, 12 and 15 decimal places applied identically in training, validation and inference, with equivalent contracts for GLASS and OPAQUE wherever applicable; deterministic row-wise accumulation (`np.sum(weights * y_ref, axis=1)`) is the alternative. Rounding is not assumed to guarantee universal invariance. Resolution is required before claiming batch-independent deployment behaviour, and the finding is kept even if the correction proves negligible.
+
+**Step 4B handoff.** Step 4B authenticates this registration and the Step 4A run before any fit, then runs the reproduction gates before any matching target or reliability fit. Every GLASS fit also requires a passed contract receipt; OPAQUE does not read `stage3_raw` and does not depend on it. The receipt's batch-sensitivity observation and the deferred numerical-stability task travel to Commit 5. It reads its inputs through the same accepted readers and reuses `review_reliability`. It writes `reliability_plan`, `reliability_fits`, `reliability_evaluation` and `reliability_handoff` with a Git-ignored `reliability_predictions.npz`, and stops at the promotion decision.
+
+## Commit 4, Step 4B — executing and evaluating the reliability and review-policy procedure
+
+`feature_research/reliability_execution.py` executes registration 1.1.0 as accepted in the Step 4A run `c4_20261207_161037`. It reuses `review_reliability` and the registered utilities and adds only the executor. Nothing is chosen from outer-fold outcomes, and no landscape point, capacity sensitivity or reviewer scenario becomes a preset.
+
+From `prototype/bank_pipeline`:
+
+1. `python -m feature_research.reliability_execution --check` authenticates every input and prints the plan. It writes nothing. Before any fit:
+   - `reliability_registration.verify` recomputes the three Step 4A records, which must equal the accepted digests (the raw Stage 3 contract receipt must be `passed` for any GLASS fit);
+   - the Step 2A boundary, the Step 2B records, the Step 3B records and archive, and the PR 45 seal (Meta inner rankings, formula inner predictions, Meta lock configurations) are read through their accepted readers;
+   - the historical references are read, never recomputed: the PR 45 operating landscape (required, because Step 2A recorded it available) and the registered primary two-cut policies;
+   - B's outer cuts are recomputed from the formula's sealed inner decisions and must equal the Commit 3 handoff.
+2. `--run` writes one write-once `c4_*` run. Each phase is sealed before the next:
+   - `reliability_plan`, before any fit.
+   - `reliability_reproduction`: the reproduction gates of both arms (15 formula and 15 Meta refits) and their journal. It is written before any matching target, training-side call or reliability fit. The registration lists these receipts first in `reliability_fits`; because records are write-once, they are sealed in their own record, which `reliability_fits` binds by digest. A failed gate stops its arm only.
+   - `reliability_fits`: per arm and partition the training-side calls with their receipts and subfit lineage, the journal of every classifier subfit and reliability fit (identity, rows, role, seconds, status, coefficients and offsets), kappa selection, the primary, control and 5% selections with every grid pair, the locks and their digests, the landscape and historical-procedure locks with their achieved coverage on the selection rows, the outer estimates and review actions, and the row traces of the primary and control policies. Each partition reads only its fitting rows' labels.
+   - Label release: the sealed fits record must hold all five partitions of both arms locked, or with their registered unavailable disposition, before the first evaluation-fold label is read.
+   - `reliability_evaluation`:
+     - the reliability endpoints and ladder;
+     - the family contrasts on the Step 2B draws with chains, labels, safeguards and promotion evidence;
+     - the prediction-only contrast re-reported from Step 3B;
+     - every locked review, pooled and per fold with the fold SD: the FP, FN, TP and TN sent to review with their issued- and true-class composition, compliance with both capacities, the review-disabled, auto-reject and equal-volume band counterfactuals with their issued-class parts, and every reviewer and cost scenario on the identical actions. The registered policies and the historical-procedure locks are reported alike; the historical locks stay descriptive and outside the family;
+     - the 91 + 31 point landscapes of every ordering: the comparison specification's metrics, requested and achieved coverage on the selection and evaluation rows with their deviation, support and failed safeguards, and random and oracle references at each point's own deferred count. Each estimate ordering is compared with the native ordering at the same prescription and evaluation-matched (`descriptive_frontier`), with 95% intervals on the shared draws at deployable points. The PR 45 landscape and two-cut policies are compared as read, with point estimates only;
+     - the oracle headroom on each arm's actual calls, reconciled with the registered bounds. Each policy's captured headroom uses the oracle at its own capacity: 2% for the primary and control policies, 5% for the capacity sensitivity. Ratios to the unrestricted oracle are descriptive;
+     - the reconstruction of every trace; the failures, fallbacks and stops; and each arm's scientific verification.
+   - `reliability_handoff`: per arm the promotion evidence or the full-coverage fallback, and the Commit 5 obligations. Nothing is adjudicated. A failed scientific verification blocks that arm's handoff.
+   - `step4b_runtime`: seconds, warnings, stops and the measured inference cost, outside replay.
+
+   `reliability_predictions.npz` (Git-ignored) is written once, after the evaluation. The digests of its pre-label arrays are sealed in `reliability_reproduction` and `reliability_fits` before any evaluation label is read; those of the replicates are in `reliability_evaluation`.
+3. `--verify RUN_ID` replays without fitting. Reliability estimates come from their recorded coefficients and offsets. Formula subfits are re-scored from their recorded cuts and weights. Meta subfit outputs are served from the archive, because the pinned procedure exposes no model; they are authenticated by digest and pass the registered checks again. Every call, target, cut, selection, lock, estimate, review action, trace and the evaluation are recomputed against the re-authenticated inputs and must reproduce every content and array digest. Only the journal's observed seconds and warnings are carried from the record, after every other field of each entry matches.
+4. `--authenticate RUN_ID` checks the records, sidecars, binding, record chain and archive without replay. `--summary RUN_ID` prints the results.
+
+**Scientific verification.** Each arm's evaluation checks three things.
+- Every trace of the primary and control policies is in one of three states:
+  - exact;
+  - unavailable under a registered disposition (no locked partition, or an unavailable estimate or policy);
+  - failed (a selected policy whose trace is missing or does not reconstruct exactly).
+- The oracle reconciles with the registered bounds and, for OPAQUE, with the Step 2B record.
+- For GLASS, the re-reported prediction-only contrast reproduces exactly.
+
+A failed check blocks that arm's handoff: there is no candidate, the promotion evidence is recorded but not actionable, and the accepted full-coverage calls stand. The other arm, the endpoints and the family are unchanged. A failure that replays exactly is still a failure. `--run` and `--verify` exit with code 3 when any arm failed, after the records are sealed or replayed.
+
+Failures and stops follow the registration and are never retried, rescued or extended. A failed reproduction gate, or a failed raw contract for GLASS, stops that arm before any matching target; its slots stay in the family as inconclusive, and its accepted full-coverage calls stand. A failed fit is charged and makes the estimates or policies it serves unavailable in its partition. A fit or time cap stops the arm's remaining fits and records its scope; a time cap in the evaluation leaves the affected intervals inconclusive. A run with a stop is partial (`complete: false`).
+
+The results are fitting-local development evidence about the registered procedure, conditional on the frozen Stage 1–3 producers (F39), the inherited configuration selection, the examined rows and the disclosed population sizes. They are not independent generalization evidence. The Step 4A numerical batch-sensitivity finding stays an accepted limitation with its deferred Phase 3 task. There is no notebook change in Step 4B.
