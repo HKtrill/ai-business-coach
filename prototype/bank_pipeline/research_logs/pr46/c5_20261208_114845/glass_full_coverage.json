@@ -1,0 +1,42 @@
+{
+  "architecture": "glass.B",
+  "cut": 0.40572009452268815,
+  "inputs": [
+    "stage1_proba",
+    "stage3_proba",
+    "route",
+    "router_score",
+    "router_base_rate",
+    "stage3_raw"
+  ],
+  "model": {
+    "bytes": 8296795,
+    "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+    "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+  },
+  "review": null,
+  "router_base_rate": 0.11265553869499241,
+  "schema": "pr46_full_coverage/1",
+  "score": "stage3_raw",
+  "selection_parent": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+  "source": {
+    "raw": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04",
+    "receipt": {
+      "boundary": "interior",
+      "bracket": {
+        "called": 9222,
+        "cut": 0.4057281309347705,
+        "recall": 0.6936961206896551
+      },
+      "called": 9223,
+      "cut": 0.40572009452268815,
+      "recall": 0.6939655172413793,
+      "residual": 0.0,
+      "rows": 32950,
+      "status": "attained",
+      "target": 0.6939655172413793
+    },
+    "reference": "46762848ca27e3901a7f08edfa389885b9646136db615810b884f8df4cb3d617",
+    "scope": "all training OOF"
+  }
+}
