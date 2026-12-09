@@ -1,0 +1,181 @@
+{
+  "id": "pr45.stage4.comparison",
+  "version": "1.1.0",
+  "amendment": {
+    "amends": {
+      "path": "research_logs/pr45/stage4_comparison_v1.json",
+      "version": "1.0.0",
+      "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75"
+    },
+    "kept": "1.0.0 is kept unchanged beside this file. Every definition not named in changes stays as written in 1.0.0; the effective 1.1.0 definitions are 1.0.0 with changes applied.",
+    "retroactive": "None. No PR 45 or PR 46 result, verdict, disposition or registration is changed, rescued or reinterpreted.",
+    "reason": "PR 46 (training side) is complete and its outcomes are authenticated. 1.0.0 anticipated an architecture selected by PR 46 and final architectures for the test-side comparison; PR 46 selected experimental research references only, and PR 47 builds the candidate architectures. This version records those references in their own role, preserves every 1.0.0 role, and requires a prospective amendment before any test-side evaluation of a PR 47 architecture."
+  },
+  "parent_protocol": {
+    "id": "pr45.stage4",
+    "version": "1.0.1",
+    "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+    "relation": "Unchanged. Protocol 1.0.1, its dispositions and every accepted PR 45 and PR 46 record keep their registered roles."
+  },
+  "provenance": "Written on 2026-12-08 in PR 46 Commit 6, Step 6C, after every PR 46 training-side result had been accepted and authenticated by the Step 6A checkpoint. No PR 45 or PR 46 Stage 4 result has been computed on the test split (the PR 46 records read zero test rows), and no PR 47 architecture exists. This version governs no outcome already observed.",
+  "evidence": {
+    "checkpoint": {
+      "run": "c6_20261208_153446",
+      "record": "pr46_checkpoint",
+      "content_sha256": "90bdf02635bc3fc5e371696925e7abbddfd13b605363d25bc46f886f33a84dd9",
+      "record_sha256": "1dba9b6ad3198be25b4d1550a5b4a49d3e59d912a4a31c3a42275967ce94ce8b"
+    },
+    "selection": {
+      "run": "c5_20261208_030307",
+      "outer_selection": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+      "exact_policy_handoff": "6a97f214ae5ac720bfcdf7d2af492a4e4189d0b6447e414d65549c6fa3202fe5"
+    },
+    "freeze": {
+      "run": "c5_20261208_114845",
+      "exact_freeze": "8e4fb5d03e7cd70979a7e9af096517bd9b90d01cfca7a8a218553e5850f8a7f2",
+      "glass_disposition": "b6a9792fc2861ba7daa034481735058f49e47d10509f12e4160c1dbd39e5adf0",
+      "blackbox_disposition": "4cd34e25534f28c51bd022e8d8f88d5b4b658a4af0cb3476e4cab74624d7bce3"
+    }
+  },
+  "changes": [
+    {
+      "path": "roles.pr46",
+      "v1_0_0": "PR 46 candidates and the architecture PR 46 selects; reported apart from every role above.",
+      "v1_1_0": "PR 46 experimental research references, one per arm, authenticated by the Step 6A checkpoint (evidence.checkpoint): GLASS raw EBM B and OPAQUE native Meta-XGBoost, each frozen at full coverage (pr46_references). They are research selections under the PR 46 registrations, not cascade architectures, and they replace neither four-stage cascade (architecture_references). Neither arm adopted a PR 46 review policy, and no PR 46 review policy enters any comparison (review_policies). Reported apart from every role above.",
+      "reason": "1.0.0 anticipated an architecture selected by PR 46. PR 46 selected experimental research references only (Step 5A selection, Step 5B freeze), and both four-stage cascades are unchanged."
+    },
+    {
+      "path": "contrasts.pr49",
+      "v1_0_0": "Test side: final GLASS against final black-box cascade; each final cascade against the PR 45 baseline of its arm; the controlled 2 x 2 crossover and the normalized-formula contrasts. All use full coverage and the coverage grid, with endpoints AP and loss at matched effective recall.",
+      "v1_1_0": "Test side: final GLASS against final black-box cascade; each final cascade against the PR 45 baseline of its arm; the controlled 2 x 2 crossover and the normalized-formula contrasts. All use full coverage and the coverage grid, with endpoints AP and loss at matched effective recall. The final architectures are not yet defined: PR 47 builds candidate selective architectures, and the existing four-stage cascades remain the reference baselines. This version registers no test-side contrast of a PR 47 architecture or of a PR 46 research reference; each requires the prospective amendment (prospective_amendment) first. PR 49 here means the test-side comparison PR, whatever its number after the Commit 6 roadmap revision.",
+      "reason": "1.0.0 named final cascades that do not exist yet. Test-side contrasts of new architectures must be registered before their outcomes are computed."
+    },
+    {
+      "path": "evidence_tiers.full_refit_transfer",
+      "v1_0_0": "The PR 43 simulated holdout (6,590 rows). Sensitivity only: both PR 45 pools are spent.",
+      "v1_1_0": "The PR 43 simulated holdout (6,590 rows). Sensitivity only. Every registered transfer allocation is spent and may not be reused: both PR 45 pools, and the PR 46 Step 5A exact-policy allocation, spent in Step 5B (c5_20261208_114845), including the GLASS transfer sensitivity. Recorded dispositions, unchanged: the GLASS transfer sensitivity failed, and exact frozen-policy transfer is inconclusive because the frozen cut differs from the tested pool cut; OPAQUE transfer is inconclusive (the pool specification matches no nested selection).",
+      "reason": "1.0.0 predates the PR 46 transfer evidence and allocation."
+    }
+  ],
+  "preserved_roles": {
+    "unchanged": [
+      "selected_pr45",
+      "controlled_crossover",
+      "normalized",
+      "linear_and_variants",
+      "operating_profiles",
+      "historical_abstention"
+    ],
+    "pr39": "The PR 39 four-stage cascades and their frozen Stage 1-3 producers, reused unchanged by PR 45, keep the roles 1.0.0 gives them through the PR 45 baseline (baseline, roles.selected_pr45) and the controlled crossover (roles.controlled_crossover).",
+    "pr45": "roles.selected_pr45 and the baseline_specification record are unchanged: the PR 45 baseline cascades under their adopted native full-coverage policies.",
+    "pr46": "roles.pr46 is amended (changes) to name the research references; its separation from every other role is unchanged."
+  },
+  "architecture_references": {
+    "glass": {
+      "stages": [
+        "Stage 1: logistic regression",
+        "Stage 2: two-pass symbolic ILP router",
+        "Stage 3: explainable boosting machine",
+        "Stage 4: weighted-confidence numerical arbiter"
+      ],
+      "status": "unchanged by PR 46: the reference baseline and historical reproduction path",
+      "role": "Architectural reference: the baseline and reproduction path against which PR 47 architectures and the PR 46 research references are compared."
+    },
+    "blackbox": {
+      "stages": [
+        "Stage 1: MLP",
+        "Stage 2: two-pass random-forest router",
+        "Stage 3: XGBoost",
+        "Stage 4: Meta-XGBoost arbiter"
+      ],
+      "status": "unchanged by PR 46: the reference baseline and historical reproduction path",
+      "role": "Architectural reference: the baseline and reproduction path against which PR 47 architectures and the PR 46 research references are compared."
+    }
+  },
+  "pr46_references": {
+    "glass": {
+      "architecture": "glass.B",
+      "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path",
+      "pathway": [
+        "simplification: noninferior to PR 45 with a traceability gain"
+      ],
+      "policy": "full coverage",
+      "cut": 0.40572009452268815,
+      "review": null,
+      "policy_file": "glass_full_coverage.json",
+      "policy_sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051",
+      "model": {
+        "bytes": 8296795,
+        "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+        "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+      },
+      "transfer": {
+        "sensitivity": "failed",
+        "exact_frozen_policy": "inconclusive",
+        "pool_cut_equals_artifact_cut": false,
+        "historical_pool": "spent",
+        "deployment_validated": false
+      },
+      "scoring_scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+    },
+    "blackbox": {
+      "architecture": "blackbox.meta",
+      "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path",
+      "pathway": [
+        "no new classifier: the PR 45 reference and its native calls remain"
+      ],
+      "policy": "full coverage",
+      "cut": 0.5,
+      "review": null,
+      "policy_file": "blackbox_full_coverage.json",
+      "policy_sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+      "model": {
+        "bytes": 57022,
+        "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+        "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+      },
+      "transfer": {
+        "sensitivity": "inconclusive",
+        "exact_frozen_policy": "inconclusive",
+        "pool_cut_equals_artifact_cut": null,
+        "historical_pool": "spent",
+        "deployment_validated": false
+      },
+      "scoring_scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+    }
+  },
+  "review_policies": {
+    "glass": {
+      "adopted": null,
+      "promotion": "not promoted",
+      "evidence": "The primary review policy deferred 126 rows (112 false positives, 14 true positives). Automatically rejecting the same rows cost less than perfect review, so deferral value failed, and glass.review was comparable, not improved."
+    },
+    "blackbox": {
+      "adopted": null,
+      "promotion": "not promoted",
+      "evidence": "Zero rows were reviewed at either registered review capacity; blackbox.review was comparable."
+    },
+    "rule": "No PR 46 review policy enters a comparison under this version. The review policies, their contrasts and their counterfactuals remain historical PR 46 training-side evidence."
+  },
+  "limitations": [
+    "F39: every fitting row's Stage 2-3 evidence comes from producers fitted with partition k's rows, and every Stage 1 producer saw them (Step 2A lineage). Partition k's labels reach its locked quantities only through these frozen scores.",
+    "Training-side OOF evidence conditional on the frozen producers and fixed splits. Intervals exclude upstream refit and temporal variability. Not independent generalization.",
+    "Step 2B examined the pooled outcomes of every fit-free member before Step 3B was registered, so route B and the companion comparisons are not prospective in the strict sense (Step 3B limitations).",
+    "Neither research reference is deployment-validated: both are executable on caller-aligned upstream outputs from a training-side fixture only.",
+    "Batch invariance of the raw EBM score is not established: the Step 4A trace recorded differences of up to 0.00233 log-odds and 0.00058 raw (uncalibrated) probability on 2 of 256 rows; the calibrated scale was not measured.",
+    "The test split (8,238 rows) was exposed in earlier PRs: test-side results are development evidence, not independent generalization (1.0.0 provenance)."
+  ],
+  "prospective_amendment": {
+    "version": "1.2.0",
+    "required_before": "Any test-side evaluation of a PR 47 architecture, and any test-side use of a PR 46 research reference.",
+    "binds": "This version by canonical digest, and protocol 1.0.1 or a protocol version registered with it.",
+    "must_name": [
+      "the architectures and their roles, each by an authenticated frozen identity",
+      "the comparators in their own roles: both four-stage cascades and the PR 46 research references",
+      "the primary families, endpoints, margins and multiplicity",
+      "the populations, denominators and coverage conditions, including three-action outputs"
+    ],
+    "timing": "Registered before the outcomes it governs are computed; no test-side outcome informs it.",
+    "retroactive": "It may not change a PR 45 or PR 46 result, verdict or disposition."
+  }
+}

@@ -15,7 +15,7 @@
    "current": "c5_20261124_223143/feature_research"
   },
   "prototype/bank_pipeline/feature_research/training_research.ipynb": {
-   "current": "c6_20261202_230202/training_research"
+   "current": "c6_20261208_153446/training_research"
   },
   "prototype/churn_pipeline/notebooks/BestRulesWins_GlassBox_Meta.ipynb": {
    "current": null,
@@ -254,6 +254,23 @@
     },
     "run_id_in_outputs": true
    }
+  },
+  "c6_20261208_153446/training_research": {
+   "notebook": "prototype/bank_pipeline/feature_research/training_research.ipynb",
+   "run_id": "c6_20261208_153446",
+   "description": "PR 46 final Windows clean-kernel Training Research execution, Cells 1–38.",
+   "source": {
+    "file": "c6_20261208_153446_training_research_executed.ipynb"
+   },
+   "sha256": "902871a301708954cdce4ff05715e97a0842f8fa0830aee508f09a3d64f09ad3",
+   "acceptance": {
+    "record": "prototype/bank_pipeline/research_logs/pr46/c6_20261208_153446/pr46_checkpoint.json",
+    "require": {
+     "run/run_id": "c6_20261208_153446",
+     "content_sha256": "90bdf02635bc3fc5e371696925e7abbddfd13b605363d25bc46f886f33a84dd9"
+    },
+    "run_id_in_outputs": true
+   }
   }
  },
  "snapshots": {
@@ -286,6 +303,12 @@
    "directory": "pr45_executed_notebooks",
    "executions": [
     "c6_20261202_230202/training_research"
+   ]
+  },
+  "pr46": {
+   "directory": "pr46_executed_notebooks",
+   "executions": [
+    "c6_20261208_153446/training_research"
    ]
   }
  }

@@ -6,14 +6,14 @@
 
 ## PR 46 — Alternative Arbitration and the Abstention Dilemma
 
-**Objective.** Determine what Stage 4 adds to the frozen voters, whether different fusion improves decisions, and whether an independent reliability estimate makes review worthwhile. Select a research architecture and operating policy for GLASS and OPAQUE separately; full coverage, a simpler upstream combination, a research-only challenger and an unresolved transfer disposition are all legitimate outcomes.
+**Objective.** Determine what Stage 4 adds to the frozen voters, whether different fusion improves decisions, and whether an independent reliability estimate makes review worthwhile. Select an experimental procedure and operating policy for GLASS and OPAQUE separately; full coverage, a simpler upstream combination, a research-only challenger and an unresolved transfer disposition are all legitimate outcomes.
 
 **The Abstention Dilemma.**
 - At about 11% prevalence, with Stage 4 ranking near an average precision of 0.40, calibrated posteriors rarely justify a positive call over review. Under the registered costs the Chow rule called only 0.24% of positives.
 - Cost-optimal deferral therefore removes low-confidence positive calls and lowers effective recall. Recall-constrained review bands instead fall among correct rejections.
 - PR 45 consequently adopted native full-coverage decisions on both arms.
 
-PR 46 asks whether better evidence, reliability estimation or a clearer objective can resolve this trade-off, and reports where it cannot.
+PR 46 selected full-coverage research references for both arms. Neither arm promoted review or established sufficient historical arbiter value over the strongest upstream control. PR 47 develops selective cascades while retaining both existing four-stage implementations. [Selection and limitations](../research_logs/pr46/README.md#commit-6--selection-and-limitations)
 
 **Boundaries.**
 - Stages 1–3 stay frozen at the PR 45 Commit 2 producers. Revisiting them requires compelling evidence of a necessary upstream limitation and a separately justified investigation.
@@ -114,41 +114,100 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 **Objective.** Deliver a replayable research result, preserve the selected PR 46 configurations as research references, version the applicable comparison specification, and establish a revised Phase 2 research roadmap addressing unresolved architectural, predictive, abstention and operating-policy limitations.
 
-- [ ] Add concise Training Research cells that read authenticated PR 46 records through `research_records`, with a few stage-value and review plots from `operating_figures`. Verify by fit-free replay that records, archives and loadable artifacts agree on every action and disposition, including full-coverage fallbacks and negative outcomes, or block the affected handoff.
-- [ ] Run comprehensive Windows regression, clean-kernel execution and `notebook_packaging`, recording distinct test counts. Preserve output-free notebooks and historical research bytes.
-- [ ] Publish a per-arm selection matrix (architecture, policy, alternatives, transfer scope, operating range, artifact status, fallback reason) with fit accounting, warnings, timing and scoring cost. Record unresolved issues with an owner and the evidence needed to resolve them.
-- [ ] Version the comparison-specification amendment against v1.0.0, naming every changed comparison. Preserve the registered PR 39, PR 45 and PR 46 comparison roles and require prospective registration of any subsequent architectural or operating-policy changes before downstream test access.
-- [ ] Preserve the PR 46 architectures, operating policies, frozen artifacts and transfer dispositions as authenticated research references. Report Stage 4's incremental predictive and selective value, the strongest supported procedures under the current investigation, where abstention failed, and the limitations of the existing architecture and decision mechanisms. Do not interpret research selection or artifact executability as final architectural adoption or deployment validation.
-- [ ] Review the accumulated Phase 2 research findings and establish a revised roadmap for one or more additional research PRs before comparison-ready notebook preparation and repository consolidation. Address heterogeneous model representations, exploitable complementarity, alternative cascade ordering, three-stage and four-stage architectures, symbolic and black-box final arbitration, joint positive/negative/abstention optimization, and operating-policy stability. Investigate the underlying mathematical objectives and failure mechanisms before committing to new implementations.
-- [ ] Preserve multi-model cascade architectures and intelligent abstention as primary research objectives for both GLASS and OPAQUE. Standalone models remain scientific controls rather than final cascade candidates. Maintain mathematical interpretability for GLASS, independent optimization of OPAQUE, defensible comparison conditions and bounded computational budgets.
-- [ ] Define the scope, dependencies, research questions, advancement criteria and deliverables for the additional PRs. Update downstream PR numbering, handoffs, deferred-task assignments and Phase 2 completion requirements accordingly. Avoid repeating rejected experiments without a materially different hypothesis or new supporting evidence.
+- [x] Add concise Training Research cells that read authenticated PR 46 records through `research_records`, with a few stage-value and review plots from `operating_figures`. Verify by fit-free replay that records, archives and loadable artifacts agree on every action and disposition, including full-coverage fallbacks and negative outcomes, or block the affected handoff.
+- [x] Run comprehensive Windows regression, clean-kernel execution and `notebook_packaging`, recording distinct test counts. Preserve output-free notebooks and historical research bytes.
+- [x] Publish a per-arm selection matrix (architecture, policy, alternatives, transfer scope, operating range, artifact status, fallback reason) with fit accounting, warnings, timing and scoring cost. Record unresolved issues with an owner and the evidence needed to resolve them.
+- [x] Version the comparison-specification amendment against v1.0.0, naming every changed comparison. Preserve the registered PR 39, PR 45 and PR 46 comparison roles and require prospective registration of any subsequent architectural or operating-policy changes before downstream test access.
+- [x] Preserve the PR 46 experimental procedures, operating policies, frozen artifacts and transfer dispositions as authenticated research references. Report Stage 4's incremental predictive and selective value, the strongest supported procedures under the current investigation, where abstention failed, and the limitations of the existing architecture and decision mechanisms. Do not interpret research selection or artifact executability as final architectural adoption or deployment validation.
+- [x] Hand off the frozen evidence to one implementation-first PR for selective architectures. Evaluate complementary model evidence, final three-action decisions, operating-policy stability and ablations in working prototypes.
+- [x] Preserve multi-model cascade architectures and intelligent abstention as primary research objectives for both GLASS and OPAQUE. Standalone models remain scientific controls rather than final cascade candidates. Maintain mathematical interpretability for GLASS, independent optimization of OPAQUE, defensible comparison conditions and bounded computational budgets.
+- [x] Define the scope, dependencies, research questions, advancement criteria and deliverables for the additional PRs. Update downstream PR numbering, handoffs, deferred-task assignments and Phase 2 completion requirements accordingly. Avoid repeating rejected experiments without a materially different hypothesis or new supporting evidence.
 
 **Deliverable.** A validated and reproducible PR 46 research checkpoint, preserved positive and negative findings, authenticated artifact and policy dispositions, a versioned comparison specification, and an agreed roadmap for resolving the remaining cascade architecture and abstention objectives before Phase 2 completion.
 
 ---
 
-## PR 47 — Comparison-Ready Notebooks and Developer Configuration
+## PR 47 — Selective Cascade Architectures
 
-**Objective:** Finalize the GLASS and black-box cascade notebooks as clear, reproducible presentations of the architectures selected in PR 46, and implement the developer configuration surface.
+Implement → Evaluate → Fix → Validate → Document. Build a final decision stage that can issue positive, negative or abstain actions using complementary model evidence. Today both two-pass routers can abstain before the strongest predictor runs, but the downstream arbiters issue binary calls on every row. Keep the original four-stage implementations, probability and model-evidence contracts, and historical reproduction paths available throughout.
+
+### Commit 1 — Decision contract and compact benchmarks
+
+- [ ] Register the three actions, conflict handling, denominators, fitting-local locks, constraints, margins, budgets and continuation criteria before prototype outcomes. Maximize automatic coverage subject to positive precision, negative predictive value (or positive leakage into negative decisions), and automatic effective recall. Count every actual subscriber in the effective-recall denominator. Compare the entire feasible frontier and report infeasibility.
+- [ ] Refine the following **prototype feasibility targets** against each arm's authenticated reference. Preserving subscription recovery is primary. A ten-percentage-point concession in effective recall would be substantial and needs business justification before adoption. The proposed coverage range gives no basis for forcing arbitrary abstentions.
+
+| Arm | Precision | NPV | Automatic effective recall | Automatic coverage |
+|---|---:|---:|---:|---:|
+| GLASS | ≥0.33 | ≥0.967 | ≥0.59 | 50–98% |
+| OPAQUE | ≥0.45 | ≥0.963 | ≥0.52 | 50–98% |
+
+- [ ] Benchmark the original PR 39 and optimized PR 45 four-stage cascades, the PR 46 raw EBM B and native Meta-XGBoost references, and the strongest standalone OPAQUE ranking control. Step 2B identifies Stage 3 XGBoost (training OOF AP 0.42262) in its [decision table](../research_logs/pr46/c2_20261205_190212/decision_table.json). Keep these roles distinct.
+- [ ] Compare reasonably tuned LR, MLP, EBM and XGBoost on original versus engineered inputs under common training partitions. Restrict original features to those available at decision time, enforce the leakage exclusions and fit preprocessing locally. Reuse compatible results by identity. Proposed benchmark ceiling to lock in Commit 1: eight model/feature cells, two configurations per missing cell, five training folds (at most 80 estimator fits, fewer with reuse). Count all tuning, calibration and refits before starting, and stop at the registered budget. PR 51 owns the comprehensive standalone comparison.
+- [ ] Bound publication verification to the original Moro et al. (2011) study, its 2014 temporal follow-up, and the reported Gehad et al. (2026) leakage-aware study. Verify bibliographic identity, dataset variant, exclusions, feature timing, splits, calibration, thresholds and metric definitions from primary sources. Check the reported stacking versus calibrated LightGBM result before quoting any values. Record unverifiable or incomparable endpoints explicitly. These are external descriptive references. Only the internal matched protocol supports controlled comparisons.
+- [ ] Compare precision at matched effective recall, effective recall at matched precision, selective risk at matched coverage, class retention, precision, recall, F1, F2, AP and ROC-AUC for ranking scores, and calibration for probability outputs. Report whole-system loss under the original registered PR 45/46 review assumptions and separately under prospective assumptions. An autonomous abstention and a beneficial human referral answer different questions.
+- [ ] For error enrichment, lock a full-coverage comparator and its binary calls on the same rows before examining abstention. Compare the fraction of those calls that would be wrong among abstained rows with the fraction wrong among automatically issued rows. Report both counts and denominators, including empty groups or undefined ratios. Include each standalone's own two-cut policy, the full-coverage references, random deferral and the D5 oracle.
+
+### Commit 2 — Working GLASS-A0 and first evaluation
+
+- [ ] Implement LR → EBM → symbolic three-action arbiter. Start with an EBM certainty filter and run the existing two-pass ILP on the honest fitting-local remainder. Reuse predicates, bins and solver machinery. Supply LR and EBM probabilities, agreement, disagreement and conditional evidence. Record the filter, fired rules, thresholds and final action per row. Preserve mathematical and symbolic interpretability.
+
+### Commit 3 — Working OPAQUE-A0 and OPAQUE-B0 and first evaluations
+
+- [ ] Implement MLP → XGBoost → RF three-action arbiter by reusing the RF two-pass thresholds, nested eligibility checks and inner OOF remainder construction.
+- [ ] Implement MLP → XGBoost → dual one-sided Meta-XGBoost. Optimize the positive decision subject to its precision constraint and the negative decision subject to its NPV or leakage constraint. Issue the unique eligible action and abstain on conflicts or when neither qualifies. Measure achieved constraints and optimize OPAQUE independently. Class weighting alone establishes no formal Neyman–Pearson guarantee.
+
+### Commit 4 — Empirical corrections and justified alternatives
+
+- [ ] Use one bounded correction cycle with at most two written-hypothesis iterations. Compare negative-first, positive-first and EBM-filter-plus-ILP ordering where the observed error or coverage pattern warrants it. GLASS-B preserves LR → symbolic router → EBM and passes the original routing evidence to a symbolic final arbiter. OPAQUE-C retains the original four-stage upstream arrangement and revises the final selective decision only if justified.
+- [ ] Ablate each upstream model's evidence at matched conditions. If either contributes little, revise its use or record insufficient complementarity. A standalone winner remains a control. Consider LR additive contributions and EBM term/interaction contributions as arbitration inputs. Start the prototype with archived probabilities. Reuse authenticated contributions first. Allow five fitting-local EBM refits once, conditional on lineage and whole-fold reproduction of the archived raw OOF scores. Report differing rows before use. If reproduction fails, scope a versioned fixed-precision Stage 3 contract here, otherwise defer numerical sensitivity to PR 52.
+
+### Commit 5 — Bounded refinement, stability and validation
+
+- [ ] Per arm and iteration use frozen upstream outputs, zero routine upstream fits and at most four configurations. Per configuration allow about 30 GLASS two-pass rule fits with existing CBC limits or about 60 OPAQUE RF/XGB fits. Cap elapsed time per arm per iteration at two hours for GLASS and one hour for OPAQUE. Restrict Optuna to this commit, at most 50 trials per arm, within registered fit and time budgets.
+- [ ] Proposed continuation criteria for Commit 1 registration: satisfy both certainty constraints and the recall floor, ≥2× counterfactual error enrichment, and ≥10% lower selective risk at matched coverage than both the reference cascade and strongest standalone's own confidence ordering. Require a pooled benefit with consistent direction in at least four of five folds, fold coverage SD ≤0.05, and degradation when either model's evidence is removed. Evaluate per-fold cuts, rules, coverage and shared-draw uncertainty. Stop failures after the bounded correction cycle and publish the negative result.
+- [ ] Fit all new transformations, predicates, rules and thresholds within fitting partitions. Construct remainder membership from fitting-local out-of-fold decisions. Frozen-input comparisons inherit F39 dependence even with a cross-fitted final arbiter. Keep the historical final test population closed and all spent transfer allocations closed. Scope stronger end-to-end validation once a prototype demonstrates practical value.
+
+### Commit 6 — Validate, freeze and hand off
+
+- [ ] Complete regression, trace and artifact verification, freeze eligible research configurations, document limitations and publish notebook evidence. Register comparison amendment v1.2.0 against v1.1.0 before any test-side use of new architectures or PR 46 references. Name frozen identities, roles, contrast families, margins, multiplicity, populations, denominators and coverage. Record unresolved arms explicitly. Insert a bounded refinement PR only for a concrete promising but unstable result.
+
+### Downstream handoffs
+
+| Historical roadmap PR | Current PR | Responsibility |
+|---|---|---|
+| 47 | 48 | Comparison-ready notebooks and developer configuration |
+| 48 | 49 | Repository consolidation and Phase 2 completion gate |
+| 49 | 50 | Controlled cascade comparisons |
+| 50 | 51 | Comprehensive standalone baselines |
+| 51 | 52 | Robustness and methodological sensitivity |
+| 52 | 53 | Publication-ready exports |
+
+Use the historical identifiers when reading sealed specifications, including `contrasts.pr49` in the comparison amendment. Its current execution owner is PR 50. Earlier PR 42 records used PR 49 for temporal robustness. Follow the scientific responsibility: PR 52 owns the chronological protocol, past-only encodings, binning sensitivity and the deferred `past_density` comparison.
+
+---
+
+## PR 48 — Comparison-Ready Notebooks and Developer Configuration
+
+**Objective:** Finalize the GLASS and black-box cascade notebooks as clear, reproducible presentations of the existing four-stage cascades and any qualifying PR 47 selective architectures, and implement the developer configuration surface.
 
 - [ ] Consolidate verbose notebook outputs into concise stage summaries.
 - [ ] Build or reuse shared plotting and diagnostic utilities.
 - [ ] Present architecture diagrams, feature and voter contributions, and performance results.
 - [ ] Show routing as Pass 1 / Pass 2 / abstain rather than a binary outcome, including in the cascade trace.
 - [ ] Include coverage, calibration, and stage-level diagnostics.
-- [ ] Distinguish the frozen PR 39 baseline, the PR 45 research baseline and the architectures selected in PR 46.
+- [ ] Label PR 39 and PR 45 four-stage baselines, PR 46 experimental references and PR 47 selective candidates separately. Preserve each historical replay path.
 - [ ] Relocate research and comparison cells to the Training Research and Comparative Analysis notebooks, and remove duplicate training logic and unnecessary computation.
 - [ ] Reproduce Phase 1 from the Phase 1 tag: its reproduction tooling depends on the PR 39 notebook cell headers.
 - [ ] Standardize comparison-ready artifact manifests and loaders.
 - [ ] Run both notebooks in clean kernels and confirm deterministic reproduction and preserved contracts.
-- [ ] Implement the developer configuration for all four stages documented in PR 45 Step 5C and updated in PR 46. Show each preset's operating range, adoption status and transfer status.
+- [ ] Extend the PR 45 developer configuration to three- or four-stage architectures and positive, negative and abstention traces. Show each preset's operating range, adoption status and transfer status.
 - [ ] Freeze and tag the comparison-ready optimized cascade implementations.
 
 **Deliverable:** Two finalized cascade notebooks, a documented developer configuration, and a versioned, reproducible comparison baseline.
 
 ---
 
-## PR 48 — Repository and Configuration Consolidation
+## PR 49 — Repository and Configuration Consolidation
 
 **Objective:** Resolve remaining technical debt, consolidate the repository and its configuration, and establish a clean, reproducible foundation for Phase 3 comparative research.
 
@@ -156,7 +215,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 - [ ] Investigate and address the Joblib/Loky shutdown traceback, subject to upstream compatibility and validation.
 - [ ] Measure repository size, lines of code, duplication, and artifact inventory before consolidation.
 - [ ] Consolidate duplicated code, utilities, tests, documentation, and unnecessary infrastructure.
-- [ ] Consolidate stage configuration behind the developer configuration surface established in PR 47, preserving historical configurations and replay.
+- [ ] Consolidate stage configuration behind the developer configuration surface established in PR 48, preserving historical configurations and replay.
 - [ ] Remove obsolete code, dependencies, and redundant computation while preserving required compatibility.
 - [ ] Consolidate research-log organization and archive redundant artifacts without destroying historical scientific evidence.
 - [ ] Preserve run identities, checksum integrity, artifact compatibility, historical reproduction paths, and frozen comparison contracts.
@@ -168,7 +227,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 **Deliverable:** A consolidated, validated, publicly presentable research repository with minimal technical debt, preserved scientific provenance, and a reproducible Phase 2 comparison baseline.
 
-**Phase 2 completion gate:** All required scientific and engineering objectives are complete or formally dispositioned. The optional lightweight GLASS development utility does not block completion.
+**Phase 2 completion gate:** Report, by arm, evidence of a working multi-model selective cascade, demonstrable complementary-model value, meaningful abstention, competitive predictive and selective performance, stable operating policies and reproducible scientific evidence. GLASS also requires mathematically interpretable decisions. Identify every unresolved requirement and its evidence gap before declaring completion. The optional lightweight GLASS development utility does not block completion.
 
 ---
 
@@ -176,7 +235,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 **Objective:** Compare the finalized cascades and standalone models under the registered protocol, with robust statistical analysis and explicit claim boundaries.
 
-## PR 49 — Controlled Cascade Comparisons
+## PR 50 — Controlled Cascade Comparisons
 
 ### Comparison Infrastructure
 
@@ -184,7 +243,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 - [ ] Load frozen artifacts without retraining.
 - [ ] Enforce feature, split, model, and provenance compatibility, and reject stale or mismatched artifacts.
 - [ ] Add targeted tests for comparison loaders and metric calculations.
-- [ ] Implement the comparison questions, metrics, and result schemas registered in PR 45 Step 5C, with any amendment registered in PR 46 before test-side evaluation.
+- [ ] Implement the comparison questions, metrics, and result schemas registered in PR 45 Step 5C, under amendment v1.1.0. Require prospective v1.2.0 before test-side use of PR 47 architectures or PR 46 references.
 - [ ] Before any test-side evaluation, register and fit the one crossover arbiter PR 45 did not freeze: searched Meta-XGBoost on the GLASS upstream, on all training rows under the PR 45 full-population procedure. The other three cells are frozen: the GLASS formula and black-box Meta from PR 45 Commit 6, and the formula on the black-box upstream from PR 39.
 
 ### Cascade Comparison
@@ -193,7 +252,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 - [ ] Stage-level performance and complementarity.
 - [ ] Registered 2×2 Stage 4 arbiter crossover (four cells).
 - [ ] Report the prospectively registered GLASS normalized-margin contrasts separately from the four-cell crossover, carrying forward their PR 45 disposition.
-- [ ] Report the PR 45 baseline, the architectures selected in PR 46 and the research comparators by their registered roles.
+- [ ] Report the PR 45 baselines, PR 46 experimental references, eligible PR 47 selective cascades and historical comparators under their registered roles.
 - [ ] Matched positive-flag-budget comparisons.
 - [ ] Matched abstention-coverage comparisons.
 - [ ] Coverage-prescription comparison:
@@ -214,7 +273,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 ---
 
-## PR 50 — Standalone Model Baselines
+## PR 51 — Standalone Model Baselines
 
 ### Glass-Box Candidates
 
@@ -247,7 +306,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 ---
 
-## PR 51 — Robustness and Further Investigations
+## PR 52 — Robustness and Further Investigations
 
 ### Robustness
 
@@ -291,7 +350,7 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 ## Phase 4 — Paper Readiness and Final Research Freeze
 
-## PR 52 — Publication-Ready Research Exports
+## PR 53 — Publication-Ready Research Exports
 
 - [ ] Finalize the research questions and accepted comparison claims.
 - [ ] Export publication-quality figures and tables.
@@ -311,8 +370,8 @@ PR 46 asks whether better evidence, reliability estimation or a clearer objectiv
 
 ## Deferred Engineering and Optional Research
 
-- [ ] **Cross-platform compatibility (planned for PR 47)** Evaluate Windows, Linux, and macOS portability, including LF/CRLF, paths and notebook execution. Fix reproducible blockers in touched PR 44 paths with focused checks. Defer platform-wide CI and dependency changes to separate work.
-- [ ] **PuLP 4.x migration (planned for PR 47)** PuLP 4.0 removes the bundled CBC binary and `PULP_CBC_CMD`, from which `ilp_builder.py` reads its pinned CBC path (`_BUNDLED_CBC`). CBC then comes from the `pulp[cbc]` extra or a `cbc` executable on `PATH`, possibly a different build from CBC 2.10.3, and PuLP 4.0 changes other modelling and solve APIs (see its 3.x-to-4.0 migration guide). Migrating requires a dependency change, a new solver pin, and solver-parity validation against the accepted Stage 2 selections (objectives, termination statuses, time-limit and feasible-but-not-optimal outcomes, and the CBC log parsing in `parse_cbc_log`), as a separately versioned Stage 2 change. Until then, keep `pulp>=2.8,<4`.
-- [ ] **Joblib/Loky shutdown traceback (planned for PR 48)** On Windows (Python 3.14.3, Joblib 1.6.0 with vendored Loky 3.6.0, ipykernel 6.31.0), the Joblib/Loky resource tracker can print a `KeyError` traceback for a `joblib_memmapping_folder_` entry during kernel shutdown, after notebook execution has completed. Local reproduction supports a shutdown-order conflict: ipykernel terminates the tracker, and Joblib's exit-time cleanup restarts it with an empty registry. No effect on notebook results, accepted artifacts, or execution records has been observed, and no repository change is required (`research_logs/pr41/pr41_loky_resource_tracker.md`). [Joblib PR #1829](https://github.com/joblib/joblib/pull/1829) concerns temporary-folder registration and cleanup and may address it; before upgrading Joblib, repeat the isolated reproduction with the candidate release.
-- [ ] **Repository consolidation (planned for PR 48)** After PR 47 and before announcing Phase 2 completion, measure and reduce duplicated code, tests, documentation, and unnecessary infrastructure. Consolidate research-log organization while preserving historical scientific evidence, run identities, checksum integrity, artifact compatibility, and reproduction paths. Archive redundant artifacts without destroying evidence. Resolve or formally disposition remaining engineering issues, verify scientific behavior through regression and reproducibility validation, and finalize public-facing documentation. PR 48 serves as the Phase 2 completion gate. The optional lightweight GLASS development utility does not block completion.
+- [ ] **Cross-platform compatibility (planned for PR 48)** Evaluate Windows, Linux, and macOS portability, including LF/CRLF, paths and notebook execution. Fix reproducible blockers in touched PR 44 paths with focused checks. Defer platform-wide CI and dependency changes to separate work.
+- [ ] **PuLP 4.x migration (planned for PR 49)** PuLP 4.0 removes the bundled CBC binary and `PULP_CBC_CMD`, from which `ilp_builder.py` reads its pinned CBC path (`_BUNDLED_CBC`). CBC then comes from the `pulp[cbc]` extra or a `cbc` executable on `PATH`, possibly a different build from CBC 2.10.3, and PuLP 4.0 changes other modelling and solve APIs (see its 3.x-to-4.0 migration guide). Migrating requires a dependency change, a new solver pin, and solver-parity validation against the accepted Stage 2 selections (objectives, termination statuses, time-limit and feasible-but-not-optimal outcomes, and the CBC log parsing in `parse_cbc_log`), as a separately versioned Stage 2 change. Until then, keep `pulp>=2.8,<4`.
+- [ ] **Joblib/Loky shutdown traceback (planned for PR 49)** On Windows (Python 3.14.3, Joblib 1.6.0 with vendored Loky 3.6.0, ipykernel 6.31.0), the Joblib/Loky resource tracker can print a `KeyError` traceback for a `joblib_memmapping_folder_` entry during kernel shutdown, after notebook execution has completed. Local reproduction supports a shutdown-order conflict: ipykernel terminates the tracker, and Joblib's exit-time cleanup restarts it with an empty registry. No effect on notebook results, accepted artifacts, or execution records has been observed, and no repository change is required (`research_logs/pr41/pr41_loky_resource_tracker.md`). [Joblib PR #1829](https://github.com/joblib/joblib/pull/1829) concerns temporary-folder registration and cleanup and may address it; before upgrading Joblib, repeat the isolated reproduction with the candidate release.
+- [ ] **Repository consolidation (planned for PR 49)** After PR 48 and before announcing Phase 2 completion, measure and reduce duplicated code, tests, documentation, and unnecessary infrastructure. Consolidate research-log organization while preserving historical scientific evidence, run identities, checksum integrity, artifact compatibility, and reproduction paths. Archive redundant artifacts without destroying evidence. Resolve or formally disposition remaining engineering issues, verify scientific behavior through regression and reproducibility validation, and finalize public-facing documentation. PR 49 serves as the Phase 2 completion gate. The optional lightweight GLASS development utility does not block completion.
 - [ ] **Lightweight GLASS development utility (optional feature)** A small command-driven tool (`run script`, `run notebook`, `run cell`, `apply test`, `scan artifacts`) that reuses existing Python, pytest, notebook, and artifact utilities, protects accepted artifacts, never retrains unexpectedly, and leaves Git operations to Git. Evaluate when its workflow benefit justifies implementation.
