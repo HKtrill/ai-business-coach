@@ -1,0 +1,1407 @@
+{
+  "agreement": [
+    {
+      "arms": [
+        "glass",
+        "blackbox"
+      ],
+      "check": "step4b.scientific_verification",
+      "passed": true,
+      "values": {
+        "status": "passed"
+      }
+    },
+    {
+      "arms": [
+        "glass",
+        "blackbox"
+      ],
+      "check": "step5b.chain",
+      "passed": true,
+      "values": {
+        "plan": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+        "preflight": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+        "selection": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+        "step5a": "c5_20261208_030307"
+      }
+    },
+    {
+      "arms": [
+        "glass",
+        "blackbox"
+      ],
+      "check": "step5b.allocation_spent",
+      "passed": true,
+      "values": {
+        "names": "c5_20261208_114845",
+        "receipt": "allocation_c5_20261208_030307.txt"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step4b.handoff",
+      "passed": true,
+      "values": {
+        "decision": "not promoted",
+        "fallback": "B at its matched cuts (full coverage)"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5a.review_not_promoted",
+      "passed": true,
+      "values": {
+        "dispositions": {
+          "glass.joint": {
+            "descriptive": "improved",
+            "disposition": "blocked companion",
+            "reason": "its predecessor did not pass: secondary (95%) only, no label"
+          },
+          "glass.reliability": "comparable",
+          "glass.reliability_operational": {
+            "descriptive": "comparable",
+            "disposition": "blocked companion",
+            "reason": "its predecessor did not pass: secondary (95%) only, no label"
+          },
+          "glass.review": "comparable"
+        }
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5a.selection_equals_handoff",
+      "passed": true,
+      "values": {
+        "architecture": "glass.B"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5b.disposition_equals_freeze",
+      "passed": true,
+      "values": {
+        "architecture": "glass.B"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5b.architecture_and_cuts",
+      "passed": true,
+      "values": {
+        "architecture": "glass.B",
+        "nested": [
+          0.4046974855259348,
+          0.40866324074891264,
+          0.40534354316457416,
+          0.4046974855259348,
+          0.40280706174110587
+        ]
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5b.policy_file",
+      "passed": true,
+      "values": {
+        "cut": 0.40572009452268815,
+        "policy": "glass_full_coverage.json",
+        "policy_kind": "full coverage",
+        "review": null,
+        "sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5b.fit_accounting",
+      "passed": true,
+      "values": {
+        "attempted": 0,
+        "upstream": 0
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step5b.deployment_rule",
+      "passed": true,
+      "values": {
+        "deployment_validated": false,
+        "exact_artifact_transfer": "inconclusive",
+        "executable": true,
+        "transfer": "failed"
+      }
+    },
+    {
+      "arms": [
+        "glass"
+      ],
+      "check": "step4a.producer_frozen",
+      "passed": true,
+      "values": {
+        "model": {
+          "bytes": 8296795,
+          "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+          "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+        }
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step4b.handoff",
+      "passed": true,
+      "values": {
+        "decision": "not promoted",
+        "fallback": "the Meta native calls (full coverage)"
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5a.review_not_promoted",
+      "passed": true,
+      "values": {
+        "dispositions": {
+          "blackbox.review": "comparable"
+        }
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5a.selection_equals_handoff",
+      "passed": true,
+      "values": {
+        "architecture": "blackbox.meta"
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5b.disposition_equals_freeze",
+      "passed": true,
+      "values": {
+        "architecture": "blackbox.meta"
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5b.architecture_and_cuts",
+      "passed": true,
+      "values": {
+        "architecture": "blackbox.meta",
+        "nested": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5b.policy_file",
+      "passed": true,
+      "values": {
+        "cut": 0.5,
+        "policy": "blackbox_full_coverage.json",
+        "policy_kind": "full coverage",
+        "review": null,
+        "sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581"
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5b.fit_accounting",
+      "passed": true,
+      "values": {
+        "attempted": 0,
+        "upstream": 0
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "step5b.deployment_rule",
+      "passed": true,
+      "values": {
+        "deployment_validated": false,
+        "exact_artifact_transfer": "inconclusive",
+        "executable": true,
+        "transfer": "inconclusive"
+      }
+    },
+    {
+      "arms": [
+        "blackbox"
+      ],
+      "check": "pr45.artifact_reused",
+      "passed": true,
+      "values": {
+        "model": {
+          "bytes": 57022,
+          "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+          "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+        }
+      }
+    },
+    {
+      "arms": [
+        "glass",
+        "blackbox"
+      ],
+      "check": "fit_accounting",
+      "passed": true,
+      "values": {
+        "step2b": {
+          "calibration_fits": 0,
+          "estimator_fits": 0,
+          "test_rows_read": 0,
+          "upstream_fits": 0
+        },
+        "step3b": {
+          "blackbox": {
+            "cap": 150,
+            "charged": 70
+          },
+          "glass": {
+            "cap": 150,
+            "charged": 86
+          }
+        },
+        "step4b": {
+          "blackbox": {
+            "charged": 50,
+            "registered": 50,
+            "upstream": 0
+          },
+          "glass": {
+            "charged": 114,
+            "registered": 115,
+            "upstream": 0
+          }
+        },
+        "step5a": 0
+      }
+    }
+  ],
+  "artifacts": {
+    "blackbox": {
+      "detail": {
+        "architecture": "blackbox.meta",
+        "loaded": "dict",
+        "model": {
+          "bytes": 57022,
+          "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+          "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+        },
+        "policy": "blackbox_full_coverage.json"
+      },
+      "state": "passed"
+    },
+    "glass": {
+      "detail": {
+        "architecture": "glass.B",
+        "loaded": "Stage3Artifact",
+        "model": {
+          "bytes": 8296795,
+          "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+          "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+        },
+        "policy": "glass_full_coverage.json"
+      },
+      "state": "passed"
+    }
+  },
+  "authenticators": {
+    "pr45.landscape": {
+      "detail": {
+        "arrays": 311
+      },
+      "state": "passed"
+    },
+    "step2b": {
+      "detail": {
+        "archive": 619,
+        "dependencies": "every Step 2A dependency holds now",
+        "restrictions": []
+      },
+      "state": "passed"
+    },
+    "step3b": {
+      "detail": {
+        "evaluation": 58,
+        "predictions": 84
+      },
+      "state": "passed"
+    },
+    "step4a": {
+      "detail": {
+        "contract": "passed"
+      },
+      "state": "passed"
+    },
+    "step4b": {
+      "detail": {
+        "archive": 822,
+        "complete": true,
+        "scientific": "passed"
+      },
+      "state": "passed"
+    },
+    "step5b.transfer_scores": {
+      "detail": {
+        "arrays": 17
+      },
+      "state": "passed"
+    }
+  },
+  "claim": "Fit-free verification of accepted training-side research evidence: record, archive, policy and artifact integrity and cross-step agreement. It establishes no predictive, selective, transfer or deployment claim beyond what the accepted records state, and no test row is read.",
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/pr46_checkpoint.py": "b1f25a952eb90aef88fdfdd7a69aa92fc12b769057eea449d6afe2504229cb5b",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "251eb95299f1efdf910bb6879998a89d599ecc50",
+    "tree": {
+      "code_sha256": "517d6b3188bf0df56dd0a1ace374bf08b43311f368ccfaef388f3f5a26e00b63",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 556
+    },
+    "uncommitted_tracked_changes": false
+  },
+  "content_sha256": "90bdf02635bc3fc5e371696925e7abbddfd13b605363d25bc46f886f33a84dd9",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "findings": [
+    {
+      "arm": "glass",
+      "evidence": {
+        "ap": "worse",
+        "loss": "worse",
+        "rule": "S5",
+        "status": "not supported"
+      },
+      "holds": true,
+      "id": "glass.stage_value_gate",
+      "statement": "The historical Stage 4 procedure did not establish incremental value over its strongest upstream control under the registered stage-value gate."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "decision": "not promoted",
+        "frozen_review": null
+      },
+      "holds": true,
+      "id": "glass.no_review_promoted",
+      "statement": "No review policy was promoted."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "architecture": "glass.B",
+        "cut": 0.40572009452268815,
+        "policy": "full coverage"
+      },
+      "holds": true,
+      "id": "glass.full_coverage_freeze",
+      "statement": "The selected procedure was frozen with full coverage."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "rows": 16,
+        "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+      },
+      "holds": true,
+      "id": "glass.executable",
+      "statement": "Stage 4 scoring executability was established with caller-aligned upstream outputs."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "deployment_validated": false
+      },
+      "holds": true,
+      "id": "glass.not_deployment_validated",
+      "statement": "Deployment validation was not established."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "ap": "worse",
+        "loss": "comparable",
+        "rule": "S5",
+        "status": "not supported"
+      },
+      "holds": true,
+      "id": "blackbox.stage_value_gate",
+      "statement": "The historical Stage 4 procedure did not establish incremental value over its strongest upstream control under the registered stage-value gate."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "decision": "not promoted",
+        "frozen_review": null
+      },
+      "holds": true,
+      "id": "blackbox.no_review_promoted",
+      "statement": "No review policy was promoted."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "architecture": "blackbox.meta",
+        "cut": 0.5,
+        "policy": "full coverage"
+      },
+      "holds": true,
+      "id": "blackbox.full_coverage_freeze",
+      "statement": "The selected procedure was frozen with full coverage."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "rows": 16,
+        "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+      },
+      "holds": true,
+      "id": "blackbox.executable",
+      "statement": "Stage 4 scoring executability was established with caller-aligned upstream outputs."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "deployment_validated": false
+      },
+      "holds": true,
+      "id": "blackbox.not_deployment_validated",
+      "statement": "Deployment validation was not established."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "architecture": "glass.B",
+        "pathway": [
+          "simplification: noninferior to PR 45 with a traceability gain"
+        ],
+        "routes": {
+          "A": {
+            "qualifies": false,
+            "slots": {
+              "ap": "improved",
+              "loss": "noninferior"
+            }
+          },
+          "B": {
+            "qualifies": true,
+            "slots": {
+              "ap": "improved",
+              "loss": "noninferior"
+            }
+          }
+        }
+      },
+      "holds": true,
+      "id": "glass.simplification",
+      "statement": "Raw EBM B qualified through noninferior simplification, not qualifying superiority."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "slots": {
+          "ap": "improved",
+          "loss": "noninferior"
+        }
+      },
+      "holds": true,
+      "id": "glass.fusion",
+      "statement": "The richer numerical fusion procedure (superiority route A, candidate C) did not establish sufficient incremental value."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "reviewed": 126,
+        "sent": {
+          "fn": 0,
+          "fp": 112,
+          "tn": 0,
+          "tp": 14
+        }
+      },
+      "holds": true,
+      "id": "glass.review_population",
+      "statement": "The experimental reliability-based review policy deferred 126 rows: 112 false positives and 14 true positives."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "deferral_value": false,
+        "verdict": "comparable"
+      },
+      "holds": true,
+      "id": "glass.review_failed",
+      "statement": "Review failed the practical-improvement and deferral-value requirements."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "auto_reject_loss": 0.26861911987860393,
+        "disabled_loss": 0.2711684370257967,
+        "review_loss": 0.26872534142640364
+      },
+      "holds": true,
+      "id": "glass.auto_reject_cheaper",
+      "statement": "Automatic rejection of the same population was slightly less expensive than perfect review under the registered costs."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "cut": 0.40572009452268815
+      },
+      "holds": true,
+      "id": "glass.cut",
+      "statement": "Frozen with full coverage at classification cut 0.40572009452268815."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "transfer": "failed"
+      },
+      "holds": true,
+      "id": "glass.transfer_sensitivity_failed",
+      "statement": "Its registered transfer sensitivity failed."
+    },
+    {
+      "arm": "glass",
+      "evidence": {
+        "artifact_cut": 0.40572009452268815,
+        "exact_artifact_transfer": "inconclusive",
+        "pool_cut": 0.40333219937223774
+      },
+      "holds": true,
+      "id": "glass.exact_transfer_inconclusive",
+      "statement": "Its final frozen cut differs from the tested fitting-pool cut, leaving exact frozen-policy transfer inconclusive."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "architecture": "blackbox.meta",
+        "eligible_routes": []
+      },
+      "holds": true,
+      "id": "blackbox.reference",
+      "statement": "Native Meta-XGBoost remained the retained research reference."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "ap_benefit": 0.01608087888652493,
+        "ap_verdict": "noninferior",
+        "partial_aurc_increase": 0.00732834813276334
+      },
+      "holds": true,
+      "id": "blackbox.challenger",
+      "statement": "The predictive challenger (superiority route A, candidate C) improved average precision descriptively but failed the registered partial-AURC safeguard."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "control": {
+          "ece": 0.0014620721846713457,
+          "log_loss": 0.2773313372406176
+        },
+        "raw": {
+          "ece": 0.2796556614884295,
+          "log_loss": 0.5175833872224977
+        }
+      },
+      "holds": true,
+      "id": "blackbox.reliability_estimation",
+      "statement": "Independent score-only reliability estimation substantially improved probability estimation (recalibration of the class-balanced raw score)."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "reviewed": {
+          "primary": 0,
+          "sensitivity": 0
+        }
+      },
+      "holds": true,
+      "id": "blackbox.zero_reviewed",
+      "statement": "Zero rows were reviewed at either registered review capacity."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "cut": 0.5
+      },
+      "holds": true,
+      "id": "blackbox.cut",
+      "statement": "Native Meta-XGBoost was frozen at its existing classification cut 0.5 with full coverage."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "fits": 0,
+        "scope": "PR45 full-training artifact reused"
+      },
+      "holds": true,
+      "id": "blackbox.artifact_reused",
+      "statement": "The PR 45 artifact was reused without additional estimator fitting."
+    },
+    {
+      "arm": "blackbox",
+      "evidence": {
+        "exact_artifact_transfer": "inconclusive",
+        "transfer": "inconclusive"
+      },
+      "holds": true,
+      "id": "blackbox.transfer_inconclusive",
+      "statement": "Historical native Meta transfer remains inconclusive."
+    }
+  ],
+  "format": "pr42.research_record/1",
+  "handoff": {
+    "blackbox": {
+      "blocked_by": [],
+      "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path",
+      "status": "verified research reference"
+    },
+    "glass": {
+      "blocked_by": [],
+      "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path",
+      "status": "verified research reference"
+    }
+  },
+  "matrix": {
+    "blackbox": {
+      "accounting": {
+        "fits": {
+          "step2b": {
+            "calibration_fits": 0,
+            "estimator_fits": 0,
+            "test_rows_read": 0,
+            "upstream_fits": 0
+          },
+          "step3b": {
+            "cache_hits": 15,
+            "cap": 150,
+            "charged": 70
+          },
+          "step4b": {
+            "attempted": 50,
+            "cache_hits": 0,
+            "cap": 300,
+            "charged": 50
+          },
+          "step5a": 0,
+          "step5b": {
+            "attempted": 0,
+            "upstream": 0
+          }
+        },
+        "seconds": {
+          "step2b": 342.1311688000569,
+          "step3b": 123.56283880001865,
+          "step4b": 20.368026899988763,
+          "step5b": 0.05029629997443408
+        },
+        "warnings": {
+          "step2b": 0,
+          "step3b": 0,
+          "step4b": 0,
+          "step5b": 0
+        }
+      },
+      "alternatives": {
+        "historical_experimental": {
+          "balanced": {
+            "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+            "transfer": "inconclusive"
+          },
+          "precision_oriented": {
+            "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+            "transfer": "inconclusive"
+          },
+          "primary": {
+            "adoption": "registered experimental configuration, not adopted: fails own native recall",
+            "transfer": "inconclusive"
+          }
+        },
+        "native_fallback": {
+          "coverage": 1.0,
+          "effective_recall": 0.6158405172413793,
+          "kind": "native full coverage",
+          "loss": 0.18965098634294386,
+          "precision": 0.40225233151504486
+        },
+        "predictive_routes": {
+          "A": {
+            "qualifies": false,
+            "safeguards": false,
+            "slots": {
+              "ap": "noninferior",
+              "loss": "comparable"
+            }
+          },
+          "B": {
+            "qualifies": false,
+            "safeguards": false,
+            "slots": {
+              "ap": "noninferior",
+              "loss": "comparable"
+            }
+          }
+        },
+        "review": {
+          "blackbox.review": "comparable"
+        }
+      },
+      "artifact": {
+        "model": {
+          "bytes": 57022,
+          "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+          "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+        },
+        "policy": "blackbox_full_coverage.json",
+        "policy_sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581"
+      },
+      "existing_architecture": {
+        "stages": [
+          "Stage 1: MLP",
+          "Stage 2: two-pass random-forest router",
+          "Stage 3: XGBoost",
+          "Stage 4: Meta-XGBoost arbiter"
+        ],
+        "status": "unchanged by PR 46: the reference baseline and historical reproduction path"
+      },
+      "incremental_value": {
+        "predictive_labels": {
+          "added_stage4_value": false,
+          "complementary_voter_value": false
+        },
+        "review_labels": {
+          "review_value": false
+        },
+        "stage_value_gate": {
+          "ap_ci95": [
+            -0.023484914950513976,
+            -0.007753411045412617
+          ],
+          "ap_classification": "worse",
+          "loss_ci95": [
+            0.0016084977238239758,
+            0.0036418816388467377
+          ],
+          "loss_classification": "comparable",
+          "rule": "S5",
+          "status": "not supported"
+        }
+      },
+      "operating_policy": {
+        "cut": 0.5,
+        "cut_scope": "sealed native",
+        "nested_cuts": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "policy": "full coverage",
+        "pool_cut": null,
+        "review": null
+      },
+      "scoring_scope": {
+        "executable": true,
+        "fixture_rows": 16,
+        "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+      },
+      "selected_procedure": {
+        "architecture": "blackbox.meta",
+        "pathway": {
+          "classifier": null,
+          "labels": [
+            "no new classifier: the PR 45 reference and its native calls remain"
+          ],
+          "step": 4
+        },
+        "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path"
+      },
+      "transfer": {
+        "deployment_validated": false,
+        "exact_frozen_policy": "inconclusive",
+        "historical_pool": "spent",
+        "pool_cut_equals_artifact_cut": null,
+        "sensitivity": "inconclusive"
+      }
+    },
+    "glass": {
+      "accounting": {
+        "fits": {
+          "step2b": {
+            "calibration_fits": 0,
+            "estimator_fits": 0,
+            "test_rows_read": 0,
+            "upstream_fits": 0
+          },
+          "step3b": {
+            "cache_hits": 19,
+            "cap": 150,
+            "charged": 86
+          },
+          "step4b": {
+            "attempted": 114,
+            "cache_hits": 16,
+            "cap": 300,
+            "charged": 114
+          },
+          "step5a": 0,
+          "step5b": {
+            "attempted": 0,
+            "upstream": 0
+          }
+        },
+        "seconds": {
+          "step2b": 342.1311688000569,
+          "step3b": 123.56283880001865,
+          "step4b": 24.310673599946313,
+          "step5b": 1.3507640999741852
+        },
+        "warnings": {
+          "step2b": 0,
+          "step3b": 0,
+          "step4b": 0,
+          "step5b": 0
+        }
+      },
+      "alternatives": {
+        "historical_experimental": {
+          "balanced": {
+            "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+            "transfer": "failed"
+          },
+          "precision_oriented": {
+            "adoption": "candidate preset, not adopted: fails own native recall by design of its recall offset",
+            "transfer": "inconclusive"
+          },
+          "primary": {
+            "adoption": "registered experimental configuration, not adopted: fails own native recall",
+            "transfer": "failed"
+          }
+        },
+        "native_fallback": {
+          "coverage": 1.0,
+          "effective_recall": 0.6939655172413793,
+          "kind": "native full coverage",
+          "loss": 0.2802124430955994,
+          "precision": 0.2701059033238964
+        },
+        "predictive_routes": {
+          "A": {
+            "qualifies": false,
+            "safeguards": true,
+            "slots": {
+              "ap": "improved",
+              "loss": "noninferior"
+            }
+          },
+          "B": {
+            "qualifies": true,
+            "safeguards": true,
+            "slots": {
+              "ap": "improved",
+              "loss": "noninferior"
+            }
+          }
+        },
+        "review": {
+          "glass.joint": {
+            "descriptive": "improved",
+            "disposition": "blocked companion",
+            "reason": "its predecessor did not pass: secondary (95%) only, no label"
+          },
+          "glass.reliability": "comparable",
+          "glass.reliability_operational": {
+            "descriptive": "comparable",
+            "disposition": "blocked companion",
+            "reason": "its predecessor did not pass: secondary (95%) only, no label"
+          },
+          "glass.review": "comparable"
+        }
+      },
+      "artifact": {
+        "model": {
+          "bytes": 8296795,
+          "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+          "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+        },
+        "policy": "glass_full_coverage.json",
+        "policy_sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051"
+      },
+      "existing_architecture": {
+        "stages": [
+          "Stage 1: logistic regression",
+          "Stage 2: two-pass symbolic ILP router",
+          "Stage 3: explainable boosting machine",
+          "Stage 4: weighted-confidence numerical arbiter"
+        ],
+        "status": "unchanged by PR 46: the reference baseline and historical reproduction path"
+      },
+      "incremental_value": {
+        "predictive_labels": {
+          "added_stage4_value": false,
+          "complementary_voter_value": false,
+          "new_evidence": false
+        },
+        "review_labels": {
+          "operational_reliability_value": false,
+          "reliability_incremental_value": false,
+          "review_value": false
+        },
+        "stage_value_gate": {
+          "ap_ci95": [
+            -0.032808023921189186,
+            -0.016011705376736934
+          ],
+          "ap_classification": "worse",
+          "loss_ci95": [
+            -0.012443095599393019,
+            -0.005614567526555387
+          ],
+          "loss_classification": "worse",
+          "rule": "S5",
+          "status": "not supported"
+        }
+      },
+      "operating_policy": {
+        "cut": 0.40572009452268815,
+        "cut_scope": "outer evaluation",
+        "nested_cuts": [
+          0.4046974855259348,
+          0.40866324074891264,
+          0.40534354316457416,
+          0.4046974855259348,
+          0.40280706174110587
+        ],
+        "policy": "full coverage",
+        "pool_cut": 0.40333219937223774,
+        "review": null
+      },
+      "scoring_scope": {
+        "executable": true,
+        "fixture_rows": 16,
+        "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture"
+      },
+      "selected_procedure": {
+        "architecture": "glass.B",
+        "pathway": {
+          "classifier": "B",
+          "labels": [
+            "simplification: noninferior to PR 45 with a traceability gain"
+          ],
+          "step": 2
+        },
+        "role": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path"
+      },
+      "transfer": {
+        "deployment_validated": false,
+        "exact_frozen_policy": "inconclusive",
+        "historical_pool": "spent",
+        "pool_cut_equals_artifact_cut": false,
+        "sensitivity": "failed"
+      }
+    }
+  },
+  "numerical_stability": {
+    "calibrated_scale": "not measured",
+    "cross_batch_max_abs_difference_log_odds": 0.0023317845303449103,
+    "deferred": "Phase 3; not authorized in PR 46",
+    "engineered": {
+      "features": {
+        "decay_x_density": {
+          "max_abs_difference": 1.734723475976807e-18,
+          "max_ulps": 3,
+          "rows": 7
+        }
+      },
+      "rows_differing": 7
+    },
+    "invariant": false,
+    "probability": {
+      "max_abs_difference_raw_probability": 0.0005761380887625567,
+      "rows_differing": 2
+    },
+    "rows": 256,
+    "status": "recorded, not a contract check: batch invariance is not established by the trace",
+    "terms": {
+      "max_abs_difference_log_odds": 0.002331784530345049,
+      "names": [
+        "decay_x_density"
+      ],
+      "rows_differing": 2
+    },
+    "units": {
+      "cross_batch": "log-odds: the largest |logit(raw probability, full batch) - additive raw score (sample batch)|",
+      "engineered": "feature units: the largest difference of an engineered feature (ULP distance alongside)",
+      "probability": "probability: the largest difference of the raw (uncalibrated) EBM probability",
+      "terms": "log-odds: the largest difference of one EBM term contribution on the additive raw-score (logit) scale"
+    }
+  },
+  "pins": {
+    "commit6": {
+      "step5a.exact_policy_handoff": {
+        "equal": true,
+        "expected": "6a97f214ae5ac720bfcdf7d2af492a4e4189d0b6447e414d65549c6fa3202fe5",
+        "recorded": "6a97f214ae5ac720bfcdf7d2af492a4e4189d0b6447e414d65549c6fa3202fe5"
+      },
+      "step5a.outer_selection": {
+        "equal": true,
+        "expected": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+        "recorded": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30"
+      },
+      "step5b.blackbox_disposition": {
+        "equal": true,
+        "expected": "4cd34e25534f28c51bd022e8d8f88d5b4b658a4af0cb3476e4cab74624d7bce3",
+        "recorded": "4cd34e25534f28c51bd022e8d8f88d5b4b658a4af0cb3476e4cab74624d7bce3"
+      },
+      "step5b.exact_freeze": {
+        "equal": true,
+        "expected": "8e4fb5d03e7cd70979a7e9af096517bd9b90d01cfca7a8a218553e5850f8a7f2",
+        "recorded": "8e4fb5d03e7cd70979a7e9af096517bd9b90d01cfca7a8a218553e5850f8a7f2"
+      },
+      "step5b.exact_policy_plan": {
+        "equal": true,
+        "expected": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+        "recorded": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b"
+      },
+      "step5b.exact_preflight": {
+        "equal": true,
+        "expected": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+        "recorded": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965"
+      },
+      "step5b.exact_transfer_locks": {
+        "equal": true,
+        "expected": "b56c674a92897da7f923640f2c8e8cbb275cbf29d5a7472816b2d99604d7ed79",
+        "recorded": "b56c674a92897da7f923640f2c8e8cbb275cbf29d5a7472816b2d99604d7ed79"
+      },
+      "step5b.exact_transfer_scores": {
+        "equal": true,
+        "expected": "2b8246631611a4ff5aa59e277807401cc140a26ab850564b7c54032136e62902",
+        "recorded": "2b8246631611a4ff5aa59e277807401cc140a26ab850564b7c54032136e62902"
+      },
+      "step5b.execution_readiness": {
+        "equal": true,
+        "expected": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+        "recorded": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965"
+      },
+      "step5b.glass_disposition": {
+        "equal": true,
+        "expected": "b6a9792fc2861ba7daa034481735058f49e47d10509f12e4160c1dbd39e5adf0",
+        "recorded": "b6a9792fc2861ba7daa034481735058f49e47d10509f12e4160c1dbd39e5adf0"
+      }
+    },
+    "comparison": {
+      "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+      "file": "research_logs/pr45/stage4_comparison_v1.json",
+      "verified": true,
+      "version": "1.0.0"
+    },
+    "modules": {
+      "arbiter_operating.RUN": {
+        "accepted": "c3_20261202_013515",
+        "equal": true,
+        "run": "c3_20261202_013515"
+      },
+      "arbiter_refinement.STEP4B": {
+        "accepted": "c4_20261202_130211",
+        "equal": true,
+        "run": "c4_20261202_130211"
+      },
+      "arbiter_selection.OUTER_RUN": {
+        "accepted": "c4_20261207_221216",
+        "equal": true,
+        "run": "c4_20261207_221216"
+      },
+      "exact_policy_freeze.FULL": {
+        "accepted": "c6_20261202_230202",
+        "equal": true,
+        "run": "c6_20261202_230202"
+      },
+      "exact_policy_freeze.STEP5A": {
+        "accepted": "c5_20261208_030307",
+        "equal": true,
+        "run": "c5_20261208_030307"
+      },
+      "predictive_arbitration.STEP3A": {
+        "accepted": "c3_20261206_193423",
+        "equal": true,
+        "run": "c3_20261206_193423"
+      },
+      "predictive_registration.STEP2B": {
+        "accepted": "c2_20261205_190212",
+        "equal": true,
+        "run": "c2_20261205_190212"
+      },
+      "reliability_execution.STEP4A": {
+        "accepted": "c4_20261207_161037",
+        "equal": true,
+        "run": "c4_20261207_161037"
+      },
+      "reliability_registration.STEP3B": {
+        "accepted": "c3_20261207_001604",
+        "equal": true,
+        "run": "c3_20261207_001604"
+      },
+      "stage_value.STEP2A": {
+        "accepted": "c2_20261205_142337",
+        "equal": true,
+        "run": "c2_20261205_142337"
+      },
+      "stage_value_inputs.COMMIT6": {
+        "accepted": "c6_20261202_230202",
+        "equal": true,
+        "run": "c6_20261202_230202"
+      }
+    },
+    "protocol": {
+      "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+      "verified": true,
+      "version": "1.0.1"
+    },
+    "unbound": {
+      "step5b": {
+        "blackbox_full_coverage.json": {
+          "arm": "blackbox",
+          "bound_by": "exact_freeze",
+          "sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581"
+        },
+        "glass_full_coverage.json": {
+          "arm": "glass",
+          "bound_by": "exact_freeze",
+          "sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051"
+        }
+      }
+    }
+  },
+  "replays": {
+    "step2a": {
+      "command": "python -m feature_research.stage_value_inputs --verify c2_20261205_142337",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step2b": {
+      "command": "python -m feature_research.stage_value --verify c2_20261205_190212",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step3a": {
+      "command": "python -m feature_research.predictive_registration --verify c3_20261206_193423",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step3b": {
+      "command": "python -m feature_research.predictive_arbitration --verify c3_20261207_001604",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step4a": {
+      "command": "python -m feature_research.reliability_registration --verify c4_20261207_161037",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step4b": {
+      "command": "python -m feature_research.reliability_execution --verify c4_20261207_221216",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step5a": {
+      "command": "python -m feature_research.arbiter_selection --pr46-outer --verify c5_20261208_030307",
+      "exit": 0,
+      "state": "passed"
+    },
+    "step5b": {
+      "command": "python -m feature_research.exact_policy_freeze --verify c5_20261208_114845",
+      "exit": 0,
+      "state": "passed"
+    }
+  },
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-12-08T23:34:46+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c6_20261208_153446",
+    "started_utc": "2026-12-08T23:34:46+00:00"
+  },
+  "runs": {
+    "pr45.freeze": {
+      "records": {
+        "artifact_freeze": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666",
+        "full_population_fit": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13"
+      },
+      "root": "pr45",
+      "run": "c6_20261202_230202"
+    },
+    "pr45.landscape": {
+      "records": {
+        "landscape_locks": "156e38510efc0023156a6dee9a620aaf7fbafbda6ceb13005480a63583e68ba2",
+        "operating_landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d"
+      },
+      "root": "pr45",
+      "run": "c4_20261202_130211"
+    },
+    "pr45.seal": {
+      "records": {
+        "full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+        "predictive_plan": "1bdcfbc983a4bae82ad2b90a0f0cbec827b63d38e85152eccf489dbcb9e57469",
+        "predictive_seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3"
+      },
+      "root": "pr45",
+      "run": "c3_20261202_013515"
+    },
+    "step2a": {
+      "records": {
+        "diagnostic_registration": "b03b22c89a21a99741ae76b4e090b4d0b6b685a9c5d0b911f6e247bd8e8b436f",
+        "evidence_inventory": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+        "input_boundary": "b6951ee83ff86e2ffde4aff05426f99892d04bb60e2f41a414676fd1a717d2e8",
+        "step2a_runtime": "11567a26b85daa136db5019655bb8de03a0c16e8a825cf77527d43f0fa8687d0"
+      },
+      "root": "pr46",
+      "run": "c2_20261205_142337"
+    },
+    "step2b": {
+      "records": {
+        "decision_table": "65cb722650d316435bb22cd4119fd52bb96b9dd4c2631f5138f0efc4c4d9b289",
+        "headroom": "5a0e00faa289b03e0fbe069d52182c5e1db3bb8d50a6044ae347168e6702fccb",
+        "stage_value": "f16e28194806609ad8d86e34c094eb3bb41cd603c4381029c946b9f9e1f9b3dc",
+        "step2b_runtime": "fa0124e38037f815543f751b83b316bc04c18954aee4062a9ffac9837bbe480f",
+        "voter_recovery": "05d0e8cd243fee6623d3a3f0fc8c2b7bec0cc7611046db100ba1912b325823e0"
+      },
+      "root": "pr46",
+      "run": "c2_20261205_190212"
+    },
+    "step3a": {
+      "records": {
+        "predictive_registration": "2dd13389131fea1b8fc7a8ff641c94c7798c78c950efdae87b0ed6565598864a"
+      },
+      "root": "pr46",
+      "run": "c3_20261206_193423"
+    },
+    "step3b": {
+      "records": {
+        "arbitration_evaluation": "afd3df24bbc78e9ce68648763bf5558bd20d8082b3960a84591a88dd06e2c2fd",
+        "arbitration_fits": "befff51ed000e6d59f2f8f85fdea89450e514de69a61c36f204bcc1e3b1e9562",
+        "arbitration_handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+        "arbitration_plan": "27767582429aad438ac9df1c6fca04313c729d97be0e5760acdac16a1978625e",
+        "step3b_fit_runtime": "1f32ad9e0ae75b7e465a5ff456dd01f1c01841695edeba141844d097bcff40a9",
+        "step3b_runtime": "338fb64e86e7051e63b0299c96ea6ec7c981684a8de168fdda18c9d9b0261322"
+      },
+      "root": "pr46",
+      "run": "c3_20261207_001604"
+    },
+    "step4a": {
+      "records": {
+        "raw_stage3_contract": "b455cf4b08c723e74ca4c8469651d03596d4f18562c7f15f2cc2575ca3bf122e",
+        "reliability_boundary": "0e77d810ae5fa30b527b5d7a156b1f37dca8139479a4d42c090a24f3937998cb",
+        "reliability_registration": "8dfe1c8fa46ecec92a8816fbffdd349d6bf71a92468cf88670a5c6d9746db22b"
+      },
+      "root": "pr46",
+      "run": "c4_20261207_161037"
+    },
+    "step4b": {
+      "records": {
+        "reliability_evaluation": "4f8386563577e6bb2a81341a9cd395bf4f5735296c62777bd192b506f248d1f8",
+        "reliability_fits": "3139115ef0b3a52ee6e7de8bbf165b28baf306ad792c955ef10eab7feb890c67",
+        "reliability_handoff": "e483c4dc1f82e51dc1870e0b771ed836d539958d7872ad45ae643125b024f928",
+        "reliability_plan": "2f4ece9e6f9c12335534a10ff3ce21a55a4999f8327c045b979832db0d928439",
+        "reliability_reproduction": "c91c6bf9be566b9986d070e6083b9ae9fc0065d3adf6712d801165ceab6615a1",
+        "step4b_runtime": "02b8299d320eca5f5484be9bf17b870902f238ccf0761b1383bffd42ba7b55a6"
+      },
+      "root": "pr46",
+      "run": "c4_20261207_221216"
+    },
+    "step5a": {
+      "records": {
+        "exact_policy_handoff": "6a97f214ae5ac720bfcdf7d2af492a4e4189d0b6447e414d65549c6fa3202fe5",
+        "outer_selection": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30"
+      },
+      "root": "pr46",
+      "run": "c5_20261208_030307"
+    },
+    "step5b": {
+      "records": {
+        "blackbox_disposition": "4cd34e25534f28c51bd022e8d8f88d5b4b658a4af0cb3476e4cab74624d7bce3",
+        "exact_freeze": "8e4fb5d03e7cd70979a7e9af096517bd9b90d01cfca7a8a218553e5850f8a7f2",
+        "exact_policy_plan": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+        "exact_preflight": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+        "exact_transfer_locks": "b56c674a92897da7f923640f2c8e8cbb275cbf29d5a7472816b2d99604d7ed79",
+        "exact_transfer_scores": "2b8246631611a4ff5aa59e277807401cc140a26ab850564b7c54032136e62902",
+        "execution_readiness": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+        "glass_disposition": "b6a9792fc2861ba7daa034481735058f49e47d10509f12e4160c1dbd39e5adf0"
+      },
+      "root": "pr46",
+      "run": "c5_20261208_114845"
+    }
+  },
+  "seeds": {},
+  "status": {
+    "findings": "authenticated",
+    "integrity": "passed",
+    "replayed": true,
+    "unavailable": []
+  }
+}

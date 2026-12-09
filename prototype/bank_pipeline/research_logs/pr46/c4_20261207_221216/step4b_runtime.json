@@ -1,0 +1,1316 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/predictive_registration.py": "616a2c82977d456bcb426c4ab08ed497ae5165c2bac4d4511f28a507f3de94e1",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/reliability_registration.py": "9fc87843bc0ec3da4f04f9f4c183c00e6c0050d7d50d368323b21c9e2bc27a29",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "research_logs/pr46/stage_value_supplement_v1.json": "60ec5fedff668ef5c490927493e14ea034696a171aaa17a8d733363ee8b14553",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "9b61b3cb16179ec7638e414c3350d65076a8d9b3",
+    "tree": {
+      "code_sha256": "267ec1883c466b4685926a8fe98243ead1daca1f18a382f8a21085cb29a44e7e",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 550
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "complete": true,
+  "content": {
+    "reliability_evaluation": "4f8386563577e6bb2a81341a9cd395bf4f5735296c62777bd192b506f248d1f8",
+    "reliability_fits": "3139115ef0b3a52ee6e7de8bbf165b28baf306ad792c955ef10eab7feb890c67",
+    "reliability_handoff": "e483c4dc1f82e51dc1870e0b771ed836d539958d7872ad45ae643125b024f928",
+    "reliability_plan": "2f4ece9e6f9c12335534a10ff3ce21a55a4999f8327c045b979832db0d928439",
+    "reliability_reproduction": "c91c6bf9be566b9986d070e6083b9ae9fc0065d3adf6712d801165ceab6615a1"
+  },
+  "content_sha256": "02b8299d320eca5f5484be9bf17b870902f238ccf0761b1383bffd42ba7b55a6",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "fit_seconds": [
+    {
+      "arm": "glass",
+      "key": "reproduction.0",
+      "partition": 0,
+      "seconds": 0.17544199991971254,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.1",
+      "partition": 0,
+      "seconds": 0.17793390003498644,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.2",
+      "partition": 0,
+      "seconds": 0.1772801000624895,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.0",
+      "partition": 1,
+      "seconds": 0.1833810000680387,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.1",
+      "partition": 1,
+      "seconds": 0.1780425999313593,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.2",
+      "partition": 1,
+      "seconds": 0.1808522001374513,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.0",
+      "partition": 2,
+      "seconds": 0.23548050003591925,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.1",
+      "partition": 2,
+      "seconds": 0.1804705000249669,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.2",
+      "partition": 2,
+      "seconds": 0.19123120000585914,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.0",
+      "partition": 3,
+      "seconds": 0.1818576998775825,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.1",
+      "partition": 3,
+      "seconds": 0.18255719996523112,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.2",
+      "partition": 3,
+      "seconds": 0.17688099993392825,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.0",
+      "partition": 4,
+      "seconds": 0.17675799992866814,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.1",
+      "partition": 4,
+      "seconds": 0.1765245001297444,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "reproduction.2",
+      "partition": 4,
+      "seconds": 0.17655329999979585,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.0",
+      "partition": 0,
+      "seconds": 0.37607520003803074,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.1",
+      "partition": 0,
+      "seconds": 0.3371847999515012,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.2",
+      "partition": 0,
+      "seconds": 0.3386303000152111,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.0",
+      "partition": 1,
+      "seconds": 0.5622369998600334,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.1",
+      "partition": 1,
+      "seconds": 0.5629948999267071,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.2",
+      "partition": 1,
+      "seconds": 0.5468214999418706,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.0",
+      "partition": 2,
+      "seconds": 0.9225886000785977,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.1",
+      "partition": 2,
+      "seconds": 0.9170604000100866,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.2",
+      "partition": 2,
+      "seconds": 0.9014591000741348,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.0",
+      "partition": 3,
+      "seconds": 0.3333950999658555,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.1",
+      "partition": 3,
+      "seconds": 0.328272599959746,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.2",
+      "partition": 3,
+      "seconds": 0.3336159000173211,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.0",
+      "partition": 4,
+      "seconds": 0.22128379996865988,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.1",
+      "partition": 4,
+      "seconds": 0.21817760006524622,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "reproduction.2",
+      "partition": 4,
+      "seconds": 0.22090590000152588,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.2",
+      "partition": 0,
+      "seconds": 0.33939490001648664,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.1",
+      "partition": 0,
+      "seconds": 0.3450993000296876,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.0",
+      "partition": 0,
+      "seconds": 0.338082900037989,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.1",
+      "partition": 0,
+      "seconds": 0.11349209991749376,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.0",
+      "partition": 0,
+      "seconds": 0.09364849992562085,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.1",
+      "partition": 0,
+      "seconds": 0.09041299996897578,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.0",
+      "partition": 0,
+      "seconds": 0.09160490008071065,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.1",
+      "partition": 0,
+      "seconds": 0.09398759994655848,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.0",
+      "partition": 0,
+      "seconds": 0.09103869996033609,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.0",
+      "partition": 0,
+      "seconds": 0.005934500019066036,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.100.0",
+      "partition": 0,
+      "seconds": 0.011049299966543913,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.10.0",
+      "partition": 0,
+      "seconds": 0.01035500003490597,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.1",
+      "partition": 0,
+      "seconds": 0.0058935999404639006,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.100.0",
+      "partition": 0,
+      "seconds": 0.010209999978542328,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.10.0",
+      "partition": 0,
+      "seconds": 0.010109099908731878,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.2",
+      "partition": 0,
+      "seconds": 0.005914399982430041,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.100.0",
+      "partition": 0,
+      "seconds": 0.009903900092467666,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.10.0",
+      "partition": 0,
+      "seconds": 0.009718799963593483,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.outer",
+      "partition": 0,
+      "seconds": 0.00787630002014339,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.outer.10.0",
+      "partition": 0,
+      "seconds": 0.014729900052770972,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.2",
+      "partition": 1,
+      "seconds": 0.33600610005669296,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.1",
+      "partition": 1,
+      "seconds": 0.3428102999459952,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.0",
+      "partition": 1,
+      "seconds": 0.3429334000684321,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.1",
+      "partition": 1,
+      "seconds": 0.0893744999775663,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.0",
+      "partition": 1,
+      "seconds": 0.09078310010954738,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.1",
+      "partition": 1,
+      "seconds": 0.09057389991357923,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.0",
+      "partition": 1,
+      "seconds": 0.08963339996989816,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.1",
+      "partition": 1,
+      "seconds": 0.09060329990461469,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.0",
+      "partition": 1,
+      "seconds": 0.08972100005485117,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.0",
+      "partition": 1,
+      "seconds": 0.005702499998733401,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.100.0",
+      "partition": 1,
+      "seconds": 0.01062620000448078,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.10.0",
+      "partition": 1,
+      "seconds": 0.010048799915239215,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.1",
+      "partition": 1,
+      "seconds": 0.0058500999584794044,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.100.0",
+      "partition": 1,
+      "seconds": 0.010026799980551004,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.10.0",
+      "partition": 1,
+      "seconds": 0.010249500046484172,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.2",
+      "partition": 1,
+      "seconds": 0.005673800013028085,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.100.0",
+      "partition": 1,
+      "seconds": 0.010233000037260354,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.10.0",
+      "partition": 1,
+      "seconds": 0.009773799916729331,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.outer",
+      "partition": 1,
+      "seconds": 0.008163099992088974,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.2",
+      "partition": 2,
+      "seconds": 0.33944699994754046,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.1",
+      "partition": 2,
+      "seconds": 0.34379780013114214,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.0",
+      "partition": 2,
+      "seconds": 0.34135919995605946,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.1",
+      "partition": 2,
+      "seconds": 0.09028030000627041,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.0",
+      "partition": 2,
+      "seconds": 0.09129810007289052,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.1",
+      "partition": 2,
+      "seconds": 0.09042930009309202,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.0",
+      "partition": 2,
+      "seconds": 0.09104109997861087,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.1",
+      "partition": 2,
+      "seconds": 0.09073649987112731,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.0",
+      "partition": 2,
+      "seconds": 0.0908149000024423,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.0",
+      "partition": 2,
+      "seconds": 0.005742600071243942,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.100.0",
+      "partition": 2,
+      "seconds": 0.010899199987761676,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.10.0",
+      "partition": 2,
+      "seconds": 0.010123000014573336,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.1",
+      "partition": 2,
+      "seconds": 0.005664600059390068,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.100.0",
+      "partition": 2,
+      "seconds": 0.00998309999704361,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.10.0",
+      "partition": 2,
+      "seconds": 0.010145499953068793,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.2",
+      "partition": 2,
+      "seconds": 0.005755600053817034,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.100.0",
+      "partition": 2,
+      "seconds": 0.010063500027172267,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.10.0",
+      "partition": 2,
+      "seconds": 0.010031500016339123,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.outer",
+      "partition": 2,
+      "seconds": 0.008257600013166666,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.outer.100.0",
+      "partition": 2,
+      "seconds": 0.015402000048197806,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.2",
+      "partition": 3,
+      "seconds": 0.34385279996786267,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.1",
+      "partition": 3,
+      "seconds": 0.34289750014431775,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.0",
+      "partition": 3,
+      "seconds": 0.3432104999665171,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.1",
+      "partition": 3,
+      "seconds": 0.0963610999751836,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.0",
+      "partition": 3,
+      "seconds": 0.09181790007278323,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.1",
+      "partition": 3,
+      "seconds": 0.09120249992702156,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.0",
+      "partition": 3,
+      "seconds": 0.08978550008032471,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.1",
+      "partition": 3,
+      "seconds": 0.08835249999538064,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.0",
+      "partition": 3,
+      "seconds": 0.0902146000880748,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.0",
+      "partition": 3,
+      "seconds": 0.005968400044366717,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.100.0",
+      "partition": 3,
+      "seconds": 0.010847699944861233,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.10.0",
+      "partition": 3,
+      "seconds": 0.009927799925208092,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.1",
+      "partition": 3,
+      "seconds": 0.0057206000201404095,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.100.0",
+      "partition": 3,
+      "seconds": 0.009748599957674742,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.10.0",
+      "partition": 3,
+      "seconds": 0.009816200006753206,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.2",
+      "partition": 3,
+      "seconds": 0.0055717999348416924,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.100.0",
+      "partition": 3,
+      "seconds": 0.009899000055156648,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.10.0",
+      "partition": 3,
+      "seconds": 0.010025000083260238,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.outer",
+      "partition": 3,
+      "seconds": 0.007976500084623694,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.outer.10.0",
+      "partition": 3,
+      "seconds": 0.01517320005223155,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.2",
+      "partition": 4,
+      "seconds": 0.340547600062564,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.1",
+      "partition": 4,
+      "seconds": 0.341996300034225,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "single.0",
+      "partition": 4,
+      "seconds": 0.34260420012287796,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.1",
+      "partition": 4,
+      "seconds": 0.08901200001128018,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.0.0",
+      "partition": 4,
+      "seconds": 0.08966199995484203,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.1",
+      "partition": 4,
+      "seconds": 0.0906953999074176,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.1.0",
+      "partition": 4,
+      "seconds": 0.0901024000486359,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.1",
+      "partition": 4,
+      "seconds": 0.08981470006983727,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "half.2.0",
+      "partition": 4,
+      "seconds": 0.08986249996814877,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.0",
+      "partition": 4,
+      "seconds": 0.0058200000785291195,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.100.0",
+      "partition": 4,
+      "seconds": 0.010815399931743741,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.0.10.0",
+      "partition": 4,
+      "seconds": 0.01002589997369796,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.1",
+      "partition": 4,
+      "seconds": 0.005701399990357459,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.100.0",
+      "partition": 4,
+      "seconds": 0.010310300043784082,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.1.10.0",
+      "partition": 4,
+      "seconds": 0.010148399975150824,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.inner.2",
+      "partition": 4,
+      "seconds": 0.006491899956017733,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.100.0",
+      "partition": 4,
+      "seconds": 0.010247600032016635,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.inner.2.10.0",
+      "partition": 4,
+      "seconds": 0.010165400104597211,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "control.outer",
+      "partition": 4,
+      "seconds": 0.008327099960297346,
+      "status": "fitted"
+    },
+    {
+      "arm": "glass",
+      "key": "regions.outer.100.0",
+      "partition": 4,
+      "seconds": 0.0153759999666363,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.2",
+      "partition": 0,
+      "seconds": 0.2551036999793723,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.1",
+      "partition": 0,
+      "seconds": 0.2553433000575751,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.0",
+      "partition": 0,
+      "seconds": 0.25473030004650354,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.0",
+      "partition": 0,
+      "seconds": 0.005101500079035759,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.1",
+      "partition": 0,
+      "seconds": 0.0051012999610975385,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.2",
+      "partition": 0,
+      "seconds": 0.005037000053562224,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.outer",
+      "partition": 0,
+      "seconds": 0.007495400030165911,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.2",
+      "partition": 1,
+      "seconds": 0.4192133001051843,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.1",
+      "partition": 1,
+      "seconds": 0.41880130011122674,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.0",
+      "partition": 1,
+      "seconds": 0.42260500008706003,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.0",
+      "partition": 1,
+      "seconds": 0.004979499964974821,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.1",
+      "partition": 1,
+      "seconds": 0.004926599911414087,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.2",
+      "partition": 1,
+      "seconds": 0.004887399962171912,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.outer",
+      "partition": 1,
+      "seconds": 0.0070732999593019485,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.2",
+      "partition": 2,
+      "seconds": 0.6922777000581846,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.1",
+      "partition": 2,
+      "seconds": 0.6853837999515235,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.0",
+      "partition": 2,
+      "seconds": 0.6868769997963682,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.0",
+      "partition": 2,
+      "seconds": 0.005109700025059283,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.1",
+      "partition": 2,
+      "seconds": 0.004908100003376603,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.2",
+      "partition": 2,
+      "seconds": 0.00522580009419471,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.outer",
+      "partition": 2,
+      "seconds": 0.007280400022864342,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.2",
+      "partition": 3,
+      "seconds": 0.24958499986678362,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.1",
+      "partition": 3,
+      "seconds": 0.2546847000485286,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.0",
+      "partition": 3,
+      "seconds": 0.252318799844943,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.0",
+      "partition": 3,
+      "seconds": 0.005338699906133115,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.1",
+      "partition": 3,
+      "seconds": 0.0049986999947577715,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.2",
+      "partition": 3,
+      "seconds": 0.005335800000466406,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.outer",
+      "partition": 3,
+      "seconds": 0.007478100014850497,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.2",
+      "partition": 4,
+      "seconds": 0.17175189999397844,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.1",
+      "partition": 4,
+      "seconds": 0.16588550002779812,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "single.0",
+      "partition": 4,
+      "seconds": 0.16791900002863258,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.0",
+      "partition": 4,
+      "seconds": 0.005468699964694679,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.1",
+      "partition": 4,
+      "seconds": 0.0052263999823480844,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.inner.2",
+      "partition": 4,
+      "seconds": 0.0053533000173047185,
+      "status": "fitted"
+    },
+    {
+      "arm": "blackbox",
+      "key": "control.outer",
+      "partition": 4,
+      "seconds": 0.008355900063179433,
+      "status": "fitted"
+    }
+  ],
+  "format": "pr42.research_record/1",
+  "inference": {
+    "blackbox": [
+      {
+        "microseconds_per_row": 0.08993929786231702,
+        "partition": 0
+      },
+      {
+        "microseconds_per_row": 0.08732928047931791,
+        "partition": 1
+      },
+      {
+        "microseconds_per_row": 0.08698028183015055,
+        "partition": 2
+      },
+      {
+        "microseconds_per_row": 0.08717755192102178,
+        "partition": 3
+      },
+      {
+        "microseconds_per_row": 0.08479515387364331,
+        "partition": 4
+      }
+    ],
+    "glass": [
+      {
+        "microseconds_per_row": 0.6985432490966479,
+        "partition": 0
+      },
+      {
+        "microseconds_per_row": 0.14459788135064933,
+        "partition": 1
+      },
+      {
+        "microseconds_per_row": 0.7016691859749362,
+        "partition": 2
+      },
+      {
+        "microseconds_per_row": 0.7035660137717749,
+        "partition": 3
+      },
+      {
+        "microseconds_per_row": 0.6994233771943811,
+        "partition": 4
+      }
+    ]
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-08T06:13:32+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261207_221216",
+    "started_utc": "2026-12-08T06:12:16+00:00"
+  },
+  "seconds": {
+    "arms": {
+      "blackbox": 20.368026899988763,
+      "glass": 24.310673599946313
+    },
+    "authentication": 15.607854699948803,
+    "evaluation": 29.78888830007054,
+    "fits": 34.82749880000483,
+    "reproduction": 10.087727100006305,
+    "total": 90.69850930001121
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "half_folds": 43,
+    "inner_folds": 42
+  },
+  "stops": {
+    "evaluation": [],
+    "fits": {
+      "blackbox": null,
+      "glass": null
+    }
+  },
+  "warnings": {
+    "count": 0,
+    "distinct": []
+  }
+}

@@ -1,0 +1,1218 @@
+{
+  "arms": {
+    "blackbox": {
+      "items": [
+        {
+          "alignment": "authenticated row_id order; produced under the ten-fold Stage 1 plan, not the outer folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "stage1_proba",
+          "inference": "already computed for Stage 4; zero incremental",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none; no fallback needed",
+          "new_rows": "full-population Stage 1 producer; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 2287,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.5477289415395358,
+            "min": 0.019834238326643546,
+            "rows": 32950
+          },
+          "representation": "float, column stage1_proba",
+          "semantics": "calibrated probability (sigmoid, nested cross-fit); valid probability claim",
+          "source": {
+            "producer": "stage1.mlp",
+            "sha256": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70"
+          },
+          "target_exposure": "OOF under the Stage 1 ten-fold plan: the row's own label never enters. Other rows' labels, including later contacts, enter through target-derived encodings (PR 42). A Stage 1 producer of an outer-evaluation row saw other outer-evaluation rows."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "stage3_proba",
+          "inference": "already computed; zero incremental",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "full-population Stage 3 producer; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 274,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 1.0,
+            "min": 0.0,
+            "rows": 32950
+          },
+          "representation": "float, column stage3_proba",
+          "semantics": "calibrated probability (ECE-gated isotonic); valid probability claim; isotonic ties",
+          "source": {
+            "producer": "stage3.xgb",
+            "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+          },
+          "target_exposure": "OOF on the shared five folds; per-fold feature engineering and fold-nested ECE-gated isotonic calibration. Three target-derived Stage 2-3 sources use other rows' labels, including later contacts (PR 42)."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "conditional: needs a named Step 2B gap and a new-row contract extension",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "stage3_raw",
+          "inference": "zero compute; contract extension",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "emitted by the full-population Stage 3 producer; outside the Stage 4 contract (extension needed)",
+          "properties": {
+            "distinct": 28041,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.9717768430709839,
+            "min": 0.014892912469804287,
+            "rows": 32950
+          },
+          "representation": "float, column stage3_raw",
+          "semantics": "raw Stage 3 score before the ECE-gated isotonic map (recorded OOF ECE before calibration about 0.27 EBM, 0.26 XGBoost); ranking-only, no probability claim. Not consumed by Stage 4.",
+          "source": {
+            "producer": "stage3.xgb",
+            "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+          },
+          "target_exposure": "OOF on the shared five folds; per-fold feature engineering and fold-nested ECE-gated isotonic calibration. Three target-derived Stage 2-3 sources use other rows' labels, including later contacts (PR 42)."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds (outer cross-fit)",
+          "availability": "every row; Stage 2 issues a decision on routed rows only",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "route",
+          "inference": "zero incremental",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none (uncertain is a state, not missing)",
+          "new_rows": "full-population router; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": [
+              "pass1",
+              "pass2",
+              "uncertain"
+            ],
+            "dtype": "str",
+            "rows": 32950,
+            "rows_by_state": {
+              "pass1": 13842,
+              "pass2": 8269,
+              "uncertain": 10839
+            }
+          },
+          "representation": "str, column route",
+          "semantics": "router state pass1 / pass2 / uncertain under the frozen routing contract",
+          "source": {
+            "producer": "stage2.rf_router",
+            "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+          },
+          "target_exposure": "outer cross-fit: the row's own label is excluded"
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "routed rows (0 on uncertain)",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "router_confidence",
+          "inference": "zero incremental (derived from the contract)",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "structural 0 on uncertain rows",
+          "new_rows": "recoverable exactly from route, router_score and the stored rate (router_evidence transform); full-population router precision on all training rows",
+          "properties": {
+            "distinct": 11,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.9614669146957215,
+            "min": 0.0,
+            "rows": 32950
+          },
+          "representation": "float, column router_confidence",
+          "semantics": "band precision on the producing fold router's inner OOF; 0 on uncertain; no probability claim",
+          "source": {
+            "producer": "stage2.rf_router",
+            "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+          },
+          "target_exposure": "computed from the producing fold's training-row labels; never the row's own"
+        },
+        {
+          "alignment": "authenticated row_id order",
+          "availability": "every row",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "router_score",
+          "inference": "zero incremental",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "Meta: NaN on uncertain by design",
+          "new_rows": "full-population router at the stored rate; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 12,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.3804922468227866,
+            "min": 0.004341550203099659,
+            "rows": 32950
+          },
+          "representation": "float, column router_score; Meta reads it as stage2_proba with NaN on uncertain",
+          "semantics": "router-native transform of route, confidence and base rate (pass1 b(1-c), pass2 b+(1-b)c, uncertain b); not calibrated",
+          "source": {
+            "producer": "stage2.rf_router",
+            "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+          },
+          "target_exposure": "as router_confidence, plus the base rate"
+        },
+        {
+          "alignment": "constant within each shared fold",
+          "availability": "every row",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as a feature: encodes fold identity and is constant on new rows; used only inside the router transform",
+            "reliability": "ineligible as a feature (same reason)"
+          },
+          "id": "router_base_rate",
+          "inference": "constant",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "stored full-population rate (Commit 6 artifacts)",
+          "properties": {
+            "constant_within_fold": true,
+            "distinct": 2,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.11267071320182094,
+            "min": 0.11263277693474961,
+            "rows": 32950
+          },
+          "representation": "float, column router_base_rate; one value per fold",
+          "semantics": "OOF: producing fold training rate b_k; new rows: stored full-population rate",
+          "source": {
+            "producer": "stage2.rf_router",
+            "rule": "fold_base_rates(y, stage2_fold)"
+          },
+          "target_exposure": "label mean of the other four folds"
+        },
+        {
+          "alignment": "within one shared fold only",
+          "availability": "routed rows only",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible: fold-dependent proxy; diagnostic only until a valid new-row representation is established",
+            "reliability": "ineligible: as predictive"
+          },
+          "id": "rule_or_band_proxy",
+          "inference": "not applicable",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "undefined on uncertain rows",
+          "new_rows": "none: it depends on the fold; a new row has no fold",
+          "properties": {
+            "defined_on": "routed rows only",
+            "groups": 10,
+            "groups_per_fold_and_state": {
+              "0.pass1": 1,
+              "0.pass2": 1,
+              "1.pass1": 1,
+              "1.pass2": 1,
+              "2.pass1": 1,
+              "2.pass2": 1,
+              "3.pass1": 1,
+              "3.pass2": 1,
+              "4.pass1": 1,
+              "4.pass2": 1
+            }
+          },
+          "representation": "derived group id",
+          "semantics": "flat bands: one band per pass per fold, so the group is (fold, route)",
+          "source": {
+            "derived_from": [
+              "stage2_fold",
+              "route",
+              "router_confidence"
+            ]
+          },
+          "target_exposure": "as router_confidence"
+        },
+        {
+          "alignment": "would need fold-comparable identities",
+          "availability": "not available",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional: a fold-comparable identity with an authenticated new-row representation, registered before use",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "rule_or_band_identity",
+          "inference": "contract extension",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "not applicable",
+          "new_rows": "would need the full-population router to emit it and a Stage 4 contract extension",
+          "representation": "not in the authenticated OOF fields",
+          "semantics": "exact first-matching rule (GLASS) or band (OPAQUE) identity: a possible future feature, distinct from the precision value (router_confidence) and from the fold-dependent proxy",
+          "source": {
+            "producer": "stage2.rf_router",
+            "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+          },
+          "target_exposure": "as router_confidence"
+        },
+        {
+          "alignment": "cuts fitted on each partition's outer-training rows, applied to its outer rows",
+          "availability": "every row (router: routed rows)",
+          "block": "disagreement",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "voter_votes",
+          "inference": "comparisons; negligible",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "router vote absent on uncertain",
+          "new_rows": "full-population formula cuts (PR 39 GLASS Arbiter; crossover formula on OPAQUE)",
+          "representation": "derived binary votes; router absent on uncertain",
+          "semantics": "hard votes: Stage 1 and Stage 3 at the fitting-local formula cuts, router by route (registration D3, C6)",
+          "source": {
+            "cuts": "sealed formula voter cuts per partition",
+            "derived_from": [
+              "stage1_proba",
+              "stage3_proba",
+              "route"
+            ]
+          },
+          "target_exposure": "cuts learned from outer-training labels only"
+        },
+        {
+          "alignment": "as voter_votes",
+          "availability": "every row",
+          "block": "disagreement",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "voter_disagreement",
+          "inference": "negligible",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "from contract inputs",
+          "representation": "derived",
+          "semantics": "Stage 1 / Stage 3 vote disagreement, votes opposing the issued class, |logit p1 - logit p3| (registration E1, E2, E4)",
+          "source": {
+            "derived_from": [
+              "voter_votes",
+              "stage1_proba",
+              "stage3_proba"
+            ]
+          },
+          "target_exposure": "as voter_votes"
+        },
+        {
+          "alignment": "within one producing Stage 3 fold; groups never span folds",
+          "availability": "rows of eligible groups (input_boundary.calibration)",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as computed (retrospective). Candidate representations: stage3_raw itself, or a map-segment position after an authenticated, registered reconstruction of the fold maps (registration E5_procedure.eligibility)",
+            "reliability": "ineligible as computed: as predictive"
+          },
+          "id": "calibration_residual",
+          "inference": "not applicable",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "not eligible in identity-map folds and single-valued groups",
+          "new_rows": "none as computed: a new row has no group. Fold maps are not stored; the full-population map is stored with the refit producer",
+          "properties": {
+            "0": {
+              "calibrated_values": 49,
+              "eligible_groups": 39,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6580
+            },
+            "1": {
+              "calibrated_values": 67,
+              "eligible_groups": 48,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6566
+            },
+            "2": {
+              "calibrated_values": 60,
+              "eligible_groups": 46,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6576
+            },
+            "3": {
+              "calibrated_values": 51,
+              "eligible_groups": 43,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6582
+            },
+            "4": {
+              "calibrated_values": 54,
+              "eligible_groups": 41,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6576
+            }
+          },
+          "representation": "retrospective statistic: the group median comes from the group's own rows",
+          "semantics": "fold-local: raw-score position within one calibrated tie group of one producing fold whose isotonic map was applied (registration E5, C21); the ranking that map merges",
+          "source": {
+            "derived_from": [
+              "stage3_raw",
+              "stage3_proba",
+              "stage3_fold"
+            ]
+          },
+          "target_exposure": "as Stage 3; each fold map was fitted on its training rows' inner OOF scores and labels"
+        },
+        {
+          "alignment": "locked outer: each partition scores its outer rows once",
+          "availability": "every row",
+          "block": "margins",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible as a baseline and stacking input",
+            "reliability": "eligible"
+          },
+          "id": "stage4_reference",
+          "inference": "Stage 4 scoring cost as measured in Commit 6 (input_boundary.artifacts.<arm>.stage4_scoring)",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "Commit 6 full-population artifact (searched Meta refit); scores rescored exactly",
+          "representation": "sealed outer ranking, decision, confidence",
+          "semantics": "raw class-balanced Meta-XGBoost score and its distance to the sealed cut; ranking-only",
+          "source": {
+            "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+            "record": "c3_20261202_013515/predictive_seal",
+            "stream": "blackbox.meta"
+          },
+          "target_exposure": "each partition's fit used outer-training labels only; upstream inputs are the OOF tables"
+        },
+        {
+          "alignment": "locked outer",
+          "availability": "every row",
+          "block": "margins",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "comparators only; never a hidden feature",
+            "reliability": "comparators only"
+          },
+          "id": "stage4_comparators",
+          "inference": "an extra Stage 4 model per comparator",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "none",
+          "new_rows": "training-side streams only: Linear has no full-population fit (artifact_freeze.support); a crossover cell is not this arm's architecture",
+          "representation": "sealed outer streams",
+          "semantics": "Linear L0 identity probability (valid) and logit; formula on OPAQUE (crossover)",
+          "source": {
+            "record": "c3_20261202_013515/predictive_seal",
+            "streams": [
+              "blackbox.formula",
+              "blackbox.linear"
+            ]
+          },
+          "target_exposure": "as stage4_reference"
+        },
+        {
+          "alignment": "needs fitting-local construction: target-derived features refit within folds",
+          "availability": "not available in Commit 2 (fit-free): the block cache holds both splits and is hashed, never deserialized",
+          "block": "stage3_inputs",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional (Commit 3): with a matched feature-only control and a fitting-local refitted Stage 3 research control within the cap",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "stage3_feature_block",
+          "inference": "already computed for Stage 3; contract extension",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "per contract",
+          "new_rows": "production Stage 3 feature engineering; outside the Stage 4 contract",
+          "representation": "not in the authenticated Stage 4 boundary",
+          "semantics": "raw and engineered Stage 3 features (feature contract recorded in the baseline)",
+          "source": {
+            "cache": "models/stage3/stage3_block_d6cddadc3439_c950583f1d15.joblib",
+            "contract": "shared 13-feature Stage 3 block"
+          },
+          "target_exposure": "three target-derived sources use other rows' labels, including later contacts (PR 42)"
+        },
+        {
+          "alignment": "fitting-local construction required",
+          "availability": "not available in Commit 2",
+          "block": "stage3_inputs",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional: as stage3_feature_block",
+            "reliability": "conditional: as stage3_feature_block"
+          },
+          "id": "stage1_and_stage2_inputs",
+          "inference": "contract extension",
+          "interpretability": "not required (OPAQUE)",
+          "missingness": "per contract",
+          "new_rows": "production feature engineering",
+          "representation": "not in the boundary",
+          "semantics": "Stage 1 encodings and Stage 2 binary predicates",
+          "source": {
+            "contract": "Stage 1 features v2 and the ordered 29 Stage 2 bins"
+          },
+          "target_exposure": "Stage 1 target encodings use other rows' labels (PR 42)"
+        },
+        {
+          "alignment": "defines the evaluation design",
+          "availability": "training rows only",
+          "block": "bookkeeping",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible: not decision-time information",
+            "reliability": "ineligible"
+          },
+          "id": "fold_identities",
+          "inference": "none",
+          "interpretability": "not applicable",
+          "missingness": "none",
+          "new_rows": "absent",
+          "representation": "int",
+          "semantics": "partition bookkeeping",
+          "source": {
+            "columns": [
+              "stage1_fold",
+              "stage2_fold",
+              "stage3_fold",
+              "outer_fold",
+              "inner_fold.k"
+            ]
+          },
+          "target_exposure": "none (stratified on labels)"
+        },
+        {
+          "alignment": "row_id order",
+          "availability": "training rows only",
+          "block": "retrospective",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as a feature; outcome only",
+            "reliability": "target only: Commit 4 trains on errors of honest out-of-fit calls"
+          },
+          "id": "labels_and_errors",
+          "inference": "not available",
+          "interpretability": "not applicable",
+          "missingness": "none",
+          "new_rows": "absent at decision time",
+          "representation": "int",
+          "semantics": "target, realized errors and oracle quantities",
+          "source": {
+            "columns": [
+              "y"
+            ],
+            "derived": [
+              "d != y",
+              "oracle indicators",
+              "recoverable"
+            ]
+          },
+          "target_exposure": "is the target"
+        }
+      ],
+      "label": "OPAQUE",
+      "meta_features": [
+        "stage1_proba",
+        "stage2_proba",
+        "stage2_pass1",
+        "stage2_pass2",
+        "stage2_abstain",
+        "stage3_proba"
+      ],
+      "stage4_inputs": [
+        "stage1_proba",
+        "stage3_proba",
+        "route",
+        "router_score",
+        "router_base_rate"
+      ]
+    },
+    "glass": {
+      "items": [
+        {
+          "alignment": "authenticated row_id order; produced under the ten-fold Stage 1 plan, not the outer folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "stage1_proba",
+          "inference": "already computed for Stage 4; zero incremental",
+          "interpretability": "LR coefficients through a sigmoid calibration map: traceable",
+          "missingness": "none; no fallback needed",
+          "new_rows": "full-population Stage 1 producer; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 2307,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.7251943655446937,
+            "min": 0.03704705978981457,
+            "rows": 32950
+          },
+          "representation": "float, column stage1_proba",
+          "semantics": "calibrated probability (sigmoid, nested cross-fit); valid probability claim",
+          "source": {
+            "producer": "stage1.lr",
+            "sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c"
+          },
+          "target_exposure": "OOF under the Stage 1 ten-fold plan: the row's own label never enters. Other rows' labels, including later contacts, enter through target-derived encodings (PR 42). A Stage 1 producer of an outer-evaluation row saw other outer-evaluation rows."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "stage3_proba",
+          "inference": "already computed; zero incremental",
+          "interpretability": "EBM additive terms through a monotone isotonic map: traceable",
+          "missingness": "none",
+          "new_rows": "full-population Stage 3 producer; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 249,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 1.0,
+            "min": 0.0,
+            "rows": 32950
+          },
+          "representation": "float, column stage3_proba",
+          "semantics": "calibrated probability (ECE-gated isotonic); valid probability claim; isotonic ties",
+          "source": {
+            "producer": "stage3.ebm",
+            "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+          },
+          "target_exposure": "OOF on the shared five folds; per-fold feature engineering and fold-nested ECE-gated isotonic calibration. Three target-derived Stage 2-3 sources use other rows' labels, including later contacts (PR 42)."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "every row",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "conditional: needs a named Step 2B gap and a new-row contract extension",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "stage3_raw",
+          "inference": "zero compute; contract extension",
+          "interpretability": "EBM additive log-odds: traceable",
+          "missingness": "none",
+          "new_rows": "emitted by the full-population Stage 3 producer; outside the Stage 4 contract (extension needed)",
+          "properties": {
+            "distinct": 28073,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.986868804942339,
+            "min": 0.0009157886304316814,
+            "rows": 32950
+          },
+          "representation": "float, column stage3_raw",
+          "semantics": "raw Stage 3 score before the ECE-gated isotonic map (recorded OOF ECE before calibration about 0.27 EBM, 0.26 XGBoost); ranking-only, no probability claim. Not consumed by Stage 4.",
+          "source": {
+            "producer": "stage3.ebm",
+            "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+          },
+          "target_exposure": "OOF on the shared five folds; per-fold feature engineering and fold-nested ECE-gated isotonic calibration. Three target-derived Stage 2-3 sources use other rows' labels, including later contacts (PR 42)."
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds (outer cross-fit)",
+          "availability": "every row; Stage 2 issues a decision on routed rows only",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "route",
+          "inference": "zero incremental",
+          "interpretability": "explicit IF-THEN rules (two passes)",
+          "missingness": "none (uncertain is a state, not missing)",
+          "new_rows": "full-population router; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": [
+              "pass1",
+              "pass2",
+              "uncertain"
+            ],
+            "dtype": "str",
+            "rows": 32950,
+            "rows_by_state": {
+              "pass1": 11659,
+              "pass2": 6663,
+              "uncertain": 14628
+            }
+          },
+          "representation": "str, column route",
+          "semantics": "router state pass1 / pass2 / uncertain under the frozen routing contract",
+          "source": {
+            "producer": "stage2.glass_router",
+            "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+          },
+          "target_exposure": "outer cross-fit: the row's own label is excluded"
+        },
+        {
+          "alignment": "authenticated row_id order; shared five folds",
+          "availability": "routed rows (0 on uncertain)",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "router_confidence",
+          "inference": "zero incremental (derived from the contract)",
+          "interpretability": "rule precision: traceable",
+          "missingness": "structural 0 on uncertain rows",
+          "new_rows": "recoverable exactly from route, router_score and the stored rate (router_evidence transform); full-population router precision on all training rows",
+          "properties": {
+            "distinct": 33,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.9715390991986737,
+            "min": 0.0,
+            "rows": 32950
+          },
+          "representation": "float, column router_confidence",
+          "semantics": "in-sample precision of the first matching rule of the producing fold's GLASS fit (optimistic: selected rules); 0 on uncertain; no probability claim",
+          "source": {
+            "producer": "stage2.glass_router",
+            "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+          },
+          "target_exposure": "computed from the producing fold's training-row labels; never the row's own"
+        },
+        {
+          "alignment": "authenticated row_id order",
+          "availability": "every row",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "router_score",
+          "inference": "zero incremental",
+          "interpretability": "deterministic transform of rule precision",
+          "missingness": "Meta: NaN on uncertain by design",
+          "new_rows": "full-population router at the stored rate; in the Commit 6 new-row contract (arbiter_freeze.CONTRACT)",
+          "properties": {
+            "distinct": 34,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.5535214159451023,
+            "min": 0.003205630291317827,
+            "rows": 32950
+          },
+          "representation": "float, column router_score; Meta reads it as stage2_proba with NaN on uncertain",
+          "semantics": "router-native transform of route, confidence and base rate (pass1 b(1-c), pass2 b+(1-b)c, uncertain b); not calibrated",
+          "source": {
+            "producer": "stage2.glass_router",
+            "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+          },
+          "target_exposure": "as router_confidence, plus the base rate"
+        },
+        {
+          "alignment": "constant within each shared fold",
+          "availability": "every row",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as a feature: encodes fold identity and is constant on new rows; used only inside the router transform",
+            "reliability": "ineligible as a feature (same reason)"
+          },
+          "id": "router_base_rate",
+          "inference": "constant",
+          "interpretability": "reference point of the router evidence",
+          "missingness": "none",
+          "new_rows": "stored full-population rate (Commit 6 artifacts)",
+          "properties": {
+            "constant_within_fold": true,
+            "distinct": 2,
+            "dtype": "<f8",
+            "finite": 32950,
+            "max": 0.11267071320182094,
+            "min": 0.11263277693474961,
+            "rows": 32950
+          },
+          "representation": "float, column router_base_rate; one value per fold",
+          "semantics": "OOF: producing fold training rate b_k; new rows: stored full-population rate",
+          "source": {
+            "producer": "stage2.glass_router",
+            "rule": "fold_base_rates(y, stage2_fold)"
+          },
+          "target_exposure": "label mean of the other four folds"
+        },
+        {
+          "alignment": "within one shared fold only",
+          "availability": "routed rows only",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible: fold-dependent proxy; diagnostic only until a valid new-row representation is established",
+            "reliability": "ineligible: as predictive"
+          },
+          "id": "rule_or_band_proxy",
+          "inference": "not applicable",
+          "interpretability": "rule-level, within one fold",
+          "missingness": "undefined on uncertain rows",
+          "new_rows": "none: it depends on the fold; a new row has no fold",
+          "properties": {
+            "defined_on": "routed rows only",
+            "groups": 32,
+            "groups_per_fold_and_state": {
+              "0.pass1": 4,
+              "0.pass2": 2,
+              "1.pass1": 4,
+              "1.pass2": 2,
+              "2.pass1": 4,
+              "2.pass2": 2,
+              "3.pass1": 4,
+              "3.pass2": 3,
+              "4.pass1": 4,
+              "4.pass2": 3
+            }
+          },
+          "representation": "derived group id",
+          "semantics": "label-free group of rows sharing fold, route and rule precision: approximates the first matching rule within one fold (rules with equal precision merge). Fold-specific rule sets make it incomparable across folds.",
+          "source": {
+            "derived_from": [
+              "stage2_fold",
+              "route",
+              "router_confidence"
+            ]
+          },
+          "target_exposure": "as router_confidence"
+        },
+        {
+          "alignment": "would need fold-comparable identities",
+          "availability": "not available",
+          "block": "routing",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional: a fold-comparable identity with an authenticated new-row representation, registered before use",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "rule_or_band_identity",
+          "inference": "contract extension",
+          "interpretability": "explicit rules: traceable",
+          "missingness": "not applicable",
+          "new_rows": "would need the full-population router to emit it and a Stage 4 contract extension",
+          "representation": "not in the authenticated OOF fields",
+          "semantics": "exact first-matching rule (GLASS) or band (OPAQUE) identity: a possible future feature, distinct from the precision value (router_confidence) and from the fold-dependent proxy",
+          "source": {
+            "producer": "stage2.glass_router",
+            "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+          },
+          "target_exposure": "as router_confidence"
+        },
+        {
+          "alignment": "cuts fitted on each partition's outer-training rows, applied to its outer rows",
+          "availability": "every row (router: routed rows)",
+          "block": "disagreement",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "voter_votes",
+          "inference": "comparisons; negligible",
+          "interpretability": "threshold votes: traceable",
+          "missingness": "router vote absent on uncertain",
+          "new_rows": "full-population formula cuts (PR 39 GLASS Arbiter; crossover formula on OPAQUE)",
+          "representation": "derived binary votes; router absent on uncertain",
+          "semantics": "hard votes: Stage 1 and Stage 3 at the fitting-local formula cuts, router by route (registration D3, C6)",
+          "source": {
+            "cuts": "sealed formula voter cuts per partition",
+            "derived_from": [
+              "stage1_proba",
+              "stage3_proba",
+              "route"
+            ]
+          },
+          "target_exposure": "cuts learned from outer-training labels only"
+        },
+        {
+          "alignment": "as voter_votes",
+          "availability": "every row",
+          "block": "disagreement",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible",
+            "reliability": "eligible"
+          },
+          "id": "voter_disagreement",
+          "inference": "negligible",
+          "interpretability": "functions of traceable votes",
+          "missingness": "none",
+          "new_rows": "from contract inputs",
+          "representation": "derived",
+          "semantics": "Stage 1 / Stage 3 vote disagreement, votes opposing the issued class, |logit p1 - logit p3| (registration E1, E2, E4)",
+          "source": {
+            "derived_from": [
+              "voter_votes",
+              "stage1_proba",
+              "stage3_proba"
+            ]
+          },
+          "target_exposure": "as voter_votes"
+        },
+        {
+          "alignment": "within one producing Stage 3 fold; groups never span folds",
+          "availability": "rows of eligible groups (input_boundary.calibration)",
+          "block": "scores",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as computed (retrospective). Candidate representations: stage3_raw itself, or a map-segment position after an authenticated, registered reconstruction of the fold maps (registration E5_procedure.eligibility)",
+            "reliability": "ineligible as computed: as predictive"
+          },
+          "id": "calibration_residual",
+          "inference": "not applicable",
+          "interpretability": "traceable, but adds an interpretive step",
+          "missingness": "not eligible in identity-map folds and single-valued groups",
+          "new_rows": "none as computed: a new row has no group. Fold maps are not stored; the full-population map is stored with the refit producer",
+          "properties": {
+            "0": {
+              "calibrated_values": 38,
+              "eligible_groups": 32,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6582
+            },
+            "1": {
+              "calibrated_values": 67,
+              "eligible_groups": 54,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6577
+            },
+            "2": {
+              "calibrated_values": 46,
+              "eligible_groups": 35,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6579
+            },
+            "3": {
+              "calibrated_values": 48,
+              "eligible_groups": 39,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6581
+            },
+            "4": {
+              "calibrated_values": 61,
+              "eligible_groups": 44,
+              "map_applied": true,
+              "monotone": true,
+              "rows_in_eligible_groups": 6571
+            }
+          },
+          "representation": "retrospective statistic: the group median comes from the group's own rows",
+          "semantics": "fold-local: raw-score position within one calibrated tie group of one producing fold whose isotonic map was applied (registration E5, C21); the ranking that map merges",
+          "source": {
+            "derived_from": [
+              "stage3_raw",
+              "stage3_proba",
+              "stage3_fold"
+            ]
+          },
+          "target_exposure": "as Stage 3; each fold map was fitted on its training rows' inner OOF scores and labels"
+        },
+        {
+          "alignment": "locked outer: each partition scores its outer rows once",
+          "availability": "every row",
+          "block": "margins",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "eligible as a baseline and stacking input",
+            "reliability": "eligible"
+          },
+          "id": "stage4_reference",
+          "inference": "Stage 4 scoring cost as measured in Commit 6 (input_boundary.artifacts.<arm>.stage4_scoring)",
+          "interpretability": "per-voter decomposition: traceable",
+          "missingness": "none",
+          "new_rows": "Commit 6 full-population artifact (reused PR 39 GLASS Arbiter cuts and weights); scores rescored exactly",
+          "representation": "sealed outer ranking, decision, confidence, terms",
+          "semantics": "signed weighted vote margin, per-voter signed terms and winning-vote confidence; ranking-only",
+          "source": {
+            "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+            "record": "c3_20261202_013515/predictive_seal",
+            "stream": "glass.formula"
+          },
+          "target_exposure": "each partition's fit used outer-training labels only; upstream inputs are the OOF tables"
+        },
+        {
+          "alignment": "locked outer",
+          "availability": "every row",
+          "block": "margins",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "comparators only; never a hidden feature",
+            "reliability": "comparators only"
+          },
+          "id": "stage4_comparators",
+          "inference": "an extra Stage 4 model per comparator",
+          "interpretability": "Linear and formula traceable; the Meta crossover cell is not",
+          "missingness": "none",
+          "new_rows": "training-side streams only: Linear has no full-population fit (artifact_freeze.support); a crossover cell is not this arm's architecture",
+          "representation": "sealed outer streams",
+          "semantics": "Linear L0 identity probability (valid) and logit; normalized formula (identical ranking); searched Meta on GLASS (crossover)",
+          "source": {
+            "record": "c3_20261202_013515/predictive_seal",
+            "streams": [
+              "glass.normalized",
+              "glass.linear",
+              "glass.meta"
+            ]
+          },
+          "target_exposure": "as stage4_reference"
+        },
+        {
+          "alignment": "needs fitting-local construction: target-derived features refit within folds",
+          "availability": "not available in Commit 2 (fit-free): the block cache holds both splits and is hashed, never deserialized",
+          "block": "stage3_inputs",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional (Commit 3): with a matched feature-only control and a fitting-local refitted Stage 3 research control within the cap",
+            "reliability": "conditional: as predictive"
+          },
+          "id": "stage3_feature_block",
+          "inference": "already computed for Stage 3; contract extension",
+          "interpretability": "named additive features: traceable",
+          "missingness": "per contract",
+          "new_rows": "production Stage 3 feature engineering; outside the Stage 4 contract",
+          "representation": "not in the authenticated Stage 4 boundary",
+          "semantics": "raw and engineered Stage 3 features (feature contract recorded in the baseline)",
+          "source": {
+            "cache": "models/stage3/stage3_block_d6cddadc3439_c950583f1d15.joblib",
+            "contract": "shared 13-feature Stage 3 block"
+          },
+          "target_exposure": "three target-derived sources use other rows' labels, including later contacts (PR 42)"
+        },
+        {
+          "alignment": "fitting-local construction required",
+          "availability": "not available in Commit 2",
+          "block": "stage3_inputs",
+          "eligibility": {
+            "diagnostic": false,
+            "predictive": "conditional: as stage3_feature_block",
+            "reliability": "conditional: as stage3_feature_block"
+          },
+          "id": "stage1_and_stage2_inputs",
+          "inference": "contract extension",
+          "interpretability": "named features and predicates",
+          "missingness": "per contract",
+          "new_rows": "production feature engineering",
+          "representation": "not in the boundary",
+          "semantics": "Stage 1 encodings and Stage 2 binary predicates",
+          "source": {
+            "contract": "Stage 1 features v2 and the ordered 29 Stage 2 bins"
+          },
+          "target_exposure": "Stage 1 target encodings use other rows' labels (PR 42)"
+        },
+        {
+          "alignment": "defines the evaluation design",
+          "availability": "training rows only",
+          "block": "bookkeeping",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible: not decision-time information",
+            "reliability": "ineligible"
+          },
+          "id": "fold_identities",
+          "inference": "none",
+          "interpretability": "not applicable",
+          "missingness": "none",
+          "new_rows": "absent",
+          "representation": "int",
+          "semantics": "partition bookkeeping",
+          "source": {
+            "columns": [
+              "stage1_fold",
+              "stage2_fold",
+              "stage3_fold",
+              "outer_fold",
+              "inner_fold.k"
+            ]
+          },
+          "target_exposure": "none (stratified on labels)"
+        },
+        {
+          "alignment": "row_id order",
+          "availability": "training rows only",
+          "block": "retrospective",
+          "eligibility": {
+            "diagnostic": true,
+            "predictive": "ineligible as a feature; outcome only",
+            "reliability": "target only: Commit 4 trains on errors of honest out-of-fit calls"
+          },
+          "id": "labels_and_errors",
+          "inference": "not available",
+          "interpretability": "not applicable",
+          "missingness": "none",
+          "new_rows": "absent at decision time",
+          "representation": "int",
+          "semantics": "target, realized errors and oracle quantities",
+          "source": {
+            "columns": [
+              "y"
+            ],
+            "derived": [
+              "d != y",
+              "oracle indicators",
+              "recoverable"
+            ]
+          },
+          "target_exposure": "is the target"
+        }
+      ],
+      "label": "GLASS",
+      "meta_features": null,
+      "stage4_inputs": [
+        "stage1_proba",
+        "stage3_proba",
+        "route",
+        "router_score",
+        "router_base_rate"
+      ]
+    }
+  },
+  "boundary": {
+    "record": "input_boundary"
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "7536296378712a2877f482cf1d545b3d2e1ccf2a",
+    "tree": {
+      "code_sha256": "7730c06474496b31387b16a6fca1bacad97a8d9959afba252ca9426b46fb97a3",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 538
+    },
+    "uncommitted_tracked_changes": false
+  },
+  "content_sha256": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+  "eligibility_uses": [
+    "diagnostic",
+    "predictive",
+    "reliability"
+  ],
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "required_fields": [
+    "id",
+    "block",
+    "source",
+    "semantics",
+    "representation",
+    "alignment",
+    "target_exposure",
+    "availability",
+    "new_rows",
+    "missingness",
+    "inference",
+    "interpretability",
+    "eligibility"
+  ],
+  "rules": {
+    "inference": "Only decision-time quantities are candidate inference features. Labels, realized errors, oracle indicators and fold identities never are.",
+    "properties": "Label-free: computed without y.",
+    "scope": "The inventory establishes availability and eligibility only; Step 2B supplies empirical justification, and later fits must name a Step 2B gap."
+  },
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-05T22:23:38+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c2_20261205_142337",
+    "started_utc": "2026-12-05T22:23:37+00:00"
+  },
+  "seeds": {}
+}

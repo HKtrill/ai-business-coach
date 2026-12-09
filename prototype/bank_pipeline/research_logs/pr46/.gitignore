@@ -1,0 +1,7 @@
+# Commit 2 Step 2B: derived per-row arrays, oracle paths and bootstrap replicates stay beside their digest-bearing records.
+*/stage_value.npz
+# Commit 3 Step 3B: predictions, decisions, confidences and bootstrap replicates of the arbitration run.
+*/arbitration_predictions.npz
+*/arbitration_evaluation.npz
+# Commit 4 Step 4B: training-side calls, subfit outputs, estimates, review actions, traces and bootstrap replicates.
+*/reliability_predictions.npz

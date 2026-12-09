@@ -1,0 +1,348 @@
+{
+  "id": "pr46.stage2b.diagnostics",
+  "version": "1.0.0",
+  "scope": "PR 46 Commit 2, Step 2B: fit-free stage-value, error-recovery, headroom and screening diagnostics for GLASS and OPAQUE (code key 'blackbox') on the 32,950 training rows. Descriptive and screening evidence only. It selects no candidate, architecture, policy or cut for Commits 3-5, forms no primary family and promotes nothing. Its decision table names hypotheses and gaps; Commits 3 and 4 register their own candidates, families and rules before evaluating them.",
+  "provenance": "Written in PR 46 Step 2A before any Step 2B diagnostic was computed, under any draft. Revised on 2026-12-05 after independent review, before any execution: reference kinds, unrestricted and safeguarded oracles, cost against error-count improvement, matching boundary cases, a fold-local E5 and its procedure, evidence lineage and the historical-threshold tier. Informed only by accepted PR 43-45 records and the producer code, which were examined during development. Numeric targets (adopted effective recall, voter cuts, production thresholds) are read at run time from authenticated records, never typed from outcomes.",
+  "governing_specification": {
+    "id": "pr45.stage4.comparison",
+    "version": "1.0.0",
+    "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+    "reuse": "Evidence tiers, populations, issued-decision populations, comparison populations, denominators, predictive and selective metrics, the 91-point coverage grid, contrast orientation, uncertainty, support, diagnostics, infeasibility, ties, stagewise decisions, error tables, routing and oracles apply unchanged. This file adds only the conventions listed in added_conventions. Where the two disagree, the specification governs and the disagreement is recorded as a finding."
+  },
+  "boundary": "The input_boundary, evidence_inventory and diagnostic_registration records of one accepted PR 46 Step 2A run (research_logs/pr46/c2_*). Step 2B reads arrays only through feature_research.stage_value_inputs.read_boundary, which re-authenticates those records and checks every array it returns against the digests they bind. No producer is reopened, no fold plan rebuilt, no test row read.",
+  "arms": {
+    "glass": {
+      "label": "GLASS",
+      "upstream": [
+        "stage1.lr",
+        "stage2.glass_router",
+        "stage3.ebm"
+      ],
+      "reference": "glass.formula",
+      "comparators": [
+        "glass.linear",
+        "glass.normalized",
+        "glass.meta"
+      ],
+      "interpretability": "Diagnostics may describe any evidence. Later GLASS mechanisms must stay additive and traceable; this registration does not judge that."
+    },
+    "blackbox": {
+      "label": "OPAQUE",
+      "upstream": [
+        "stage1.mlp",
+        "stage2.rf_router",
+        "stage3.xgb"
+      ],
+      "reference": "blackbox.meta",
+      "comparators": [
+        "blackbox.linear",
+        "blackbox.formula"
+      ],
+      "interpretability": "No interpretability requirement."
+    }
+  },
+  "references": {
+    "adopted": "Each arm's PR 45 adopted policy, native full coverage, as the sealed Commit 3 outer decisions of its reference stream (glass.formula: positive when positive weighted votes outweigh negative; blackbox.meta: raw score at or above the sealed partition cut). Pooled locked-outer evidence, conditional on the upstream OOF producers. Its pooled effective recall R_ref is read from baseline_specification.stage4.<arm>.adopted_policy.pooled_outer and must be reproduced from the bound streams.",
+    "comparators": "Sealed full-coverage decisions of the listed comparator streams, by their comparison-specification roles (linear_and_variants, normalized, controlled_crossover). Reported beside the reference; never substituted for it.",
+    "kinds": {
+      "executable": "Score-based policies a deployment could apply: decided by scores and locked cuts only, every retained or positive set a union of whole score-tie groups, achieved counts reported against requested ones. Only these can be policy evidence.",
+      "random": "Analytic random deferral: the expected composition when exactly m of the fixed calls are deferred uniformly at random. Defined at any integer m, never a set of rows, needs no seed and has no tie constraint.",
+      "oracle": "Outcome-informed references at exactly m deferrals of the fixed calls, choosing rows by their labels. Not constrained by any score ordering or tie group, since they benchmark that ordering. Never executable, never policy evidence."
+    }
+  },
+  "evidence_tier": {
+    "locked_outer": "D1-D3 decisions whose cuts are chosen on the fitting rows of each outer partition and applied unchanged to its outer rows (pooled one action per row). Partition-local, with the inherited upstream dependence stated in lineage.",
+    "historical_threshold": "Decisions at production thresholds selected on pooled OOF labels of all training rows (Stage 1 (a), Stage 3 (a), U_a). Fold k's labels helped choose the threshold applied to fold k, so these are descriptive, never locked-outer evidence.",
+    "descriptive_frontier": "D4 and D5 oracles, random-deferral expectations, every evaluation-matched cut, the reused PR 45 exploratory curves and exact frontiers, and all of D6. They describe what is attainable or where structure lies; they select nothing.",
+    "decision_table": "D7 classifies hypotheses from the above under the registered criteria. It is screening, not confirmation, and not adoption evidence."
+  },
+  "lineage": {
+    "direct": "Partition k's matching cuts, combination cuts, voter cuts and target T_k are functions of rows with outer fold != k only: their frozen upstream scores and labels, and the reference's inner decisions and inner labels of partition k. Fold k's labels enter none of them directly. Step 2A checks that each partition's inner rows are exactly its outer-training rows and that the Stage 2 and 3 producer folds are the outer folds.",
+    "inherited": "Each fitting row's Stage 2 and Stage 3 evidence comes from a producer fitted on the other four shared folds, which include fold k; its router evidence uses that producer's training base rate, a label mean including fold k. Every Stage 1 producer (ten-fold plan) was fitted on rows of every outer fold. Stage 1-3 configurations, routing profiles, contracts and target-derived encodings were chosen in PRs 37-44 on all training rows. Fold k's labels therefore reach fold k's locked quantities indirectly through the frozen scores (stacking dependence, F39).",
+    "out_of_fit": "Stage 1-3 scores are out-of-fit for the row's own label under their own fold plans. Stage 4 outer decisions are out-of-fit at the Stage 4 level only. Nothing is out-of-fit at the cascade level.",
+    "guarantees": "Established and checked: no direct use of fold k's labels for fold k's locked quantities; inner rows equal outer-training rows; producer folds equal outer folds. Conditional: every locked-outer estimate is conditional on the frozen OOF producers. Unverified: the size of the inherited dependence (PR 51, F39).",
+    "implications": "Steps 2B-5 report locked-outer results as partition-local with inherited upstream dependence. Commit 4 risk models trained on errors of honest out-of-fit classifier calls are honest at the Stage 4 level only: their training errors inherit the same dependence, which Commit 4 must record under F39 and cannot remove without upstream refitting, which is outside PR 46's frozen boundary.",
+    "record": "input_boundary.lineage holds the label-free checks and counts behind these statements."
+  },
+  "populations": {
+    "whole": "All 32,950 training rows (3,712 positives) in authenticated row order, pooled over the five shared outer folds.",
+    "issued": "Per comparison-specification populations.issued_decisions: Stages 1 and 3, the combinations and Stage 4 at full coverage issue on every row; Stage 2 issues on Pass 1 (negative) and Pass 2 (positive) rows only and its uncertain rows receive no decision.",
+    "comparison": "Every table names whole, retained or shared issued-decision population, with its size and share of all rows. Retained metrics are per side and never paired. Paired error tables use the shared issued-decision population; each side's issued rows outside it are counted separately.",
+    "eligibility": "Every authenticated training row is eligible; no row is excluded. A row lacking a decision in one member enters that member's comparisons only through the denominators above."
+  },
+  "subgroups": {
+    "class": "True class y = 1 and y = 0.",
+    "route": "The arm's own router state: pass1, pass2, uncertain. Never merged.",
+    "fold": "The five shared outer folds (0-4), with pooled values row-weighted.",
+    "issued_class": "The issued decision d = 1 or d = 0 of the member being described.",
+    "band": "D6 score bands (added convention C10)."
+  },
+  "support": {
+    "deployable_points": "Comparison specification support unchanged.",
+    "cells": "A rate in a subgroup cell is supported when the cell has at least 30 rows, at least 5 events and at least 5 non-events. Unsupported cells keep their counts and Wilson interval and are flagged insufficient support; they are never merged, dropped or pooled away.",
+    "class_tables": "Class-specific tables are flagged unsupported where a class has fewer than 20 rows (comparison specification support)."
+  },
+  "safeguards": {
+    "recall": "Effective recall >= R_own - 0.02, R_own the full-coverage effective recall of the same calls (protocol 1.0.1).",
+    "retention": "Each class retention >= 0.98: at most floor(0.02 x class size) deferrals per class (comparison specification safeguard; the inherited 2% per-class cap).",
+    "budget": "Primary per-class review capacity 2%, identical to the retention cap. Scenario: 5% per class in place of the retention cap, labelled scenario; it never rescues a point that fails the primary set.",
+    "support": "Comparison specification support: coverage >= 0.50, each class retention >= 0.50, at least 20 retained rows of each class.",
+    "scope": "Applied to pooled counts. Reused executable curves hold pooled class counts and per-fold coverage only, so their compliance is pooled and labelled so."
+  },
+  "denominators": "Comparison specification denominators unchanged. Added for error tables: recovery rate = recoveries / upstream errors on the shared population; regression rate = regressions / upstream correct decisions on the shared population; net correction rate = (recoveries - regressions) / shared rows; net cost correction = (cost of recovered errors - cost of regressed errors) / shared rows with FN cost 2 and FP cost 1. An empty denominator gives NA with its counts.",
+  "decisions": {
+    "stage1": "Calibrated Stage 1 probability. (a) The frozen production threshold recorded in the authenticated PR 43 frozen_inputs accepted configuration (in-stage F2 cross-validation on pooled OOF labels of all training rows: a historical training-side threshold, not fitting-local to the outer folds). (b) The fitting-local matched cut (matching). Positive at or above the cut.",
+    "stage2": "The frozen routing contract: pass1 -> 0, pass2 -> 1, uncertain -> no decision. Matched effective recall, coverage prescriptions and positive-flag budgets are unavailable under the contract and recorded as such with the reason; the frozen-contract decisions are reported instead. No Stage 2 quantity is moved.",
+    "stage3": "Raw Stage 3 score (added convention C2). (a) The recorded global raw F2 cut of the accepted configuration. (b) The fitting-local matched cut on the raw score. Positive at or above the cut. The calibrated Stage 3 probability is reported as the probability stream.",
+    "stage4": "Sealed outer decisions of the reference and comparator streams, unchanged.",
+    "combinations": {
+      "C_mean": "(p1 + p3) / 2 of the calibrated Stage 1 and Stage 3 probabilities.",
+      "C_logit": "expit((logit p1 + logit p3) / 2), logits of probabilities clipped to [1e-6, 1 - 1e-6].",
+      "C_gate": "Router-gated selection: the Stage 2 decision on routed rows, a Stage 3 calibrated-probability decision on uncertain rows.",
+      "full_coverage_cut": "feature_research.arbiter_predictors.full_cut (the registered full-coverage rule: minimum FP + 2 FN over 0.10, 0.20, 1/3, 0.50, then more true positives, then listed order) chosen on the outer-training rows of each partition and applied unchanged to its outer rows. For C_gate it is chosen on, and applied to, uncertain rows only.",
+      "matched": "Each combination also at the fitting-local matched cut; for C_gate only the uncertain-row cut moves.",
+      "semantics": "Combinations are ranking-only: no probability claim, so no probability-quality metric."
+    }
+  },
+  "matching": {
+    "target": "For outer partition k: T_k = effective recall of the arm's reference fitting-local decisions (the sealed <arm>.<k>.<reference>.inner.decision on that partition's inner rows) against inner_label.k.",
+    "cut": "On the fitting rows of partition k (outer fold != k), candidate cuts are every distinct score value and +infinity. The cut is the largest candidate v whose positive set {s >= v}, together with any fixed decisions (C_gate's routed rows), attains effective recall >= T_k; whole tie groups only. Applied unchanged to outer fold k. Implementation: feature_research.stage_value_inputs.matched_cut.",
+    "boundaries": "T_k = 0, or a target already met by the fixed decisions alone, gives v = +infinity: every movable row negative (boundary all_negative). A target met only by the lowest score gives the all-positive boundary. A target above the recall of the all-positive set is unattainable. No fitting positives means recall is undefined. Ties can make the smallest qualifying set overshoot; the overshoot is the residual.",
+    "infeasible": "An unattainable or undefined target makes that partition infeasible with its reason, and the pooled matched member unavailable; it stays in every table as an unavailable slot. Nothing is relaxed: no nearest-below cut, no shifted target.",
+    "status": "Recall-matched only if the achieved pooled effective recall differs from R_ref by at most 0.01 (comparison specification locked_conditions). Otherwise reported as not recall-matched with its gap; loss contrasts at that member are then descriptive only and labelled.",
+    "bracketing": "Each cut reports fitting-row recall and positive counts at v and at the next larger candidate, which falls below T_k.",
+    "evaluation_matched": "The same rule applied to the pooled outer rows with target R_ref is reported as evaluation-matched (tier descriptive_frontier). Never a lock."
+  },
+  "ties": {
+    "scores": "Score ties are never split: every positive, retained or band set is a union of whole tie groups.",
+    "rules": "Scalar members are positive at s >= cut. Formula members keep their sealed decision (positive only when positive weighted votes strictly outweigh negative). full_cut ties as implemented.",
+    "ordering": "Row order is the authenticated row_id order. Every sort is stable; equal keys keep row order.",
+    "oracle": "Oracles use exact deferral counts, unconstrained by score ties (references.kinds). Pooled oracle counts are invariant to which rows of a category are chosen; per-subgroup oracle composition takes rows in row order within category and is labelled convention-dependent.",
+    "bands": "Each tie group belongs whole to the band containing its first row in descending score order (added convention C10)."
+  },
+  "diagnostics": {
+    "D1_stagewise": {
+      "members": "Stage 1 (a, b), Stage 2 (contract), Stage 3 (a, b), C_mean, C_logit and C_gate (full-coverage cut and matched), the reference and every comparator.",
+      "metrics": "Comparison specification predictive metrics on the issued and whole populations: score-based metrics on each member's ranking score (Stage 3 raw primary, calibrated secondary and labelled); threshold-based metrics at each decision; probability metrics only for calibrated Stage 1 and Stage 3 probabilities and Linear L0; whole-system loss at review costs 0.10, 0.25 and 0.50 (Stage 2 uncertain rows count as deferred and not called).",
+      "contrasts": "Reference against each upstream member and combination: average precision benefit (reference minus member) and whole-population loss benefit (member minus reference) at the matched decisions (b). Pooled, five fold values and SD (ddof 1), 95% paired bootstrap. Descriptive classification by the protocol 1.0.1 rule and margins, labelled descriptive; no verdict promotes anything."
+    },
+    "D2_error_tables": {
+      "pairs": "Each upstream member at (a) and (b), Stage 2 contract and each combination against the reference, on their shared issued-decision population.",
+      "tables": "Comparison specification error tables (2 x 2 per true class; recoveries; regressions; shared correct; shared incorrect; FP and FN decomposition) with the added denominators, by class, route, outer fold and pooled."
+    },
+    "D3_voter_recovery": {
+      "voters": "Per arm: Stage 1 vote p1 >= the formula's outer-refit Stage 1 cut of partition k, Stage 3 vote p3 >= its Stage 3 cut, router vote pass2 -> 1, pass1 -> 0, uncertain -> absent (added convention C6). Cuts are the last entry of the sealed formula locks' configurations for that partition: the reference itself for GLASS, the blackbox.formula crossover for OPAQUE.",
+      "tables": "feature_research.voter_diagnostics.vote_counts (joint patterns, pairwise agreement, double faults, error correlation, sole correct, lone dissent) on these votes, extended with the reference decision per joint pattern: Stage 4 recoveries on joint misses (every active vote wrong), on sole-correct rows and on majority-wrong rows; Stage 4 regressions on unanimous-correct and majority-correct rows.",
+      "association": "Per voter, on rows where it votes: Pr(reference wrong | voter wrong), Pr(reference wrong | voter right), their difference and the phi coefficient of the two error indicators.",
+      "strata": "By class, route, outer fold and pooled."
+    },
+    "D4_hard_selector": {
+      "sets": "U_b = {Stage 1 (b), Stage 2 contract, Stage 3 (b)} (primary, locked_outer); U_a = {Stage 1 (a), Stage 2 contract, Stage 3 (a)} (historical_threshold); U_b plus the reference. Stage 2 is a member only on routed rows.",
+      "ceiling": "A row is recoverable when any member's issued decision on it is correct (best single member per row). Ceiling errors are rows where every member that issues a decision is wrong; ceiling loss = (their FP + 2 FN) / all rows; ceiling effective recall = recoverable positives / all positives. By class, route, fold and pooled, beside the reference's full-coverage loss and recall.",
+      "headroom": "Delta_sel = reference full-coverage loss - U_b ceiling loss.",
+      "limitations": "Not an available policy. It bounds selection among existing hard decisions only; score fusion can be right where every hard decision is wrong, and joint misses do not show that every fusion fails."
+    },
+    "D5_deferral_references": {
+      "members": "The reference and every comparator at fixed calls d (their full-coverage decisions).",
+      "grid": "The 91 prescriptions g = 0.10, ..., 1.00. Random and oracle references use exactly m_g = N - ceil(g N) deferrals; executable points keep whole ties and use their achieved counts. Below 0.50 diagnostic only.",
+      "random": "Analytic expectation at m deferrals: every count scaled by (N - m) / N, per class and subgroup likewise. Its safeguard status is evaluated on the expectation and labelled expected.",
+      "oracle_unrestricted": "At m deferrals, maximize removed error cost (FN 2, FP 1) with no constraint, ties toward retaining true positives, then true negatives: defer FN, then FP, then TN, then TP. By an exchange argument this is cost-optimal and error-count-optimal at every m; stage_value_inputs.oracle implements it and is checked against exhaustive search on small cases. It is not optimal, and not described as optimal, under any safeguard.",
+      "oracle_safeguarded": "The same objective under the safeguards (primary set; 5% budget scenario separately). Within a class, deferring an error before a correct decision never lowers removed cost or retained true positives and keeps class counts, so only the number of deferred positives is free; it is enumerated exactly (stage_value_inputs.oracle with caps and a recall floor; checked against exhaustive search). Optimality is established for these count constraints only. An m no allocation satisfies is infeasible, never relaxed.",
+      "executable": "From the authenticated PR 45 Step 4B operating_landscape archive, never recomputed: the locked 1-percentage-point curves (locked.<arm>.<stream>.registered.*; locks chosen fitting-locally, whole ties) and, labelled exploratory, the fixed-call tie curves (outer.<arm>.<stream>.registered.*). Each executable point is compared with random and both oracles at its own achieved deferral count.",
+      "frontiers": "The exact two-cut frontiers (frontier.<arm>.<stream>.*) are exploratory score-only bounds in which calls may change. They are reported beside, never as, fixed-call references.",
+      "improvements": "Against full coverage at the same calls, every point reports the error-count improvement (retained FP + FN removed) and the cost improvement (whole-system loss at review costs 0.10, 0.25 and 0.50, review cost charged per deferral) separately. An error-count gain is never described as a cost gain.",
+      "headroom": "At review cost 0.25 over deployable counts: H_unres = max over m of (L_full - L_oracle_unres(m)); H_safe = max over feasible m of (L_full - L_oracle_safe(m)), NA if none is feasible; objective-imposed loss = H_unres - H_safe. At each safeguard-compliant executable point e with achieved count m_e: H_exec(e) = L_full - L_e, ordering shortfall = (L_full - L_oracle_safe(m_e)) - H_exec(e), capture(e) = H_exec(e) / (L_full - L_oracle_safe(m_e)) when the denominator is positive. The same quantities are reported at review costs 0.10 and 0.50, and as error counts.",
+      "ordering_capture": "Descriptive, as before: phi_unres = (L_random - L_e) / (L_random - L_oracle_unres) at review cost 0.25, at the locked points nearest 0.95, 0.90, 0.85, 0.80, 0.70, 0.60 and 0.50; NA if the denominator is zero; exploratory phi beside it, labelled.",
+      "metrics": "Selective metrics of the specification at each point, including loss at the three review costs, selective risk, effective recall, class retention and correct and incorrect decisions deferred.",
+      "cost_recall_conflict": "Secondary and exploratory: From the exact frontiers: the least loss with effective recall >= R_ref - 0.02 at review costs 0.10, 0.25 and 0.50 (recall_loss_c10, recall_loss, recall_loss_c50), and the least loss at coverage >= 0.50 without a recall floor at review cost 0.25 (coverage_loss, the only cost it was computed at), each against the reference full-coverage loss. Exploratory and optimistic: cuts are chosen on the rows they describe."
+    },
+    "D6_band_screen": {
+      "streams": "Each arm's reference (ranking bands) and its Linear L0 comparator (posterior bands: a valid probability).",
+      "bands": "Ten equal-count tie-preserving bands of the pooled outer score (added convention C10). Ranking-only scores are never described as posteriors.",
+      "response": "Error indicator e = 1[d != y] of the stream's own full-coverage decision d.",
+      "evidence": {
+        "E1_disagreement": "Stage 1 and Stage 3 votes (D3 cuts) disagree, against agree.",
+        "E2_opposition": "At least one active D3 vote opposes d, against none.",
+        "E3_router_support": "Uncertain, against routed.",
+        "E4_probability_gap": "|logit p1 - logit p3| above, against at or below, its pooled median.",
+        "E5_calibration_residual": "Fold-local (added convention C21): within one producing Stage 3 fold whose calibrated values differ from its raw scores and are a non-decreasing function of them (both checked label-free in input_boundary.calibration), rows sharing one calibrated value form a tie group: a level set of one monotone map, hence one raw-score interval. The stratum is raw score above, against at or below, the median raw score of the rows of its group. Groups never span folds; other folds and single-valued groups are not eligible."
+      },
+      "statistic": "Within each band x issued-class cell: Delta = error rate (first stratum) - error rate (second), with Wilson 95% intervals per stratum; a cell counts when both strata are supported (support.cells).",
+      "screen": "An evidence item screens positive for a stream when at least 3 supported cells have |Delta| >= 0.05 with non-overlapping stratum intervals, and the cell-size-weighted mean Delta over supported cells has the same sign in at least 4 of the 5 outer folds.",
+      "limits": "Screening only: unadjusted across 5 items x 4 streams plus the E5 procedure per arm, descriptive tier, no headroom estimate. The D5 curves and frontiers are reported beside each stream as its score-only reference.",
+      "E5_procedure": {
+        "hypothesis": "Raw Stage 3 scores retain ranking or error-ordering information that fold-specific isotonic calibration merges into ties. A research hypothesis for both predictive arbitration and reliability estimation; screened here, never confirmed.",
+        "groups": "Fold-local tie groups (E5) with at least 2 distinct raw values. Membership and within-group positions are label-free but retrospective: they use the group's own rows.",
+        "predictive": "C_y: within-group concordance between raw score and y, Pr(raw of positive > raw of negative) + 0.5 Pr(tie) over positive-negative pairs in the same group, pooled pair-weighted over groups. 0.5 means no residual ranking information.",
+        "error_ordering": "C_e: within group x issued class of the reference decision d, the same concordance between raw score and correctness, oriented so C_e > 0.5 means raw orders errors in the direction of d (higher raw, fewer errors for d = 1; more for d = 0).",
+        "consistency": "C_y and C_e for each producing fold.",
+        "confounding": "Recomputed with groups further split by route, by Stage 1 probability quintile and by reference ranking-score quintile (pooled, label-free, tie-preserving quintile edges). Reported beside the primary values.",
+        "uncertainty": "Pooled values with 95% intervals from the shared bootstrap index; fold values as points.",
+        "support": "At least 1,000 within-group positive-negative pairs pooled and 100 per fold for C_y; the same for correct-incorrect pairs for C_e. Otherwise insufficient evidence.",
+        "screen": "E5 supports later predictive (C_y) or reliability (C_e) experiments when the pooled 95% interval excludes 0.5, |C - 0.5| >= 0.02, fold values lie on the same side of 0.5 in at least 4 of 5 folds, and every confounding split keeps that side with |C - 0.5| >= 0.01.",
+        "eligibility": "The within-group position and median split are retrospective statistics, never inference features: a new row has no group. A positive screen names stage3_raw, which the producers emit for OOF and new rows, as the candidate representation, conditional on a Stage 4 contract extension. A map-based representation (position within a flat segment of an applied map) becomes eligible only after a separately registered, authenticated reconstruction: the fold maps are not stored; they are determined by inner OOF scores the current producer code stores (oof.inner_proba_by_fold) but the boundary extractors do not expose, and rebuilding them counts as calibration fits. The full-population map for new rows is stored with the refit producer."
+      }
+    },
+    "D7_decision_table": {
+      "gaps": {
+        "G0_stage4_value": "Reference AP and matched loss against the strongest upstream member or combination (D1).",
+        "G1_selection_headroom": "Delta_sel >= 0.005 (D4).",
+        "G2_discarded_evidence": "Any of E1-E4 screens positive for the reference (D6), or the E5 procedure screens positive for C_y or C_e.",
+        "G3_error_ordering": "H_safe >= 0.005 and either no safeguard-compliant executable point improves loss, or the best compliant point's capture < 0.5 (D5, review cost 0.25).",
+        "G4_objective_limit": "H_unres >= 0.005 and H_safe < 0.005 (or no feasible safeguarded count): even outcome-informed review cannot gain under the safeguards, so the operating objective, not error ordering, limits review (D5, review cost 0.25). The secondary cost_recall_conflict indicator is reported beside it."
+      },
+      "hypotheses": {
+        "H1_stage4_value": "Stage 4 adds predictive value over Stages 1-3 (comparison specification Q1). Cheapest competing explanation: operating-point difference (controlled by matching) or Stage 3 alone.",
+        "H2_fusion": "A different fusion has accessible headroom: G1 or G2 supported. Cheapest competing explanation: threshold or operating point, then fold noise.",
+        "H3_reliability": "Decision-time evidence orders errors beyond the score: G3 supported, and G2 supported for an item or for C_e. Cheapest competing explanation: miscalibration of the score alone, then class composition.",
+        "H4_review_objective": "Review is limited by the operating objective rather than by error ordering: G4 supported. Cheapest competing explanation: the safeguards as registered (reported at the 5% budget scenario)."
+      },
+      "status": "supported, not supported, or insufficient evidence (an unavailable input, slot or support).",
+      "stops": "A mechanism family is recorded as stopped for lack of headroom when the gap it would address is not supported: hard selection among upstream decisions without G1; added evidence blocks without G2; reliability estimation without G3; any review mechanism under the primary safeguards when G4 is supported.",
+      "rule": "Every Commit 3 or Commit 4 fit must name the gap it addresses. The table neither adopts nor rejects a candidate and is not a primary family."
+    }
+  },
+  "uncertainty": {
+    "bootstrap": "Comparison specification training side: paired bootstrap of rows within outer fold x true class, preserving stratum sizes, 12,000 replicates, seed 4506, one shared index for the whole Step 2B report, drawn and applied in chunks of at most 500 replicates; no draws x rows x members array.",
+    "scope": "Bootstrap intervals for pooled whole-population contrasts and rates (D1 contrasts, D2 and D4 pooled and per-class rates) and for the pooled E5 concordances. Wilson 95% intervals for route, fold and band cells (added convention C16).",
+    "level": "95%, unadjusted, descriptive. No primary family, no Bonferroni adjustment."
+  },
+  "budget": {
+    "fits": "Zero estimator fits, zero upstream fits, zero calibration fits, zero test rows.",
+    "seconds": "Step 2B wall-clock cap 3600 seconds, including the E5 procedure. A diagnostic unfinished at the cap is recorded as stopped, never silently dropped or rerun with changes.",
+    "archives": "No historical archive is replayed again; Step 2B reads only the arrays the Step 2A boundary binds."
+  },
+  "receipts": {
+    "run": "One write-once c2_* run under research_logs/pr46 with records stage_value (D1, D2), voter_recovery (D3), headroom (D4, D5, D6) and decision_table (D7), in that order.",
+    "binding": "Every record carries this file's canonical SHA-256, the Step 2A run id, the content SHA-256 of its input_boundary, evidence_inventory and diagnostic_registration records, and the current-availability report read_boundary returned at the start of Step 2B (recorded status and current status kept apart).",
+    "arrays": "Per-row derived decisions, cuts, band ids and strata in a Git-ignored stage_value.npz beside the records, every array digest in the tracked record.",
+    "replay": "A fit-free --verify RUN_ID must reproduce every content digest and array digest.",
+    "accounting": "Fits 0; wall-clock seconds per diagnostic; warnings, stops, infeasible and unavailable slots."
+  },
+  "boundaries": [
+    "Training side only: no test loader, no test row, no test label.",
+    "Stages 1-3 and the PR 45 Stage 4 streams are frozen inputs, conditional on the upstream OOF producers; nothing here is independent generalization.",
+    "Descriptive screening is never confirmatory selection: no candidate, cut, band or stratum found here becomes a lock, a preset or a primary endpoint without a later prospective registration.",
+    "Rejected PR 43-45 mechanisms are not re-evaluated as mechanisms; their streams appear only as registered comparators.",
+    "Formula margins and raw Meta scores are ranking-only; no probability metric is computed on them.",
+    "Retrospective quantities (labels, errors, oracle indicators, within-group positions, fold-dependent rule or band proxies) are never inference features.",
+    "Historical-threshold decisions are never locked-outer evidence."
+  ],
+  "added_conventions": [
+    {
+      "id": "C1",
+      "convention": "Matched cuts use the reference's fitting-local effective recall T_k and the outer-training rows of the same partition (matching).",
+      "justification": "The specification asks for a training-side threshold matching the adopted effective recall without fixing its scope. Partition-local targets mirror how the reference was locked and keep fold k's labels out of fold k's cut."
+    },
+    {
+      "id": "C2",
+      "convention": "Stage 3 decisions use the raw score.",
+      "justification": "The production threshold is defined on the raw score, and the isotonic map merges raw ranks into ties that would coarsen matching."
+    },
+    {
+      "id": "C3",
+      "convention": "Combination logits are clipped to [1e-6, 1 - 1e-6], and combinations carry no probability claim.",
+      "justification": "The same clipping as the PR 43-45 Linear evidence; an average of calibrated probabilities is not itself calibrated."
+    },
+    {
+      "id": "C4",
+      "convention": "C_gate's full-coverage and matched cuts move only the uncertain-row Stage 3 cut.",
+      "justification": "The routing contract fixes routed decisions; moving them would violate stagewise.decisions."
+    },
+    {
+      "id": "C5",
+      "convention": "Recovery, regression, net correction and net cost correction denominators (denominators).",
+      "justification": "The specification names these rates without denominators."
+    },
+    {
+      "id": "C6",
+      "convention": "Voter hard votes use the sealed formula's fitting-local voter cuts for both arms (the blackbox.formula crossover for OPAQUE).",
+      "justification": "Meta-XGBoost has no explicit voters. The formula's partition cuts are the only registered, fitting-local voter cuts available for both upstreams."
+    },
+    {
+      "id": "C7",
+      "convention": "Unrestricted oracle order FN, FP, TN, TP; within a category, row order.",
+      "justification": "Cost-optimal and error-count-optimal at every deferral count; among optima it retains the most true positives. Row order only fixes per-subgroup composition, labelled convention-dependent."
+    },
+    {
+      "id": "C8",
+      "convention": "Random deferral is the analytic expectation at exact deferral counts; no seed, no tie constraint.",
+      "justification": "The specification requires the expected value; it describes a distribution over row sets, not an executable policy."
+    },
+    {
+      "id": "C9",
+      "convention": "Hard-selector sets U_a, U_b and U_b plus the reference, with Stage 2 a member on routed rows only.",
+      "justification": "The specification defines recoverable rows but not which decisions form the set; U_b is primary because matched decisions remove operating-point confounding."
+    },
+    {
+      "id": "C10",
+      "convention": "Ten equal-count tie-preserving bands: cumulative row count in descending score order, a boundary at the first tie-group end reaching each multiple of N / 10.",
+      "justification": "Deciles keep about 3,300 rows per band, enough for supported cells after splitting by issued class and stratum at about 11% prevalence; whole tie groups follow the specification's tie rule."
+    },
+    {
+      "id": "C11",
+      "convention": "Evidence strata E1-E4 with median splits on pooled label-free values; E5 with fold-local tie groups and group medians (C21).",
+      "justification": "Each stratum is a decision-time quantity named by the roadmap (disagreement, support, residual information). Label-free medians cannot leak outcomes."
+    },
+    {
+      "id": "C12",
+      "convention": "Cell support of 30 rows with 5 events and 5 non-events; screen thresholds |Delta| >= 0.05 in 3 cells with non-overlapping Wilson intervals and fold-sign agreement in 4 of 5 folds.",
+      "justification": "Wilson intervals are unreliable below these counts. Five percentage points is a material change in an error rate at about 11% prevalence; non-overlapping intervals and agreement across cells and folds guard against noise in an unadjusted screen."
+    },
+    {
+      "id": "C13",
+      "convention": "Descriptive ordering capture phi_unres at seven deployable locked points, at review cost 0.25; the decision table uses capture against the safeguarded oracle (C19).",
+      "justification": "The specification compares a mechanism with random deferral and the oracle but defines no single summary of where between them it lies."
+    },
+    {
+      "id": "C14",
+      "convention": "The cost-recall conflict indicator from the reused exact frontiers, kept as a secondary exploratory indicator beside G4.",
+      "justification": "PR 45 identified the conflict but registered no indicator for it."
+    },
+    {
+      "id": "C15",
+      "convention": "Decision-table thresholds 0.005 (loss and headroom) and 0.5 (capture).",
+      "justification": "0.005 is the protocol 1.0.1 practical loss margin. Capture below 0.5 means the executable policy realizes less than half of the safeguarded oracle's gain at its own review count."
+    },
+    {
+      "id": "C16",
+      "convention": "Bootstrap intervals for pooled and per-class rates and pooled E5 concordances; Wilson intervals for route, fold and band cells.",
+      "justification": "Comparison specification stagewise.uncertainty asks for the paired bootstrap; bounding it to pooled and class rates keeps Step 2B within its cap. Cell counts are always reported."
+    },
+    {
+      "id": "C17",
+      "convention": "Step 2B wall-clock cap 3600 seconds.",
+      "justification": "Half the protocol 1.0.1 paired_reporting cap of 7200 seconds: Step 2B fits nothing and draws one bootstrap index. A cap prevents unregistered extensions."
+    },
+    {
+      "id": "C18",
+      "convention": "Safeguards for deferral references (safeguards): recall floor R_own - 0.02, 2% per-class cap (retention and primary budget), support; 5% budget as a labelled scenario.",
+      "justification": "Comparison specification margins, protocol 1.0.1 selection rules and the roadmap's inherited 2% class-retention cap, applied unchanged to fixed calls."
+    },
+    {
+      "id": "C19",
+      "convention": "Unrestricted and safeguarded oracle headroom, their difference as objective-imposed loss, and capture of the safeguarded headroom by compliant executable points.",
+      "justification": "Separates what better error ordering could gain from what the operating objective itself forbids; the specification's single oracle bound cannot distinguish them."
+    },
+    {
+      "id": "C20",
+      "convention": "Matching boundary cases and candidate cuts including +infinity (matching.boundaries); infeasible targets never relaxed.",
+      "justification": "Zero targets, fixed router contributions, ties and unattainable targets occur at the boundaries of a one-sided matching rule; each needs one defined outcome."
+    },
+    {
+      "id": "C21",
+      "convention": "E5 tie groups are fold-local and restricted to folds whose map was applied.",
+      "justification": "Each fold's calibrated output comes from its own isotonic map fitted on that fold's inner OOF scores (shared.stage3.calibration.Stage3Calibrator). Equal calibrated values from different maps cover different raw intervals; within one monotone map a calibrated value's level set is one raw interval."
+    },
+    {
+      "id": "C22",
+      "convention": "The E5 procedure: concordances C_y and C_e, fold consistency, confounding splits and the screen thresholds (E5_procedure).",
+      "justification": "A prospective, fit-free test of residual information within calibrated ties; the thresholds mirror C12 for an unadjusted screen."
+    },
+    {
+      "id": "C23",
+      "convention": "Tier historical_threshold for decisions at production thresholds selected on all training labels.",
+      "justification": "Fold k's labels helped select the threshold applied to fold k; reporting such decisions as locked-outer would overstate their independence."
+    }
+  ]
+}

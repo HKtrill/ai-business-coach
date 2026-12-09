@@ -1,0 +1,74 @@
+{
+  "architecture": "blackbox.meta",
+  "cut": 0.5,
+  "inputs": [
+    "stage1_proba",
+    "stage3_proba",
+    "route",
+    "router_score",
+    "router_base_rate"
+  ],
+  "model": {
+    "bytes": 57022,
+    "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+    "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+  },
+  "review": null,
+  "router_base_rate": 0.11265553869499241,
+  "schema": "pr46_full_coverage/1",
+  "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+  "selection_parent": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+  "source": {
+    "scope": "PR45 full-training artifact reused",
+    "specification": {
+      "chosen": 6,
+      "features": [
+        "stage1_proba",
+        "stage2_proba",
+        "stage2_pass1",
+        "stage2_pass2",
+        "stage2_abstain",
+        "stage3_proba"
+      ],
+      "matches": {
+        "nested": [],
+        "step5b_pool": true
+      },
+      "nested_choices": [
+        2,
+        9,
+        4,
+        2,
+        8
+      ],
+      "objective": {
+        "f2_at_0_5": [
+          0.5425219170034138,
+          0.5452028657327067,
+          0.5564420797844454,
+          0.5556049338259651,
+          0.5550920024673628,
+          0.5566554911406287,
+          0.55690135544247,
+          0.5410514005179524,
+          0.5555791342453631,
+          0.5554484484183283,
+          0.5568472494414366,
+          0.5567650192808831
+        ]
+      },
+      "params": {
+        "learning_rate": 0.15242391728466367,
+        "max_depth": 2,
+        "min_child_weight": 13.353819088790582,
+        "n_estimators": 50,
+        "reg_alpha": 0.105260377776104,
+        "reg_lambda": 1.572867419497858,
+        "subsample": 0.7246844304357644
+      },
+      "procedure": "searched Meta-XGBoost",
+      "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+      "step5b_pool_choice": 6
+    }
+  }
+}
