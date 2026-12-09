@@ -1,0 +1,111 @@
+{
+  "id": "pr46.stage2b.supplement",
+  "version": "1.1.0",
+  "scope": "Procedural clarifications needed to compute the registered Step 2B diagnostics. It changes no registered rule, threshold, margin, population or diagnostic; where the registration admits more than one reading it fixes one and says which. It selects nothing.",
+  "governs": {
+    "id": "pr46.stage2b.diagnostics",
+    "version": "1.0.0",
+    "canonical_sha256": "c7c94156866d0f27c643b4a1220b4dc05b859fa8be820c8b1f47ffbaf0c9787a"
+  },
+  "revisions": [
+    "1.0.0: S1-S18, written before any Step 2B outcome.",
+    "1.1.0: Step 2B review corrections, written before any real Step 2B outcome: S15 (R5 reads predictive evidence), S17 (interruptible boundaries), S19 (registered G2 and H3 evidence), S20 (fixed-call binding), S21 (authentication without replay). No rule, threshold or diagnostic of the registration changes."
+  ],
+  "provenance": "Written in PR 46 Step 2B before any Step 2B outcome was computed. The development environment cannot read the bound archives (they are local-only), so no training-side outcome was available to inform it. Step 2A outcomes it relies on are label-free (calibration structure, fold plans) or reproduced PR 45 values.",
+  "conventions": {
+    "S1_count_resolution": {
+      "rule": "Headroom maxima range over every integer deferral count in the admissible region, not grid counts only: H_unres over m = 0, ..., N - ceil(N / 2) (coverage >= 0.50); H_safe over m = 0, ..., cap_P + cap_Q of the safeguard set. The 91-point grid is reported unchanged, each point feasible or infeasible, and m = 0 (full coverage) is always feasible.",
+      "justification": "Under the 2% per-class caps the admissible region holds about 2% of rows, so grid counts alone (g = 0.98 already exceeds it) would miss every feasible non-zero count."
+    },
+    "S2_integer_safeguards": {
+      "rule": "cap_c = floor(b x n_c) for class c, with b = 2/100 (primary) or 5/100 (scenario), in exact integer arithmetic. Recall floor: retained true positives >= TP - floor(0.02 x P), which for integer counts is exactly effective recall >= R_own - 0.02. Support: coverage >= 0.50, each class retention >= 0.50, at least 20 retained rows per class. Executable points are judged by the same integer forms from their pooled retained counts.",
+      "justification": "The registration states the safeguards as rates; integer forms make every feasibility decision exact."
+    },
+    "S3_scores": {
+      "rule": "Stage 2's ranking score is router_score (router-native transform on every row; uncertain rows at their fold base rate), reported on routed and whole populations. C_gate is decision-only: no score-based metric and no AP contrast. Stage 3 AP contrasts use the raw score; calibrated AP is reported, not contrasted.",
+      "justification": "The registration asks for each member's ranking score without naming Stage 2's or C_gate's; router_score is the only score Stage 2 emits, and C_gate mixes a routing decision with a score, so it has none."
+    },
+    "S4_contrasts": {
+      "rule": "AP contrasts for the five primary scores of S5 (threshold-free, so shared by a member's (a) and (b) decisions); loss contrasts at (b) for every member whose matched decisions are available (Stage 2 has none). Classification uses feature_research.arbiter_refinement.verdict (margin 0.005): AP contrasts pass gap 0, loss contrasts pass the achieved pooled effective-recall gap to R_ref (beyond 0.01: not recall-matched). A fold benefit is the benefit on that fold's rows; SD with ddof 1.",
+      "justification": "Applies the protocol 1.0.1 rule named by D1 to both endpoints; AP is threshold-free, so recall matching does not apply to it."
+    },
+    "S5_strongest_member": {
+      "rule": "Strongest-AP member: highest pooled AP among the primary scores (Stage 1, Stage 2 router_score, Stage 3 raw, C_mean, C_logit). Strongest-loss member: lowest pooled whole-population loss at review cost 0.25 among recall-matched (b) members (Stage 1, Stage 3, C_mean, C_logit, C_gate). H1 supported if at least one of the two reference contrasts against its strongest member is improved and neither is worse (an unavailable contrast is neither); not supported if both are available, neither is improved and each is comparable, noninferior or worse; otherwise insufficient evidence (including an unavailable contrast without an improved one, or any inconclusive or not-recall-matched classification).",
+      "justification": "G0 compares Stage 4 with the strongest simple reference rather than individual voters; picking it by the same endpoint it is compared on avoids mixing endpoints."
+    },
+    "S6_voter_categories": {
+      "rule": "Active votes per row: Stage 1 and Stage 3 always, router on routed rows. Categories: unanimous_correct, majority_correct (more right than wrong, not unanimous), split (equal), majority_wrong (more wrong than right, not all wrong), joint_miss (all wrong); sole_correct (exactly one right among at least two active) is reported alongside. Stage 4 outcomes: resolved_disagreement (votes disagree, reference right); introduced_error (unanimous_correct, reference wrong); unrecovered_selectable (some but not all votes right, reference wrong); joint_miss_recovered and joint_miss_unresolved (joint_miss, reference right or wrong). Wilson intervals for every rate; per-category mean |logit p1 - logit p3| and mean reference ranking as margin descriptors.",
+      "justification": "Fixes the D3 categories and the four outcome classes the review asks for before counting them."
+    },
+    "S7_error_table_strata": {
+      "rule": "Pooled, by true class, by route and by outer fold, each with its per-class 2 x 2. Bootstrap intervals (ratio of weighted sums per replicate) for pooled and per-class recovery, regression, net correction and net cost correction rates; Wilson intervals for route and fold recovery and regression rates.",
+      "justification": "Registration uncertainty.scope and C16 applied to D2."
+    },
+    "S8_groupings": {
+      "rule": "Equal-count tie-preserving groupings (C10 rule) sort the score descending, stable in row order; a boundary falls at the end of the first tie group whose cumulative count reaches each multiple of N / B; groups are numbered 0 (highest) to B - 1 and may be empty when a tie group spans several multiples. B = 10 for D6 bands, B = 5 for E5 quintiles.",
+      "justification": "Makes C10 executable and reuses it for the E5 quintile splits."
+    },
+    "S9_band_screen": {
+      "rule": "A cell is supported when both strata meet support.cells. Non-overlapping means the upper Wilson bound of the lower-rate stratum lies below the lower bound of the other. 'Same sign' is the sign of the pooled cell-size-weighted mean Delta over supported cells; a fold's value is the cell-size-weighted mean Delta over supported cells in which both strata have rows in that fold; a fold without such a cell counts against consistency. E5 strata use eligible-group rows only; other rows belong to neither stratum. Each stream's E2 uses its own decision d.",
+      "justification": "Fills the D6 screen's undefined edge cases without changing its thresholds."
+    },
+    "S10_E5": {
+      "rule": "Eligible groups are recomputed label-free and must equal input_boundary.calibration. C_e equals the concordance of raw score with y within group x reference-decision cells (for d = 1 a correct call has y = 1; for d = 0 an error has y = 1; both orientations reduce to higher raw with y = 1). Pair counts are unweighted n_pos x n_neg per cell. A fold value is supported with at least 100 pairs. The screen is insufficient evidence when the pooled pairs are fewer than 1,000 or fewer than 4 folds are supported; otherwise an unsupported fold counts against fold consistency, which needs at least 4 supported folds on the pooled side of 0.5. Replicate values use weighted pairs within cells; a replicate with zero pair weight is excluded and counted. Confounding quintiles use S8 on pooled Stage 1 probability and on the reference ranking score.",
+      "justification": "Makes the registered E5 procedure computable and its fold rule decidable."
+    },
+    "S11_hard_selector_uncertainty": {
+      "rule": "Bootstrap intervals for pooled and per-class recoverable rates, ceiling loss and Delta_sel; G1 uses the point estimate as registered.",
+      "justification": "Registration uncertainty.scope names D4 pooled and per-class rates."
+    },
+    "S12_executable_points": {
+      "rule": "Executable points are the registered-construction locked points (locked.<arm>.<stream>.registered.counts) at prescriptions 0.01, ..., 1.00, with achieved deferral count m_e = N - retained. The best compliant point is the primary-compliant point with m_e > 0 and the largest H_exec at review cost 0.25 (ties: larger coverage). Exploratory prescribed points (outer.<arm>.<stream>.registered.prescribed_counts) are reported with phi and never enter G3.",
+      "justification": "Fixes which executable points D5 and G3 read."
+    },
+    "S13_frontier_quantities": {
+      "rule": "The cost_recall_conflict quantities take the least loss over stored per-bin frontier points that satisfy the floor (recall bins of 0.1 percentage point; a bin straddling the floor contributes its stored point only if that point satisfies it). Each stream is read against the reference full-coverage loss and the reference floor (TP_ref - floor(0.02 x P) retained true positives). The secondary indicator beside G4 is conflict = (recall-floored gain at review cost 0.25 < 0.005 <= coverage-floored gain at 0.25). Labelled exploratory and possibly conservative by at most one bin.",
+      "justification": "The reused archive stores one point per bin; recomputing the frontier is excluded."
+    },
+    "S14_dilemma_attribution": {
+      "rule": "Per arm, at the primary safeguards: ordering is flagged when G3 is supported; constraints when G4 is supported; review cost when H_safe at review cost 0.10 >= 0.005 while H_safe at 0.25 < 0.005. Predictive discrimination is reported descriptively (reference AP, strongest-AP member) without a flag. Primary limitation: the single flagged factor, 'combination' when several, 'none flagged' when none, 'insufficient evidence' when an input is restricted. The 5% scenario is reported beside it and never changes it.",
+      "justification": "The review asks which factor limits the Abstention Dilemma; this ties the answer to registered gaps only."
+    },
+    "S15_research_directions": {
+      "rule": "Each direction advances when its gate is supported, stops when its gate is not supported, and stays unresolved on insufficient evidence; R1 and R8 follow their own rules. None registers a candidate space.",
+      "directions": {
+        "R1_simple_reference": {"commit": "3", "gate": "H1", "rule": "advance as a mandatory fit-free Commit 3 control when H1 is not supported; otherwise keep as a reported comparator"},
+        "R2_alternative_fusion": {"commit": "3", "gate": "G1 or any of E1, E2, E4 positive for the reference"},
+        "R3_dynamic_voter_selection": {"commit": "3", "gate": "G1"},
+        "R4_raw_stage3_evidence": {"commit": "3", "gate": "E5 C_y screen"},
+        "R5_residual_correction": {"commit": "3", "gate": "predictive registered G2 evidence: an E1-E4 reference band screen or the E5 C_y screen positive (C_e alone does not advance it; it is reliability evidence read by R6 through H3)"},
+        "R6_independent_reliability": {"commit": "4", "gate": "H3"},
+        "R7_review_objective": {"commit": "4", "gate": "G4", "rule": "when supported: cost-optimal review under the primary safeguards stops and the review objective or scenario becomes the Commit 4 question; when not supported: review mechanisms are not stopped by the objective"},
+        "R8_rule_identity": {"commit": "deferred", "gate": "none in Step 2B", "rule": "deferred: needs a fold-comparable identity and a new-row contract extension"}
+      },
+      "justification": "Fixes the candidate directions, their gates and their dispositions before the gates are evaluated."
+    },
+    "S16_restrictions": {
+      "rule": "An effective restriction (recorded or current) makes the affected outputs unavailable and their gaps insufficient evidence; nothing is substituted or recomputed.",
+      "justification": "Registration budget.archives and the comparison specification infeasible rule: nothing is relaxed or replaced."
+    },
+    "S17_time_cap": {
+      "rule": "The 3600-second cap is checked before each diagnostic and at its interruptible boundaries: between bootstrap chunks and every 512 counts of an oracle scan. A diagnostic not started in time, or interrupted at a boundary, is recorded stopped and its partial output discarded; every disposition that depends on it is insufficient evidence (D7 computes the rest). --verify skips exactly the recorded stops and never re-times, so replay reproduces the stop dispositions.",
+      "justification": "Keeps replay deterministic when a cap is reached."
+    },
+    "S18_records": {
+      "rule": "Wall-clock seconds, warnings and the stop list go to a step2b_runtime record outside replay, as step2a_runtime does. Every bootstrap replicate vector behind a reported interval, and every oracle path (retained counts at each integer deferral count S1 scans), is stored in stage_value.npz with its digest.",
+      "justification": "Lets a reviewer recheck intervals and headroom maxima without redrawing 12,000 replicates or rescanning counts."
+    },
+    "S19_gate_evidence": {
+      "rule": "G2 is supported when any E1-E4 reference band screen of D6 is positive or the E5 concordance screen is positive for C_y or C_e; not supported when all six are negative; otherwise insufficient evidence. H3 is supported when G3 is supported and an E1-E4 item or C_e is positive; not supported when G3 is not supported, or G3 is supported and the five are negative; otherwise insufficient evidence. C_y is predictive evidence (R4, and with E1-E4 for R5); C_e is reliability evidence (H3, R6). The E5 median-split band screen of D6 (E5_calibration_residual) is reported as descriptive screening evidence and enters no gate, hypothesis or direction.",
+      "justification": "Applies registration D7 G2 and H3 exactly: E5 enters through its concordance procedure, not through the retrospective median-split band screen."
+    },
+    "S20_fixed_call_binding": {
+      "rule": "Ordering and capture comparisons at the PR 45 locked and exploratory points need the stream's fixed-call binding established: the landscape record equals the bound landscape identity; the landscape and its locks record descend from the bound seal; the locks record equals the bound chain entry; the construction contract (feature_research/arbiter_landscape.py) is byte-identical (LF) to the code identity the landscape recorded; its class cuts equal the sealed partition cuts; the contract applied to the bound seal arrays reproduces the Step 2B calls row by row; and the recorded full-coverage counts and the full rows of both curves equal the calls' counts. Otherwise those comparisons are unavailable and G3 is insufficient evidence. The landscape is never recomputed.",
+      "justification": "Equal aggregate counts alone do not establish equal row-level calls; the authenticated lineage and construction contract do, and the row-level check confirms them on the bound arrays."
+    },
+    "S21_authentication": {
+      "rule": "--authenticate RUN_ID checks a completed run without replay: every record's sidecar and content digest, one binding shared by the four records, the runtime's copy of their digests, the binding against the accepted Step 2A run, its digests and the registration and supplement pins, the Step 2A parent records against the bound digests, and every array of stage_value.npz against the stage_value manifest. Availability at run time is reported as recorded; current dependency availability and integrity (current_status of the Step 2A manifest) are reported separately and never written into the run. --verify remains the full scientific replay.",
+      "justification": "A resumed or reviewed run is authenticated without repeating the 12,000-draw bootstrap."
+    }
+  }
+}

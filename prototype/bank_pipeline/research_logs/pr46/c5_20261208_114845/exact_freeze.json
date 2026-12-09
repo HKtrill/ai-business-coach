@@ -1,0 +1,1622 @@
+{
+  "arms": {
+    "blackbox": {
+      "architecture": "blackbox.meta",
+      "attempted_fits": 0,
+      "completed_fits": 0,
+      "deployment_validated": false,
+      "exact_artifact_transfer": "inconclusive",
+      "executability": true,
+      "fit_journal": [],
+      "freeze": {
+        "cut": 0.5,
+        "executable": true,
+        "fixture": {
+          "coverage": 1,
+          "decisions": "2a52bf46a6e064ba874256095eb7aca73ce6f8affc2b005768df09315cde0209",
+          "inputs": "9c38182d35820f15a692aceaa06690865083a912d04bbc6e2d753687a42a9fd2",
+          "rows": 16,
+          "same_batch_trace": null,
+          "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture",
+          "scores": "9e2ab689341ceb5ca5650f3cbab0f9bc43408068057a63c673014b4ae378cef7"
+        },
+        "model": {
+          "bytes": 57022,
+          "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+          "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+        },
+        "policy": "blackbox_full_coverage.json",
+        "selection": {
+          "scope": "PR45 full-training artifact reused",
+          "specification": {
+            "chosen": 6,
+            "features": [
+              "stage1_proba",
+              "stage2_proba",
+              "stage2_pass1",
+              "stage2_pass2",
+              "stage2_abstain",
+              "stage3_proba"
+            ],
+            "matches": {
+              "nested": [],
+              "step5b_pool": true
+            },
+            "nested_choices": [
+              2,
+              9,
+              4,
+              2,
+              8
+            ],
+            "objective": {
+              "f2_at_0_5": [
+                0.5425219170034138,
+                0.5452028657327067,
+                0.5564420797844454,
+                0.5556049338259651,
+                0.5550920024673628,
+                0.5566554911406287,
+                0.55690135544247,
+                0.5410514005179524,
+                0.5555791342453631,
+                0.5554484484183283,
+                0.5568472494414366,
+                0.5567650192808831
+              ]
+            },
+            "params": {
+              "learning_rate": 0.15242391728466367,
+              "max_depth": 2,
+              "min_child_weight": 13.353819088790582,
+              "n_estimators": 50,
+              "reg_alpha": 0.105260377776104,
+              "reg_lambda": 1.572867419497858,
+              "subsample": 0.7246844304357644
+            },
+            "procedure": "searched Meta-XGBoost",
+            "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+            "step5b_pool_choice": 6
+          }
+        },
+        "sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+        "status": "frozen"
+      },
+      "historical": {
+        "policy": {
+          "deployment_validated": false,
+          "holdout_own_recall": null,
+          "name": "native",
+          "transfer": "inconclusive"
+        },
+        "procedure": "meta"
+      },
+      "historical_pool": "spent",
+      "nested_cuts": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "policy": "full coverage",
+      "pool_cut_equals_artifact_cut": null,
+      "review": null,
+      "runtime": {
+        "seconds": 0.05029629997443408,
+        "timeout_at": null,
+        "warnings": []
+      },
+      "transfer": {
+        "scope": {
+          "cut": {
+            "cut": 0.5,
+            "kind": "native"
+          },
+          "full_choice": 6,
+          "historical_transfer": "inconclusive",
+          "inputs": [
+            "stage1_proba",
+            "stage2_proba",
+            "stage2_pass1",
+            "stage2_pass2",
+            "stage2_abstain",
+            "stage3_proba"
+          ],
+          "local_native_locks": [
+            {
+              "cut": 0.5,
+              "kind": "native"
+            },
+            {
+              "cut": 0.5,
+              "kind": "native"
+            },
+            {
+              "cut": 0.5,
+              "kind": "native"
+            },
+            {
+              "cut": 0.5,
+              "kind": "native"
+            },
+            {
+              "cut": 0.5,
+              "kind": "native"
+            }
+          ],
+          "matched_outer_partitions": [],
+          "nested_choices": [
+            2,
+            9,
+            4,
+            2,
+            8
+          ],
+          "parameters": {
+            "learning_rate": 0.15242391728466367,
+            "max_depth": 2,
+            "min_child_weight": 13.353819088790582,
+            "n_estimators": 50,
+            "reg_alpha": 0.105260377776104,
+            "reg_lambda": 1.572867419497858,
+            "subsample": 0.7246844304357644
+          },
+          "pool_choice": 6,
+          "reason": "Pool specification matches no nested selection",
+          "review": null,
+          "scope": "Same selected configuration and native lock; separately fitted pool and full models.",
+          "score": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)"
+        },
+        "status": "inconclusive"
+      },
+      "upstream_fits": 0
+    },
+    "glass": {
+      "architecture": "glass.B",
+      "attempted_fits": 0,
+      "completed_fits": 0,
+      "deployment_validated": false,
+      "exact_artifact_transfer": "inconclusive",
+      "executability": true,
+      "fit_journal": [],
+      "freeze": {
+        "cut": 0.40572009452268815,
+        "executable": true,
+        "fixture": {
+          "coverage": 1,
+          "decisions": "2a52bf46a6e064ba874256095eb7aca73ce6f8affc2b005768df09315cde0209",
+          "inputs": "930d1894ddc9d645a303d5b47ed7cd409618ac0d18afce328fcbfb805475505e",
+          "rows": 16,
+          "same_batch_trace": {
+            "full_batch": {
+              "max_abs_difference": 4.440892098500626e-16,
+              "representation": true,
+              "rows": 16
+            },
+            "max_abs_difference": 4.440892098500626e-16,
+            "passed": true,
+            "rows": 16,
+            "sample_batch": {
+              "max_abs_difference": 4.440892098500626e-16,
+              "representation": true,
+              "rows": 16
+            },
+            "terms": 16,
+            "tolerance": 1e-09
+          },
+          "scope": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture",
+          "scores": "f6ad9ad6f7b0867dbf52e59dbbfac3ec9edc9179806366d85f946e901f0d9f28"
+        },
+        "model": {
+          "bytes": 8296795,
+          "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+          "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+        },
+        "policy": "glass_full_coverage.json",
+        "selection": {
+          "raw": "aede929110168a5b6f3631601ca53d1cfd199c7eaaad86fe455aa6bc2a8b6a04",
+          "receipt": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 9222,
+              "cut": 0.4057281309347705,
+              "recall": 0.6936961206896551
+            },
+            "called": 9223,
+            "cut": 0.40572009452268815,
+            "recall": 0.6939655172413793,
+            "residual": 0.0,
+            "rows": 32950,
+            "status": "attained",
+            "target": 0.6939655172413793
+          },
+          "reference": "46762848ca27e3901a7f08edfa389885b9646136db615810b884f8df4cb3d617",
+          "scope": "all training OOF"
+        },
+        "sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051",
+        "status": "frozen"
+      },
+      "historical": {
+        "policy": {
+          "deployment_validated": false,
+          "holdout_own_recall": {
+            "effective_recall": 0.7021563342318059,
+            "floor": 0.6821563342318059,
+            "met": true,
+            "native": 0.7021563342318059
+          },
+          "name": "native",
+          "transfer": "failed"
+        },
+        "procedure": "formula"
+      },
+      "historical_pool": "spent",
+      "nested_cuts": [
+        0.4046974855259348,
+        0.40866324074891264,
+        0.40534354316457416,
+        0.4046974855259348,
+        0.40280706174110587
+      ],
+      "policy": "full coverage",
+      "pool_cut_equals_artifact_cut": false,
+      "review": null,
+      "runtime": {
+        "seconds": 1.3507640999741852,
+        "timeout_at": null,
+        "warnings": []
+      },
+      "transfer": {
+        "cells": {
+          "average.average": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7008086253369272,
+            "f1": 0.401854714064915,
+            "f2": 0.540091400083091,
+            "fn": 222,
+            "fp": 1326,
+            "kept": 6590,
+            "loss": 0.26858877086494687,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.28169014084507044,
+            "recall": 0.7008086253369272,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.26858877086494687,
+              "0.5": 0.26858877086494687
+            },
+            "tn": 4522,
+            "tp": 520,
+            "wrong_deferred": 0
+          },
+          "average.full": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7008086253369272,
+            "f1": 0.401854714064915,
+            "f2": 0.540091400083091,
+            "fn": 222,
+            "fp": 1326,
+            "kept": 6590,
+            "loss": 0.26858877086494687,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.28169014084507044,
+            "recall": 0.7008086253369272,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.26858877086494687,
+              "0.5": 0.26858877086494687
+            },
+            "tn": 4522,
+            "tp": 520,
+            "wrong_deferred": 0
+          },
+          "fold0.joint_reference": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6765498652291105,
+            "f1": 0.4257845631891433,
+            "f2": 0.5475567190226877,
+            "fn": 240,
+            "fp": 1114,
+            "kept": 6590,
+            "loss": 0.24188163884673747,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.31064356435643564,
+            "recall": 0.6765498652291105,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.24188163884673747,
+              "0.5": 0.24188163884673747
+            },
+            "tn": 4734,
+            "tp": 502,
+            "wrong_deferred": 0
+          },
+          "fold0.local": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6765498652291105,
+            "f1": 0.4272340425531915,
+            "f2": 0.548513986013986,
+            "fn": 240,
+            "fp": 1106,
+            "kept": 6590,
+            "loss": 0.24066767830045524,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.31218905472636815,
+            "recall": 0.6765498652291105,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.24066767830045524,
+              "0.5": 0.24066767830045524
+            },
+            "tn": 4742,
+            "tp": 502,
+            "wrong_deferred": 0
+          },
+          "fold1.joint_reference": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7210242587601078,
+            "f1": 0.3893740902474527,
+            "f2": 0.5377965420184961,
+            "fn": 207,
+            "fp": 1471,
+            "kept": 6590,
+            "loss": 0.2860394537177542,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2666999002991027,
+            "recall": 0.7210242587601078,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2860394537177542,
+              "0.5": 0.2860394537177542
+            },
+            "tn": 4377,
+            "tp": 535,
+            "wrong_deferred": 0
+          },
+          "fold1.local": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7102425876010782,
+            "f1": 0.3873575891216465,
+            "f2": 0.5326460481099656,
+            "fn": 215,
+            "fp": 1452,
+            "kept": 6590,
+            "loss": 0.28558421851289834,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.26629610914603336,
+            "recall": 0.7102425876010782,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.28558421851289834,
+              "0.5": 0.28558421851289834
+            },
+            "tn": 4396,
+            "tp": 527,
+            "wrong_deferred": 0
+          },
+          "fold2.joint_reference": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6940700808625337,
+            "f1": 0.4056715242221347,
+            "f2": 0.540398740818468,
+            "fn": 227,
+            "fp": 1282,
+            "kept": 6590,
+            "loss": 0.26342943854324735,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2865887590428492,
+            "recall": 0.6940700808625337,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.26342943854324735,
+              "0.5": 0.26342943854324735
+            },
+            "tn": 4566,
+            "tp": 515,
+            "wrong_deferred": 0
+          },
+          "fold2.local": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6913746630727763,
+            "f1": 0.40457413249211355,
+            "f2": 0.5386392272154557,
+            "fn": 229,
+            "fp": 1281,
+            "kept": 6590,
+            "loss": 0.2638846737481032,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.28595317725752506,
+            "recall": 0.6913746630727763,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2638846737481032,
+              "0.5": 0.2638846737481032
+            },
+            "tn": 4567,
+            "tp": 513,
+            "wrong_deferred": 0
+          },
+          "fold3.joint_reference": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6913746630727763,
+            "f1": 0.4095808383233533,
+            "f2": 0.5421686746987951,
+            "fn": 229,
+            "fp": 1250,
+            "kept": 6590,
+            "loss": 0.2591805766312595,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2909812819058423,
+            "recall": 0.6913746630727763,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2591805766312595,
+              "0.5": 0.2591805766312595
+            },
+            "tn": 4598,
+            "tp": 513,
+            "wrong_deferred": 0
+          },
+          "fold3.local": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6886792452830188,
+            "f1": 0.4088,
+            "f2": 0.5406263224714346,
+            "fn": 231,
+            "fp": 1247,
+            "kept": 6590,
+            "loss": 0.2593323216995448,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2906712172923777,
+            "recall": 0.6886792452830188,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2593323216995448,
+              "0.5": 0.2593323216995448
+            },
+            "tn": 4601,
+            "tp": 511,
+            "wrong_deferred": 0
+          },
+          "fold4.joint_reference": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7088948787061995,
+            "f1": 0.3947467166979362,
+            "f2": 0.5377223471682683,
+            "fn": 216,
+            "fp": 1397,
+            "kept": 6590,
+            "loss": 0.27754172989377845,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2735309412376495,
+            "recall": 0.7088948787061995,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.27754172989377845,
+              "0.5": 0.27754172989377845
+            },
+            "tn": 4451,
+            "tp": 526,
+            "wrong_deferred": 0
+          },
+          "fold4.local": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.7048517520215634,
+            "f1": 0.39427063701470033,
+            "f2": 0.5359704857552777,
+            "fn": 219,
+            "fp": 1388,
+            "kept": 6590,
+            "loss": 0.2770864946889226,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.2736787022501308,
+            "recall": 0.7048517520215634,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2770864946889226,
+              "0.5": 0.2770864946889226
+            },
+            "tn": 4460,
+            "tp": 523,
+            "wrong_deferred": 0
+          },
+          "full.average": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6981132075471698,
+            "f1": 0.4015503875968992,
+            "f2": 0.538909696213067,
+            "fn": 224,
+            "fp": 1320,
+            "kept": 6590,
+            "loss": 0.2682852807283763,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.28182807399347115,
+            "recall": 0.6981132075471698,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2682852807283763,
+              "0.5": 0.2682852807283763
+            },
+            "tn": 4528,
+            "tp": 518,
+            "wrong_deferred": 0
+          },
+          "full.full": {
+            "correct_deferred": 0,
+            "coverage": 1.0,
+            "effective_recall": 0.6981132075471698,
+            "f1": 0.4015503875968992,
+            "f2": 0.538909696213067,
+            "fn": 224,
+            "fp": 1320,
+            "kept": 6590,
+            "loss": 0.2682852807283763,
+            "negative_kept": 5848,
+            "negative_retention": 1.0,
+            "positive_kept": 742,
+            "positive_retention": 1.0,
+            "precision": 0.28182807399347115,
+            "recall": 0.6981132075471698,
+            "retained_prevalence": 0.1125948406676783,
+            "rows": 6590,
+            "sensitivity": {
+              "0.1": 0.2682852807283763,
+              "0.5": 0.2682852807283763
+            },
+            "tn": 4528,
+            "tp": 518,
+            "wrong_deferred": 0
+          }
+        },
+        "columns": [
+          "coverage",
+          "positive_retention",
+          "negative_retention",
+          "loss",
+          "effective_recall",
+          "decision_flips",
+          "retention_flips"
+        ],
+        "contrasts": {
+          "average.average -> average.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                0,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "average.average -> full.average": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.00030349013657056146,
+              -0.0026954177897574125,
+              0.007283763277693475,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                19,
+                25
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                1,
+                3
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0025796661608497723,
+              -0.008086253369272238,
+              0.005311077389984826,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.0019726858877086493,
+              0.0026954177897574125,
+              0.009408194233687404,
+              0.0
+            ]
+          },
+          "average.average -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.00030349013657056146,
+              -0.0026954177897574125,
+              0.007283763277693475,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                19,
+                25
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                1,
+                3
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0025796661608497723,
+              -0.008086253369272238,
+              0.005311077389984826,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.0019726858877086493,
+              0.0026954177897574125,
+              0.009408194233687404,
+              0.0
+            ]
+          },
+          "average.full -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.00030349013657056146,
+              -0.0026954177897574125,
+              0.007283763277693475,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                19,
+                25
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                1,
+                3
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0025796661608497723,
+              -0.008086253369272238,
+              0.005311077389984826,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.0019726858877086493,
+              0.0026954177897574125,
+              0.009408194233687404,
+              0.0
+            ]
+          },
+          "fold0.joint_reference -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.026403641881638847,
+              0.0215633423180593,
+              0.03368740515933232,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                206,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                16,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.021699544764795145,
+              0.012129380053908356,
+              0.029438543247344462,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.03125948406676783,
+              0.03234501347708895,
+              0.038088012139605464,
+              0.0
+            ]
+          },
+          "fold0.local -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.027617602427921092,
+              0.0215633423180593,
+              0.03490136570561457,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                214,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                16,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.02276176024279211,
+              0.012129380053908356,
+              0.030652503793626707,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.03247344461305007,
+              0.03234501347708895,
+              0.039301972685887705,
+              0.0
+            ]
+          },
+          "fold1.joint_reference -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.017754172989377846,
+              -0.022911051212938006,
+              0.026403641881638847,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                3,
+                154
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                17
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.022154779969650987,
+              -0.03369272237196765,
+              0.02261001517450683,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              -0.013353566009104704,
+              -0.012129380053908356,
+              0.030349013657056147,
+              0.0
+            ]
+          },
+          "fold1.local -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.017298937784522003,
+              -0.012129380053908356,
+              0.02139605462822458,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                0,
+                132
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                9
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.02094461305007587,
+              -0.020215633423180595,
+              0.017905918057663128,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              -0.013501517450682907,
+              -0.005390835579514825,
+              0.024886191198786038,
+              0.0
+            ]
+          },
+          "fold2.joint_reference -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.004855842185128983,
+              0.004043126684636119,
+              0.00834597875569044,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                45,
+                7
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                3,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.0024279210925644916,
+              0.0,
+              0.0062215477996965095,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.007132018209408194,
+              0.009433962264150943,
+              0.010622154779969651,
+              0.0
+            ]
+          },
+          "fold2.local -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.004400606980273141,
+              0.006738544474393531,
+              0.006676783004552352,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                39,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                5,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.0021244309559939304,
+              0.0013477088948787063,
+              0.004855842185128983,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.006676783004552352,
+              0.013477088948787063,
+              0.008801213960546282,
+              0.0
+            ]
+          },
+          "fold3.joint_reference -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.009104704097116844,
+              0.006738544474393531,
+              0.012291350531107739,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                73,
+                3
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                5,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.0062215477996965095,
+              0.0013477088948787063,
+              0.009711684370257967,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.011987860394537177,
+              0.013477088948787063,
+              0.015022761760242791,
+              0.0
+            ]
+          },
+          "fold3.local -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.008952959028831564,
+              0.009433962264150943,
+              0.012139605462822459,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                73,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                7,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.005918057663125948,
+              0.0026954177897574125,
+              0.009559939301972686,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.011987860394537177,
+              0.01752021563342318,
+              0.014871016691957511,
+              0.0
+            ]
+          },
+          "fold4.joint_reference -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.009256449165402124,
+              -0.01078167115902965,
+              0.015022761760242791,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                7,
+                84
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                8
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.012594840667678301,
+              -0.018867924528301886,
+              0.012139605462822459,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              -0.005918057663125948,
+              -0.004043126684636119,
+              0.018057663125948406,
+              0.0
+            ]
+          },
+          "fold4.local -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              -0.008801213960546282,
+              -0.006738544474393531,
+              0.011077389984825494,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                0,
+                68
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                5
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              -0.011532625189681336,
+              -0.013477088948787063,
+              0.008649468892261002,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              -0.005918057663125948,
+              -0.0013477088948787063,
+              0.013657056145675266,
+              0.0
+            ]
+          },
+          "full.average -> full.full": {
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flips": {
+              "0.decision": [
+                0,
+                0
+              ],
+              "0.retain": [
+                0,
+                0
+              ],
+              "1.decision": [
+                0,
+                0
+              ],
+              "1.retain": [
+                0,
+                0
+              ]
+            },
+            "lower": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "local": [
+          {
+            "boundary": "interior",
+            "bracket": {
+              "called": 1275,
+              "cut": 0.436201874406992,
+              "recall": 0.6818181818181818
+            },
+            "called": 1276,
+            "cut": 0.4359188746707231,
+            "recall": 0.6835016835016835,
+            "residual": 0.0,
+            "rows": 5272,
+            "status": "attained",
+            "target": 0.6835016835016835
+          },
+          {
+            "boundary": "interior",
+            "bracket": {
+              "called": 1603,
+              "cut": 0.391330803296746,
+              "recall": 0.6902356902356902
+            },
+            "called": 1606,
+            "cut": 0.39121899191054155,
+            "recall": 0.6919191919191919,
+            "residual": 0.0,
+            "rows": 5272,
+            "status": "attained",
+            "target": 0.6919191919191919
+          },
+          {
+            "boundary": "interior",
+            "bracket": {
+              "called": 1383,
+              "cut": 0.4082452196770336,
+              "recall": 0.67003367003367
+            },
+            "called": 1384,
+            "cut": 0.408106489764773,
+            "recall": 0.6717171717171717,
+            "residual": 0.0,
+            "rows": 5272,
+            "status": "attained",
+            "target": 0.6717171717171717
+          },
+          {
+            "boundary": "interior",
+            "bracket": {
+              "called": 1462,
+              "cut": 0.4122158230347619,
+              "recall": 0.7003367003367004
+            },
+            "called": 1466,
+            "cut": 0.4120582449410333,
+            "recall": 0.702020202020202,
+            "residual": 0.0,
+            "rows": 5272,
+            "status": "attained",
+            "target": 0.702020202020202
+          },
+          {
+            "boundary": "interior",
+            "bracket": {
+              "called": 1610,
+              "cut": 0.3966624718147927,
+              "recall": 0.7222222222222222
+            },
+            "called": 1611,
+            "cut": 0.39657744791147315,
+            "recall": 0.7239057239057239,
+            "residual": 0.0,
+            "rows": 5272,
+            "status": "attained",
+            "target": 0.7239057239057239
+          }
+        ],
+        "own_recall": {
+          "floor": 0.6781132075471697,
+          "met": true,
+          "observed": 0.6981132075471698,
+          "policy": "raw B at its sealed pool cut on full-refit scores, every row issued",
+          "reference": 0.6981132075471698
+        },
+        "pool": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 7470,
+            "cut": 0.40335106113820135,
+            "recall": 0.6956228956228956
+          },
+          "called": 7473,
+          "cut": 0.40333219937223774,
+          "recall": 0.695959595959596,
+          "residual": 0.0,
+          "rows": 26360,
+          "status": "attained",
+          "target": 0.695959595959596
+        },
+        "scope": "Isolated PR43 raw EBM upstream and the registered pool/replica matched-cut procedure",
+        "seal": "2b8246631611a4ff5aa59e277807401cc140a26ab850564b7c54032136e62902",
+        "status": "failed"
+      },
+      "upstream_fits": 0
+    }
+  },
+  "claim": "Fitting-local development evidence about the registered procedure, conditional on the frozen Stage 1-3 producers (inherited F39), the inherited configuration selection and examined rows (lineage.dependence). Not independent generalization; promotion evidence is recorded for Commit 5, which adjudicates.",
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_selection.py": "1483dcb158f8536ce0a0f123704d9e5dac30721ef8dd5673ec24ba8d01a841c7",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/exact_policy_freeze.py": "02bfe4b9fee1b064268606acadf9dc4123a41dd2bb628fdb7b6241560156e5a2",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_holdout.py": "de30405cfce8bb1ed5504ab9440bbc154f52202bb3dd5c4979f6c5e95cdfa433",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "shared/stage4/full_coverage.py": "9421a117b9b2b928aef04fc1895b0dd34f00f6bc3a7a996e94bee957ec60e7e7"
+    },
+    "head": "5867bcb489004a0a4fa0201933595b34f78ee1ec",
+    "tree": {
+      "code_sha256": "6e531e310116bbdbbb688e720f942c6f7ae051c1f8fceaa8e70c3d0a01006868",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 554
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "8e4fb5d03e7cd70979a7e9af096517bd9b90d01cfca7a8a218553e5850f8a7f2",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "external_test_rows": 0,
+  "fallbacks_and_experiments": "outer_selection.arms: native_fallback, historical_experimental and review",
+  "format": "pr42.research_record/1",
+  "governing_record": "974727a2289886362b409cd376688a83916f8fa2c875faecd9624b7d76993b30",
+  "plan": "d5c903c96903cfca1db4190cc7011d1f12137a3291951a9e5978af5149c24d4b",
+  "preflight": "ae6b36a1bb710147aed1a7f1e79ec2ce0fac5e6ff2cb2017f37546b2a5739965",
+  "raw_limit": {
+    "deferred": {
+      "alternative": "deterministic row-wise KDE accumulation, such as np.sum(weights * y_ref, axis=1), if rounding proves insufficient",
+      "arms": "equivalent feature-precision contracts for GLASS and OPAQUE wherever applicable",
+      "finding": "README.md, Step 4A finding; raw_stage3_contract.observations.batch_sensitivity of the Step 4A run; the Windows evidence pr46_step4a_20261207_133223_evidence.zip, raw_trace_diagnostic.log and raw_bin_diagnostic.log, kept outside the repository",
+      "mechanism": {
+        "established": [
+          "different inference batch sizes produce machine-precision differences in decay_x_density",
+          "two observations cross discrete EBM bin boundaries",
+          "their additive contributions change discontinuously",
+          "a cross-batch trace therefore fails",
+          "both same-batch additive reconstructions hold to machine precision"
+        ],
+        "hypothesis": "batch-size-dependent floating-point accumulation in the KDE weighted reduction (weights @ y_ref; integrals.py, derivatives.py), where decay_x_density = joint_economic_decay x neighborhood_subscription_density; not isolated on Windows"
+      },
+      "not_in_pr46": [
+        "modifying the frozen feature engineering, rounding or KDE accumulation",
+        "modifying or regenerating the EBM artifact or refitting upstream models",
+        "changing accepted OOF scores, cuts, estimators, policies, endpoints, lineage or fit allocations"
+      ],
+      "phase": "Phase 3; not authorized in PR 46",
+      "preferred_candidate": {
+        "applied": "identically in training, validation and inference",
+        "caveat": "rounding is not assumed to guarantee universal numerical invariance",
+        "compare_decimal_places": [
+          10,
+          12,
+          15
+        ],
+        "evaluate": [
+          "feature distributions",
+          "predictive performance",
+          "EBM bin assignments",
+          "numerical batch invariance",
+          "symbolic predicate stability"
+        ],
+        "method": "an explicit fixed-precision contract (rounding) for decay_x_density",
+        "rationale": "distinctions at the eighteenth decimal place have no demonstrated predictive meaning; computational precision is not statistical precision"
+      },
+      "preserved": "the finding is kept even if the correction proves operationally negligible",
+      "proportionality": "no classification change or measurable predictive degradation has been established; the investigation stays proportionate to the observed impact",
+      "required_before": "any claim of batch-independent deployment behaviour",
+      "scope": [
+        "isolation of the exact floating-point accumulation mechanism",
+        "deterministic or controlled row-wise KDE reductions",
+        "batch-size invariance",
+        "singleton inference",
+        "row-order invariance",
+        "sensitivity near EBM bin boundaries",
+        "effects on classification, reliability estimation and abstention decisions",
+        "regression validation against the historical feature and prediction streams"
+      ]
+    },
+    "observation": {
+      "cross_batch_max_abs_difference": 0.0023317845303449103,
+      "engineered": {
+        "features": {
+          "decay_x_density": {
+            "max_abs_difference": 1.734723475976807e-18,
+            "max_ulps": 3,
+            "positions": [
+              20,
+              21,
+              42,
+              43,
+              64,
+              65,
+              87
+            ],
+            "rows": 7
+          }
+        },
+        "positions": [
+          20,
+          21,
+          42,
+          43,
+          64,
+          65,
+          87
+        ],
+        "rows_differing": 7
+      },
+      "invariant": false,
+      "probability": {
+        "max_abs_difference": 0.0005761380887625567,
+        "rows_differing": 2
+      },
+      "rows": 256,
+      "status": "recorded, not a contract check: batch invariance is not established by the trace",
+      "terms": {
+        "max_abs_difference": 0.002331784530345049,
+        "names": [
+          "decay_x_density"
+        ],
+        "positions": [
+          64,
+          87
+        ],
+        "rows_differing": 2
+      }
+    },
+    "status": "accepted limitation; Phase 3 task; no KDE, rounding or bin change in Step 4B"
+  },
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-08T19:51:06+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c5_20261208_114845",
+    "started_utc": "2026-12-08T19:48:45+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4504,
+    "split": 4305
+  },
+  "step5a": "c5_20261208_030307"
+}

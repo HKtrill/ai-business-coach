@@ -1,0 +1,680 @@
+{
+  "arms": {
+    "blackbox": {
+      "abstention_dilemma": {
+        "H_safe_primary": 0.017223065250379366,
+        "H_safe_scenario": 0.04308042488619121,
+        "H_unres": 0.15305766312594843,
+        "best_compliant": {
+          "H_exec": 0.003983308042488615,
+          "capture": 0.30505520046484547,
+          "m": 475,
+          "prescription": 0.98,
+          "shortfall": 0.0090743550834598
+        },
+        "by_review_cost": {
+          "0.1": {
+            "H_safe_primary": 0.020218512898330793,
+            "H_safe_scenario": 0.05057359635811837,
+            "H_unres": 0.1750136570561457
+          },
+          "0.25": {
+            "H_safe_primary": 0.017223065250379366,
+            "H_safe_scenario": 0.04308042488619121,
+            "H_unres": 0.15305766312594843
+          },
+          "0.5": {
+            "H_safe_primary": 0.012230652503793626,
+            "H_safe_scenario": 0.030591805766312596,
+            "H_unres": 0.11646433990895297
+          }
+        },
+        "cost_recall_conflict": false,
+        "discrimination": {
+          "reference_ap": 0.40714176413852043,
+          "strongest_ap_member": "stage3",
+          "strongest_member_ap": 0.42261965711291516
+        },
+        "error_counts": {
+          "errors_full": 4823,
+          "label": "error-count improvements; never described as cost improvements",
+          "max_removed_primary": 658,
+          "max_removed_scenario": 1646,
+          "max_removed_unrestricted": 4823
+        },
+        "factors": [
+          "ordering"
+        ],
+        "fixed_calls": "established",
+        "objective_imposed_primary": 0.13583459787556906,
+        "objective_imposed_scenario": 0.10997723823975722,
+        "primary": "ordering",
+        "rule": "S14; the 5% scenario is reported and never changes the attribution"
+      },
+      "evidence": {
+        "concordance": {
+          "C_e": "negative",
+          "C_y": "negative"
+        },
+        "delta_sel": 0.02464339908952959,
+        "descriptive": {
+          "E5_median_split_band": "negative",
+          "label": "descriptive screening evidence; not a registered G2 or H3 criterion (S19)"
+        },
+        "registered_items": {
+          "E1_disagreement": "negative",
+          "E2_opposition": "negative",
+          "E3_router_support": "negative",
+          "E4_probability_gap": "negative"
+        }
+      },
+      "gaps": {
+        "G0_stage4_value": {
+          "ap_benefit": -0.015477892974394725,
+          "ap_ci95": [
+            -0.023484914950513976,
+            -0.007753411045412617
+          ],
+          "ap_classification": "worse",
+          "loss_benefit": 0.0026403641881638847,
+          "loss_ci95": [
+            0.0016084977238239758,
+            0.0036418816388467377
+          ],
+          "loss_classification": "comparable",
+          "recall_matched_members": [
+            "stage1.b",
+            "stage3.b",
+            "c_mean.b",
+            "c_logit.b"
+          ],
+          "rule": "S5",
+          "status": "not supported",
+          "strongest_ap_member": "stage3",
+          "strongest_loss_member": "stage3.b"
+        },
+        "G1_selection_headroom": "supported",
+        "G2_discarded_evidence": "not supported",
+        "G3_error_ordering": "supported",
+        "G4_cost_recall_conflict": false,
+        "G4_objective_limit": "not supported"
+      },
+      "hypotheses": {
+        "H1_stage4_value": {
+          "registered": "Stage 4 adds predictive value over Stages 1-3 (comparison specification Q1). Cheapest competing explanation: operating-point difference (controlled by matching) or Stage 3 alone.",
+          "status": "not supported"
+        },
+        "H2_fusion": {
+          "registered": "A different fusion has accessible headroom: G1 or G2 supported. Cheapest competing explanation: threshold or operating point, then fold noise.",
+          "status": "supported"
+        },
+        "H3_reliability": {
+          "registered": "Decision-time evidence orders errors beyond the score: G3 supported, and G2 supported for an item or for C_e. Cheapest competing explanation: miscalibration of the score alone, then class composition.",
+          "status": "not supported"
+        },
+        "H4_review_objective": {
+          "registered": "Review is limited by the operating objective rather than by error ordering: G4 supported. Cheapest competing explanation: the safeguards as registered (reported at the 5% budget scenario).",
+          "status": "not supported"
+        }
+      },
+      "research": {
+        "by_commit": {
+          "3": [
+            "R1_simple_reference",
+            "R2_alternative_fusion",
+            "R3_dynamic_voter_selection",
+            "R4_raw_stage3_evidence",
+            "R5_residual_correction"
+          ],
+          "4": [
+            "R6_independent_reliability",
+            "R7_review_objective"
+          ],
+          "deferred": [
+            "R8_rule_identity"
+          ]
+        },
+        "directions": {
+          "R1_simple_reference": {
+            "commit": "3",
+            "competing": "operating-point difference (controlled by matching) or Stage 3 alone.",
+            "disposition": "advance (mandatory fit-free Commit 3 control)",
+            "evidence": {
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible"
+            },
+            "extensions": "none (fit-free control)",
+            "gate": "H1",
+            "question": "Does a fit-free combination of Stage 1 and Stage 3 match the adopted Stage 4?"
+          },
+          "R2_alternative_fusion": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "route": "eligible",
+              "router_confidence": "eligible",
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a Commit 3 candidate space, controls and fit budget registered first",
+            "gate": "G1 or any of E1, E2, E4 positive for the reference",
+            "question": "Can another fusion of the existing decision-time evidence beat the reference at matched recall?"
+          },
+          "R3_dynamic_voter_selection": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "router_confidence": "eligible",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a fitting-local selector registered in Commit 3",
+            "gate": "G1",
+            "question": "Can row-wise selection among existing votes realize part of the hard-selector headroom?"
+          },
+          "R4_raw_stage3_evidence": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "stop",
+            "evidence": {
+              "calibration_residual": "ineligible as computed (retrospective). Candidate representations: stage3_raw itself, or a map-segment position after an authenticated, registered reconstruction of the fold maps (registration E5_procedure.eligibility)",
+              "stage3_raw": "conditional: needs a named Step 2B gap and a new-row contract extension"
+            },
+            "extensions": "a Stage 4 contract extension admitting stage3_raw (GLASS: an additive raw term); no map reconstruction without its own registration",
+            "gate": "E5 C_y screen",
+            "question": "Does stage3_raw carry ranking information that calibration merges into ties?"
+          },
+          "R5_residual_correction": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "stop",
+            "evidence": {
+              "route": "eligible",
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible",
+              "stage4_reference": "eligible as a baseline and stacking input",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a registered correction family naming the screened items",
+            "gate": "predictive registered G2 evidence: an E1-E4 reference band screen or the E5 C_y screen positive (C_e alone does not advance it; it is reliability evidence read by R6 through H3)",
+            "question": "Can an additive correction of the reference by screened evidence reduce its errors?"
+          },
+          "R6_independent_reliability": {
+            "commit": "4",
+            "competing": "miscalibration of the score alone, then class composition.",
+            "disposition": "stop",
+            "evidence": {
+              "router_confidence": "eligible",
+              "stage3_raw": "conditional: as predictive",
+              "stage4_reference": "eligible",
+              "voter_disagreement": "eligible"
+            },
+            "extensions": "honest out-of-fit error targets with F39 dependence recorded (Commit 4)",
+            "gate": "H3",
+            "question": "Does an independent reliability estimator order the reference's errors better than its own score under the safeguards?"
+          },
+          "R7_review_objective": {
+            "commit": "4",
+            "competing": "the safeguards as registered (reported at the 5% budget scenario).",
+            "disposition": "not stopped by the objective",
+            "evidence": {},
+            "extensions": "registered reviewer scenarios (Commit 4)",
+            "gate": "G4",
+            "question": "Which review objective or scenario makes review worthwhile under the registered safeguards?"
+          },
+          "R8_rule_identity": {
+            "commit": "deferred",
+            "competing": null,
+            "disposition": "deferred",
+            "evidence": {
+              "rule_or_band_identity": "conditional: a fold-comparable identity with an authenticated new-row representation, registered before use"
+            },
+            "extensions": "a fold-comparable identity and a new-row contract extension",
+            "gate": "none in Step 2B",
+            "question": "Do exact rule or band identities carry information beyond rule precision?"
+          }
+        }
+      },
+      "rule": "Every Commit 3 or Commit 4 fit must name the gap it addresses. Screening, not confirmation; adopts and rejects nothing; not a primary family.",
+      "stops": {
+        "added_evidence_blocks": true,
+        "hard_selection_among_upstream_decisions": false,
+        "reliability_estimation": false,
+        "review_under_primary_safeguards": false,
+        "rule": "stopped only when the gap is not supported (G4: when supported); insufficient evidence stops nothing"
+      }
+    },
+    "glass": {
+      "abstention_dilemma": {
+        "H_safe_primary": 0.017223065250379366,
+        "H_safe_scenario": 0.04308042488619121,
+        "H_unres": 0.2187784522003035,
+        "best_compliant": {
+          "H_exec": 0.004726858877086515,
+          "capture": 0.4680691209616839,
+          "m": 345,
+          "prescription": 0.99,
+          "shortfall": 0.005371775417298941
+        },
+        "by_review_cost": {
+          "0.1": {
+            "H_safe_primary": 0.02021851289833082,
+            "H_safe_scenario": 0.05057359635811834,
+            "H_unres": 0.25563884673748105
+          },
+          "0.25": {
+            "H_safe_primary": 0.017223065250379366,
+            "H_safe_scenario": 0.04308042488619121,
+            "H_unres": 0.2187784522003035
+          },
+          "0.5": {
+            "H_safe_primary": 0.012230652503793626,
+            "H_safe_scenario": 0.030591805766312596,
+            "H_unres": 0.1573444613050076
+          }
+        },
+        "cost_recall_conflict": false,
+        "discrimination": {
+          "reference_ap": 0.392490129667477,
+          "strongest_ap_member": "stage3",
+          "strongest_member_ap": 0.41689027395399547
+        },
+        "error_counts": {
+          "errors_full": 8097,
+          "label": "error-count improvements; never described as cost improvements",
+          "max_removed_primary": 658,
+          "max_removed_scenario": 1646,
+          "max_removed_unrestricted": 8097
+        },
+        "factors": [
+          "ordering"
+        ],
+        "fixed_calls": "established",
+        "objective_imposed_primary": 0.20155538694992414,
+        "objective_imposed_scenario": 0.1756980273141123,
+        "primary": "ordering",
+        "rule": "S14; the 5% scenario is reported and never changes the attribution"
+      },
+      "evidence": {
+        "concordance": {
+          "C_e": "positive",
+          "C_y": "positive"
+        },
+        "delta_sel": 0.06786039453717754,
+        "descriptive": {
+          "E5_median_split_band": "negative",
+          "label": "descriptive screening evidence; not a registered G2 or H3 criterion (S19)"
+        },
+        "registered_items": {
+          "E1_disagreement": "negative",
+          "E2_opposition": "negative",
+          "E3_router_support": "negative",
+          "E4_probability_gap": "negative"
+        }
+      },
+      "gaps": {
+        "G0_stage4_value": {
+          "ap_benefit": -0.024400144286518488,
+          "ap_ci95": [
+            -0.032808023921189186,
+            -0.016011705376736934
+          ],
+          "ap_classification": "worse",
+          "loss_benefit": -0.009044006069802732,
+          "loss_ci95": [
+            -0.012443095599393019,
+            -0.005614567526555387
+          ],
+          "loss_classification": "worse",
+          "recall_matched_members": [
+            "stage1.b",
+            "stage3.b",
+            "c_mean.b",
+            "c_logit.b",
+            "c_gate.b"
+          ],
+          "rule": "S5",
+          "status": "not supported",
+          "strongest_ap_member": "stage3",
+          "strongest_loss_member": "stage3.b"
+        },
+        "G1_selection_headroom": "supported",
+        "G2_discarded_evidence": "supported",
+        "G3_error_ordering": "supported",
+        "G4_cost_recall_conflict": false,
+        "G4_objective_limit": "not supported"
+      },
+      "hypotheses": {
+        "H1_stage4_value": {
+          "registered": "Stage 4 adds predictive value over Stages 1-3 (comparison specification Q1). Cheapest competing explanation: operating-point difference (controlled by matching) or Stage 3 alone.",
+          "status": "not supported"
+        },
+        "H2_fusion": {
+          "registered": "A different fusion has accessible headroom: G1 or G2 supported. Cheapest competing explanation: threshold or operating point, then fold noise.",
+          "status": "supported"
+        },
+        "H3_reliability": {
+          "registered": "Decision-time evidence orders errors beyond the score: G3 supported, and G2 supported for an item or for C_e. Cheapest competing explanation: miscalibration of the score alone, then class composition.",
+          "status": "supported"
+        },
+        "H4_review_objective": {
+          "registered": "Review is limited by the operating objective rather than by error ordering: G4 supported. Cheapest competing explanation: the safeguards as registered (reported at the 5% budget scenario).",
+          "status": "not supported"
+        }
+      },
+      "research": {
+        "by_commit": {
+          "3": [
+            "R1_simple_reference",
+            "R2_alternative_fusion",
+            "R3_dynamic_voter_selection",
+            "R4_raw_stage3_evidence",
+            "R5_residual_correction"
+          ],
+          "4": [
+            "R6_independent_reliability",
+            "R7_review_objective"
+          ],
+          "deferred": [
+            "R8_rule_identity"
+          ]
+        },
+        "directions": {
+          "R1_simple_reference": {
+            "commit": "3",
+            "competing": "operating-point difference (controlled by matching) or Stage 3 alone.",
+            "disposition": "advance (mandatory fit-free Commit 3 control)",
+            "evidence": {
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible"
+            },
+            "extensions": "none (fit-free control)",
+            "gate": "H1",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Does a fit-free combination of Stage 1 and Stage 3 match the adopted Stage 4?"
+          },
+          "R2_alternative_fusion": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "route": "eligible",
+              "router_confidence": "eligible",
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a Commit 3 candidate space, controls and fit budget registered first",
+            "gate": "G1 or any of E1, E2, E4 positive for the reference",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Can another fusion of the existing decision-time evidence beat the reference at matched recall?"
+          },
+          "R3_dynamic_voter_selection": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "router_confidence": "eligible",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a fitting-local selector registered in Commit 3",
+            "gate": "G1",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Can row-wise selection among existing votes realize part of the hard-selector headroom?"
+          },
+          "R4_raw_stage3_evidence": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "calibration_residual": "ineligible as computed (retrospective). Candidate representations: stage3_raw itself, or a map-segment position after an authenticated, registered reconstruction of the fold maps (registration E5_procedure.eligibility)",
+              "stage3_raw": "conditional: needs a named Step 2B gap and a new-row contract extension"
+            },
+            "extensions": "a Stage 4 contract extension admitting stage3_raw (GLASS: an additive raw term); no map reconstruction without its own registration",
+            "gate": "E5 C_y screen",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Does stage3_raw carry ranking information that calibration merges into ties?"
+          },
+          "R5_residual_correction": {
+            "commit": "3",
+            "competing": "threshold or operating point, then fold noise.",
+            "disposition": "advance",
+            "evidence": {
+              "route": "eligible",
+              "stage1_proba": "eligible",
+              "stage3_proba": "eligible",
+              "stage4_reference": "eligible as a baseline and stacking input",
+              "voter_disagreement": "eligible",
+              "voter_votes": "eligible"
+            },
+            "extensions": "a registered correction family naming the screened items",
+            "gate": "predictive registered G2 evidence: an E1-E4 reference band screen or the E5 C_y screen positive (C_e alone does not advance it; it is reliability evidence read by R6 through H3)",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Can an additive correction of the reference by screened evidence reduce its errors?"
+          },
+          "R6_independent_reliability": {
+            "commit": "4",
+            "competing": "miscalibration of the score alone, then class composition.",
+            "disposition": "advance",
+            "evidence": {
+              "router_confidence": "eligible",
+              "stage3_raw": "conditional: as predictive",
+              "stage4_reference": "eligible",
+              "voter_disagreement": "eligible"
+            },
+            "extensions": "honest out-of-fit error targets with F39 dependence recorded (Commit 4)",
+            "gate": "H3",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Does an independent reliability estimator order the reference's errors better than its own score under the safeguards?"
+          },
+          "R7_review_objective": {
+            "commit": "4",
+            "competing": "the safeguards as registered (reported at the 5% budget scenario).",
+            "disposition": "not stopped by the objective",
+            "evidence": {},
+            "extensions": "registered reviewer scenarios (Commit 4)",
+            "gate": "G4",
+            "interpretability": "GLASS: additive and traceable mechanisms only",
+            "question": "Which review objective or scenario makes review worthwhile under the registered safeguards?"
+          },
+          "R8_rule_identity": {
+            "commit": "deferred",
+            "competing": null,
+            "disposition": "deferred",
+            "evidence": {
+              "rule_or_band_identity": "conditional: a fold-comparable identity with an authenticated new-row representation, registered before use"
+            },
+            "extensions": "a fold-comparable identity and a new-row contract extension",
+            "gate": "none in Step 2B",
+            "question": "Do exact rule or band identities carry information beyond rule precision?"
+          }
+        }
+      },
+      "rule": "Every Commit 3 or Commit 4 fit must name the gap it addresses. Screening, not confirmation; adopts and rejects nothing; not a primary family.",
+      "stops": {
+        "added_evidence_blocks": false,
+        "hard_selection_among_upstream_decisions": false,
+        "reliability_estimation": false,
+        "review_under_primary_safeguards": false,
+        "rule": "stopped only when the gap is not supported (G4: when supported); insufficient evidence stops nothing"
+      }
+    }
+  },
+  "binding": {
+    "availability": {
+      "current": {
+        "newly_unavailable": [],
+        "restrictions": [],
+        "status": {
+          "archive.landscape": "present: arrays checked on read",
+          "archive.pr43_nested": "present: not re-authenticated (not read by Step 2B)",
+          "archive.seal_journal": "present: not re-authenticated (not read by Step 2B)",
+          "archive.seal_predictions": "present: arrays checked on read",
+          "artifact.blackbox": "verified",
+          "artifact.glass": "verified",
+          "block_cache": "verified",
+          "chain.pr45": "verified with its records",
+          "producer.stage1.lr": "verified",
+          "producer.stage1.mlp": "verified",
+          "producer.stage2.glass_router": "verified",
+          "producer.stage2.rf_router": "verified",
+          "producer.stage3.ebm": "verified",
+          "producer.stage3.xgb": "verified",
+          "record.pr43.frozen_inputs": "verified",
+          "record.pr43.nested_references": "verified",
+          "record.pr45.artifact_freeze": "verified",
+          "record.pr45.baseline_specification": "verified",
+          "record.pr45.comparison_registration": "verified",
+          "record.pr45.final_upstream_inputs": "verified",
+          "record.pr45.full_population_fit": "verified",
+          "record.pr45.operating_landscape": "verified",
+          "record.pr45.predictive_seal": "verified",
+          "registration.pr46.stage_value_diagnostics": "verified",
+          "sidecar.blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.json": "verified",
+          "sidecar.models/ebm/ebm_stage3_20261116_001529_813890.json": "verified",
+          "sidecar.models/mlp/stage1_mlp_20261116_094252_602977_metadata.json": "verified",
+          "sidecar.models/mlp/stage1_mlp_20261116_094252_602977_threshold_sweep.csv": "verified",
+          "sidecar.models/mlp/stage1_mlp_20261116_094252_602977_training_history.csv": "verified",
+          "sidecar.models/mlp/stage1_mlp_20261116_094252_602977_tuning_trials.csv": "verified",
+          "specification.pr45.comparison": "verified",
+          "training_data": "present: not re-authenticated (not read by Step 2B)"
+        }
+      },
+      "effective": [],
+      "landscape_used": true,
+      "recorded": []
+    },
+    "claim": "Training-side OOF diagnostics, conditional on the frozen upstream producers, with the inherited cross-partition dependence of input_boundary.lineage (F39). Descriptive and screening only; examined during development; not independent generalization.",
+    "comparison": {
+      "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75"
+    },
+    "fits": {
+      "calibration_fits": 0,
+      "estimator_fits": 0,
+      "test_rows_read": 0,
+      "upstream_fits": 0
+    },
+    "registration": {
+      "canonical_sha256": "c7c94156866d0f27c643b4a1220b4dc05b859fa8be820c8b1f47ffbaf0c9787a",
+      "id": "pr46.stage2b.diagnostics",
+      "version": "1.0.0"
+    },
+    "sources": {
+      "bound_arrays": {
+        "landscape": 257,
+        "seal": 188
+      },
+      "landscape": "c67d0495806c382fd48d84127cde6fa0f16533f7a5d1eceac8b09b8603ddee3d",
+      "producers": {
+        "stage1.lr": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c",
+        "stage1.mlp": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70",
+        "stage2.glass_router": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753",
+        "stage2.rf_router": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e",
+        "stage3.ebm": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631",
+        "stage3.xgb": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+      },
+      "seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+      "tables": {
+        "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+        "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+      }
+    },
+    "step2a": {
+      "diagnostic_registration": "b03b22c89a21a99741ae76b4e090b4d0b6b685a9c5d0b911f6e247bd8e8b436f",
+      "evidence_inventory": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+      "input_boundary": "b6951ee83ff86e2ffde4aff05426f99892d04bb60e2f41a414676fd1a717d2e8",
+      "run": "c2_20261205_142337"
+    },
+    "stops": [],
+    "supplement": {
+      "canonical_sha256": "d063bde1f5dd2b33b3cbfd9896f8cd3f9fc52e77ba088009a3932f20aa11c81d",
+      "id": "pr46.stage2b.supplement",
+      "version": "1.1.0"
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "research_logs/pr46/stage_value_supplement_v1.json": "60ec5fedff668ef5c490927493e14ea034696a171aaa17a8d733363ee8b14553",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "7536296378712a2877f482cf1d545b3d2e1ccf2a",
+    "tree": {
+      "code_sha256": "2d2cdfb9798e49737cf2ccc111a5f0b02d0c35e3331d0a019e3f204e6e0b69d2",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 540
+    },
+    "uncommitted_tracked_changes": false
+  },
+  "content_sha256": "65cb722650d316435bb22cd4119fd52bb96b9dd4c2631f5138f0efc4c4d9b289",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-06T03:02:14+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c2_20261205_190212",
+    "started_utc": "2026-12-06T03:02:12+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506
+  }
+}

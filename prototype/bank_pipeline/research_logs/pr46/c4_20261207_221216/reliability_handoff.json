@@ -1,0 +1,329 @@
+{
+  "adjudication": "none: Commit 5 adjudicates (promotion.commit5)",
+  "arms": {
+    "blackbox": {
+      "candidate": null,
+      "fallback": "the Meta native calls (full coverage)",
+      "labels": {
+        "review_value": false
+      },
+      "locks": [
+        "c7f167375c066e29f424d2d28b7c69267e9b04ba2b118ddc31e4d6595b7dde63",
+        "c58e52506fd4cd28d675899ea8757c923e0237a22e51755d0e589349bca41ce7",
+        "0fb2b9af0c7cfb4f0c93556246ab035aa663460d8ac0c704f15eabfbf1a1238a",
+        "a84a8d500fea1db9090bbd8cb07b8c84034c9ecb6df4c924dc2b7d2e0e887ea8",
+        "bd024f3757158cf12ed1508e6e36e56898e39355ddb817e9529683cd308e2994"
+      ],
+      "obligation": null,
+      "promotion": {
+        "actionable": true,
+        "decision": "not promoted",
+        "qualifies": false,
+        "rule": "blackbox.review improved and every safeguard met: the Meta reference with its primary policy is promoted to Commit 5 as the OPAQUE review candidate.",
+        "safeguards": true,
+        "slots": {
+          "blackbox.review": false
+        }
+      },
+      "scientific_verification": {
+        "failures": [],
+        "status": "passed"
+      },
+      "separation": "A reliability label without promotion, or promotion without a reliability label, are distinct conclusions and are reported as such.",
+      "status": "complete"
+    },
+    "glass": {
+      "candidate": null,
+      "fallback": "B at its matched cuts (full coverage)",
+      "labels": {
+        "operational_reliability_value": false,
+        "reliability_incremental_value": false,
+        "review_value": false
+      },
+      "locks": [
+        "5d3d4566219e21de303bd675af2d56366503707484d806b17e53d76d1e9d98d9",
+        "8a6b128d73c828de3fee3e523c0501236039caa6b7dafbc508b41108cac9ecf7",
+        "f594462c1270668d1a818b3dc29db429b134903cc300ec01ac3474ceddcd31d5",
+        "6497f2d29035c7f9507fc78abf07081af9e30363840f2568d1682acbe1b7ea0d",
+        "d15d43618ffbd58bd32a84542ac467e756ff6cb8ff5578bc7507e52377bca878"
+      ],
+      "obligation": null,
+      "promotion": {
+        "actionable": true,
+        "decision": "not promoted",
+        "qualifies": false,
+        "rule": "glass.review and glass.joint improved and every safeguard met: B with its primary policy is promoted to Commit 5 as the GLASS review candidate.",
+        "safeguards": false,
+        "slots": {
+          "glass.joint": false,
+          "glass.review": false
+        }
+      },
+      "scientific_verification": {
+        "failures": [],
+        "status": "passed"
+      },
+      "separation": "A reliability label without promotion, or promotion without a reliability label, are distinct conclusions and are reported as such.",
+      "status": "complete"
+    }
+  },
+  "binding": {
+    "comparison": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+    "pr45_seal": {
+      "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+      "record": "c3_20261202_013515/predictive_seal"
+    },
+    "registration": {
+      "canonical_sha256": "20dd79af660317d80f1da2d82daa379dc886d25741386c4db4dcc3b994fe7944",
+      "id": "pr46_reliability_policy",
+      "version": "1.1.0"
+    },
+    "step2a": {
+      "diagnostic_registration": "b03b22c89a21a99741ae76b4e090b4d0b6b685a9c5d0b911f6e247bd8e8b436f",
+      "evidence_inventory": "70e8ae549f6899a2dedb8daa617d925d075ef7da553b07a933376adf427e8621",
+      "input_boundary": "b6951ee83ff86e2ffde4aff05426f99892d04bb60e2f41a414676fd1a717d2e8",
+      "run": "c2_20261205_142337"
+    },
+    "step2b": {
+      "decision_table": "65cb722650d316435bb22cd4119fd52bb96b9dd4c2631f5138f0efc4c4d9b289",
+      "headroom": "5a0e00faa289b03e0fbe069d52182c5e1db3bb8d50a6044ae347168e6702fccb",
+      "run": "c2_20261205_190212",
+      "stage_value": "f16e28194806609ad8d86e34c094eb3bb41cd603c4381029c946b9f9e1f9b3dc",
+      "step2b_runtime": "fa0124e38037f815543f751b83b316bc04c18954aee4062a9ffac9837bbe480f",
+      "voter_recovery": "05d0e8cd243fee6623d3a3f0fc8c2b7bec0cc7611046db100ba1912b325823e0"
+    },
+    "step3b": {
+      "records": {
+        "arbitration_evaluation": "afd3df24bbc78e9ce68648763bf5558bd20d8082b3960a84591a88dd06e2c2fd",
+        "arbitration_fits": "befff51ed000e6d59f2f8f85fdea89450e514de69a61c36f204bcc1e3b1e9562",
+        "arbitration_handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+        "arbitration_plan": "27767582429aad438ac9df1c6fca04313c729d97be0e5760acdac16a1978625e",
+        "step3b_fit_runtime": "1f32ad9e0ae75b7e465a5ff456dd01f1c01841695edeba141844d097bcff40a9",
+        "step3b_runtime": "338fb64e86e7051e63b0299c96ea6ec7c981684a8de168fdda18c9d9b0261322"
+      },
+      "run": "c3_20261207_001604"
+    },
+    "step4a": {
+      "contract": "passed",
+      "records": {
+        "raw_stage3_contract": "b455cf4b08c723e74ca4c8469651d03596d4f18562c7f15f2cc2575ca3bf122e",
+        "reliability_boundary": "0e77d810ae5fa30b527b5d7a156b1f37dca8139479a4d42c090a24f3937998cb",
+        "reliability_registration": "8dfe1c8fa46ecec92a8816fbffdd349d6bf71a92468cf88670a5c6d9746db22b"
+      },
+      "run": "c4_20261207_161037"
+    },
+    "tables": {
+      "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+      "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+    }
+  },
+  "claim": "Fitting-local development evidence about the registered procedure, conditional on the frozen Stage 1-3 producers (inherited F39), the inherited configuration selection and examined rows (lineage.dependence). Not independent generalization; promotion evidence is recorded for Commit 5, which adjudicates.",
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_baseline.py": "0db56d2ea5ce7fc1e7213363e9f5bfbb955981280bb286c0b0a8dc8e93e410bc",
+      "feature_research/arbiter_freeze.py": "f7906a67df3adf91ea7f868f87355a908d8c435bb9db1ecc2ba0588b8b423b33",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_predictive.py": "51f2092489c1f2114da863d6990dfcc3905b56cc35a2c10237d6a1b8e221d72d",
+      "feature_research/arbiter_predictive_report.py": "39357801aeef2110e4671fdd18f069067fe962b0df1e4650cafd82f2ccbbb3f6",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_registration.py": "45360996d1219e07f99a1c1d6645ca2126d9cb4cd35938ed75f708afa80a1f23",
+      "feature_research/arbiter_selection.py": "d70f1ffb2c444facd6adb83c1cb3cb1f90e6c2bb248dd17bd74ae97f07ddd444",
+      "feature_research/arbiter_transfer.py": "1381c09ed2eb8375eb81d0cc56e31cd1542b92eee2a2bcbb2fb56f64e8888390",
+      "feature_research/final_upstream_inputs.py": "65da8f8feca66ef9e21d88858386f106f68aec9734c902380261cf851cbe89f6",
+      "feature_research/linear_arbiter.py": "21fb3a9faab333d9b88ae05b43103a6f7ca618d400c6a93cc1aca39a621590a7",
+      "feature_research/operating_figures.py": "ea846fa9e02b6f212ae0075d9320458315c5f64cdc55d7af86a77c64b0eb019a",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/predictive_registration.py": "616a2c82977d456bcb426c4ab08ed497ae5165c2bac4d4511f28a507f3de94e1",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/reliability_registration.py": "9fc87843bc0ec3da4f04f9f4c183c00e6c0050d7d50d368323b21c9e2bc27a29",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/training_inputs.py": "7c7ee7cedf036c9b84f21c28bbf02d82fa4e542c88b38d738ca0033460003721",
+      "feature_research/training_research.ipynb": "7f67114a13155aaa3bccd7c7082c8a0d71a5f9e9d536c8ec8fde4561a768a920",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr45/stage4_selection_v1.json": "0d9c81bfeb9d8c182bad8fc7146a36c90cdd92fe098f90cb045aba1d74db7493",
+      "research_logs/pr45/stage4_supplement_v1.json": "6dda21b4a26ab6d0d86fd54a9bf0a876714a296675db4a68110a9cad2c19c764",
+      "research_logs/pr45/stage4_supplement_v1_1.json": "ff00f8d56e9ddc374392458124ef0e430ced58252769db20275ff5090e7e6cd4",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr46/stage_value_diagnostics_v1.json": "6aad6309ffd96e6faa2e64a40d65963fcbc644752b162be666aa946a1b7e0821",
+      "research_logs/pr46/stage_value_supplement_v1.json": "60ec5fedff668ef5c490927493e14ea034696a171aaa17a8d733363ee8b14553",
+      "shared/stage1/oof_calibration.py": "6a280b16d4200e7da5210bee4ce8ce8f249cce34716e3bf04b4a523cf8e80cab",
+      "shared/stage2/diagnostics/boundary.py": "eb40c7507ea55e861748dd75425140120179b0f9e0196c9c272efea12a922e66",
+      "shared/stage4/protocol.py": "5f1813ca99a66fd9484fa7ad86edc34cad3faac25924bfa98bc419b8c33f73cc"
+    },
+    "head": "9b61b3cb16179ec7638e414c3350d65076a8d9b3",
+    "tree": {
+      "code_sha256": "267ec1883c466b4685926a8fe98243ead1daca1f18a382f8a21085cb29a44e7e",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 550
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "commit5": [
+    "the promotion decisions and labels of both arms with the family evidence",
+    "the GLASS raw-score new-row extension receipt for any freeze that reads stage3_raw, with its batch-sensitivity observation and raw_stage3_contract.claims",
+    "the deferred Phase 3 numerical-stability task (deferred.numerical_stability), unresolved in PR 46",
+    "the inherited F39 dependence, the inherited configuration selection, the examined-row limitations and the population-size disclosures with their permissible conclusions (lineage.dependence.conclusions)"
+  ],
+  "content_sha256": "e483c4dc1f82e51dc1870e0b771ed836d539958d7872ad45ae643125b024f928",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evaluation_complete": true,
+  "format": "pr42.research_record/1",
+  "numerical_stability": {
+    "deferred": {
+      "alternative": "deterministic row-wise KDE accumulation, such as np.sum(weights * y_ref, axis=1), if rounding proves insufficient",
+      "arms": "equivalent feature-precision contracts for GLASS and OPAQUE wherever applicable",
+      "finding": "README.md, Step 4A finding; raw_stage3_contract.observations.batch_sensitivity of the Step 4A run; the Windows evidence pr46_step4a_20261207_133223_evidence.zip, raw_trace_diagnostic.log and raw_bin_diagnostic.log, kept outside the repository",
+      "mechanism": {
+        "established": [
+          "different inference batch sizes produce machine-precision differences in decay_x_density",
+          "two observations cross discrete EBM bin boundaries",
+          "their additive contributions change discontinuously",
+          "a cross-batch trace therefore fails",
+          "both same-batch additive reconstructions hold to machine precision"
+        ],
+        "hypothesis": "batch-size-dependent floating-point accumulation in the KDE weighted reduction (weights @ y_ref; integrals.py, derivatives.py), where decay_x_density = joint_economic_decay x neighborhood_subscription_density; not isolated on Windows"
+      },
+      "not_in_pr46": [
+        "modifying the frozen feature engineering, rounding or KDE accumulation",
+        "modifying or regenerating the EBM artifact or refitting upstream models",
+        "changing accepted OOF scores, cuts, estimators, policies, endpoints, lineage or fit allocations"
+      ],
+      "phase": "Phase 3; not authorized in PR 46",
+      "preferred_candidate": {
+        "applied": "identically in training, validation and inference",
+        "caveat": "rounding is not assumed to guarantee universal numerical invariance",
+        "compare_decimal_places": [
+          10,
+          12,
+          15
+        ],
+        "evaluate": [
+          "feature distributions",
+          "predictive performance",
+          "EBM bin assignments",
+          "numerical batch invariance",
+          "symbolic predicate stability"
+        ],
+        "method": "an explicit fixed-precision contract (rounding) for decay_x_density",
+        "rationale": "distinctions at the eighteenth decimal place have no demonstrated predictive meaning; computational precision is not statistical precision"
+      },
+      "preserved": "the finding is kept even if the correction proves operationally negligible",
+      "proportionality": "no classification change or measurable predictive degradation has been established; the investigation stays proportionate to the observed impact",
+      "required_before": "any claim of batch-independent deployment behaviour",
+      "scope": [
+        "isolation of the exact floating-point accumulation mechanism",
+        "deterministic or controlled row-wise KDE reductions",
+        "batch-size invariance",
+        "singleton inference",
+        "row-order invariance",
+        "sensitivity near EBM bin boundaries",
+        "effects on classification, reliability estimation and abstention decisions",
+        "regression validation against the historical feature and prediction streams"
+      ]
+    },
+    "observation": {
+      "cross_batch_max_abs_difference": 0.0023317845303449103,
+      "engineered": {
+        "features": {
+          "decay_x_density": {
+            "max_abs_difference": 1.734723475976807e-18,
+            "max_ulps": 3,
+            "positions": [
+              20,
+              21,
+              42,
+              43,
+              64,
+              65,
+              87
+            ],
+            "rows": 7
+          }
+        },
+        "positions": [
+          20,
+          21,
+          42,
+          43,
+          64,
+          65,
+          87
+        ],
+        "rows_differing": 7
+      },
+      "invariant": false,
+      "probability": {
+        "max_abs_difference": 0.0005761380887625567,
+        "rows_differing": 2
+      },
+      "rows": 256,
+      "status": "recorded, not a contract check: batch invariance is not established by the trace",
+      "terms": {
+        "max_abs_difference": 0.002331784530345049,
+        "names": [
+          "decay_x_density"
+        ],
+        "positions": [
+          64,
+          87
+        ],
+        "rows_differing": 2
+      }
+    },
+    "status": "accepted limitation; Phase 3 task; no KDE, rounding or bin change in Step 4B"
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-08T06:13:32+00:00",
+    "notebook": "feature_research/training_research.ipynb",
+    "run_id": "c4_20261207_221216",
+    "started_utc": "2026-12-08T06:12:16+00:00"
+  },
+  "scientific_verification": {
+    "arms": {
+      "blackbox": "passed",
+      "glass": "passed"
+    },
+    "failures": [],
+    "rule": "Scientific verification of the arm: the reconstruction of every trace (traceability), the oracle reconciled with the registered bounds and, for OPAQUE, the Step 2B record (review.bounds), and, for GLASS, the re-reported prediction-only contrast (endpoints.operational.prediction_only). Each check is passed, unavailable under a registered disposition, or failed. A failure fails the arm's scientific verification and blocks its handoff even when it replays exactly; it adds no endpoint, changes no family verdict or safeguard and leaves the other arm unaffected.",
+    "status": "passed"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "half_folds": 43,
+    "inner_folds": 42
+  }
+}

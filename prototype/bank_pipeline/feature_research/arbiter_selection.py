@@ -760,14 +760,199 @@ def read(run_id, names):
     return out
 
 
+
+# PR 46 Step 5A consumes the accepted outer reports. Keep the PR 45 entry points independent.
+OUTER_RUN = 'c4_20261207_221216'
+OUTER_RUNTIME = '02b8299d320eca5f5484be9bf17b870902f238ccf0761b1383bffd42ba7b55a6'
+HISTORY_RUN = 'c5_20261202_174927'
+HISTORY_DIGEST = 'bdf56c30619d3363f7eea573250766bd9de635fd0931b84269c4148e1e4a0fac'
+OUTER_RECORDS = ('outer_selection', 'exact_policy_handoff')
+
+
+def outer_family(evaluation, slots):
+    """Retain inactive slots in the denominator. Recheck the decision rule on the sealed intervals."""
+    family, draws = evaluation['family'], evaluation['draws']
+    require(family['slots'] == slots and family['m'] == len(slots) and
+            family['level'] == 1 - .05 / len(slots), 'Registered family mismatch')
+    require(evaluation['complete'] and draws['complete'] and draws['seed'] == 4506 and
+            draws['replicates'] == 12000, 'Incomplete paired bootstrap')
+    for arm, evidence in evaluation['arms'].items():
+        for key, c in evidence['contrasts'].items():
+            if not c['available'] or c.get('flag') == 'mixed_selection':
+                continue
+            for level in ('secondary', 'family'):
+                if level in c:
+                    interval = c[level]['interval']
+                    require(interval is not None and R.verdict(*interval, c['benefit'], c['sd'],
+                            c.get('matched', True), c['gap']) == c[level]['verdict'], arm + ' ' + key)
+
+
+def outer_arm(arm, predictive_policy, review_policy, predictive_ev, review_ev, carried, offered, native_row):
+    from feature_research import predictive_arbitration as pa, reliability_execution as re
+
+    cs, guards, routes = predictive_ev['contrasts'], predictive_ev['safeguards'], predictive_ev['routes']
+    chains = pa.chains(arm, predictive_policy, cs)
+    labels = pa.labels(arm, predictive_policy, chains)
+    require(chains == predictive_ev['chains'] and labels == predictive_ev['labels'], 'Predictive chain')
+    for name, stream, need in [('A', 'C', 'improved'), ('B', 'B', 'noninferior')]:
+        route = routes[name]
+        slots = {e: cs[f'{name}.{e}']['family']['verdict'] for e in ('ap', 'loss')}
+        trace = (arm != 'glass' or route['traceability'] is True) if name == 'A' else route['traceability_gain']['gain']
+        qualifies = all(pa.meets(v, need) for v in slots.values()) and guards[stream]['passed'] and trace
+        require(route['slots'] == slots and route['safeguards'] == guards[stream]['passed'] and
+                qualifies == route['qualifies'], arm + ' predictive eligibility ' + name)
+    choice = pa.carry(arm, routes['A'], routes['B'], labels, chains)
+    classifier = choice['classifier']
+    require(choice == predictive_ev['carry'] and classifier == carried['carried'], 'Predictive selection')
+
+    review_chains = re.chain_steps(review_policy, review_ev['contrasts'], arm)
+    promotion = offered['promotion']
+    primary = arm + '.review'
+    slots = {step['test']: re._passed(review_chains, step['test']) for step in review_chains[primary]}
+    promote = all(slots.values()) and review_ev['safeguards']['passed']
+    require(offered['scientific_verification']['status'] == 'passed' and promotion['actionable'] and
+            promotion['safeguards'] == review_ev['safeguards']['passed'] and
+            review_chains == review_ev['chains'] and slots == promotion['slots'] and
+            promote == promotion['qualifies'] == (offered['candidate'] is not None), 'Review eligibility')
+
+    native_policy = native_row['full_coverage']
+    procedure = predictive_ev['reference'] if classifier is None else arm + '.' + classifier
+    decision = dict(architecture=procedure, pathway=choice, policy=offered['candidate'] if promote else 'full coverage',
+                    score=carried.get('members', native_policy['score']),
+                    decision=carried.get('decision', native_policy['rule']),
+                    cuts=carried.get('cuts', native_policy['cuts']), cut_scope='outer evaluation' if classifier else
+                    'sealed native', review_locks=offered['locks'] if promote else None,
+                    full_coverage_point=review_ev['operating_points'][procedure + (' (matched)' if classifier else ' (native)')])
+    decision['streams'] = carried.get('streams', [predictive_ev['reference'] + ' native score and calls'])
+    decision['review_rule'] = 'apply primary locks' if promote else 'issue every call'
+    decision['score_contract'] = (dict(members=carried['members'], probability_claim=carried['probability_claim'])
+                                  if classifier == 'B' else dict(native=native_policy['score']))
+    if classifier == 'B':
+        require(carried['cuts'] == [row['cut'] for row in predictive_ev['simple_reference']['choices']],
+                'B cuts differ from its partition choices')
+    review_dispositions = {}
+    for steps in review_chains.values():
+        for step in steps:
+            if step['tested']:
+                review_dispositions[step['test']] = step['verdict']
+            else:
+                review_dispositions[step['test']] = dict(
+                    disposition='blocked companion', descriptive=step['secondary'], reason=step['reason'])
+    controls = {k: v for k, v in cs.items() if k.startswith('C vs S*_') or v.get('comparator') in
+                ('S*_AP', 'S*_L', 'stage1.b', 'stage3.b', 'stage3_proba', 'c_gate.b', 'c_logit.b', 'c_mean.b')}
+    return dict(selected=decision, native_fallback=dict(procedure=predictive_ev['reference'], **native_policy),
+                eligible_predictive_routes=[k for k, v in routes.items() if v['qualifies']],
+                tie_break=dict(applied=False, reason='The registered carry order resolved this field without a tie.',
+                               order=['simpler auditable procedure', 'lower inference cost', 'frozen reference']),
+                predictive=dict(routes=routes, safeguards=guards, labels=labels, chains=chains,
+                                metrics=predictive_ev['metrics'], contrasts={k: v for k, v in cs.items() if k not in controls}),
+                upstream_control_contrasts=controls,
+                review=dict(dispositions=review_dispositions, contrasts=review_ev['contrasts'], chains=review_chains, promotion=promotion,
+                            safeguards=review_ev['safeguards'], experimental_locks=offered['locks'],
+                            labels=offered['labels'], policies=review_ev['policies']))
+
+
+def outer_handoff(arm, selected, prior):
+    """Carry historical transfer under its own procedure. Compare only names and coverage here."""
+    native = prior['adopted_policy']
+    return dict(selected=selected, historical_procedure=prior['procedure'], historical_native_policy=native,
+                historical_specification=prior['specification'], historical_pool='spent',
+                preliminary_match=dict(procedure_name=selected['architecture'] == arm + '.' + prior['procedure'],
+                                       full_coverage=native['name'] == 'native' and selected['policy'] == 'full coverage'),
+                exact_policy_identity='unverified: configuration, score semantics, classification cuts and operating policy',
+                exact_policy_transfer='pending Step 5B', artifact_freeze='pending Step 5B',
+                executability='pending Step 5B', deployment_validation='pending Step 5B', deployment_validated=False)
+
+
+def outer_bodies():
+    from feature_research import reliability_execution as re
+
+    rg, pa, s = re.RG, re.PA, re.S
+    p = rg.registration()
+    governing = rg.governing(p)
+    two_a, two_b, _ = rg.P.parents(p)
+    s.authenticate(rg.P.STEP2B['run'], current=False)
+    three_a = records.read_run_record(pa.STEP3A['run'], rg.P.NAME, root=re.ROOT)
+    require(three_a['content_sha256'] == pa.STEP3A['content_sha256'], 'Step 3A parent')
+    three_b = pa.authenticate(rg.STEP3B['run'])
+    require(dict(run=three_b['run'], **three_b['records']) == rg.STEP3B, 'Step 3B parent')
+    four_a = rg.authenticate(re.STEP4A['run'])
+    require(dict(run=four_a['run'], **four_a['records']) == re.STEP4A, 'Step 4A parent')
+    four_b = re.authenticate(OUTER_RUN)
+    require(four_b['records'][re.RUNTIME] == OUTER_RUNTIME and four_b['scientific_recorded'] == 'passed',
+            'Step 4B accepted runtime and scientific verification')
+    predictive_records = pa.run_records(three_b['run'])
+    review_records = re.run_records(OUTER_RUN)
+    pe, ph = (predictive_records[k] for k in pa.RECORDS[-2:])
+    ev, hand = (review_records[k] for k in re.RECORDS[-2:])
+    policy = rg.P.registration()
+    outer_family(pe, policy['family']['slots'])
+    outer_family(ev, p['family']['slots'])
+    landscape = re.V.LANDSCAPE
+    saved = records.read_run_record(landscape['run'], landscape['record'], root=re.PR45)
+    require(saved['content_sha256'] == landscape['content_sha256'] ==
+            two_a['input_boundary']['bound']['landscape']['content_sha256'], 'PR 45 landscape')
+    history = records.read_run_record(HISTORY_RUN, HANDOFF, root=re.PR45)
+    baseline = selection_record('c5_20261202_174851')
+    require(history['content_sha256'] == HISTORY_DIGEST and history['selection'] == baseline['content_sha256'],
+            'PR 45 native policy lineage')
+    registration = records.read_run_record(four_a['run'], rg.NAMES[0], root=re.ROOT)
+    require(registration['population'] == review_records['reliability_plan']['population'] ==
+            dict(re.V.EXPECTED, stage_io_split_fingerprint='d6cddadc3439'), 'Frozen outer population')
+    arms, next_step = {}, {}
+    for arm in re.ARMS:
+        a = outer_arm(arm, policy, p, pe['arms'][arm], ev['arms'][arm], ph['arms'][arm],
+                      hand['arms'][arm], baseline['native'][arm])
+        a['review']['eligibility'] = registration['eligibility'][arm]
+        prior = history['arms'][arm]
+        a['historical_experimental'] = dict(primary=prior['registered_primary'], presets=prior['presets'])
+        a['stage_value_gate'] = two_b['decision_table']['arms'][arm]['gaps']['G0_stage4_value']
+        a['step2b_controls'] = two_b['stage_value']['arms'][arm]['contrasts']
+        arms[arm] = a
+        next_step[arm] = outer_handoff(arm, a['selected'], prior)
+    body = dict(governing=governing, population=registration['population'], parents=dict(
+        **registration['parents'], step4a=re.STEP4A, step4b=dict(run=OUTER_RUN, **four_b['records']),
+        landscape=landscape, historical_transfer=dict(run=HISTORY_RUN, content_sha256=HISTORY_DIGEST)),
+        reliability_registration=registration['registration'], families=dict(predictive=pe['family'], review=ev['family']),
+        draws=dict(predictive=pe['draws'], review=ev['draws']), arms=arms, fits=0, claim=ev['claim'])
+    return body, dict(selection=records.content_digest(body), arms=next_step,
+                      raw_contract=registration['raw_contract'], numerical_stability=hand['numerical_stability'],
+                      scope=hand['claim'])
+
+
+def run_outer(verify=None):
+    from feature_research import reliability_execution as re
+
+    bodies = outer_bodies()
+    if verify is None:
+        current = records.start_run(commit=5, seeds=dict(bootstrap=4506), root=re.ROOT, notebook=n.NOTEBOOK,
+                                    code_files=tuple(dict.fromkeys((*re.CODE, 'feature_research/arbiter_selection.py'))))
+        run_id = current.run_id
+    else:
+        run_id = verify
+    for name, body in zip(OUTER_RECORDS, bodies):
+        if verify is None:
+            records.write_run_record(current, name, body)
+        saved = records.read_run_record(run_id, name, root=re.ROOT)
+        require(saved['run']['run_id'] == run_id and saved['run']['commit'] == 5 and
+                saved['content_sha256'] == records.content_digest(body), name + ' replay mismatch')
+    print(run_id)
+    return run_id
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--select', action='store_true', help='Run 1: fit-free selection and crossover')
     cli.add_argument('--transfer', metavar='SELECTION_RUN', help='Run 2: spend the registered transfer pools')
     cli.add_argument('--check', action='store_true', help='List required local transfer artifacts and stop')
     cli.add_argument('--verify', metavar='RUN_ID', help='Fit-free replay of a --select or --transfer run')
+    cli.add_argument('--pr46-outer', action='store_true', help='PR 46 Step 5A: adjudicate sealed outer evidence')
     args = cli.parse_args()
-    if args.check:
+    if args.pr46_outer:
+        if args.transfer or args.select or args.check:
+            cli.error('--pr46-outer supports only --verify RUN_ID')
+        run_outer(args.verify)
+    elif args.check:
         inventory, gaps = required()
         if gaps:
             raise SystemExit('Missing (nothing was opened or fitted):\n  ' + '\n  '.join(gaps))
