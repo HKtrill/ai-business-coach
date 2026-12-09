@@ -1,6 +1,6 @@
 # Developer Configuration Surface
 
-Documented in PR 45 Step 5C. PR 47 implements it in the cascade notebooks with developer controls, and PR 48 consolidates the configuration sources behind it. PR 46 may add configurations, each through its own registration.
+Documented in PR 45 Step 5C. PR 48 implements it in the cascade notebooks with developer controls, and PR 49 consolidates the configuration sources behind it. PR 46 froze two opt-in full-coverage research references. PR 47 develops selective candidates using the original four-stage cascades as references. Each new preset needs its own registration.
 
 The authoritative values are in the PR 45 `baseline_specification` record (`feature_research.arbiter_baseline`). This page names the settings, their class and where their values come from; it does not copy values that a record already holds.
 
@@ -34,7 +34,7 @@ The authoritative values are in the PR 45 `baseline_specification` record (`feat
 | 4 | Class decision | Native vote: positive when positive weighted votes outweigh negative ones | Raw score ≥ class cut chosen on training-side predictions from {0.10, 0.20, 1/3, 0.50} (sealed nested cuts 0.50) | Frozen reference |
 | 4 | Confidence | Distance from the implied class threshold (two-cut policies); winning vote retired | Distance from the implied class threshold | Experimental |
 | 4 | Call and auto-reject cuts | Two-cut profiles, locked per training partition | same | Experimental |
-| 4 | Review budget | 0, 2% or 5% per class (Step 5A); coverage grid 10–100% for PR 46 and PR 49 research | same | Experimental; budgets are not permanent limits |
+| 4 | Review budget | 0, 2% or 5% per class (Step 5A); coverage grid 10–100% for PR 46 and PR 50 research | same | Experimental; budgets are not permanent limits |
 | 4 | Review cost | 0.25 primary; 0.10 and 0.50 sensitivity | same | Adjustable for reporting |
 
 ## Operating policies and presets
@@ -48,7 +48,7 @@ The policy definitions below come from supplement 1.1.0. Effective recall (ER) a
 | Balanced, 2% | Target R_ref − 0.10 | 0.594 / 0.992 | Candidate preset, not adopted by design; transfer failed | 0.546 / 0.996 | Candidate preset, not adopted by design; transfer inconclusive | No |
 | Precision-oriented, 2% | Target R_ref − 0.20 | 0.506 / 0.993 | Candidate preset, not adopted by design; transfer inconclusive | 0.465 / 0.998 | Candidate preset, not adopted by design; transfer inconclusive | No |
 
-These ranges cover the 2% budget only. No preset has been evaluated across the coverage grid; that evaluation belongs to PR 46.
+These historical preset ranges cover the 2% budget only. The PR 46 operating landscape and full-coverage selections are documented separately in the [research handoff](../research_logs/pr46/README.md#commit-6--selection-and-limitations).
 
 ## Full-population artifacts (Commit 6)
 
@@ -56,11 +56,11 @@ These ranges cover the 2% budget only. No preset has been evaluated across the c
 
 ## Rules
 
-- No configuration is described as production-ready unless it is deployment-validated. At PR 45, none is.
+- No configuration is described as production-ready unless it is deployment-validated. Neither PR 45 baseline nor PR 46 research reference has deployment validation.
 - Changing a frozen setting creates a new configuration identity, which needs registered evaluation; it never replaces the baseline silently.
 - A preset keeps its own adoption and transfer status. Clearing one policy never extends to another.
 - Developer controls never use test outcomes. Training-side cuts are applied unchanged to evaluation rows.
 - A coverage prescription uses the reference confidence cut or a selection procedure registered before evaluation (for example an exact two-cut policy or an independent reliability estimator). Either way it selects on fitting-local predictions only.
 - Matching coverage on evaluation rows is descriptive. It never produces a lock, adoption evidence or transfer clearance.
 - Stage 2 runs only under its frozen routing contract. A prescription it cannot meet is reported as unavailable; its thresholds are never moved.
-- Research comparators keep their roles: the Linear Arbiter (rejected), normalized GLASS (comparable), the routing variants (not advanced), the operating profiles and the historical abstention mechanisms. They stay available for PR 46 and PR 49.
+- Research comparators keep their roles: the Linear Arbiter (rejected), normalized GLASS (comparable), the routing variants (not advanced), the operating profiles and the historical abstention mechanisms. They stay available for PR 46 and PR 50.

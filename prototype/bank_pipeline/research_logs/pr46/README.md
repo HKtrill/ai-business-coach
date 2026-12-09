@@ -1,5 +1,30 @@
 # PR 46 research records
 
+## Commit 6 — Selection and limitations
+
+The accepted Windows checkpoint authenticated six inputs, 22 cross-step agreement checks, 25 scientific findings and eight historical replays. Its canonical SHA-256 is `90bdf02635bc3fc5e371696925e7abbddfd13b605363d25bc46f886f33a84dd9` and its record byte SHA-256 is `1dba9b6ad3198be25b4d1550a5b4a49d3e59d912a4a31c3a42275967ce94ce8b`. The record's `matrix` includes model and policy hashes, nested cuts, alternatives, fit counts, warnings and timings. [Sealed checkpoint](c6_20261208_153446/pr46_checkpoint.json)
+
+| Decision or limitation | GLASS | OPAQUE |
+|---|---|---|
+| Cascade implementation and reproduction | LR → symbolic two-pass ILP router → EBM → numerical arbiter | MLP → two-pass RF router → XGBoost → Meta-XGBoost arbiter |
+| Experimental procedure | Raw EBM B qualified through noninferior simplification with a traceability gain. Superiority required both endpoints and did not qualify. | Retained native Meta-XGBoost. The challenger's descriptive AP gain of 0.01608 accompanied a partial-AURC increase of 0.00733, failing the safeguard. |
+| Stage value | The historical arbiter failed to establish incremental value over the strongest upstream control. | The historical arbiter also failed the registered incremental-value gate. Stage 3 XGBoost was its strongest AP control. |
+| Review and fallback | The policy sent 126 issued positives to review (112 FP, 14 TP). Under the registered costs, rejecting those rows cost 0.26862 per observation across the population, versus 0.26873 for perfect review and 0.27117 with review disabled. Review failed its deferral-value safeguard. | Error-probability recalibration improved log loss from 0.518 to 0.277 and ECE from 0.280 to 0.0015. The policy reviewed zero rows at both registered capacities. |
+| Frozen operating policy | Full coverage at raw cut 0.40572009452268815. No review policy promoted. | Full coverage at native cut 0.5. No review policy promoted. |
+| Transfer | The registered raw B sensitivity failed at the fitting-pool cut 0.40333219937223774. The differing frozen cut leaves exact-policy transfer inconclusive. The historical GLASS formula had its own failed transfer. | Historical native Meta transfer remains inconclusive. The pool specification matched no nested selection. |
+| Artifact and scoring scope | Frozen raw EBM producer and full-coverage policy. Stage 4 compares the supplied raw score with the frozen cut. | Frozen full-coverage policy reuses the PR 45 fitted Meta artifact and its native scoring procedure. |
+| Executability and deployment | Verified on 16 caller-aligned training-side fixture rows. Deployment validation remains open. | Verified on 16 caller-aligned training-side fixture rows. Deployment validation remains open. |
+
+The opt-in Stage 4 scorer establishes this limited executability for both references. Both existing four-stage defaults and their evidence contracts remain available. Neither cascade achieved the intended intelligent abstention. The full-coverage policies resolve the PR 46 research selection only. Step 3B charged 86 GLASS and 70 OPAQUE fits. Step 4B charged 114 and 50 respectively. Steps 2B, 5A and 5B used zero estimator fits. The checkpoint records historical processing time by step, including shared elapsed time, separately from scoring scope. Serving latency remains unmeasured here.
+
+**Numerical stability.** All 32,950 frozen training predictions were reproduced. Across inference batches, seven sampled rows had engineered-feature differences (maximum about 1.73e-18 feature units), and two of 256 sampled rows crossed EBM bin boundaries. Maximum absolute term-contribution and additive-score differences were each about 0.00233178453 log-odds. Maximum uncalibrated probability difference was about 0.00057613809. The calibrated probability difference was unmeasured. Batch invariance and the precise numerical mechanism remain unresolved.
+
+**Evidence and ownership.** Frozen-input evaluation is conditional on the training-side producers and inherits F39 stacking dependence. The historical test split was examined previously. Genuinely independent Tier 3 evidence is unavailable. Both PR 45 transfer pools and the PR 46 exact-policy allocation are spent. PR 47 owns complementary-model ablations, fitting-local selective prototypes and operating-policy stability. Its contribution or new-row scoring paths need batch-reproduction evidence if they re-score the EBM. PR 52 owns residual numerical and stacking sensitivity. Independent generalization and deployment claims require fresh independent evidence and validation of the applicable end-to-end policy.
+
+The prospective comparison amendment v1.1.0 binds these roles and preserves historical comparisons. Its canonical SHA-256 is `4ec6df5e425ba42436aae4d6ce51415a37202632934a5118f4f6a726e9119ef2`. [Comparison amendment](comparison_amendment_v1_1.json)
+
+**Figure provenance.** The accepted six-page PDF is 90,422 bytes, SHA-256 `acd0e4f4a8754a1f3eca94f57919d2950a658cf92b0b9e67506e1284f89e9dcc`. It reports training-side stage value, predictive arbitration, reliability, selective risk and coverage, review and cut-transfer evidence from checkpoint `c6_20261208_153446`. Step 6C corrected the page 6 presentation. Individual PNGs and intermediate exports remain in the external evidence archives. [Final figure PDF](pr46_c6_figures.pdf) · [Training Research notebook map](../../documentation/notebook_map.md)
+
 ## Commit 2, Step 2A — frozen inputs and the Step 2B registration
 
 `research_logs/pr46/stage_value_diagnostics_v1.json` (version 1.0.0) registers the Step 2B diagnostics D1–D7 under comparison specification 1.0.0. Its canonical SHA-256 is pinned in `feature_research/stage_value_inputs.py` (`REGISTRATION_SHA256`). It is descriptive and screening evidence only. It selects nothing, and its decision table names the gaps that later fits must address. Changing it requires a new version registered before any outcome it governs.
