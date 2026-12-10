@@ -16,6 +16,16 @@ fold:
   refit on the fold's training rows and applied to its held-out rows;
 * the ``StandardScaler`` (audit F4), refit on the fold's training rows.
 
+PR 47 Step 2B: the corrected Stage 1 contract (``stage1-features`` 3.0.0)
+builds its ``_past`` rates from a dated reference fitted on the permitted
+context, so its names are guarded exactly like the historical encodings
+(``SUPERVISED_ENCODED_FEATURES``). A ``make_engineer`` object may expose
+``scaler_rows_`` (positions in the rows it was fitted on): the scaler is then
+fitted on those rows only, and ``stopping_rows_`` is carried on the
+``FoldDesign`` so the learner's own early-stopping split can be checked against
+it (``shared.features.fitting.HistoryBoundEngineer`` with encoder-isolated
+stopping).
+
 The stage's full-train fit — features from ``engineer_features``, scaler,
 model, calibrator — is unchanged and remains what scores the test split.
 
@@ -28,6 +38,8 @@ Public API
 ----------
 TARGET_ENCODED_FEATURES
     Feature names that may only enter cross-validation through a refit.
+SUPERVISED_ENCODED_FEATURES
+    The same guard, extended to the corrected as-of names (PR 47).
 FoldDesign
     One fold: positions, and its training / held-out matrices, preprocessed
     with statistics from its training rows only.
@@ -59,9 +71,15 @@ from sklearn.preprocessing import StandardScaler
 
 from . import feature_engineering as _fe
 from .feature_engineering import TARGET_ENCODED_FEATURES
+from shared.features.asof import ASOF_FEATURES
+
+#: Every Stage 1 feature computed from fitted labels: the historical target
+#: encodings and the corrected as-of encodings (PR 47 Step 2B).
+SUPERVISED_ENCODED_FEATURES = tuple(dict.fromkeys((*TARGET_ENCODED_FEATURES, *ASOF_FEATURES)))
 
 __all__ = [
     "TARGET_ENCODED_FEATURES",
+    "SUPERVISED_ENCODED_FEATURES",
     "FoldDesign",
     "build_fold_designs",
     "inner_fold_designs",
@@ -92,6 +110,9 @@ class FoldDesign:
     y_val: np.ndarray
     index_train: Optional[pd.Index] = None
     index_val: Optional[pd.Index] = None
+    #: PR 47: positions (in ``train``) of the learner's early-stopping rows when
+    #: the fold's encoder and scaler excluded them; ``None`` otherwise.
+    stopping: Optional[np.ndarray] = None
 
 
 def _quiet_engineer(make_engineer: Optional[Callable[[], Any]], X, y):
@@ -153,7 +174,7 @@ def build_fold_designs(
     columns = list(X.columns)
 
     if X_raw is None:
-        encoded = [c for c in columns if c in TARGET_ENCODED_FEATURES]
+        encoded = [c for c in columns if c in SUPERVISED_ENCODED_FEATURES]
         if encoded:
             raise ValueError(
                 f"{encoded} are target encodings fitted on the whole training split. "
@@ -207,15 +228,18 @@ def _designs(X, y, X_raw, columns, cv_folds, random_state, make_engineer) -> Lis
     splitter = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=random_state)
     designs = []
     for k, (tr, va) in enumerate(splitter.split(np.zeros(len(y_arr)), y_arr)):
+        scaler_rows = stopping = None
         if X_raw is None:
             F_tr, F_va = X.iloc[tr], X.iloc[va]
         else:
             engineer = _quiet_engineer(make_engineer, X_raw.iloc[tr], y.iloc[tr])
             F_tr = _quiet_transform(engineer, X_raw.iloc[tr], columns)
             F_va = _quiet_transform(engineer, X_raw.iloc[va], columns)
-        scaler = StandardScaler().fit(F_tr)
+            scaler_rows = getattr(engineer, "scaler_rows_", None)
+            stopping = getattr(engineer, "stopping_rows_", None)
+        scaler = StandardScaler().fit(F_tr if scaler_rows is None else F_tr.iloc[scaler_rows])
         designs.append(FoldDesign(k, tr, va, scaler.transform(F_tr), scaler.transform(F_va),
-                                  y_arr[tr], y_arr[va], y.index[tr], y.index[va]))
+                                  y_arr[tr], y_arr[va], y.index[tr], y.index[va], stopping))
     return designs
 
 
@@ -241,10 +265,25 @@ def crossfit_proba(estimator, designs: List[FoldDesign], n_jobs: Optional[int] =
     return proba
 
 
-def preprocessing_record(X_raw: Optional[pd.DataFrame]) -> Dict[str, str]:
-    """What each Stage 1 cross-validation refit per fold (stored in configs)."""
-    return {
+def preprocessing_record(X_raw: Optional[pd.DataFrame],
+                         make_engineer: Optional[Callable[[], Any]] = None) -> Dict[str, str]:
+    """
+    What each Stage 1 cross-validation refit per fold (stored in configs). With
+    a corrected (as-of) ``make_engineer`` the record names its contract and
+    whether the stopping rows were excluded from the encoder and the scaler;
+    the historical record is unchanged.
+    """
+    record = {
         "feature_fit_scope": "per_fold" if X_raw is not None else "label_free_input",
         "scaler_fit_scope": "per_fold",
         "applies_to": "optuna_tuning_folds+oof_probabilities+calibration_inner_folds",
     }
+    builder = getattr(make_engineer, "builder", None)
+    if builder is not None:
+        isolated = getattr(make_engineer, "stopping", None) is not None
+        record.update(
+            feature_contract=f"{builder.contract['id']}/{builder.contract['version']}",
+            feature_context="pool history-only rows + fold training rows"
+                            + (" (gradient rows only)" if isolated else ""),
+            scaler_fit_scope="per_fold_gradient_rows" if isolated else "per_fold")
+    return record

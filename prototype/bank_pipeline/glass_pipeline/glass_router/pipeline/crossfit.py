@@ -231,6 +231,7 @@ def fit_glass_fold(
     glass_rf_model: str = "fold_rf",
     rule_logger: Optional[RuleLogger] = None,
     inner_features: Optional[Callable[[pd.DataFrame, pd.Series], Any]] = None,
+    engineer: Optional[Callable[[pd.DataFrame, pd.DataFrame, pd.Series], Any]] = None,
 ) -> GlassFoldFit:
     """
     Steps 1-3 of one outer fold, exactly as ``crossfit_stage2`` runs them:
@@ -241,13 +242,21 @@ def fit_glass_fold(
     ``inner_features`` (PR 38, G13; opt-in): a factory ``(X_tr, y_tr) ->
     provider``; the provider is passed to ``GlassRouterPipeline.fit``. None:
     the historical call.
+
+    ``engineer`` (PR 47 Step 2B; opt-in): ``engineer(X_tr, X_va, y_tr) ->
+    (bins_tr, bins_va)`` in place of ``engineer_features``, e.g. a corrected
+    pool's ``FittingPool.router_engineer()`` (``stage2-router-bins`` 2.0.0 from
+    the as-of sources). None: the historical ``engineer_features``.
     """
     if glass_rf_model not in ("fold_rf", "none"):
         raise ValueError("glass_rf_model must be 'fold_rf' or 'none'.")
     nested_ranker = _nested_ranker(glass_config, glass_rf_model)
 
     # 1. Feature engineering fit on training folds only
-    Xtr_eng, Xva_eng = engineer_features(X_tr, X_va, y_tr)
+    if engineer is None:
+        Xtr_eng, Xva_eng = engineer_features(X_tr, X_va, y_tr)
+    else:
+        Xtr_eng, Xva_eng = engineer(X_tr, X_va, y_tr)
 
     # 2. RF refit with tuned params (no re-tuning)
     rf_pipe = _build_pipe(rf_params, random_state, n_jobs=-1)
@@ -300,6 +309,7 @@ def crossfit_stage2(
     fold_callback: Optional[Callable[[int, "GlassFoldFit", np.ndarray, np.ndarray], Any]] = None,
     report_outer: bool = True,
     inner_features: Optional[Callable[[pd.DataFrame, pd.Series], Any]] = None,
+    engineer: Optional[Callable[[pd.DataFrame, pd.DataFrame, pd.Series], Any]] = None,
 ) -> Stage2OOF:
     """
     Produce honest OOF Stage 2 outputs for GLASS Router and the RF router.
@@ -331,6 +341,9 @@ def crossfit_stage2(
                   time (no AUC, rates, leakage or recall). True is unchanged.
     inner_features : PR 38 (G13), opt-in: passed to ``fit_glass_fold`` for every
                   fold (a factory ``(X_tr, y_tr) -> provider``). None: unchanged.
+    engineer    : PR 47 Step 2B, opt-in: passed to ``fit_glass_fold`` for every
+                  fold (``engineer(X_tr, X_va, y_tr) -> (bins_tr, bins_va)``).
+                  None: the historical ``engineer_features``.
     """
     if not X_train_raw.index.equals(y_train.index):
         raise ValueError("X_train_raw and y_train must share the same index (order included).")
@@ -373,7 +386,7 @@ def crossfit_stage2(
             fit = fit_glass_fold(X_tr, y_tr, X_va, glass_config, rf_params,
                                  random_state=random_state, glass_rf_model=glass_rf_model,
                                  rule_logger=rule_logger_factory(),
-                                 inner_features=inner_features)
+                                 inner_features=inner_features, engineer=engineer)
             glass, Xva_eng = fit.glass, fit.X_va_eng
         if fold_callback is not None:
             # PR 38: fit-time evidence, recorded before any held-out row is scored

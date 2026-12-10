@@ -46,10 +46,13 @@ from __future__ import annotations
 
 from typing import Dict, Optional
 
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
+from shared.features.fitting import rows_sha256
+from shared.features.schemas import STAGE1_CONTRACT, check_frame
 from shared.stage1.crossfit import build_fold_designs, preprocessing_record
 from shared.stage1.oof_calibration import (STAGE1_CALIBRATION_FAMILY, Stage1CalibratedModel,
                                            calibrate_oof)
@@ -208,6 +211,10 @@ class CalibratedStage1MLP:
         # Step 2A evidence reads its base scores and per-fold inner Briers.
         self.calibration_result_ = None
         self.feature_names_ = list(STAGE1_FEATURES)
+        # PR 47 Step 2B: corrected (as-of) fits only.
+        self.feature_state_ = None
+        self.fixed_params_: Optional[Dict] = None
+        self.calibration_fit_warnings_: Optional[list] = None
         self.fitted = False
 
     #: How ``optimal_threshold`` was chosen after a plain ``fit``.
@@ -222,6 +229,8 @@ class CalibratedStage1MLP:
         y_train: pd.Series,
         *,
         X_train_raw: Optional[pd.DataFrame] = None,
+        make_engineer=None,
+        fixed_params: Optional[Dict] = None,
     ) -> "CalibratedStage1MLP":
         """
         Run the five-step protocol on the training split.
@@ -237,6 +246,17 @@ class CalibratedStage1MLP:
             The raw training rows ``X_train`` was engineered from. Required
             for the target-encoded features, which every cross-validation
             refits per fold from these rows (audit F3).
+        make_engineer : callable, optional
+            PR 47 Step 2B. The per-fold feature engineer. A corrected pool's
+            ``FittingPool.stage1_engineer(stopping=EarlyStoppingSplit(...))``
+            builds every fold's, inner fold's and the full fit's as-of
+            features from the pool's history-only rows plus that fit's
+            GRADIENT rows, and its scaler from the gradient rows: the
+            learner's early-stopping labels reach neither (encoder-isolated
+            stopping, PR 44 R2). ``X_train`` must then hold the corrected
+            ``stage1-features`` 3.0.0 columns.
+        fixed_params : dict, optional
+            PR 47 Step 2B. The registered Optuna-space parameters; no search.
 
         Returns
         -------
@@ -253,43 +273,61 @@ class CalibratedStage1MLP:
             If the calibrator is prefit and ``strict_oof`` is True.
         """
         cfg = self.config
-        X = select_features(X_train)
+        corrected = getattr(make_engineer, "builder", None) is not None
+        if corrected:
+            X = check_frame(X_train, STAGE1_CONTRACT)
+            self.feature_names_ = list(STAGE1_CONTRACT["features"])
+        else:
+            X = select_features(X_train)
 
         y_train = check_labels(X, y_train)
 
         # Folds with per-fold encoders and scaler, shared by tuning and OOF.
         designs = build_fold_designs(
             X, y_train, cv_folds=cfg.cv_folds, random_state=cfg.random_state,
-            X_raw=X_train_raw,
+            X_raw=X_train_raw, make_engineer=make_engineer,
         )
-        self.oof_preprocessing_ = preprocessing_record(X_train_raw)
+        self.oof_preprocessing_ = preprocessing_record(X_train_raw, make_engineer)
 
-        # 0. Scaler — training split only (final model, calibrator, test).
-        self.scaler = StandardScaler().fit(X)
+        # 0. Scaler — training split only (final model, calibrator, test). With
+        #    encoder-isolated stopping: the full fit's gradient rows only.
+        scaler_rows = None
+        if corrected:
+            self.feature_state_ = make_engineer().fit(X_train_raw, y_train)
+            scaler_rows = self.feature_state_.scaler_rows_
+        self.scaler = StandardScaler().fit(X if scaler_rows is None else X.iloc[scaler_rows])
         X_scaled = self.scaler.transform(X)
 
         cv = StratifiedKFold(
             n_splits=cfg.cv_folds, shuffle=True, random_state=cfg.random_state
         )
 
-        # 1. Hyperparameter tuning.
-        if cfg.verbose:
-            print("🧠 Tuning MLP — Optuna (ROC-AUC)")
-        self.best_params, self.best_cv_roc_auc, self.tuning_trials = (
-            tune_stage1_mlp_auc(
-                X_scaled, y_train, cv, cfg.n_trials,
-                cfg.estimator_fixed_kwargs, cfg.random_state,
-                verbose=cfg.verbose, folds=designs,
+        # 1. Hyperparameter tuning (none for registered settings, PR 47).
+        if fixed_params is not None:
+            self.fixed_params_ = dict(fixed_params)
+            self.best_params, self.best_cv_roc_auc, self.tuning_trials = dict(fixed_params), None, None
+        else:
+            if cfg.verbose:
+                print("🧠 Tuning MLP — Optuna (ROC-AUC)")
+            self.best_params, self.best_cv_roc_auc, self.tuning_trials = (
+                tune_stage1_mlp_auc(
+                    X_scaled, y_train, cv, cfg.n_trials,
+                    cfg.estimator_fixed_kwargs, cfg.random_state,
+                    verbose=cfg.verbose, folds=designs,
+                )
             )
-        )
-        if cfg.verbose:
-            print(f"   best CV ROC-AUC: {self.best_cv_roc_auc:.4f}")
+            if cfg.verbose:
+                print(f"   best CV ROC-AUC: {self.best_cv_roc_auc:.4f}")
 
         # 2. Final model on the full training split.
         self.model = Stage1MLPClassifier(
             **params_to_kwargs(self.best_params, **cfg.estimator_fixed_kwargs)
         )
         self.model.fit(X_scaled, y_train)
+        stopping = getattr(self.feature_state_, "stopping_rows_", None)
+        if corrected and stopping is not None and not np.array_equal(self.model.stopping_rows_, stopping):
+            raise AssertionError("the full MLP fit's early-stopping rows are not the rows its encoder and "
+                                 "scaler excluded")
 
         # 3-4. Calibration (shared with GLASS): nested out-of-fold family
         #      selection, per-fold preprocessing in every calibration fold, and
@@ -300,8 +338,9 @@ class CalibratedStage1MLP:
             self.model, designs, X, y_train,
             cv_folds=cfg.cv_folds, random_state=cfg.random_state,
             method=cfg.calibration_method, X_raw=X_train_raw,
-            n_jobs=cfg.n_jobs, strict=cfg.strict_oof,
+            n_jobs=cfg.n_jobs, strict=cfg.strict_oof, make_engineer=make_engineer,
         )
+        self.calibration_fit_warnings_ = list(calibration.fit_warnings)
         self.calibration_method = calibration.method
         self.calibration_metrics = calibration.metrics
         self.calibration_oof_ = dict(calibration.calibrated_oof)
@@ -357,7 +396,7 @@ class CalibratedStage1MLP:
             If called before ``fit``.
         """
         self._check_fitted()
-        X_sel = select_features(X)
+        X_sel = self._select(X)
         proba = self.calibrated_model.predict_proba(self.scaler.transform(X_sel))[:, 1]
         return pd.Series(proba, index=X.index, name="stage1_proba")
 
@@ -537,7 +576,7 @@ class CalibratedStage1MLP:
                 "in with train_decisions_oof(allow_contaminated=True) (audit F33)."
             )
 
-        y_test = check_labels(select_features(X_test), y_test)
+        y_test = check_labels(self._select(X_test), y_test)
 
         return StageOutput(
             stage="stage1",
@@ -566,6 +605,53 @@ class CalibratedStage1MLP:
     # ------------------------------------------------------------------
     # Internal
     # ------------------------------------------------------------------
+    def _select(self, X: pd.DataFrame) -> pd.DataFrame:
+        """The fitted contract's columns: corrected (exact order, finite) or historical."""
+        if self.feature_state_ is not None:
+            return check_frame(X, STAGE1_CONTRACT)
+        return select_features(X)
+
+    def transform_rows(self, X_raw: pd.DataFrame) -> pd.DataFrame:
+        """
+        PR 47 Step 2B: corrected features of raw training-population rows from
+        the stage's feature state (contact days authenticated, ineligible rows refused).
+        """
+        if self.feature_state_ is None:
+            raise ValueError("historical MLP stage: no corrected feature state")
+        return self.feature_state_.transform(X_raw)
+
+    def predict_proba_rows(self, X_raw: pd.DataFrame) -> pd.Series:
+        """Calibrated probabilities of raw training-population rows (contact days authenticated)."""
+        return self.predict_proba(self.transform_rows(X_raw))
+
+    def transform_new_rows(self, X_raw: pd.DataFrame) -> pd.DataFrame:
+        """New rows: the fitted serving builder (the state a v4.0 artifact persists)."""
+        if self.feature_state_ is None:
+            raise ValueError("historical MLP stage: no corrected feature state")
+        return self.feature_state_.serve(X_raw)
+
+    def predict_proba_new_rows(self, X_raw: pd.DataFrame) -> pd.Series:
+        return self.predict_proba(self.transform_new_rows(X_raw))
+
+    def corrected_fit_record(self) -> Dict:
+        """Selected epoch, seeds, populations and feature-state identity of a corrected fit."""
+        self._check_fitted()
+        if self.feature_state_ is None:
+            raise ValueError("historical MLP stage: no corrected fit record")
+        state, m = self.feature_state_, self.model
+        idx = self.y_train_.index
+        out = {"fixed_params": self.fixed_params_, "best_epoch": int(m.best_epoch_),
+               "best_val_roc_auc": float(m.best_val_roc_auc_), "epochs_run": int(len(m.history_)),
+               "seeds": {"random_state": int(m.random_state),
+                         "split_seed": int(m.random_state if m.split_seed is None else m.split_seed)},
+               "fitting_rows": int(len(idx)), "fitting_rows_sha256": rows_sha256(np.sort(np.asarray(idx))),
+               "feature_state": state.identity(), "oof_preprocessing": self.oof_preprocessing_,
+               "calibration_fit_warnings": self.calibration_fit_warnings_}
+        if state.stopping is not None:
+            out.update(gradient_rows_sha256=rows_sha256(np.sort(np.asarray(idx[m.gradient_rows_]))),
+                       stopping_rows_sha256=rows_sha256(np.sort(np.asarray(idx[m.stopping_rows_]))))
+        return out
+
     def _check_fitted(self) -> None:
         """Raise ``RuntimeError`` if ``fit`` has not run."""
         if not self.fitted:

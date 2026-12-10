@@ -1,0 +1,3129 @@
+{
+  "arrays": {
+    "contact_day": "d21d40ccafee50ce8a0d541b47c787113cbb723b9f994a62fd867cef511c04af",
+    "context_names": "ad8bb43d5ba7c0d133798d3eb90e225578f5862de014a90aef39bff7f76f2d22",
+    "fit_status": "28a1ea595b7622ebddc6ecef7130a95b549d56c13dc2a9e9a567e8e3db8f8201",
+    "heldout_status": "e1beae58f39eafc5e0081a006b7deff0132027ffe1830e0577395d0d171020e1",
+    "outer_fold": "85ca93941d7f786af225c1a3833ac75882754657b87e757801b1dda045a735dc",
+    "row_id": "4b9db3af35c9136202062daeec2c3a8bc3be071b8cad795b58e3f4c1cb905c73",
+    "scored_status": "1ca3fd0fa1ca9cc5cf52a3cb238dd54db757ecd572465945f966e2ae2543b377"
+  },
+  "availability": {
+    "contexts": {
+      "full": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 15,
+            "rows": 917
+          },
+          "eligible": {
+            "positives": 3697,
+            "rows": 32033
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 3929,
+            "curvature_fallback_emp.var.rate": 442,
+            "curvature_fallback_euribor3m": 12975,
+            "curvature_fallback_nr.employed": 471,
+            "degenerate_bins": 5570,
+            "euribor_fallback": 12975,
+            "nsd_low_support": 667
+          },
+          "history_positives_min": 15,
+          "history_rows_min": 917,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 3021.031803390051,
+            "min": 4.5498349335664606e-297,
+            "q01": 1.856913800565251e-214
+          },
+          "positives": 3712,
+          "rows": 32950
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "full",
+          "last_day": 484,
+          "positives": 3712,
+          "rows": 32950,
+          "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+        }
+      },
+      "outer_0": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 10,
+            "rows": 733
+          },
+          "eligible": {
+            "positives": 2960,
+            "rows": 25627
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 3139,
+            "curvature_fallback_emp.var.rate": 339,
+            "curvature_fallback_euribor3m": 10427,
+            "curvature_fallback_nr.employed": 367,
+            "degenerate_bins": 4435,
+            "euribor_fallback": 10427,
+            "nsd_low_support": 522
+          },
+          "history_positives_min": 10,
+          "history_rows_min": 733,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2417.9704009785232,
+            "min": 3.6581505524049736e-297,
+            "q01": 5.611479231148863e-214
+          },
+          "positives": 2970,
+          "rows": 26360
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "outer_0",
+          "last_day": 484,
+          "positives": 2970,
+          "rows": 26360,
+          "sha256": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 5,
+            "rows": 184
+          },
+          "eligible": {
+            "positives": 737,
+            "rows": 6406
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 790,
+            "curvature_fallback_emp.var.rate": 103,
+            "curvature_fallback_euribor3m": 2549,
+            "curvature_fallback_nr.employed": 104,
+            "degenerate_bins": 1135,
+            "euribor_fallback": 2549,
+            "nsd_low_support": 145
+          },
+          "history_positives_min": 10,
+          "history_rows_min": 733,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2389.947613540121,
+            "min": 3.6581505524049736e-297,
+            "q01": 3.6581505524049736e-297
+          },
+          "positives": 742,
+          "rows": 6590
+        }
+      },
+      "outer_1": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 13,
+            "rows": 740
+          },
+          "eligible": {
+            "positives": 2957,
+            "rows": 25620
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 3158,
+            "curvature_fallback_emp.var.rate": 360,
+            "curvature_fallback_euribor3m": 10410,
+            "curvature_fallback_nr.employed": 386,
+            "degenerate_bins": 4468,
+            "euribor_fallback": 10410,
+            "nsd_low_support": 541
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 740,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2414.3347563525012,
+            "min": 3.521914886754982e-297,
+            "q01": 5.721577752625637e-215
+          },
+          "positives": 2970,
+          "rows": 26360
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "outer_1",
+          "last_day": 484,
+          "positives": 2970,
+          "rows": 26360,
+          "sha256": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 2,
+            "rows": 177
+          },
+          "eligible": {
+            "positives": 740,
+            "rows": 6413
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 771,
+            "curvature_fallback_emp.var.rate": 82,
+            "curvature_fallback_euribor3m": 2565,
+            "curvature_fallback_nr.employed": 85,
+            "degenerate_bins": 1102,
+            "euribor_fallback": 2565,
+            "nsd_low_support": 126
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 740,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2414.3347563525012,
+            "min": 3.521914886754982e-297,
+            "q01": 5.721577752625637e-215
+          },
+          "positives": 742,
+          "rows": 6590
+        }
+      },
+      "outer_2": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 13,
+            "rows": 726
+          },
+          "eligible": {
+            "positives": 2957,
+            "rows": 25634
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 3151,
+            "curvature_fallback_emp.var.rate": 354,
+            "curvature_fallback_euribor3m": 10303,
+            "curvature_fallback_nr.employed": 375,
+            "degenerate_bins": 4465,
+            "euribor_fallback": 10303,
+            "nsd_low_support": 531
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 726,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2412.134988168093,
+            "min": 3.50789590332903e-297,
+            "q01": 1.7737001140614228e-215
+          },
+          "positives": 2970,
+          "rows": 26360
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "outer_2",
+          "last_day": 484,
+          "positives": 2970,
+          "rows": 26360,
+          "sha256": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 2,
+            "rows": 191
+          },
+          "eligible": {
+            "positives": 740,
+            "rows": 6399
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 778,
+            "curvature_fallback_emp.var.rate": 88,
+            "curvature_fallback_euribor3m": 2672,
+            "curvature_fallback_nr.employed": 96,
+            "degenerate_bins": 1105,
+            "euribor_fallback": 2672,
+            "nsd_low_support": 136
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 726,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2387.1362289307963,
+            "min": 3.50789590332903e-297,
+            "q01": 1.7737001140614228e-215
+          },
+          "positives": 742,
+          "rows": 6590
+        }
+      },
+      "outer_3": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 14,
+            "rows": 737
+          },
+          "eligible": {
+            "positives": 2955,
+            "rows": 25623
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 3161,
+            "curvature_fallback_emp.var.rate": 362,
+            "curvature_fallback_euribor3m": 10392,
+            "curvature_fallback_nr.employed": 393,
+            "degenerate_bins": 4431,
+            "euribor_fallback": 10392,
+            "nsd_low_support": 550
+          },
+          "history_positives_min": 14,
+          "history_rows_min": 737,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2411.094032259547,
+            "min": 3.7773908936389184e-297,
+            "q01": 6.427291750375748e-214
+          },
+          "positives": 2969,
+          "rows": 26360
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "outer_3",
+          "last_day": 484,
+          "positives": 2969,
+          "rows": 26360,
+          "sha256": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 1,
+            "rows": 180
+          },
+          "eligible": {
+            "positives": 742,
+            "rows": 6410
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 769,
+            "curvature_fallback_emp.var.rate": 80,
+            "curvature_fallback_euribor3m": 2599,
+            "curvature_fallback_nr.employed": 94,
+            "degenerate_bins": 1139,
+            "euribor_fallback": 2599,
+            "nsd_low_support": 117
+          },
+          "history_positives_min": 14,
+          "history_rows_min": 737,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2411.094032259547,
+            "min": 3.7773908936389184e-297,
+            "q01": 6.427291750375748e-214
+          },
+          "positives": 743,
+          "rows": 6590
+        }
+      },
+      "outer_4": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 10,
+            "rows": 732
+          },
+          "eligible": {
+            "positives": 2959,
+            "rows": 25628
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 3123,
+            "curvature_fallback_emp.var.rate": 354,
+            "curvature_fallback_euribor3m": 10382,
+            "curvature_fallback_nr.employed": 377,
+            "degenerate_bins": 4481,
+            "euribor_fallback": 10382,
+            "nsd_low_support": 524
+          },
+          "history_positives_min": 10,
+          "history_rows_min": 732,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2431.2979474537556,
+            "min": 3.7341986293882996e-297,
+            "q01": 1.923448439952748e-214
+          },
+          "positives": 2969,
+          "rows": 26360
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "outer_4",
+          "last_day": 484,
+          "positives": 2969,
+          "rows": 26360,
+          "sha256": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 5,
+            "rows": 185
+          },
+          "eligible": {
+            "positives": 738,
+            "rows": 6405
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 825,
+            "curvature_fallback_emp.var.rate": 89,
+            "curvature_fallback_euribor3m": 2593,
+            "curvature_fallback_nr.employed": 95,
+            "degenerate_bins": 1089,
+            "euribor_fallback": 2593,
+            "nsd_low_support": 143
+          },
+          "history_positives_min": 10,
+          "history_rows_min": 732,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 2442.456986627725,
+            "min": 3.7341986293882996e-297,
+            "q01": 3.7341986293882996e-297
+          },
+          "positives": 743,
+          "rows": 6590
+        }
+      },
+      "pair_0_1": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 8,
+            "rows": 556
+          },
+          "eligible": {
+            "positives": 2215,
+            "rows": 18810
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1968,
+            "curvature_fallback_emp.var.rate": 257,
+            "curvature_fallback_euribor3m": 7654,
+            "curvature_fallback_nr.employed": 282,
+            "degenerate_bins": 2929,
+            "euribor_fallback": 7654,
+            "nsd_low_support": 396
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 960,
+          "insufficient_history": {
+            "positives": 5,
+            "rows": 404
+          },
+          "nsd_kernel_mass": {
+            "median": 1833.56997241104,
+            "min": 2.629851366302894e-297,
+            "q01": 1.8241342360111524e-214
+          },
+          "positives": 2228,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_0_1",
+          "last_day": 484,
+          "positives": 2228,
+          "rows": 19770,
+          "sha256": "5e46792dd6fbe5d8f7c214b5484bf8e590f7c0be6b729127c010bbf15b61e01f"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 7,
+            "rows": 361
+          },
+          "eligible": {
+            "positives": 1467,
+            "rows": 12559
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1303,
+            "curvature_fallback_emp.var.rate": 185,
+            "curvature_fallback_euribor3m": 4983,
+            "curvature_fallback_nr.employed": 189,
+            "degenerate_bins": 1977,
+            "euribor_fallback": 4983,
+            "nsd_low_support": 271
+          },
+          "history_positives_min": 13,
+          "history_rows_min": 960,
+          "insufficient_history": {
+            "positives": 10,
+            "rows": 260
+          },
+          "nsd_kernel_mass": {
+            "median": 1833.56997241104,
+            "min": 2.629851366302894e-297,
+            "q01": 1.8241342360111524e-214
+          },
+          "positives": 1484,
+          "rows": 13180
+        }
+      },
+      "pair_0_2": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 8,
+            "rows": 542
+          },
+          "eligible": {
+            "positives": 2217,
+            "rows": 19017
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 2150,
+            "curvature_fallback_emp.var.rate": 251,
+            "curvature_fallback_euribor3m": 7572,
+            "curvature_fallback_nr.employed": 271,
+            "degenerate_bins": 3119,
+            "euribor_fallback": 7572,
+            "nsd_low_support": 386
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 753,
+          "insufficient_history": {
+            "positives": 3,
+            "rows": 211
+          },
+          "nsd_kernel_mass": {
+            "median": 1810.0286477312948,
+            "min": 2.6156325840803885e-297,
+            "q01": 3.86683538438258e-215
+          },
+          "positives": 2228,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_0_2",
+          "last_day": 484,
+          "positives": 2228,
+          "rows": 19770,
+          "sha256": "62b2266112e8dfa298054cddb56c8400a0fce572fef254b8c8a9193571a8fc3c"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 7,
+            "rows": 375
+          },
+          "eligible": {
+            "positives": 1473,
+            "rows": 12677
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1440,
+            "curvature_fallback_emp.var.rate": 191,
+            "curvature_fallback_euribor3m": 5114,
+            "curvature_fallback_nr.employed": 200,
+            "degenerate_bins": 2112,
+            "euribor_fallback": 5114,
+            "nsd_low_support": 281
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 753,
+          "insufficient_history": {
+            "positives": 4,
+            "rows": 128
+          },
+          "nsd_kernel_mass": {
+            "median": 1797.835115877182,
+            "min": 2.6156325840803885e-297,
+            "q01": 2.6156325840803885e-297
+          },
+          "positives": 1484,
+          "rows": 13180
+        }
+      },
+      "pair_0_3": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 9,
+            "rows": 553
+          },
+          "eligible": {
+            "positives": 2215,
+            "rows": 19026
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 2184,
+            "curvature_fallback_emp.var.rate": 259,
+            "curvature_fallback_euribor3m": 7650,
+            "curvature_fallback_nr.employed": 286,
+            "degenerate_bins": 3105,
+            "euribor_fallback": 7650,
+            "nsd_low_support": 405
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 744,
+          "insufficient_history": {
+            "positives": 3,
+            "rows": 191
+          },
+          "nsd_kernel_mass": {
+            "median": 1831.0640808159142,
+            "min": 2.8863593368666932e-297,
+            "q01": 4.668456411534954e-213
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_0_3",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "f96a58d96cb48058e9963004dd546881591e3fec7da086feeeaf70cc003fffa4"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 6,
+            "rows": 364
+          },
+          "eligible": {
+            "positives": 1475,
+            "rows": 12668
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1414,
+            "curvature_fallback_emp.var.rate": 183,
+            "curvature_fallback_euribor3m": 5003,
+            "curvature_fallback_nr.employed": 201,
+            "degenerate_bins": 2126,
+            "euribor_fallback": 5003,
+            "nsd_low_support": 262
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 744,
+          "insufficient_history": {
+            "positives": 4,
+            "rows": 148
+          },
+          "nsd_kernel_mass": {
+            "median": 1810.9804135264346,
+            "min": 2.8863593368666932e-297,
+            "q01": 4.668456411534954e-213
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_0_4": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 5,
+            "rows": 548
+          },
+          "eligible": {
+            "positives": 2216,
+            "rows": 18824
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1933,
+            "curvature_fallback_emp.var.rate": 251,
+            "curvature_fallback_euribor3m": 7630,
+            "curvature_fallback_nr.employed": 273,
+            "degenerate_bins": 2948,
+            "euribor_fallback": 7630,
+            "nsd_low_support": 379
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 946,
+          "insufficient_history": {
+            "positives": 6,
+            "rows": 398
+          },
+          "nsd_kernel_mass": {
+            "median": 1831.1872758130542,
+            "min": 2.842609368469578e-297,
+            "q01": 9.073254313917956e-214
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_0_4",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "f06e578c629dd44d455a464395de714f0b301f459cd1f09e03b593716e3d381f"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 10,
+            "rows": 369
+          },
+          "eligible": {
+            "positives": 1466,
+            "rows": 12545
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1351,
+            "curvature_fallback_emp.var.rate": 192,
+            "curvature_fallback_euribor3m": 5007,
+            "curvature_fallback_nr.employed": 199,
+            "degenerate_bins": 1958,
+            "euribor_fallback": 5007,
+            "nsd_low_support": 288
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 946,
+          "insufficient_history": {
+            "positives": 9,
+            "rows": 266
+          },
+          "nsd_kernel_mass": {
+            "median": 1831.1872758130542,
+            "min": 2.842609368469578e-297,
+            "q01": 2.842609368469578e-297
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_1_2": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 11,
+            "rows": 549
+          },
+          "eligible": {
+            "positives": 2217,
+            "rows": 19221
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 2380,
+            "curvature_fallback_emp.var.rate": 272,
+            "curvature_fallback_euribor3m": 7738,
+            "curvature_fallback_nr.employed": 290,
+            "degenerate_bins": 3363,
+            "euribor_fallback": 7738,
+            "nsd_low_support": 405
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 549,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1801.6489471658697,
+            "min": 2.4805506072342266e-297,
+            "q01": 1.855353042707063e-216
+          },
+          "positives": 2228,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_1_2",
+          "last_day": 484,
+          "positives": 2228,
+          "rows": 19770,
+          "sha256": "52bebd5a6bfe429c18435a99626266953ce709c38f3d75ee22b7fc4201c2437c"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 4,
+            "rows": 368
+          },
+          "eligible": {
+            "positives": 1480,
+            "rows": 12812
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 1549,
+            "curvature_fallback_emp.var.rate": 170,
+            "curvature_fallback_euribor3m": 5237,
+            "curvature_fallback_nr.employed": 181,
+            "degenerate_bins": 2207,
+            "euribor_fallback": 5237,
+            "nsd_low_support": 262
+          },
+          "history_positives_min": 11,
+          "history_rows_min": 549,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1801.6489471658697,
+            "min": 2.4805506072342266e-297,
+            "q01": 1.855353042707063e-216
+          },
+          "positives": 1484,
+          "rows": 13180
+        }
+      },
+      "pair_1_3": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 12,
+            "rows": 560
+          },
+          "eligible": {
+            "positives": 2215,
+            "rows": 19210
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 2390,
+            "curvature_fallback_emp.var.rate": 280,
+            "curvature_fallback_euribor3m": 7825,
+            "curvature_fallback_nr.employed": 306,
+            "degenerate_bins": 3329,
+            "euribor_fallback": 7825,
+            "nsd_low_support": 424
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 560,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1823.7422459410554,
+            "min": 2.749607309028398e-297,
+            "q01": 2.749607309028398e-297
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_1_3",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "4c00df2405b4948defadc41a3fecd35a94ccaa93cec0fa6398ff91bf3caf338a"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 3,
+            "rows": 357
+          },
+          "eligible": {
+            "positives": 1482,
+            "rows": 12823
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 1540,
+            "curvature_fallback_emp.var.rate": 162,
+            "curvature_fallback_euribor3m": 5166,
+            "curvature_fallback_nr.employed": 181,
+            "degenerate_bins": 2241,
+            "euribor_fallback": 5166,
+            "nsd_low_support": 243
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 560,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1823.7422459410554,
+            "min": 2.749607309028398e-297,
+            "q01": 2.189674450768689e-214
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_1_4": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 8,
+            "rows": 555
+          },
+          "eligible": {
+            "positives": 2215,
+            "rows": 19007
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 2141,
+            "curvature_fallback_emp.var.rate": 272,
+            "curvature_fallback_euribor3m": 7609,
+            "curvature_fallback_nr.employed": 292,
+            "degenerate_bins": 3171,
+            "euribor_fallback": 7609,
+            "nsd_low_support": 398
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 763,
+          "insufficient_history": {
+            "positives": 4,
+            "rows": 208
+          },
+          "nsd_kernel_mass": {
+            "median": 1818.6236542426527,
+            "min": 2.706333857411109e-297,
+            "q01": 4.3770658739373673e-215
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_1_4",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "d46a630d8fd3f79e0e63996bfe5c50b9066ea3b435b560b15ad6f10ae7b0519c"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 7,
+            "rows": 362
+          },
+          "eligible": {
+            "positives": 1475,
+            "rows": 12687
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1468,
+            "curvature_fallback_emp.var.rate": 171,
+            "curvature_fallback_euribor3m": 5027,
+            "curvature_fallback_nr.employed": 180,
+            "degenerate_bins": 2060,
+            "euribor_fallback": 5027,
+            "nsd_low_support": 269
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 763,
+          "insufficient_history": {
+            "positives": 3,
+            "rows": 131
+          },
+          "nsd_kernel_mass": {
+            "median": 1843.9513368562727,
+            "min": 2.706333857411109e-297,
+            "q01": 4.3770658739373673e-215
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_2_3": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 12,
+            "rows": 546
+          },
+          "eligible": {
+            "positives": 2215,
+            "rows": 19224
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 2383,
+            "curvature_fallback_emp.var.rate": 274,
+            "curvature_fallback_euribor3m": 7716,
+            "curvature_fallback_nr.employed": 293,
+            "degenerate_bins": 3326,
+            "euribor_fallback": 7716,
+            "nsd_low_support": 414
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 546,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1799.1797248370744,
+            "min": 2.7348255416797094e-297,
+            "q01": 4.551621389574743e-215
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_2_3",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "0d7d4b226c2c19cec46bc5f24aa45885e5cab7e1ef00c6e3194820411a1121f3"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 3,
+            "rows": 371
+          },
+          "eligible": {
+            "positives": 1482,
+            "rows": 12809
+          },
+          "euribor_bins_min": 1,
+          "fallbacks": {
+            "cell_unseen": 1547,
+            "curvature_fallback_emp.var.rate": 168,
+            "curvature_fallback_euribor3m": 5275,
+            "curvature_fallback_nr.employed": 194,
+            "degenerate_bins": 2244,
+            "euribor_fallback": 5275,
+            "nsd_low_support": 253
+          },
+          "history_positives_min": 12,
+          "history_rows_min": 546,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 0
+          },
+          "nsd_kernel_mass": {
+            "median": 1799.1797248370744,
+            "min": 2.7348255416797094e-297,
+            "q01": 4.551621389574743e-215
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_2_4": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 8,
+            "rows": 541
+          },
+          "eligible": {
+            "positives": 2212,
+            "rows": 19018
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 2136,
+            "curvature_fallback_emp.var.rate": 266,
+            "curvature_fallback_euribor3m": 7499,
+            "curvature_fallback_nr.employed": 281,
+            "degenerate_bins": 3165,
+            "euribor_fallback": 7499,
+            "nsd_low_support": 388
+          },
+          "history_positives_min": 15,
+          "history_rows_min": 752,
+          "insufficient_history": {
+            "positives": 7,
+            "rows": 211
+          },
+          "nsd_kernel_mass": {
+            "median": 1816.7230477178712,
+            "min": 2.6925533144226847e-297,
+            "q01": 9.618841379294584e-216
+          },
+          "positives": 2227,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_2_4",
+          "last_day": 484,
+          "positives": 2227,
+          "rows": 19770,
+          "sha256": "4b6fec3b3dda485b174ddf36a6ec551bc0df9b77d04cb2c414843021f85d7fc0"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 7,
+            "rows": 376
+          },
+          "eligible": {
+            "positives": 1478,
+            "rows": 12676
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1481,
+            "curvature_fallback_emp.var.rate": 177,
+            "curvature_fallback_euribor3m": 5137,
+            "curvature_fallback_nr.employed": 191,
+            "degenerate_bins": 2066,
+            "euribor_fallback": 5137,
+            "nsd_low_support": 279
+          },
+          "history_positives_min": 15,
+          "history_rows_min": 752,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 128
+          },
+          "nsd_kernel_mass": {
+            "median": 1816.7230477178712,
+            "min": 2.6925533144226847e-297,
+            "q01": 2.6925533144226847e-297
+          },
+          "positives": 1485,
+          "rows": 13180
+        }
+      },
+      "pair_3_4": {
+        "fitting_side": {
+          "cold_start": {
+            "positives": 9,
+            "rows": 552
+          },
+          "eligible": {
+            "positives": 2210,
+            "rows": 19027
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 2173,
+            "curvature_fallback_emp.var.rate": 274,
+            "curvature_fallback_euribor3m": 7604,
+            "curvature_fallback_nr.employed": 295,
+            "degenerate_bins": 3151,
+            "euribor_fallback": 7604,
+            "nsd_low_support": 407
+          },
+          "history_positives_min": 16,
+          "history_rows_min": 743,
+          "insufficient_history": {
+            "positives": 7,
+            "rows": 191
+          },
+          "nsd_kernel_mass": {
+            "median": 1821.358134517602,
+            "min": 2.9615241678644787e-297,
+            "q01": 1.095935098816129e-213
+          },
+          "positives": 2226,
+          "rows": 19770
+        },
+        "reference": {
+          "construction": "asof-feature-construction",
+          "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "construction_version": "1.0.0",
+          "first_day": 0,
+          "label": "pair_3_4",
+          "last_day": 484,
+          "positives": 2226,
+          "rows": 19770,
+          "sha256": "f14cdd78214add8bf4506aa95742c61d2a38717d5fc0039d74fef81249c4bfc5"
+        },
+        "scored": {
+          "cold_start": {
+            "positives": 6,
+            "rows": 365
+          },
+          "eligible": {
+            "positives": 1480,
+            "rows": 12667
+          },
+          "euribor_bins_min": 2,
+          "fallbacks": {
+            "cell_unseen": 1460,
+            "curvature_fallback_emp.var.rate": 171,
+            "curvature_fallback_euribor3m": 5048,
+            "curvature_fallback_nr.employed": 195,
+            "degenerate_bins": 2080,
+            "euribor_fallback": 5048,
+            "nsd_low_support": 260
+          },
+          "history_positives_min": 16,
+          "history_rows_min": 743,
+          "insufficient_history": {
+            "positives": 0,
+            "rows": 148
+          },
+          "nsd_kernel_mass": {
+            "median": 1858.4314492397264,
+            "min": 2.9615241678644787e-297,
+            "q01": 1.095935098816129e-213
+          },
+          "positives": 1486,
+          "rows": 13180
+        }
+      }
+    },
+    "totals": {
+      "contexts": 16,
+      "not_in_context": -1,
+      "outer_heldout": {
+        "cold_start": {
+          "positives": 15,
+          "rows": 917
+        },
+        "eligible": {
+          "positives": 3697,
+          "rows": 32033
+        },
+        "insufficient_history": {
+          "positives": 0,
+          "rows": 0
+        }
+      },
+      "status_codes": {
+        "cold_start": 1,
+        "eligible": 0,
+        "insufficient_history": 2
+      }
+    }
+  },
+  "batch": {
+    "comparisons": [
+      {
+        "batch": "subset seed 0",
+        "rows": 3203,
+        "values_differing": {
+          "asof": 0,
+          "stage1": 0,
+          "stage2_bins": 0,
+          "stage2_sources": 0,
+          "stage3": 0
+        }
+      },
+      {
+        "batch": "subset seed 1",
+        "rows": 3203,
+        "values_differing": {
+          "asof": 0,
+          "stage1": 0,
+          "stage2_bins": 0,
+          "stage2_sources": 0,
+          "stage3": 0
+        }
+      },
+      {
+        "batch": "subset seed 2",
+        "rows": 3203,
+        "values_differing": {
+          "asof": 0,
+          "stage1": 0,
+          "stage2_bins": 0,
+          "stage2_sources": 0,
+          "stage3": 0
+        }
+      },
+      {
+        "batch": "reordered seed 47",
+        "rows": 32033,
+        "values_differing": {
+          "asof": 0,
+          "stage1": 0,
+          "stage2_bins": 0,
+          "stage2_sources": 0,
+          "stage3": 0
+        }
+      },
+      {
+        "batch": "256 singletons seed 47",
+        "rows": 256,
+        "values_differing": {
+          "asof": 0,
+          "stage1": 0,
+          "stage2_bins": 0,
+          "stage2_sources": 0,
+          "stage3": 0
+        }
+      }
+    ],
+    "historical_kernel": {
+      "contract_vs_one_row": {
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 256,
+        "rows_changed": 0
+      },
+      "history_rows": 32950,
+      "macro_keys": 73,
+      "reading": "the production kernel evaluated on a multi-row batch against one row at a time, at the full-history state; the contract's per-key evaluation is the one-row form",
+      "rows": 256,
+      "vectorized_vs_one_row": {
+        "max_abs_change": 6.661338147750939e-16,
+        "mean_abs_change": 3.94920641327845e-17,
+        "rows": 256,
+        "rows_changed": 218
+      }
+    }
+  },
+  "binding": {
+    "construction": {
+      "id": "asof-feature-construction",
+      "implementation": "shared.features.asof (CONSTRUCTION); production code, no feature_research import",
+      "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+      "version": "1.0.0"
+    },
+    "parents": {
+      "numerical_evidence": "1dba9b6ad3198be25b4d1550a5b4a49d3e59d912a4a31c3a42275967ce94ce8b",
+      "stage3_simplification": "d70330e1d8fa37de5cc7288f80b2d954d510b8579a0619ee8f32f6653e83f033",
+      "status": "authenticated",
+      "temporal_protocol": "26de649374387c5cd58a94d9ff1f637d958c2bc63969b63ec7f497638d483e2b"
+    },
+    "population": {
+      "shared_fold_fingerprint": "8aea082fcaf371b7",
+      "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+      "train_label_fingerprint": "b984d2a50527",
+      "train_positives": 3712,
+      "train_rows": 32950
+    },
+    "registration": {
+      "canonical_sha256": "c322ffd5e5c7727e96b1fbe4f1dfd4d54e10eda95ae3e0024c478aa4fe90d2ca",
+      "id": "pr47-step2a-asof-feature-contract",
+      "version": "1.0.0"
+    },
+    "schemas": {
+      "construction": {
+        "id": "asof-feature-construction",
+        "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+        "version": "1.0.0"
+      },
+      "stage1": {
+        "construction": {
+          "id": "asof-feature-construction",
+          "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "version": "1.0.0"
+        },
+        "features": [
+          "cellular_downturn",
+          "subscribe_rate_by_euribor_bin_past",
+          "subscribe_rate_by_dow_month_past"
+        ],
+        "fingerprint": "1d48dea8b294ff74",
+        "id": "stage1-features",
+        "ordered_names_sha256": "1d48dea8b294ff740675ee008510461ba0a01cbbf4ff68b94fa002e763aeab03",
+        "pr42_candidate": {
+          "definition_fingerprint": "fe5d54e195b7a604",
+          "fingerprint": "1d48dea8b294ff74",
+          "relation": "same names; the definition adds context isolation, exact quantile edges and the persisted reference (CONSTRUCTION)",
+          "version": "3.0.0-candidate"
+        },
+        "supersedes": {
+          "fingerprint": "d0d8b07f2ca5e81d",
+          "id": "stage1-features",
+          "status": "historical (look-ahead encodings); PR 39-46 artifacts keep it",
+          "version": "2.0.0"
+        },
+        "version": "3.0.0"
+      },
+      "stage2_router_bins": {
+        "binning": {
+          "covers": [
+            "BINNING_STRATEGY",
+            "RF_FEATURES_BINARY"
+          ],
+          "fingerprint": "9cdd79aff9d61101",
+          "id": "stage2-binning",
+          "sha256": "9cdd79aff9d61101949a7e761c6837e13e81036d865c37b5213dca2867912376"
+        },
+        "bins": [
+          "nsd_cold",
+          "nsd_warm",
+          "nsd_elevated",
+          "nsd_hot",
+          "jed_cold",
+          "jed_transition",
+          "jed_warm",
+          "jed_hot",
+          "cci_low",
+          "cci_dead_mid",
+          "cci_hot1",
+          "cci_valley",
+          "cci_hot2",
+          "eci_cold",
+          "eci_mid",
+          "eci_warm",
+          "eci_hot",
+          "dow_cold",
+          "dow_low",
+          "dow_mid",
+          "dow_hot",
+          "behav_cold",
+          "behav_baseline",
+          "behav_warm",
+          "behav_hot",
+          "campaign_fresh",
+          "campaign_moderate",
+          "campaign_heavy",
+          "cpi_cellular"
+        ],
+        "construction": {
+          "id": "asof-feature-construction",
+          "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "version": "1.0.0"
+        },
+        "id": "stage2-router-bins",
+        "note": "bin names, order and locked thresholds are the historical ones (binning identity unchanged); router artifacts must record this schema, because historical and corrected bins share names",
+        "ordered_bins_sha256": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+        "sources": {
+          "fingerprint": "fb973364a61feee3",
+          "id": "stage2-sources",
+          "version": "2.0.0"
+        },
+        "version": "2.0.0"
+      },
+      "stage2_sources": {
+        "construction": {
+          "id": "asof-feature-construction",
+          "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "version": "1.0.0"
+        },
+        "features": [
+          "campaign",
+          "neighborhood_subscription_density_past",
+          "cons.conf.idx",
+          "economic_curvature_intensity_past",
+          "joint_economic_decay",
+          "dow_month_encoded_past",
+          "behavioral_favorability",
+          "cpi_high_cellular"
+        ],
+        "fingerprint": "fb973364a61feee3",
+        "id": "stage2-sources",
+        "ordered_names_sha256": "fb973364a61feee3a5ce1daab155acdd017bc25c6d2af9d051ce0affeb418154",
+        "supersedes": {
+          "features": [
+            "campaign",
+            "neighborhood_subscription_density",
+            "cons.conf.idx",
+            "economic_curvature_intensity",
+            "joint_economic_decay",
+            "dow_month_encoded",
+            "behavioral_favorability",
+            "cpi_high_cellular"
+          ],
+          "ordered_names_sha256": "9b8043ff6a5977a298d6ae08d59df5f7b41f3cc87f3ea51ee6b065357d6f4c92",
+          "status": "historical (look-ahead NSD, ECI, day x month)",
+          "version": "1.0.0 (implicit)"
+        },
+        "version": "2.0.0"
+      },
+      "stage3": {
+        "construction": {
+          "id": "asof-feature-construction",
+          "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+          "version": "1.0.0"
+        },
+        "features": [
+          "joint_economic_decay",
+          "euribor3m_sigmoid_slope",
+          "economic_curvature_intensity_past",
+          "cons.conf.idx",
+          "age",
+          "dow_month_encoded_past",
+          "default",
+          "prior_x_stress",
+          "campaign",
+          "overlap_default_clean",
+          "cpi_high_cellular",
+          "behavioral_favorability",
+          "emp_var_rate_sigmoid_slope"
+        ],
+        "fingerprint": "00980dcea8dec36d",
+        "id": "stage3-features",
+        "jed_alone": {
+          "features": [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ],
+          "ordered_names_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+          "record": "research_logs/pr42/c5_20261124_002645/stage3_simplification.json",
+          "relation": "same order; label-derived columns renamed because their definition changed"
+        },
+        "ordered_names_sha256": "00980dcea8dec36d5fa8cb5257232c01a90e9399d6f5923d3e1c39be3222898e",
+        "supersedes": {
+          "features_sha256": "8f1df13bf14ca472",
+          "status": "historical 13 features with decay_x_density (PR 39-46 artifacts)",
+          "version": "1.0.0 (implicit)"
+        },
+        "version": "2.0.0"
+      }
+    }
+  },
+  "changes": {
+    "comparison": "historical = the accepted look-ahead construction fitted on the same context (LRFeatureEngineer, the Stage 2 copy RFFeatureEngineer, the research DAG for jed_alone); eligible rows only",
+    "features": [
+      {
+        "feature": "cellular_downturn",
+        "historical": "cellular_downturn",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage1"
+      },
+      {
+        "feature": "subscribe_rate_by_euribor_bin_past",
+        "historical": "subscribe_rate_by_euribor_bin",
+        "label_free": false,
+        "max_abs_change": 0.42782172232356974,
+        "mean_abs_change": 0.049147511632382575,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage1"
+      },
+      {
+        "feature": "subscribe_rate_by_dow_month_past",
+        "historical": "subscribe_rate_by_dow_month",
+        "label_free": false,
+        "max_abs_change": 0.30428295791159776,
+        "mean_abs_change": 0.046767427657837195,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage1"
+      },
+      {
+        "feature": "campaign",
+        "historical": "campaign",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "neighborhood_subscription_density_past",
+        "historical": "neighborhood_subscription_density",
+        "label_free": false,
+        "max_abs_change": 0.7854795391268861,
+        "mean_abs_change": 0.029494803512683205,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "cons.conf.idx",
+        "historical": "cons.conf.idx",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "economic_curvature_intensity_past",
+        "historical": "economic_curvature_intensity",
+        "label_free": false,
+        "max_abs_change": 0.12529560074648163,
+        "mean_abs_change": 0.04633279767269395,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "joint_economic_decay",
+        "historical": "joint_economic_decay",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "dow_month_encoded_past",
+        "historical": "dow_month_encoded",
+        "label_free": false,
+        "max_abs_change": 0.3042829579115979,
+        "mean_abs_change": 0.046767427657837195,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "behavioral_favorability",
+        "historical": "behavioral_favorability",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "cpi_high_cellular",
+        "historical": "cpi_high_cellular",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage2"
+      },
+      {
+        "feature": "joint_economic_decay",
+        "historical": "joint_economic_decay",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "euribor3m_sigmoid_slope",
+        "historical": "euribor3m_sigmoid_slope",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "economic_curvature_intensity_past",
+        "historical": "economic_curvature_intensity",
+        "label_free": false,
+        "max_abs_change": 0.12529560074648163,
+        "mean_abs_change": 0.04633279767269395,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "cons.conf.idx",
+        "historical": "cons.conf.idx",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "age",
+        "historical": "age",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "dow_month_encoded_past",
+        "historical": "dow_month_encoded",
+        "label_free": false,
+        "max_abs_change": 0.30428295791159776,
+        "mean_abs_change": 0.046767427657837195,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "default",
+        "historical": "default",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "prior_x_stress",
+        "historical": "prior_x_stress",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "campaign",
+        "historical": "campaign",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "overlap_default_clean",
+        "historical": "overlap_default_clean",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "cpi_high_cellular",
+        "historical": "cpi_high_cellular",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "behavioral_favorability",
+        "historical": "behavioral_favorability",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "emp_var_rate_sigmoid_slope",
+        "historical": "emp_var_rate_sigmoid_slope",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "full training fit (in-sample)",
+        "stage": "stage3"
+      },
+      {
+        "feature": "cellular_downturn",
+        "historical": "cellular_downturn",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage1"
+      },
+      {
+        "feature": "subscribe_rate_by_euribor_bin_past",
+        "historical": "subscribe_rate_by_euribor_bin",
+        "label_free": false,
+        "max_abs_change": 0.43342929216536796,
+        "mean_abs_change": 0.04932139988351954,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage1"
+      },
+      {
+        "feature": "subscribe_rate_by_dow_month_past",
+        "historical": "subscribe_rate_by_dow_month",
+        "label_free": false,
+        "max_abs_change": 0.2915109831784078,
+        "mean_abs_change": 0.047200202798705855,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage1"
+      },
+      {
+        "feature": "campaign",
+        "historical": "campaign",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "neighborhood_subscription_density_past",
+        "historical": "neighborhood_subscription_density",
+        "label_free": false,
+        "max_abs_change": 0.9450759379128366,
+        "mean_abs_change": 0.030074852288773053,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "cons.conf.idx",
+        "historical": "cons.conf.idx",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "economic_curvature_intensity_past",
+        "historical": "economic_curvature_intensity",
+        "label_free": false,
+        "max_abs_change": 0.13804777441715418,
+        "mean_abs_change": 0.046044161894420524,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "joint_economic_decay",
+        "historical": "joint_economic_decay",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "dow_month_encoded_past",
+        "historical": "dow_month_encoded",
+        "label_free": false,
+        "max_abs_change": 0.2915109831784078,
+        "mean_abs_change": 0.047200202798705855,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "behavioral_favorability",
+        "historical": "behavioral_favorability",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "cpi_high_cellular",
+        "historical": "cpi_high_cellular",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage2"
+      },
+      {
+        "feature": "joint_economic_decay",
+        "historical": "joint_economic_decay",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "euribor3m_sigmoid_slope",
+        "historical": "euribor3m_sigmoid_slope",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "economic_curvature_intensity_past",
+        "historical": "economic_curvature_intensity",
+        "label_free": false,
+        "max_abs_change": 0.13804777441715418,
+        "mean_abs_change": 0.04604448435988037,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "cons.conf.idx",
+        "historical": "cons.conf.idx",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "age",
+        "historical": "age",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "dow_month_encoded_past",
+        "historical": "dow_month_encoded",
+        "label_free": false,
+        "max_abs_change": 0.2915109831784078,
+        "mean_abs_change": 0.047200202798705855,
+        "rows": 32033,
+        "rows_changed": 32033,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "default",
+        "historical": "default",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "prior_x_stress",
+        "historical": "prior_x_stress",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "campaign",
+        "historical": "campaign",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "overlap_default_clean",
+        "historical": "overlap_default_clean",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "cpi_high_cellular",
+        "historical": "cpi_high_cellular",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "behavioral_favorability",
+        "historical": "behavioral_favorability",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      },
+      {
+        "feature": "emp_var_rate_sigmoid_slope",
+        "historical": "emp_var_rate_sigmoid_slope",
+        "label_free": true,
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0,
+        "scope": "outer held-out blocks",
+        "stage": "stage3"
+      }
+    ],
+    "label_free_rows_changed": 0,
+    "replaced": {
+      "decay_x_density": "joint_economic_decay (Stage 3; not a value change)"
+    },
+    "router_bins": {
+      "full training fit (in-sample)": {
+        "BEHAV": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "CAMPAIGN": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "CCI": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "DOW": {
+          "dow_hot -> dow_cold": 256,
+          "dow_hot -> dow_low": 344,
+          "dow_hot -> dow_mid": 485,
+          "dow_low -> dow_cold": 8753,
+          "dow_mid -> dow_cold": 9900,
+          "dow_mid -> dow_low": 3936,
+          "rows": 32033,
+          "rows_changed": 23674
+        },
+        "ECI": {
+          "eci_hot -> eci_cold": 1455,
+          "eci_hot -> eci_mid": 2131,
+          "eci_hot -> eci_warm": 403,
+          "eci_mid -> eci_cold": 8878,
+          "eci_warm -> eci_cold": 10451,
+          "eci_warm -> eci_hot": 34,
+          "eci_warm -> eci_mid": 579,
+          "rows": 32033,
+          "rows_changed": 23931
+        },
+        "JED": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "NSD": {
+          "nsd_cold -> nsd_hot": 570,
+          "nsd_cold -> nsd_warm": 7430,
+          "nsd_elevated -> nsd_warm": 1326,
+          "nsd_hot -> nsd_elevated": 488,
+          "nsd_warm -> nsd_cold": 28,
+          "nsd_warm -> nsd_elevated": 1265,
+          "nsd_warm -> nsd_hot": 916,
+          "rows": 32033,
+          "rows_changed": 12023
+        }
+      },
+      "outer held-out blocks": {
+        "BEHAV": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "CAMPAIGN": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "CCI": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "DOW": {
+          "dow_hot -> dow_cold": 458,
+          "dow_hot -> dow_low": 274,
+          "dow_hot -> dow_mid": 744,
+          "dow_low -> dow_cold": 8528,
+          "dow_low -> dow_mid": 3,
+          "dow_mid -> dow_cold": 9976,
+          "dow_mid -> dow_low": 4520,
+          "rows": 32033,
+          "rows_changed": 24503
+        },
+        "ECI": {
+          "eci_hot -> eci_cold": 1383,
+          "eci_hot -> eci_mid": 2248,
+          "eci_hot -> eci_warm": 387,
+          "eci_mid -> eci_cold": 8458,
+          "eci_warm -> eci_cold": 9333,
+          "eci_warm -> eci_hot": 15,
+          "eci_warm -> eci_mid": 793,
+          "rows": 32033,
+          "rows_changed": 22617
+        },
+        "JED": {
+          "rows": 32033,
+          "rows_changed": 0
+        },
+        "NSD": {
+          "nsd_cold -> nsd_elevated": 2,
+          "nsd_cold -> nsd_hot": 256,
+          "nsd_cold -> nsd_warm": 7543,
+          "nsd_elevated -> nsd_warm": 1421,
+          "nsd_hot -> nsd_elevated": 488,
+          "nsd_hot -> nsd_warm": 279,
+          "nsd_warm -> nsd_cold": 1363,
+          "nsd_warm -> nsd_elevated": 1042,
+          "nsd_warm -> nsd_hot": 1381,
+          "rows": 32033,
+          "rows_changed": 13775
+        }
+      }
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/encoding_audit.py": "cb0dea8202f41630c05230db84354c8694ba953541d1d6b60a5b76b16daace98",
+      "feature_research/feature_engineering/derivatives.py": "4adfeee55540e90c3f69ab94386de7f01c8d4b29b67d85bbecfaacec081f9066",
+      "feature_research/feature_engineering/integrals.py": "9e95face47b99a2745ca5afd7e163dc78c49fe23ad3b0526d19179092b2cf544",
+      "feature_research/feature_engineering/temporal.py": "9e10442d4e4b7f6da97cf8ad0c1d5b5c19eece758ab515ac831fc64a31f0cbed",
+      "feature_research/feature_inventory.py": "e6c1fddf8cbaaba0c73f7ece9cc8cf9733ee18821edb444604b94b11f22405ce",
+      "feature_research/pr47_asof_features.py": "e41cf3ad8fb01df65cd2ac8a28fbb5de90b71e5886e20f00c0f317aec0e627a2",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/temporal_validity.py": "a3644c473f76e0ff6af421003537326dd39a755ae2e647b6cacaa2a1da8a033c",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "research_logs/pr47/asof_feature_contract_v1.json": "8efd643296a7cd761e46d9a22407d129724b34619ab488f2974fa1ae8fb09c21",
+      "shared/features/__init__.py": "84a8b8efd7c7a78e075dc9e331960ff4ff87cf31a3b29cf002a5e36f06c647ca",
+      "shared/features/asof.py": "0b7b7e027e89a4a4b671c1b4f8219fba1df13e3c13a644db857c7e798e83af76",
+      "shared/features/schemas.py": "168a282be3f86a29786cd4bb7748215b3ac6139b39c6c412c78751b98f31d072",
+      "shared/stage1/feature_engineering.py": "79550b12fcb4cebdf9c75de020d02025040122dc92c2a1a96dc7793e24ffdeda",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873"
+    },
+    "head": "18cb75cc9780c0a27c41a166a60802ce8e2f0932",
+    "tree": {
+      "code_sha256": "0ba21e99e4881445492e7c03d99a55c39293de722fd865264006751aadbb5e62",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 569
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "c92b4123d480bf11d2991f0b3a1ff212b543909d1bf428b5177f109d92c8e65f",
+  "deferred": [
+    "EBM bin identities, term contributions, raw and calibrated scores, cuts and actions across batches on the corrected producers (Commit 4B artifact replay; fixture-fitted models only here: tests/features/test_asof_contract.py)",
+    "eligibility-aware Stage 1, router and Stage 3 fitting with history separated from encoded rows (Step 2B)",
+    "the producer partition graph and cache keys (Commit 3)",
+    "chronological generalization, lag and monthly sensitivities, past_density (PR 53)"
+  ],
+  "discrepancy": {
+    "corrected_single_implementation": {
+      "full/fitting_side": {
+        "identical": true,
+        "rows": 32033
+      },
+      "outer_0/fitting_side": {
+        "identical": true,
+        "rows": 25627
+      },
+      "outer_0/scored": {
+        "identical": true,
+        "rows": 6406
+      },
+      "outer_1/fitting_side": {
+        "identical": true,
+        "rows": 25620
+      },
+      "outer_1/scored": {
+        "identical": true,
+        "rows": 6413
+      },
+      "outer_2/fitting_side": {
+        "identical": true,
+        "rows": 25634
+      },
+      "outer_2/scored": {
+        "identical": true,
+        "rows": 6399
+      },
+      "outer_3/fitting_side": {
+        "identical": true,
+        "rows": 25623
+      },
+      "outer_3/scored": {
+        "identical": true,
+        "rows": 6410
+      },
+      "outer_4/fitting_side": {
+        "identical": true,
+        "rows": 25628
+      },
+      "outer_4/scored": {
+        "identical": true,
+        "rows": 6405
+      }
+    },
+    "historical_parity": {
+      "binning": {
+        "research port equals shared.stage2.binning BINNING_STRATEGY": true
+      },
+      "compared": 72,
+      "rows_with_differences": [
+        {
+          "both_missing": 0,
+          "column": "dow_month_encoded",
+          "max_abs_diff": 5.551115123125783e-17,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 4832,
+          "scope": "in-sample (all training rows): stage2 copy vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "subscribe_rate_by_dow_month ~ dow_month_encoded",
+          "max_abs_diff": 5.551115123125783e-17,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 4832,
+          "scope": "in-sample (all training rows): stage1 vs stage2 copy"
+        },
+        {
+          "both_missing": 0,
+          "column": "euribor3m_local_rate",
+          "max_abs_diff": 0.24280937366541572,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 8,
+          "scope": "held-out (5 shared folds): stage2 copy vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "euribor3m_abs_curvature",
+          "max_abs_diff": 0.0038735760282619935,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 8,
+          "scope": "held-out (5 shared folds): stage2 copy vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "economic_curvature_intensity",
+          "max_abs_diff": 0.0012911920094206691,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 8,
+          "scope": "held-out (5 shared folds): stage2 copy vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "dow_month_encoded",
+          "max_abs_diff": 5.551115123125783e-17,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 1570,
+          "scope": "held-out (5 shared folds): stage2 copy vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "subscribe_rate_by_euribor_bin ~ euribor3m_local_rate",
+          "max_abs_diff": 0.24280937366541572,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 8,
+          "scope": "held-out (5 shared folds): stage1 vs research"
+        },
+        {
+          "both_missing": 0,
+          "column": "subscribe_rate_by_dow_month ~ dow_month_encoded",
+          "max_abs_diff": 5.551115123125783e-17,
+          "one_sided_missing": 0,
+          "rows": 32950,
+          "rows_differ": 1570,
+          "scope": "held-out (5 shared folds): stage1 vs stage2 copy"
+        }
+      ]
+    },
+    "resolution": "the corrected Stage 2 and Stage 3 builders read one as-of encoding with exact edges and refuse non-finite values, so the copy's rounded interval labels and median imputation cannot reach a corrected frame"
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "invariance": {
+    "checks": [
+      {
+        "context": "full",
+        "day": null,
+        "flip": "every label outside the context",
+        "passed": true
+      },
+      {
+        "context": "full",
+        "day": 3,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 339
+      },
+      {
+        "context": "full",
+        "day": 3,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 339
+      },
+      {
+        "context": "full",
+        "day": 47,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 265
+      },
+      {
+        "context": "full",
+        "day": 47,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 265
+      },
+      {
+        "context": "full",
+        "day": 90,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "full",
+        "day": 90,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "full",
+        "day": 134,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 21
+      },
+      {
+        "context": "full",
+        "day": 134,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 21
+      },
+      {
+        "context": "full",
+        "day": 178,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 20
+      },
+      {
+        "context": "full",
+        "day": 178,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 20
+      },
+      {
+        "context": "full",
+        "day": 222,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 28
+      },
+      {
+        "context": "full",
+        "day": 222,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 28
+      },
+      {
+        "context": "full",
+        "day": 265,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 17
+      },
+      {
+        "context": "full",
+        "day": 265,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 17
+      },
+      {
+        "context": "full",
+        "day": 309,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 8
+      },
+      {
+        "context": "full",
+        "day": 309,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 8
+      },
+      {
+        "context": "full",
+        "day": 353,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 12
+      },
+      {
+        "context": "full",
+        "day": 353,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 12
+      },
+      {
+        "context": "full",
+        "day": 397,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 15
+      },
+      {
+        "context": "full",
+        "day": 397,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 15
+      },
+      {
+        "context": "full",
+        "day": 440,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 19
+      },
+      {
+        "context": "full",
+        "day": 440,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 19
+      },
+      {
+        "context": "full",
+        "day": 484,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "full",
+        "day": 484,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "outer_0",
+        "day": null,
+        "flip": "every label outside the context",
+        "passed": true
+      },
+      {
+        "context": "outer_0",
+        "day": 3,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 68
+      },
+      {
+        "context": "outer_0",
+        "day": 3,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 68
+      },
+      {
+        "context": "outer_0",
+        "day": 39,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 39,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 75,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 34
+      },
+      {
+        "context": "outer_0",
+        "day": 75,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 34
+      },
+      {
+        "context": "outer_0",
+        "day": 130,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 130,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 170,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 13
+      },
+      {
+        "context": "outer_0",
+        "day": 170,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 13
+      },
+      {
+        "context": "outer_0",
+        "day": 218,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "outer_0",
+        "day": 218,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "outer_0",
+        "day": 259,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "outer_0",
+        "day": 259,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "outer_0",
+        "day": 298,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 1
+      },
+      {
+        "context": "outer_0",
+        "day": 298,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 1
+      },
+      {
+        "context": "outer_0",
+        "day": 347,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "outer_0",
+        "day": 347,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "outer_0",
+        "day": 397,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "outer_0",
+        "day": 397,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "outer_0",
+        "day": 440,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 440,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "outer_0",
+        "day": 484,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 4
+      },
+      {
+        "context": "outer_0",
+        "day": 484,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 4
+      },
+      {
+        "context": "pair_0_1",
+        "day": null,
+        "flip": "every label outside the context",
+        "passed": true
+      },
+      {
+        "context": "pair_0_1",
+        "day": 5,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 88
+      },
+      {
+        "context": "pair_0_1",
+        "day": 5,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 88
+      },
+      {
+        "context": "pair_0_1",
+        "day": 45,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 115
+      },
+      {
+        "context": "pair_0_1",
+        "day": 45,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 115
+      },
+      {
+        "context": "pair_0_1",
+        "day": 87,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "pair_0_1",
+        "day": 87,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 2
+      },
+      {
+        "context": "pair_0_1",
+        "day": 139,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 22
+      },
+      {
+        "context": "pair_0_1",
+        "day": 139,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 22
+      },
+      {
+        "context": "pair_0_1",
+        "day": 179,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 6
+      },
+      {
+        "context": "pair_0_1",
+        "day": 179,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 6
+      },
+      {
+        "context": "pair_0_1",
+        "day": 226,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 6
+      },
+      {
+        "context": "pair_0_1",
+        "day": 226,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 6
+      },
+      {
+        "context": "pair_0_1",
+        "day": 267,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 10
+      },
+      {
+        "context": "pair_0_1",
+        "day": 267,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 10
+      },
+      {
+        "context": "pair_0_1",
+        "day": 311,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "pair_0_1",
+        "day": 311,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 9
+      },
+      {
+        "context": "pair_0_1",
+        "day": 355,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "pair_0_1",
+        "day": 355,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 3
+      },
+      {
+        "context": "pair_0_1",
+        "day": 398,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "pair_0_1",
+        "day": 398,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 5
+      },
+      {
+        "context": "pair_0_1",
+        "day": 442,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 1
+      },
+      {
+        "context": "pair_0_1",
+        "day": 442,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 1
+      },
+      {
+        "context": "pair_0_1",
+        "day": 484,
+        "flip": "same-day and later context labels",
+        "passed": true,
+        "rows": 4
+      },
+      {
+        "context": "pair_0_1",
+        "day": 484,
+        "flip": "earlier context labels (control)",
+        "passed": true,
+        "rows": 4
+      }
+    ],
+    "passed": 75
+  },
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-10T03:12:47+00:00",
+    "notebook": "feature_research/pr47_asof_features.py",
+    "run_id": "c2_20261209_191247",
+    "started_utc": "2026-12-10T03:12:47+00:00"
+  },
+  "scope": {
+    "claims": [
+      "feature-contract correctness, isolation, availability and batch reproducibility of feature construction only",
+      "no predictive improvement, production adoption, deployment validation or forward-in-time performance"
+    ],
+    "estimator_fits": 0,
+    "population": "training rows only (draw_training_side(indices_only=True)); the test split is never loaded"
+  },
+  "seeds": {
+    "invariance_days": 0,
+    "mechanism": 47,
+    "outer_folds": 42,
+    "permutation": 47,
+    "singleton": 47,
+    "subset": 0,
+    "verification_days": 0
+  },
+  "timeline": {
+    "contact_days": 485,
+    "equals_pr42_builder": true,
+    "first_day": 0,
+    "last_day": 484,
+    "periods": 26,
+    "rows": 32950,
+    "sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+  },
+  "verification": {
+    "pr42_past_density": {
+      "low_support_rows": 667,
+      "max_abs_change": 3.175237850427948e-14,
+      "mean_abs_change": 1.0092240236497665e-15,
+      "pr42_value_on_low_support_rows_max": 0.1432717466307426,
+      "reason": "PR 42 fitted its scaler on a row-major array; values agree to the last bits. On low-support rows PR 42 kept the regularized value; the contract takes the global rate",
+      "rows": 31366,
+      "rows_changed": 28458,
+      "rows_compared": 31366
+    },
+    "pr42_stage1_candidate": {
+      "available_equal": true,
+      "euribor_fallback_corrected": 12975,
+      "euribor_fallback_pr42": 12636,
+      "euribor_rate": {
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0
+      },
+      "reason": "PR 42 re-cut with pandas' interval labels, whose first interval starts below the lowest history value; the corrected contract uses exact edges and counts such values as fallbacks, so the flags can differ where the values agree",
+      "rows_compared": 32033,
+      "weekday_month_rate": {
+        "max_abs_change": 0.0,
+        "mean_abs_change": 0.0,
+        "rows": 32033,
+        "rows_changed": 0
+      }
+    },
+    "states": [
+      {
+        "day": 3,
+        "degenerate": [
+          "nr.employed_curvature",
+          "emp.var.rate_curvature"
+        ],
+        "history_rows": 917,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 339
+      },
+      {
+        "day": 47,
+        "degenerate": [],
+        "history_rows": 11250,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 265
+      },
+      {
+        "day": 90,
+        "degenerate": [],
+        "history_rows": 19232,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 2
+      },
+      {
+        "day": 134,
+        "degenerate": [],
+        "history_rows": 22309,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 21
+      },
+      {
+        "day": 178,
+        "degenerate": [],
+        "history_rows": 29350,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 20
+      },
+      {
+        "day": 222,
+        "degenerate": [],
+        "history_rows": 30163,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 28
+      },
+      {
+        "day": 265,
+        "degenerate": [],
+        "history_rows": 30741,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 17
+      },
+      {
+        "day": 309,
+        "degenerate": [],
+        "history_rows": 31296,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 8
+      },
+      {
+        "day": 353,
+        "degenerate": [],
+        "history_rows": 31697,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 12
+      },
+      {
+        "day": 397,
+        "degenerate": [],
+        "history_rows": 32110,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 15
+      },
+      {
+        "day": 440,
+        "degenerate": [],
+        "history_rows": 32583,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 19
+      },
+      {
+        "day": 484,
+        "degenerate": [],
+        "history_rows": 32941,
+        "max_abs": {
+          "curvature": 0.0,
+          "density": 0.0,
+          "euribor_rate": 0.0,
+          "weekday_month": 0.0
+        },
+        "nsd_low_support": false,
+        "query_rows": 9
+      }
+    ]
+  }
+}

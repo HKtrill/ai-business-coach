@@ -1,0 +1,480 @@
+{
+ "id": "pr47-step2b-corrected-procedures",
+ "version": "1.0.0",
+ "status": "prospective: fixed before any corrected producer fit on the Bank Marketing training rows, before any corrected Stage 1-3 score, calibration map, cut, router state or outcome; validated on bounded synthetic fixtures only",
+ "question": "Which training procedures do the corrected GLASS (LR -> two-pass symbolic ILP router -> EBM) and OPAQUE (MLP -> two-pass RF router -> XGBoost) producers use on the as-of feature contract, which populations does each fit, calibrate, select and score on, and which trainer calls does each procedure make?",
+ "base": {
+  "branch": "pr-47-corrected-cascade-integration",
+  "commit": "18cb75cc9780c0a27c41a166a60802ce8e2f0932",
+  "roadmap": "prototype/bank_pipeline/documentation/research_roadmap.md, PR 47 Commit 2, Step 2B"
+ },
+ "prerequisite": {
+  "step2a_patch_sha256": "7796378ac54c7373f5e2a2c21680b8a56373a9cdc550d912b746669192fd5edc",
+  "step2a_registration": {
+   "id": "pr47-step2a-asof-feature-contract",
+   "version": "1.0.0",
+   "canonical_sha256": "c322ffd5e5c7727e96b1fbe4f1dfd4d54e10eda95ae3e0024c478aa4fe90d2ca"
+  },
+  "step2a_authoritative_run": {
+   "run": "c2_20261209_191247",
+   "content_sha256": "c92b4123d480bf11d2991f0b3a1ff212b543909d1bf428b5177f109d92c8e65f",
+   "used": "eligibility and availability of the full training context (32,033 of 32,950 rows; 3,697 of 3,712 subscribers); not re-derived here"
+  }
+ },
+ "sources": {
+  "stage1_settings": {
+   "path": "research_logs/pr39/c2_20261114_184433/stage1_calibration_evidence.json",
+   "sha256": "8fa6810f5bd806247c7234af45bd19c4fa9be3ff7c18e0b481aa74bf3b98975f",
+   "reader": "feature_research.temporal_validity.accepted_settings"
+  },
+  "stage3_r5": {
+   "run": "c4_20261128_213225",
+   "content_sha256": "1ab618f622e4c1c9e4b9918e036a33e0f4ab765aae100deb932ed6eec7301e08",
+   "used": "EBM and XGBoost parameters and Stage 3 configuration (binding.settings); fit_option; compare"
+  },
+  "stage3_r6": {
+   "run": "c4_20261128_223746",
+   "content_sha256": "191fa4f1942259f49018086f46267091fb235e2bffa6f5968b4c8addacd93d54",
+   "used": "design, evaluate, select and describe; its five historical locks are NOT reused as corrected decisions"
+  },
+  "stage3_weighting": {
+   "run": "c4_20261129_091953",
+   "content_sha256": "40d141469643e385af409bc10f464b3a8608bdf0d79fa12325ec7a978c3ff2d8",
+   "used": "unit_weight_block, compare, select, score_metrics, decisions; its locks are NOT reused"
+  },
+  "stage3_optimization": {
+   "run": "c4_20261129_110110",
+   "content_sha256": "ef6c32ad8504ca582176e9a2c6eb6a4c7dd26a914767f1aaa926cdb45094b4f8",
+   "used": "the outer and full producer gate, map and cut (mapping, selector); no proposal, no stopping search"
+  },
+  "pr44_policy": {
+   "path": "research_logs/pr44/upstream_policy_v1.json",
+   "digest": "dceb16cb495ea8323dbb5668188a35af68fa5795f3b387ad1a991edce58f84d0",
+   "used": "rules.loss3.margin, uncertainty (seed, replicates), R5 guards; budgets are PR 44's and are not reused"
+  },
+  "stage2_primary": {
+   "reader": "stage2_crossfit.runner.primary_settings",
+   "used": "GLASS and RF configurations, ranker, contract and protocol identities (PR 37/38 frozen)"
+  },
+  "asof_contract": {
+   "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+   "schemas": {
+    "stage1": "1d48dea8b294ff74",
+    "stage2_sources": "fb973364a61feee3",
+    "stage2_router_bins": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+    "stage3": "00980dcea8dec36d"
+   }
+  }
+ },
+ "populations": {
+  "fitting_pool": "P: the training rows of one producer bundle (three blocks, four blocks or all 32,950 rows). shared.features.fitting.FittingPool authenticates canonical contact days and splits P under its own reference.",
+  "permitted_history": "every row of P: contacts and labels usable as history for later contacts of P",
+  "history_only_rows": "H: rows of P ineligible under P's reference (cold start or insufficient history). A contact-day prefix of P (checked). Never fitted, calibrated, selected on, scored or imputed; their labels are history for every nested fit of P",
+  "model_fitting_rows": "E = P minus H: the only rows any learner, map, router selection or cut is fitted or evaluated on",
+  "nested_feature_context": "a fit on S, a subset of E, uses the context H plus S; every row of E stays eligible because the history of P at its first eligible day consists of H rows only",
+  "gradient_and_stopping_rows": "MLP only: each fit's rows split by the estimator's own rule (train_test_split, test_size 0.15, stratified, seed 42) BEFORE features: encoder context H plus gradient rows, scaler on gradient rows; stopping labels reach no encoder, scaler or gradient step",
+  "inner_calibration_and_selection": "Stage 1: K-fold nested OOF within each outer fold's training rows; Stage 2: inner Pass 1 folds within each router fit; Stage 3: three tuning folds with three inner folds each within E",
+  "outer_evaluation_rows": "rows outside P (a held-out block): encoded under P's reference, refused when ineligible, never in any fit, map, selection or cut of P",
+  "new_row_inference": "the persisted serving builders (Stage1AsOfEngineer, Stage2AsOfEngineer, Stage3AsOfPipeline) with P's reference; contact_day on the training timeline is the caller's responsibility (Step 2A)",
+  "test_split": "closed: never loaded, encoded, numbered or scored in any Step 2B procedure or test"
+ },
+ "procedures": {
+  "stage1": {
+   "entry_points": {
+    "lr": "corrected_cascade.stage1.fit_lr -> glass_pipeline.lr.CalibratedLRStage.fit",
+    "mlp": "corrected_cascade.stage1.fit_mlp -> blackbox_pipeline.models.mlp.CalibratedStage1MLP.fit"
+   },
+   "features": "stage1-features 3.0.0 (Stage1AsOfEngineer) via FittingPool.stage1_engineer as make_engineer",
+   "lr": {
+    "params": {
+     "C": 0.001756869502269086,
+     "penalty": "elasticnet",
+     "l1_ratio": 0.030576263600358287
+    },
+    "estimator": "LogisticRegression(solver='saga', max_iter=5000, class_weight='balanced', random_state=42), standardized",
+    "calibration_method": "sigmoid",
+    "cv_folds": 10,
+    "random_state": 42,
+    "threshold_beta": 2.0,
+    "threshold_grid": [
+     0.05,
+     0.5,
+     0.01
+    ],
+    "saga_guard": {
+     "enabled": true,
+     "rule": "only when the full fit reaches max_iter: refit with weights rescaled to a maximum of one (fit_balanced_saga) at the cap and at twice the cap; both must converge and agree in probability within 0.001 on the fitting rows, else the fit fails",
+     "historical_note": "the PR 39 full fit took 19 of 5,000 iterations (historical evidence only)"
+    },
+    "warnings": "every warning recorded with its fit: full, corrected, double_cap, outer k / inner j"
+   },
+   "mlp": {
+    "params": {
+     "n_layers": 2,
+     "width": 16,
+     "activation": "relu",
+     "alpha": 2.2680152706723995e-05,
+     "learning_rate_init": 0.00781430751067939,
+     "batch_size": 128,
+     "pos_ratio": 0.9964492492032411
+    },
+    "fixed": {
+     "max_epochs": 200,
+     "patience": 15,
+     "val_fraction": 0.15,
+     "random_state": 42
+    },
+    "split_seed": null,
+    "calibration_method": "sigmoid",
+    "cv_folds": 10,
+    "n_jobs": -1,
+    "threshold_beta": 2.0,
+    "threshold_grid": [
+     0.05,
+     0.5,
+     0.01
+    ],
+    "stopping": "encoder-isolated (PR 44 R2) at every level: full fit, outer folds, inner folds; the learner's own stopping rows are checked equal to the excluded rows; best-epoch weights retained (unchanged)",
+    "record": "selected epoch, validation AUC, epochs run, random_state and split seed, row-set SHA-256s, feature state"
+   },
+   "not_activated": [
+    "Optuna search (registered settings only)",
+    "any new early-stopping method"
+   ]
+  },
+  "stage2": {
+   "entry_points": {
+    "glass": "corrected_cascade.stage2.crossfit_glass / fit_glass",
+    "rf": "corrected_cascade.stage2.crossfit_rf / fit_rf"
+   },
+   "identities": {
+    "contract": [
+     "pr37-stage2-primary",
+     "1.0.0",
+     "0817825b9eecbd11"
+    ],
+    "protocol": [
+     "pr38-stage2-evaluation",
+     "1.0.0",
+     "245a1a68fb68cf4e"
+    ],
+    "glass_profile": {
+     "profile_id": "pr37-glass-router-primary",
+     "profile_version": "1.0.0",
+     "fingerprint": "198731d5cdf263f4"
+    },
+    "rf_profile": {
+     "profile_id": "pr37-rf-router-primary",
+     "profile_version": "1.0.0",
+     "fingerprint": "4e3f9c07e6ecc8ad"
+    }
+   },
+   "ranker": {
+    "glass_rf_model": "fold_rf",
+    "rf_params": {
+     "n_estimators": 650,
+     "max_depth": 6,
+     "min_samples_leaf": 12,
+     "max_features": 0.39989815740885837,
+     "minority_weight": 1.3001084911026792,
+     "class_weight": "balanced"
+    }
+   },
+   "glass": {
+    "pass2_population": "oof_remainder",
+    "pass1_oof_folds": 5,
+    "inner_feature_ranker": "fold_nested_rf",
+    "remainder_min_size": 500,
+    "random_state": 42,
+    "cbc_time_limit_per_solve_seconds": 300
+   },
+   "rf": {
+    "mode": "two_pass",
+    "n_oof_folds": 5,
+    "eligibility": "nested_t1",
+    "eligibility_folds": 5,
+    "remainder_min_size": 500,
+    "random_state": 42
+   },
+   "bins": "stage2-router-bins 2.0.0: the 29 locked bins, in order, from the eight as-of sources of the context H plus fit rows",
+   "inner_features": "asof_fold_label_excluded (shared.features.fitting.AsOfFoldLabelExcludedBins): inner fold j's bins from the context H plus fit rows outside j; replaces the G13 provider",
+   "remainder": "honest out-of-fit Pass 1 decisions (GLASS inner OOF Pass 1; RF OOF Pass 1 with nested t1_j)",
+   "evidence": "stage2_crossfit.evidence glass_fold_evidence / rf_fold_evidence / fold_status, unchanged",
+   "not_activated": [
+    "PR 42 NSD gap placement",
+    "warm-ECI filter",
+    "binning changes",
+    "confidence transfers",
+    "router architecture or optimisation changes"
+   ]
+  },
+  "stage3": {
+   "entry_points": {
+    "block": "corrected_cascade.stage3.make_block",
+    "ebm": "ebm_interaction_lock",
+    "xgb": "xgb_training_lock",
+    "producer": "fit_producer"
+   },
+   "features": [
+    "joint_economic_decay",
+    "euribor3m_sigmoid_slope",
+    "economic_curvature_intensity_past",
+    "cons.conf.idx",
+    "age",
+    "dow_month_encoded_past",
+    "default",
+    "prior_x_stress",
+    "campaign",
+    "overlap_default_clean",
+    "cpi_high_cellular",
+    "behavioral_favorability",
+    "emp_var_rate_sigmoid_slope"
+   ],
+   "block": {
+    "pipeline": "Stage3AsOfPipeline via FittingPool.stage3_pipeline",
+    "n_tune_folds": 3,
+    "n_inner_folds": 3,
+    "random_state": 42,
+    "clean_inf": false,
+    "impute_missing": false,
+    "weights": "class-balanced from each fit's own labels (R5 make_block)",
+    "shared": "one block per pool serves both arms (identical rows, plan and feature state)"
+   },
+   "EBM": {
+    "params": {
+     "learning_rate": 0.049940448646421845,
+     "max_bins": 480,
+     "max_interaction_bins": 80,
+     "max_rounds": 2100
+    },
+    "config": {
+     "beta": 2.0,
+     "calibration_method": "isotonic",
+     "ece_bins": 10,
+     "ece_threshold": 0.05,
+     "force_calibration": false,
+     "n_jobs": 1,
+     "random_state": 42,
+     "threshold_high": 0.9,
+     "threshold_low": 0.1,
+     "threshold_steps": 81
+    }
+   },
+   "XGB": {
+    "params": {
+     "colsample_bytree": 0.6595961500794975,
+     "learning_rate": 0.006622734353354172,
+     "max_depth": 5,
+     "min_child_weight": 7.062373337947592,
+     "n_estimators": 1600,
+     "reg_lambda": 0.004824633334825905,
+     "subsample": 0.7974957441519477
+    },
+    "config": {
+     "beta": 2.0,
+     "calibration_method": "isotonic",
+     "ece_bins": 10,
+     "ece_threshold": 0.05,
+     "force_calibration": false,
+     "n_jobs": 1,
+     "random_state": 42,
+     "threshold_high": 0.9,
+     "threshold_low": 0.1,
+     "threshold_steps": 81
+    },
+    "objective": "binary:logistic"
+   },
+   "margin": 0.002,
+   "uncertainty": {
+    "seed": 4402,
+    "replicates": 10000,
+    "role": "descriptive R5 intervals"
+   },
+   "ebm_interactions": {
+    "reference": {
+     "name": "fixed_two",
+     "pairs": [
+      [
+       "campaign",
+       "emp_var_rate_sigmoid_slope"
+      ],
+      [
+       "euribor3m_sigmoid_slope",
+       "economic_curvature_intensity_past"
+      ]
+     ],
+     "note": "PR 42 fixed-two with the corrected ECI column (economic_curvature_intensity -> _past)"
+    },
+    "candidates": {
+     "zero": [],
+     "campaign": [
+      [
+       "campaign",
+       "emp_var_rate_sigmoid_slope"
+      ]
+     ]
+    },
+    "terms": {
+     "zero": 0,
+     "campaign": 1,
+     "fixed_two": 2
+    },
+    "eligibility": "stage3_r6.evaluate with the fixed-two stream as both reference and original: R5 all-row and deferred probability guards, original-ranking/calibration/nested-F2 tolerances, paired Stage 2 abstention net >= floor; floor = fixed-two net on abstentions + TOL.net_abstain_share x rows (-0.005), recomputed",
+    "selection": "stage3_r6.select on the candidates: minimum deferred calibrated log-loss among eligible, ties within the 0.002 margin to fewer terms, then option order",
+    "fallback": "neither candidate eligible: fixed_two, recorded as 'simplification gate failed'",
+    "full_training": "the identical rule on the full-training pool",
+    "not_reopened": [
+     "top_one",
+     "top_two",
+     "auto_three",
+     "historical fold locks"
+    ]
+   },
+   "xgb_weighting": {
+    "modes": [
+     "balanced",
+     "unweighted"
+    ],
+    "rule": "stage3_weighting.compare / select: inconclusive support or a failed guard -> balanced; calibrated deferred log-loss benefit > 0.002 -> unweighted; within +-0.002 and unweighted matched fitting time <= 0.8 x balanced -> unweighted; else balanced",
+    "rankings": "raw F2 at 0.5, log-loss and AP on identical inner folds (descriptive)",
+    "deferred_population": "fitting-local RF Router abstentions of E (Stage 2 cross-fit of the same pool)",
+    "not_repeated": [
+     "six tree-parameter perturbations",
+     "early-stopping searches",
+     "historical F10 locks"
+    ]
+   },
+   "producer": {
+    "fit": "the locked design on every row of E with fitting-local weights of the lock",
+    "calibration": "ECE (10 bins) of the pool's three-fold OOF raw scores of the same design and weighting; > 0.05 fits isotonic on those scores, otherwise identity (stage3_optimization.mapping)",
+    "cut": "raw F2 (beta 2) over 81 points in [0.1, 0.9] on the same OOF raw scores (selector)",
+    "outputs": "raw score, calibrated probability, flag (raw >= cut) and margin kept separate",
+    "ebm_arm_weighting": "balanced (R5/R6)",
+    "serving": "shared.stage3.estimator.Stage3ServingModel"
+   },
+   "gate_streams": {
+    "EBM": {
+     "upstream": "LR flags of the same pool: OOF calibrated probability >= the LR stage's in-stage F2 cut",
+     "deferred": "GLASS Router OOF abstentions ('uncertain') of the pool's fitting rows (crossfit_glass)"
+    },
+    "XGB": {
+     "upstream": "MLP flags of the same pool: OOF calibrated probability >= the MLP stage's in-stage F2 cut",
+     "deferred": "RF Router OOF abstentions ('uncertain') of the pool's fitting rows (crossfit_rf)"
+    },
+    "alignment": "row id; positional rows in the Stage 3 block order (selection_rows)"
+   },
+   "support": {
+    "rule": "R5 support table: Stage 2 abstentions by inner fold x class; any cell below 20 makes both gates inconclusive (EBM: no candidate eligible -> fixed_two; XGBoost: balanced)",
+    "no_abstentions": "full Stage 2 coverage (a valid operating result) is recorded as the same inconclusive outcome without calling the registered metric code, which cannot score an empty population; all lock fits are still made"
+   },
+   "saturation": {
+    "report": "exact 0 and 1 by true class and their log-loss sums",
+    "convention": "clip(p, eps, 1 - eps)",
+    "rule": "saturated rows stay in every evaluation"
+   },
+   "diagnostics": {
+    "ebm": "stage3_r6.describe: main-effect shapes, supported pair cells, term ablations, raw-link errors",
+    "additive_trace_tolerance": 1e-09
+   }
+  }
+ },
+ "artifacts": {
+  "stage1": {
+   "version": "4.0",
+   "contract": "stage1-features 3.0.0 + persisted reference identity + construction digest",
+   "readers": "glass_pipeline.lr.artifacts.load_artifact, blackbox_pipeline.models.mlp.artifacts.load_stage1_mlp",
+   "refusals": [
+    "a 4.0 artifact through the historical contract",
+    "a 2.0/3.0 artifact through the corrected check",
+    "a persisted reference other than the recorded one"
+   ]
+  },
+  "stage2": "RouterFit: the router, the fitted Stage2AsOfEngineer and its evidence; Commit 3 writes the versioned artifacts",
+  "stage3": "Stage3Producer: Stage3ServingModel(pipeline, cleaner, model, map) plus identity; Commit 3 writes the artifacts"
+ },
+ "accounting": {
+  "unit": "per call of each procedure on one pool; K is the Stage 1 cv_folds (10)",
+  "stage1_lr": {
+   "estimator_fits": "1 + K + K^2 = 111",
+   "conditional_fits": "+2 (corrected, double_cap) only if the full fit hits 5,000",
+   "calibration_maps": "K + 1 = 11 sigmoid maps",
+   "threshold_selections": 1,
+   "feature_states": "3 + K + K^2 = 113 as-of references (features, rebuild check, served state, folds)",
+   "scalers": "1 + K + K^2"
+  },
+  "stage1_mlp": {
+   "estimator_fits": "1 + K + K^2 = 111, each with its own early-stopping evaluation (<= 200 epochs, patience 15)",
+   "calibration_maps": 11,
+   "threshold_selections": 1,
+   "feature_states": 113,
+   "scalers": 111
+  },
+  "stage2_glass_fit": {
+   "selections": "1 + 5 + 1 = 7",
+   "cbc_phases": "2 per selection = 14, each <= 300 s",
+   "forests": "1 ordering or fold RF + 5 nested rankers (650 trees each)",
+   "feature_states": "1 bins context + 5 label-excluded inner contexts"
+  },
+  "stage2_rf_fit": {
+   "forests": "n_oof + eligibility_folds x n_oof + n_oof + 2 refits = 5 + 25 + 5 + 2 = 37 (650 trees each)",
+   "feature_states": "1 bins context + 5 label-excluded inner contexts"
+  },
+  "stage2_per_pool": {
+   "glass": "5 cross-fit fits + 1 full fit = 6 fits, 42 selections, 84 CBC phases, 36 forests",
+   "rf": "5 cross-fit fits + 1 full fit = 6 fits, 222 forests"
+  },
+  "stage3_per_pool": {
+   "block_feature_states": "1 + 3 + 9 = 13",
+   "ebm_lock": "3 designs x 12 = 36 EBM fits",
+   "xgb_lock": "2 modes x 12 = 24 XGB fits",
+   "producers": "1 EBM + 1 XGB fit",
+   "maps": "<= 3 per design or mode (tuning folds, gate-dependent) + 1 per producer",
+   "cuts": "3 nested per design or mode + 1 per producer"
+  },
+  "verification": "expansions derived from the code paths; on fixtures: RF fit 22 forests at eligibility_folds 2 (formula), GLASS fit 7 selections and 6 forests, EBM lock 36 and XGB lock 24 ledger fits, Stage 1 outer/inner fit sizes (tests/stage1/test_lr_penalty_compat.py). PR 44 corroborates: 63 selections / 126 CBC phases in 9 GLASS fits; 185 forests in 5 RF fits",
+  "reuse": [
+   "one Stage 3 block per pool for both arms",
+   "Stage 1 OOF flags and Stage 2 OOF abstentions of the pool feed the Stage 3 gates without refits",
+   "the producer's map and cut use the lock's pool OOF stream (no refit)",
+   "EBM diagnostics reuse the three tuning-fold shape models (no refit)"
+  ],
+  "time": "not budgeted here: the Windows allocation, per-role time limits and failed-attempt reserve are set by Commit 3A from the partition graph",
+  "graph_upper_bound": "at most 10 three-block + 5 four-block + 1 full bundle per arm (roadmap 3A); the aggregate is not asserted until the graph and its sharing are locked"
+ },
+ "comparison": {
+  "registered_here": {
+   "row_ids": "the 32,950 training rows; the five outer assignments make_folds(y, 5, 42) (fingerprint 8aea082fcaf371b7)",
+   "eligibility": "per bundle pool, recomputed (FittingPool); outer rows encoded under their pool and refused when ineligible",
+   "native_denominators": "historical PR 45 arms keep their 32,950-row denominators",
+   "common_rows": "a paired corrected-versus-historical contrast uses the outer rows eligible under the corrected scoring pool of their fold; rows refused by the corrected contract are counted, never scored"
+  },
+  "outstanding": [
+   "primary contrasts, endpoints, signs, margins, family size and paired uncertainty (Commit 1 item 2)",
+   "Stage 4 versus strongest fitting-local upstream control",
+   "infeasible-match rules and fold-consistency rules",
+   "the partition graph, its cache keys and the Windows allocation (Commit 3A)"
+  ]
+ },
+ "commit1_disposition": [
+  {
+   "item": "corrected configuration",
+   "status": "registered here for Stage 1-3 producers"
+  },
+  {
+   "item": "comparison populations",
+   "status": "partially: row ids, eligibility, native denominators and the common-row rule; contrasts outstanding"
+  },
+  {
+   "item": "trainable-node inventory and fit expansion",
+   "status": "registered per procedure here; aggregate and time limits outstanding (3A)"
+  },
+  {
+   "item": "primary contrasts, endpoints, margins, family, uncertainty",
+   "status": "outstanding; requires the Commit 3 graph"
+  }
+ ],
+ "claims": [
+  "procedures and populations are executable and isolated on fixtures",
+  "no predictive, calibration, routing or deployment result is claimed from fixture fits"
+ ]
+}
