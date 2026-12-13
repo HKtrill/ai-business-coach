@@ -1,0 +1,1662 @@
+{
+  "acceptance": {
+    "accepted": true,
+    "problems": []
+  },
+  "attempt": {
+    "complete": true,
+    "status": "complete",
+    "stopped": null
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/amendment.py": "25afb99566d0d08444b2898eeb48148e0094bbe09c1355a5b4a6f871928446f2",
+      "corrected_cascade/feasibility.py": "29211a6e0b07bbf801b85543e59e87eb3e06e6c650a36e2a6847a757a74ac732",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+      "code_sha256": "0972957c3e807cdd9641ef4a90137080e50b41e0d3b683eccad95195bb4f5ba9",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 590
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197",
+  "configuration": {
+    "settings": "corrected_cascade.execution:registered_settings",
+    "source": "corrected_cascade.execution:training_population",
+    "start_method": "spawn",
+    "steps": [
+      [
+        "glass_router",
+        null
+      ],
+      [
+        "glass_crossfit",
+        0
+      ]
+    ],
+    "worker_env": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "content_sha256": "b4aabd5a56883ac9c142d0e4c11d0479801100f490b1bb551293d3af7ec3cd58",
+  "context": "pair_0_1",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "hardware": {
+    "disk_free_bytes": 566957723648,
+    "logical_cores": 12,
+    "machine": "AMD64",
+    "memory_available_bytes": 6798938112,
+    "memory_bytes": 16312721408,
+    "physical_cores": 6,
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
+  },
+  "limits": {
+    "step": 10800
+  },
+  "node_environment": {
+    "cbc_sha256": "fb4642eca630f6263c365975aca7e87917cbe82ed7e6ccb79804e2f1f812419c",
+    "machine": "AMD64",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.14.3",
+    "threads": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "pool": {
+    "context": "pair_0_1",
+    "fitting_positives": 2215,
+    "fitting_rows": 18810
+  },
+  "population": {
+    "block_rows": [
+      6590,
+      6590,
+      6590,
+      6590,
+      6590
+    ],
+    "blocks_fingerprint": "8aea082fcaf371b7",
+    "inputs_sha256": "d7be855a23b2711463b7170ae6b6f7da93811aa71829d51f58411c14edc8a6e2",
+    "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+    "positives": 3712,
+    "rows": 32950,
+    "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+    "timeline_sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+  },
+  "procedure": "pr47-step3a-glass-feasibility 1.0.0",
+  "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-11T03:19:13+00:00",
+    "notebook": "corrected_cascade --feasibility",
+    "run_id": "c3_20261210_191912",
+    "started_utc": "2026-12-11T03:19:12+00:00"
+  },
+  "seconds": 2255.0,
+  "seeds": {
+    "outer_blocks": 42
+  },
+  "steps": [
+    {
+      "accepted": true,
+      "error": null,
+      "evidence": [
+        {
+          "fold": "pool",
+          "inner_folds": 5,
+          "isolation": {
+            "held_out_rows_in_fit": 0,
+            "inner_features_match_the_fit": true,
+            "inner_rankers_fitted_on_their_inner_train_rows": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "remainder_held_out_rows": 0
+          },
+          "pathway": "asof_fold_label_excluded"
+        },
+        {
+          "fold": "pool",
+          "inner_folds": 5,
+          "isolation": {
+            "held_out_rows_in_fit": 0,
+            "inner_features_match_the_fit": true,
+            "inner_rankers_fitted_on_their_inner_train_rows": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "remainder_held_out_rows": 0
+          },
+          "pathway": "asof_fold_label_excluded"
+        }
+      ],
+      "fold": null,
+      "m3": {
+        "documented": true,
+        "rerun_error": false,
+        "unproven_selections": [
+          "pass2"
+        ]
+      },
+      "seconds": 2253.993,
+      "selections": [
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 0,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 2215,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 94,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1568,
+              "union_leakage_cap": 332,
+              "union_positives": 77,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 18810,
+          "seconds": 77.246,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 1,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2547,
+              "union_leakage_cap": 265,
+              "union_positives": 127,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 56.044,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 2,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 94,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2573,
+              "union_leakage_cap": 265,
+              "union_positives": 128,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 109.729,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 3,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 88,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1211,
+              "union_leakage_cap": 265,
+              "union_positives": 58,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 82.177,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 4,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 96,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2073,
+              "union_leakage_cap": 265,
+              "union_positives": 102,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 141.591,
+          "selected": {
+            "pass1": 3,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 5,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 95,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1270,
+              "union_leakage_cap": 265,
+              "union_positives": 62,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 56.541,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass2_rules": 8,
+            "min_novelty_ratio_pass2": 0.25,
+            "min_pass2_rules": 2,
+            "min_union_precision_pass2": 0.3,
+            "min_union_support_pass2": 75,
+            "pass2_union_objective": "rows"
+          },
+          "index": 6,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass2"
+          ],
+          "positives": 2087,
+          "reports": {
+            "pass2": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 97,
+              "lexicographic_guarantee": "UNPROVEN",
+              "max_rules": 8,
+              "min_rules": 2,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 2,
+                  "state": "feasible_unproven",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 4254,
+              "union_leakage_cap": null,
+              "union_positives": 1303,
+              "union_ratio_floor": "3/10",
+              "union_support_floor": 75
+            }
+          },
+          "rows": 16381,
+          "seconds": 473.299,
+          "selected": {
+            "pass1": 0,
+            "pass2": 3
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 7,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 2215,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 94,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1568,
+              "union_leakage_cap": 332,
+              "union_positives": 77,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 18810,
+          "seconds": 78.194,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 8,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2547,
+              "union_leakage_cap": 265,
+              "union_positives": 127,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 55.85,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 9,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 94,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2573,
+              "union_leakage_cap": 265,
+              "union_positives": 128,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 101.776,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 10,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 88,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1211,
+              "union_leakage_cap": 265,
+              "union_positives": 58,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 76.824,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 11,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 96,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2073,
+              "union_leakage_cap": 265,
+              "union_positives": 102,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 131.177,
+          "selected": {
+            "pass1": 3,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 12,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 95,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1270,
+              "union_leakage_cap": 265,
+              "union_positives": 62,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 55.911,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass2_rules": 8,
+            "min_novelty_ratio_pass2": 0.25,
+            "min_pass2_rules": 2,
+            "min_union_precision_pass2": 0.3,
+            "min_union_support_pass2": 75,
+            "pass2_union_objective": "rows"
+          },
+          "index": 13,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass2"
+          ],
+          "positives": 2087,
+          "reports": {
+            "pass2": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 97,
+              "lexicographic_guarantee": "UNPROVEN",
+              "max_rules": 8,
+              "min_rules": 2,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 2,
+                  "state": "feasible_unproven",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 4254,
+              "union_leakage_cap": null,
+              "union_positives": 1303,
+              "union_ratio_floor": "3/10",
+              "union_support_floor": 75
+            }
+          },
+          "rows": 16381,
+          "seconds": 464.431,
+          "selected": {
+            "pass1": 0,
+            "pass2": 3
+          }
+        }
+      ],
+      "status": "valid_unproven_documented",
+      "step": "glass_router"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "evidence": [
+        {
+          "fold": 0,
+          "inner_folds": 5,
+          "isolation": {
+            "held_out_rows_in_fit": 0,
+            "inner_features_match_the_fit": true,
+            "inner_rankers_fitted_on_their_inner_train_rows": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "remainder_held_out_rows": 0
+          },
+          "pathway": "asof_fold_label_excluded"
+        }
+      ],
+      "fold": 0,
+      "m3": {
+        "documented": true,
+        "rerun_error": false,
+        "unproven_selections": [
+          "pass2"
+        ]
+      },
+      "seconds": 2036.453,
+      "selections": [
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 0,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2547,
+              "union_leakage_cap": 265,
+              "union_positives": 127,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 55.899,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 1,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 90,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 963,
+              "union_leakage_cap": 212,
+              "union_positives": 47,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 94.837,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 2,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1417,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 84,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2054,
+              "union_leakage_cap": 212,
+              "union_positives": 102,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 52.336,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 3,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1417,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 85,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1864,
+              "union_leakage_cap": 212,
+              "union_positives": 93,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 56.633,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 4,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2035,
+              "union_leakage_cap": 212,
+              "union_positives": 100,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12039,
+          "seconds": 50.877,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 5,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 88,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2047,
+              "union_leakage_cap": 212,
+              "union_positives": 101,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12039,
+          "seconds": 58.635,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass2_rules": 8,
+            "min_novelty_ratio_pass2": 0.25,
+            "min_pass2_rules": 2,
+            "min_union_precision_pass2": 0.3,
+            "min_union_support_pass2": 75,
+            "pass2_union_objective": "rows"
+          },
+          "index": 6,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass2"
+          ],
+          "positives": 1654,
+          "reports": {
+            "pass2": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 100,
+              "lexicographic_guarantee": "UNPROVEN",
+              "max_rules": 8,
+              "min_rules": 2,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 2,
+                  "state": "feasible_unproven",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 3487,
+              "union_leakage_cap": null,
+              "union_positives": 1055,
+              "union_ratio_floor": "3/10",
+              "union_support_floor": 75
+            }
+          },
+          "rows": 12819,
+          "seconds": 517.427,
+          "selected": {
+            "pass1": 0,
+            "pass2": 3
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 7,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1772,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2547,
+              "union_leakage_cap": 265,
+              "union_positives": 127,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 15048,
+          "seconds": 57.066,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 8,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 90,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 1,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 963,
+              "union_leakage_cap": 212,
+              "union_positives": 47,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 95.821,
+          "selected": {
+            "pass1": 1,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 9,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1417,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 84,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2054,
+              "union_leakage_cap": 212,
+              "union_positives": 102,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 46.212,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 10,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1417,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 85,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 1864,
+              "union_leakage_cap": 212,
+              "union_positives": 93,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12038,
+          "seconds": 54.992,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 11,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 86,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2035,
+              "union_leakage_cap": 212,
+              "union_positives": 100,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12039,
+          "seconds": 48.098,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass1_rules": 8,
+            "max_union_leakage_rate_pass1": 0.15,
+            "min_novelty_ratio_pass1": 0.2,
+            "min_pass1_rules": 1,
+            "min_union_npv_pass1": 0.95,
+            "min_union_support_pass1": 125
+          },
+          "index": 12,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass1"
+          ],
+          "positives": 1418,
+          "reports": {
+            "pass1": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 88,
+              "lexicographic_guarantee": "proven",
+              "max_rules": 8,
+              "min_rules": 1,
+              "n_selected": 2,
+              "phases": [
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 2047,
+              "union_leakage_cap": 212,
+              "union_positives": 101,
+              "union_ratio_floor": "19/20",
+              "union_support_floor": 125
+            }
+          },
+          "rows": 12039,
+          "seconds": 52.395,
+          "selected": {
+            "pass1": 2,
+            "pass2": 0
+          }
+        },
+        {
+          "constraints": {
+            "max_pass2_rules": 8,
+            "min_novelty_ratio_pass2": 0.25,
+            "min_pass2_rules": 2,
+            "min_union_precision_pass2": 0.3,
+            "min_union_support_pass2": 75,
+            "pass2_union_objective": "rows"
+          },
+          "index": 13,
+          "novelty_constraints": true,
+          "outcome": "feasible",
+          "passes": [
+            "pass2"
+          ],
+          "positives": 1654,
+          "reports": {
+            "pass2": {
+              "candidates_after_gates": 100,
+              "candidates_after_merge": 100,
+              "lexicographic_guarantee": "UNPROVEN",
+              "max_rules": 8,
+              "min_rules": 2,
+              "n_selected": 3,
+              "phases": [
+                {
+                  "sol_status": 2,
+                  "state": "feasible_unproven",
+                  "status": "Optimal"
+                },
+                {
+                  "sol_status": 1,
+                  "state": "proven_optimal",
+                  "status": "Optimal"
+                }
+              ],
+              "source": "ilp",
+              "union_coverage": 3487,
+              "union_leakage_cap": null,
+              "union_positives": 1055,
+              "union_ratio_floor": "3/10",
+              "union_support_floor": 75
+            }
+          },
+          "rows": 12819,
+          "seconds": 516.953,
+          "selected": {
+            "pass1": 0,
+            "pass2": 3
+          }
+        }
+      ],
+      "status": "valid_unproven_documented",
+      "step": "glass_crossfit"
+    }
+  ]
+}

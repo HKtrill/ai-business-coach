@@ -1,0 +1,384 @@
+{
+ "id": "pr47-step3b-producer-execution",
+ "version": "1.0.0",
+ "status": "prospective: registered before the design record is written and before any corrected producer is fitted on the training rows beyond the bounded Step 3A profiling and feasibility validation",
+ "question": "Can both corrected cascades' producers be regenerated on the sealed excluded-block design within the approved allocation, with every fitting-side OOF, outer-scoring and full-training output authenticated, reported and sealed for Step 4A?",
+ "base": {
+  "step3a_execution": {
+   "id": "pr47-step3a-partition-graph",
+   "version": "1.0.0",
+   "revision": 4,
+   "canonical_sha256": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206"
+  },
+  "step3a_execution_revision3": {
+   "canonical_sha256": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a",
+   "path": "research_logs/pr47/step3a_execution_v1.json"
+  },
+  "step2b": {
+   "id": "pr47-step2b-corrected-procedures",
+   "version": "1.0.0",
+   "canonical_sha256": "4cb9a60a25a786f3b41ad861d64658f09e1f9b8651a41e375b5c082116bbdeb3"
+  },
+  "step2b_glass_amendment": {
+   "id": "pr47-step2b-glass-pass1-cardinality",
+   "version": "1.0.0",
+   "canonical_sha256": "742fe669478bacbf648325d29c78a3495a0852920271df6f4ac98edd992feaa6",
+   "rule": "min_pass1_rules = 1 for every corrected GLASS fit; every other constraint unchanged"
+  },
+  "comparisons": {
+   "id": "pr47-development-comparisons",
+   "version": "1.0.0",
+   "canonical_sha256": "3baef45d2a5ccbb6d9c1293a114ecd3d5e1d60f9d21322ad0c9351698af407fe"
+  },
+  "base_commit": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c"
+ },
+ "approval": {
+  "approved_by": "the PR 47 owner (Step 3B instruction)",
+  "approved_on": "2026-12-10",
+  "instruction": "The excluded-block design is approved with a total allocation of 60 hours and two workers (decision of python -m corrected_cascade --decide c3_20261210_160315 --continuation c3_20261210_211310 --allocation-hours 60 --workers 2, written: false)",
+  "decision": {
+   "design": "excluded_block",
+   "allocation_hours": 60.0,
+   "reserved_hours": 5.0,
+   "upstream_budget_hours": 55.0,
+   "workers": 2,
+   "parallel_glass": true,
+   "solver_workers": 2,
+   "makespan_hours": 40.450882911211714,
+   "with_recovery_hours": 50.563603639014644,
+   "deadline_seconds": {
+    "pool": 1800.0,
+    "stage3_block": 1800.0,
+    "lr": 2815.9340078681557,
+    "glass_crossfit": 72508.47315035848,
+    "glass_router": 16084.823442849547,
+    "ebm_lock": 1800.0,
+    "ebm_producer": 1800.0,
+    "mlp": 3993.884974986861,
+    "rf_crossfit": 3823.137155586245,
+    "rf_router": 1800.0,
+    "xgb_lock": 1800.0,
+    "xgb_producer": 1800.0,
+    "request": 1800.0
+   },
+   "authenticated": true,
+   "reconciled": true,
+   "sufficient": true
+  },
+  "graph": {
+   "design": "excluded_block",
+   "bundles_per_arm": {
+    "glass": 16,
+    "opaque": 16
+   },
+   "nodes": 192,
+   "requests": 50
+  },
+  "records": {
+   "base": {
+    "run_id": "c3_20261210_160315",
+    "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b"
+   },
+   "feasibility": {
+    "run_id": "c3_20261210_191912",
+    "content_sha256": "b4aabd5a56883ac9c142d0e4c11d0479801100f490b1bb551293d3af7ec3cd58"
+   },
+   "continuation": {
+    "run_id": "c3_20261210_211310",
+    "content_sha256": "46e9384cb8df509a83f7fd163daf03f30acaec4dc3a09d1fa912ce9270c55cde"
+   }
+  }
+ },
+ "identities": {
+  "profiled": {
+   "registration": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a",
+   "code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152"
+  },
+  "decided": {
+   "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+   "code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197"
+  },
+  "executed": {
+   "changed_since_decided": {
+    "corrected_cascade/__main__.py": "1fbf1b52c46e53a1c906da008e78f127cf3291656a857c9e7529b3b1aa943364",
+    "corrected_cascade/step3a.py": "8b8dda127d7d3d7ffaeee19500baa289fe58ba0a3e8f55514e354745bc8c21d6"
+   },
+   "added_since_decided": [
+    "corrected_cascade/design.py",
+    "corrected_cascade/step3b.py",
+    "corrected_cascade/step3b_pin.py",
+    "corrected_cascade/streams.py"
+   ],
+   "files": {
+    "corrected_cascade/__main__.py": "eaee3a29d7abc46aa8c8a5ff9998debd84747af778181262993308c1dae0eb82",
+    "corrected_cascade/design.py": "d3fba674ceb98b6570efde932e6c28c090ce0b6954d0d909243416c43cb8e36a",
+    "corrected_cascade/step3a.py": "74704a9fd69ed4942fb5811554eafb0817fb612ace3a98886b250a3cf74bfd46",
+    "corrected_cascade/step3b.py": "affd340c602b3c1142c3172135829f7b08570f530c7c4c77814a4d16adc932d2",
+    "corrected_cascade/streams.py": "25e633995ca455bada6efc71eb9f1b7207ea759e20906431835ea3667c5c8d1e"
+   },
+   "pin": {
+    "file": "corrected_cascade/step3b_pin.py",
+    "rule": "holds only this registration's canonical SHA-256; its text must equal corrected_cascade.step3b.pin_text(digest), so it is fixed by the digest and is the one Step 3B file not listed in files (no circular hash)"
+   },
+   "authentication": "design.code_reconciliation: both substitution layers reproduce the decided and profiled identities AND every file in files has its registered LF SHA-256 AND the pin file is canonical; together they fix the whole current code identity. Required by --seal-design, --launch, --resume and --seal-streams",
+   "rule": "the current code identity with each changed file's decided LF SHA-256 substituted and the added files left out reproduces the decided code; with the revision 4 substitutions too (glass_continuation.CHANGED / ADDED) it reproduces the profiled code. The profile harness (profiling.py, execution.py, graph.py, store.py) and every producer are unchanged."
+  },
+  "distinction": "The profiled identity is the historical one the decision was reconciled to; the decided identity is the amended one the validation, continuation and decision were made under; the executed identity is what Step 3B runs. None stands in for another: the decision is authenticated against the decided identity only after the code reconciles through both layers."
+ },
+ "design_record": {
+  "record": "step3a_design",
+  "procedure": "pr47-step3a-design-record 1.0.0",
+  "entry": "python -m corrected_cascade --seal-design",
+  "write_once": "exactly one design record; a second call verifies the existing one and writes nothing",
+  "authentication": [
+   "the base, feasibility and continuation records authenticate (sidecar, content digest) and are the registered ones",
+   "the code reconciles through both layers (identities.executed.rule)",
+   "glass_continuation.decide re-derives the decision (base pinned, continuation under the decided registration and code, accepted validation re-derived, retained settings sections equal)",
+   "every approved value is reproduced (approval.decision; floats to a relative 1e-12)"
+  ],
+  "contents": [
+   "approval",
+   "design and graph counts (16 bundles per arm, 192 nodes, 50 requests)",
+   "W",
+   "solver-only GLASS concurrency and its solver workers",
+   "allocation: total, upstream, downstream reserves, recovery share, upstream with recovery",
+   "projections",
+   "per-kind deadlines",
+   "the decision (and its digest)",
+   "the three identities and the code reconciliation",
+   "the executor's limits"
+  ],
+  "use": "Step 3B plans and resumes only under a design record that authenticates and whose decision re-derives"
+ },
+ "run": {
+  "graph": "graph.build(design record design) = excluded_block: 16 bundles per arm, 192 nodes, 50 requests",
+  "single_run": "one Step 3B run; launch is refused if one exists (resume continues it; a new run needs a registered amendment)",
+  "plan": "execution.plan_run with the design record's limits (W = 2, solver workers 2, per-kind deadlines) and the binding plan.step3b: this registration, the design record pin, the aggregate upstream allocation (55 h), the code and its reconciliation",
+  "order": "graph order: the full bundle, then the five outer bundles, then the ten pair bundles; within a bundle the kinds in registered order; both arms interleaved; requests when their producers are complete. The full-training producers and the outer-scoring producers of both mandatory cascades therefore start first.",
+  "lanes": "unchanged (execution.admit): solver-only GLASS concurrency at 2, exclusive XGBoost weighting lock",
+  "deadlines": "the design record's per-kind deadlines (execution.run_graph): a node over its deadline is stopped with its process tree and fails (terminal 'deadline')",
+  "sessions": "each session re-opens the run (code and environment of the plan), re-reads and re-derives the design record, re-derives every contract (execution.authenticate_dependencies) and runs execution.run_graph with the session allocation = the aggregate upstream allocation minus the wall seconds of every earlier session; nothing more is launched once it is spent; in-flight nodes finish or reach their deadline; continuing needs a new approval",
+  "journal": "every session writes a write-once step3b_session_<k> record (outcome, wall seconds, allocation before and after, the executor's summary, the final state); a session that ended without one is charged at the next start from its last heartbeat plus one heartbeat interval",
+  "progress": "step3b_progress.json (Git-ignored) every 30 s and one console line every 300 s: completed, active (elapsed and deadline), pending, failed (cause), blocked, allocation used and left; python -m corrected_cascade --progress reads it read-only from another process and names the next step: wait (a session is running), resume (nodes can still run within the allocation), seal (every node completed) or review (terminal failures block the rest, or the allocation is spent)",
+  "interruption": "Ctrl+C stops the workers with their process trees, marks them interrupted and writes the session record; resume re-executes interrupted and crashed attempts as new attempts; completed nodes are verified cache hits and never re-executed",
+  "unattended": "Windows: SetThreadExecutionState keeps the system awake during a session; a session refuses to start while a process of an earlier session or attempt is alive",
+  "failures": {
+   "retried_on_resume": [
+    "crash",
+    "interrupted"
+   ],
+   "terminal": [
+    "exception",
+    "not_accepted",
+    "deadline",
+    "lineage"
+   ],
+   "isolation": "a failed node blocks its descendants only; unrelated completed work stays valid"
+  }
+ },
+ "prohibited": [
+  "relaxing any registered constraint (the GLASS Pass 1 minimum stays one; every other constraint as registered)",
+  "changing the partition design",
+  "raising W or the solver workers",
+  "extending the allocation",
+  "switching a procedure after an infeasible or failed fit",
+  "reading the final test population",
+  "reading any label in the stream seal"
+ ],
+ "streams": {
+  "record": "step3b_streams",
+  "archive": "step3b_streams.npz",
+  "format": "pr47.step3b.streams/1",
+  "entry": "python -m corrected_cascade --seal-streams RUN_ID",
+  "request_columns": {
+   "rows": [
+    "<i8",
+    "target-block row ids in source order, eligible under the producers' pool"
+   ],
+   "refused_rows": [
+    "<i8",
+    "target-block row ids before the pool's first eligible day: refused, never scored"
+   ],
+   "stage1_proba": [
+    "<f8",
+    "Stage 1 calibrated probability (sigmoid map)"
+   ],
+   "stage1_flag": [
+    "|b1",
+    "stage1_proba >= the Stage 1 F2 cut"
+   ],
+   "stage2_pred": [
+    "<i8",
+    "0 Pass 1 (not subscribe) / 1 Pass 2 (subscribe) / -1 uncertain"
+   ],
+   "stage2_confidence": [
+    "<f8",
+    "router confidence in [0, 1]; 0 on uncertain"
+   ],
+   "stage2_decision": [
+    "<U9",
+    "pass1 / pass2 / uncertain"
+   ],
+   "stage3_raw": [
+    "<f8",
+    "Stage 3 raw ranking score (uncalibrated model output)"
+   ],
+   "stage3_calibrated": [
+    "<f8",
+    "Stage 3 calibrated probability (the pool gate's isotonic map, or identity)"
+   ],
+   "stage3_flag": [
+    "|b1",
+    "stage3_raw >= the raw F2 cut"
+   ],
+   "stage3_margin": [
+    "<f8",
+    "stage3_raw - the raw F2 cut"
+   ]
+  },
+  "derived": {
+   "router_base_rate": "the producing router's training base rate b (its pool's fitting-row rate)",
+   "router_score": "route transform: pass1 b(1 - c), pass2 b + (1 - b)c, uncertain b"
+  },
+  "oof_columns": {
+   "lr": [
+    "rows",
+    "oof_proba",
+    "oof_flag"
+   ],
+   "mlp": [
+    "rows",
+    "oof_proba",
+    "oof_flag"
+   ],
+   "glass_crossfit": [
+    "rows",
+    "pred",
+    "confidence",
+    "decision",
+    "deferred",
+    "fold"
+   ],
+   "rf_crossfit": [
+    "rows",
+    "pred",
+    "confidence",
+    "decision",
+    "deferred"
+   ]
+  },
+  "stage3_oof": {
+   "columns": [
+    "rows",
+    "raw",
+    "tune_fold"
+   ],
+   "nodes": {
+    "ebm_lock": "ebm_producer",
+    "xgb_lock": "xgb_producer"
+   },
+   "roles": {
+    "stage1": "fitting-side evidence: Stage 1 nested-OOF probability and flag on the pool's fitting rows",
+    "router": "fitting-side evidence: the router's out-of-fit routes on the pool's fitting rows",
+    "stage3": "internal fitting-side evidence: the Stage 3 selection lock's selected pool three-fold OOF raw stream (the producer's calibration and cut source); not a Stage 4 training stream"
+   },
+   "source": "the selection lock already persisted in each bundle (never refitted): its selected design (EBM) or weighting (XGBoost) pool three-fold OOF raw stream, authenticated by stage3._producer_source against the block (rows and order, labels, tuning plan, pool reference, design, weighting, scores); rows = the pool's fitting rows; tuning folds = the block's persisted plan; the producer's recorded calibration source equals it",
+   "distinction": "internal fitting-side evidence (calibration and cut source of the producer); Stage 4 trains only on the excluded-block request streams of its sites"
+  },
+  "memory": "objects are loaded once each (digest-checked) and released bundle by bundle: the seal holds one bundle's pool, stages, routers, block, locks and producers at a time; the record reports the peak and every repeated load (only the full-training replay's independent second reload)",
+  "atomicity": "the archive is written to a private partial file and moved into place before the write-once record; an archive or partial file without a record belongs to no seal and is replaced by the next attempt, which re-reads the same authenticated receipts and regenerates nothing",
+  "closure": "a run with a stream seal record cannot run another session (resume is refused)",
+  "fitting_labels": "streams.fitting_labels authenticates row membership against the training population: known, unique row ids; table block = the row's canonical outer block (pop.fold); every block among the site's fitting blocks (Streams.fitting_labels takes them from the seal)",
+  "sites": "per arm: fold k (k = 0..4): fit = the four pair requests scoring blocks j != k, outer = outer_k scoring block k; final: fit = the five outer requests (one per block); deployment = the full bundle",
+  "authentication": [
+   "schema and dtypes",
+   "rows: the target block in source order; scored rows eligible, refused rows not, together exactly the block; counts equal the receipt",
+   "parents: the request's contract names the planned producer digests; every receipt verified",
+   "cuts and flags against the reloaded producers",
+   "route tokens, predictions, zero confidence on abstentions, the route transform at the router's training base rate (and the GLASS router's own probability within TRANSFORM_ATOL)",
+   "raw versus calibrated semantics",
+   "temporal state: router reference = pool reference; Stage 3 producer feature state = block feature state; base rate = pool fitting-row rate",
+   "fitting-side OOF: rows = the pool's fitting rows, semantics, GLASS cross-fit folds = the routers' plan",
+   "reload fidelity: 200 evenly spaced rows per request rescored through the ordinary training-row paths within 1e-09 (routes and predictions exactly; flags exactly away from the cut)",
+   "full-training replay: the first 32 eligible rows of each block through two independent reloads of the full producers, identical and valid",
+   "Stage 4 contract (every usable site): its streams built as shared.stage4.contract.StageStream in the arm's upstream slots (lr / glass / ebm; mlp / rf_router / xgb), router decisions normalised by shared.stage4.adapters.normalize_router_decisions, and the contract's label-free checks: check_proba where defined, unique and disjoint rows, fold_partition of the fitting rows' blocks, not_identical across stages, shared.stage4.upstream.upstream_checks; a failing check makes the site unusable"
+  ],
+  "settled": "the seal is written once, and only when the run is settled: refused while a session runs or while nodes can still run within the allocation (next step resume); written when every node completed or nothing more can run (terminal failures or the allocation spent), the latter after review",
+  "failure_isolation": "a failed, blocked or unusable dependency makes only the streams and sites depending on it unusable; everything else is sealed",
+  "labels": "none read or stored; Step 4A attaches fitting labels by row id (streams.fitting_labels refuses rows outside a site's fitting blocks)",
+  "boundary": "training-row scoring (canonical contact days authenticated) is sealed here; new-row serving is not exercised (Commit 4B)"
+ },
+ "reports": [
+  "node seconds, CPU seconds, peak memory, deadline share, warnings",
+  "LR iterations at the cap, MLP epochs and best epoch, convergence and calibration warnings",
+  "exact 0 / 1 probabilities per stream (label-free)",
+  "Stage 3 calibration gate (isotonic / identity), lock choices and fallbacks",
+  "route counts per stream and per cross-fit (empty routes visible)",
+  "GLASS CBC phase states, maximum gap, M3 repeats; router fit statuses",
+  "deadlines hit",
+  "realized fits against the ledger bounds",
+  "session wall seconds against the projection"
+ ],
+ "acceptance": {
+  "complete": [
+   "all 192 nodes and 50 requests completed and verified",
+   "every request stream, fitting-side OOF stream and full-training replay authenticated",
+   "every Stage 4 site of both arms usable",
+   "realized fits within [fixed, fixed + conditional] of the ledger for every node",
+   "no node failed on its deadline"
+  ],
+  "partial": "some sites usable: Step 4A proceeds only for usable sites under a registered disposition",
+  "metrics": "no component metric is a gate: a valid producer with worse metrics proceeds to arbitration"
+ },
+ "stage4_interface": {
+  "reader": "corrected_cascade.streams.Streams(root, run_id): record and archive authenticated on open; request(), site(arm, 'fold<k>' | 'final'), stage4_streams(arm, site), oof(), full_replay(), historical_view()",
+  "stage4_contract": "stage4_streams returns the site as shared.stage4.contract.StageStream objects (train = fitting rows, test = the outer block; labels unset) for Step 4A to label by row id and pass to build_stage4_inputs with a site split reference",
+  "slots": {
+   "glass": {
+    "stage1": [
+     "lr",
+     "GLASS LR"
+    ],
+    "stage2": [
+     "glass",
+     "GLASS Router"
+    ],
+    "stage3": [
+     "ebm",
+     "GLASS EBM"
+    ]
+   },
+   "opaque": {
+    "stage1": [
+     "mlp",
+     "MLP"
+    ],
+    "stage2": [
+     "rf_router",
+     "RF Router (two-pass)"
+    ],
+    "stage3": [
+     "xgb",
+     "XGBoost"
+    ]
+   }
+  },
+  "historical_names": {
+   "stage1_proba": "stage1_proba",
+   "route": "stage2_decision",
+   "router_confidence": "stage2_confidence",
+   "router_score": "router_score",
+   "router_base_rate": "router_base_rate",
+   "stage3_raw": "stage3_raw",
+   "stage3_proba": "stage3_calibrated"
+  },
+  "reuse": "the same sealed streams serve formula, Meta, fusion, ablations and reliability; no upstream producer is regenerated"
+ },
+ "limitations": [
+  "the allocation is wall time of sessions; time with no session running is not charged",
+  "deadline enforcement uses the session's monotonic clock; a suspended machine is kept awake but not prevented from hibernating by policy",
+  "reload fidelity uses a registered sample per stream, not every row",
+  "new-row serving and the full raw-input replay are Commit 4B",
+  "within-pool stacking dependence of the excluded-block design is disclosed, not removed"
+ ]
+}

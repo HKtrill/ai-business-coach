@@ -7,7 +7,9 @@ loaded only after its canonical SHA-256 (the PR 46 / Step 2A convention:
 line endings and layout) matches the pinned value, and
 verifiable against every historical record it binds settings from
 (``verify_sources``). The registration is the single source of the corrected
-procedures' settings; nothing falls back to a historical default.
+procedures' settings; nothing falls back to a historical default. The file is
+unchanged; the registered Step 2B GLASS amendment (``corrected_cascade.amendment``,
+Step 3A revision 4) is recorded where it applies (``procedures()["stage2"]``).
 """
 
 from __future__ import annotations
@@ -48,8 +50,14 @@ def load(path: Path = PATH) -> Dict[str, Any]:
 
 
 def procedures(reg: Dict[str, Any] = None) -> Dict[str, Any]:
-    """A deep copy of the ``procedures`` section (callers may not mutate the registration)."""
-    return copy.deepcopy((reg or load())["procedures"])
+    """
+    A deep copy of the ``procedures`` section (callers may not mutate the registration), with the registered
+    GLASS amendment in force recorded under the section it amends (``stage2.amendments``).
+    """
+    from . import amendment
+    p = copy.deepcopy((reg or load())["procedures"])
+    p["stage2"]["amendments"] = [amendment.identity()]
+    return p
 
 
 def registered_policy(reg: Dict[str, Any] = None) -> Dict[str, Any]:

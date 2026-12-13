@@ -1,2 +1,17 @@
 # Step 2A: per-row availability status codes, bound by digest in asof_features.json.
 */asof_availability.npz
+# Commit 3 Step 3A/3B: graph-run node contracts, attempts, outputs and per-node receipts stay beside the tracked plan and session records that bind them.
+*/nodes/
+*/node_*.json
+*/node_*.json.sha256
+# Commit 3 Step 3B: the live heartbeat is rewritten during a session; the stream archive is bound by per-array digests in the tracked step3b_streams.json.
+*/step3b_progress.json
+*/step3b_progress.json.tmp
+*/step3b_streams.npz
+*/step3b_streams.npz.*.partial
+# Step 3B recovery (pr47-step3b-recovery): recovered node stores and receipts are bound by the tracked recovery plan and sessions, like the original node stores; the heartbeat is rewritten during a session.
+*/recovery/
+*/recovered_*.json
+*/recovered_*.json.sha256
+*/step3b_recovery_progress.json
+*/step3b_recovery_progress.json.tmp

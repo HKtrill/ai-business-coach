@@ -1,0 +1,1123 @@
+{
+  "attempt": {
+    "complete": true,
+    "status": "complete",
+    "stopped": null
+  },
+  "base": {
+    "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b",
+    "run_id": "c3_20261210_160315"
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/glass_continuation.py": "5f993f9256fcade32d6b1a92f0d0a0281a619e1a55ad51b6c1983e525766d421",
+      "corrected_cascade/profiling.py": "2c6c11cd6dbe1129629250b7e196c12a11dfcaf424193eaf9130cd610b8612f3",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+      "code_sha256": "0972957c3e807cdd9641ef4a90137080e50b41e0d3b683eccad95195bb4f5ba9",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 590
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197",
+  "complete": true,
+  "configuration": {
+    "settings": "corrected_cascade.execution:registered_settings",
+    "source": "corrected_cascade.execution:training_population",
+    "start_method": "spawn",
+    "worker_env": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "workers": 2
+  },
+  "content_sha256": "46e9384cb8df509a83f7fd163daf03f30acaec4dc3a09d1fa912ce9270c55cde",
+  "context": "pair_0_1",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "glass_step_fits": 2,
+  "hardware": {
+    "disk_free_bytes": 559515238400,
+    "logical_cores": 12,
+    "machine": "AMD64",
+    "memory_available_bytes": 5028114432,
+    "memory_bytes": 16312721408,
+    "physical_cores": 6,
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
+  },
+  "limits": {
+    "concurrency": 7200,
+    "glass_fit": 5400,
+    "node": 5400,
+    "pools": 1800,
+    "total": 21600
+  },
+  "meter_details": [
+    "mlp_epochs",
+    "lr_iterations",
+    "cbc",
+    "glass_rules",
+    "glass_selections"
+  ],
+  "node_environment": {
+    "cbc_sha256": "fb4642eca630f6263c365975aca7e87917cbe82ed7e6ccb79804e2f1f812419c",
+    "machine": "AMD64",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.14.3",
+    "threads": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "permitted": [
+    "step",
+    "context",
+    "kind",
+    "seconds",
+    "cpu_seconds",
+    "peak_memory_bytes",
+    "meter",
+    "warnings",
+    "status",
+    "m3",
+    "copies",
+    "copy",
+    "expected_copies",
+    "completed_copies",
+    "fitting_rows",
+    "history_only_rows",
+    "first_eligible_day",
+    "role",
+    "limit_seconds",
+    "partial",
+    "error",
+    "note"
+  ],
+  "population": {
+    "block_rows": [
+      6590,
+      6590,
+      6590,
+      6590,
+      6590
+    ],
+    "blocks_fingerprint": "8aea082fcaf371b7",
+    "inputs_sha256": "d7be855a23b2711463b7170ae6b6f7da93811aa71829d51f58411c14edc8a6e2",
+    "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+    "positives": 3712,
+    "rows": 32950,
+    "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+    "timeline_sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+  },
+  "procedure": "pr47-step3a-glass-continuation 1.0.0",
+  "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-11T05:13:10+00:00",
+    "notebook": "corrected_cascade --profile-glass",
+    "run_id": "c3_20261210_211310",
+    "started_utc": "2026-12-11T05:13:10+00:00"
+  },
+  "seconds": 6462.5,
+  "seeds": {
+    "outer_blocks": 42
+  },
+  "steps": [
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 348.016,
+      "kind": "glass_router",
+      "m3": {
+        "documented": true,
+        "rerun_error": false,
+        "unproven_selections": [
+          "pass2"
+        ]
+      },
+      "meter": {
+        "calls": {
+          "as_of_references": 14,
+          "candidate_generations": 14,
+          "cbc_phases": 28,
+          "cbc_solves": 28,
+          "feature_state_computations": 5498,
+          "feature_states": 12,
+          "forests": 12,
+          "glass_fits": 2,
+          "ilp_construction": 54,
+          "rule_evaluations": 14,
+          "rule_selections": 14,
+          "state_scalers": 5498
+        },
+        "details": {
+          "cbc": [
+            {
+              "gap_rel": 0.0,
+              "seconds": 62.843,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.262,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 35.31,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 12.583,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 69.995,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 21.535,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 61.343,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.779,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 97.262,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 20.539,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 41.009,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.736,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.19679166064111828,
+              "seconds": 299.223,
+              "sol_status": 2,
+              "state": "feasible_unproven"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 163.731,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 61.848,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.318,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 35.118,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 12.571,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 69.281,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 21.405,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 61.143,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.705,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 97.542,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 20.61,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 41.292,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 5.809,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.19679166064111828,
+              "seconds": 299.269,
+              "sol_status": 2,
+              "state": "feasible_unproven"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 163.651,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            }
+          ],
+          "glass_rules": [
+            "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd",
+            "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd"
+          ],
+          "glass_selections": [
+            7,
+            7
+          ],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.036,
+          "candidate_generations": 182.255,
+          "cbc_phases": 1802.711,
+          "cbc_solves": 1802.686,
+          "feature_state_computations": 30.136,
+          "forests": 42.001,
+          "glass_fits": 2131.577,
+          "ilp_construction": 0.602,
+          "rule_evaluations": 7.427,
+          "rule_selections": 1875.271,
+          "state_scalers": 2.468
+        }
+      },
+      "peak_memory_bytes": 504668160,
+      "seconds": 2149.166,
+      "status": "valid_unproven_documented",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 317.656,
+      "kind": "glass_crossfit",
+      "m3": {
+        "documented": true,
+        "rerun_error": false,
+        "unproven_selections": [
+          "pass2"
+        ]
+      },
+      "meter": {
+        "calls": {
+          "as_of_references": 14,
+          "candidate_generations": 14,
+          "cbc_phases": 28,
+          "cbc_solves": 28,
+          "feature_state_computations": 5392,
+          "feature_states": 12,
+          "forests": 12,
+          "glass_fits": 2,
+          "ilp_construction": 54,
+          "rule_evaluations": 14,
+          "rule_selections": 14,
+          "state_scalers": 5392
+        },
+        "details": {
+          "cbc": [
+            {
+              "gap_rel": 0.0,
+              "seconds": 35.306,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 12.436,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 84.9,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 1.165,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 30.744,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 8.743,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 33.784,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 14.524,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 33.961,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 6.227,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 37.116,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 7.854,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.23482362431575912,
+              "seconds": 299.29,
+              "sol_status": 2,
+              "state": "feasible_unproven"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 204.611,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 35.194,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 12.578,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 84.902,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 1.153,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 30.729,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 8.734,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 33.611,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 14.479,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 34.024,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 6.243,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 37.143,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 7.812,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            },
+            {
+              "gap_rel": 0.23482362431575912,
+              "seconds": 299.232,
+              "sol_status": 2,
+              "state": "feasible_unproven"
+            },
+            {
+              "gap_rel": 0.0,
+              "seconds": 204.487,
+              "sol_status": 1,
+              "state": "proven_optimal"
+            }
+          ],
+          "glass_rules": [
+            "7e3d7b2b8d6b048e2e1b37b7cbe6e707bcf2d9b907c7e5b2977e4759386fdf5f",
+            "7e3d7b2b8d6b048e2e1b37b7cbe6e707bcf2d9b907c7e5b2977e4759386fdf5f"
+          ],
+          "glass_selections": [
+            7,
+            7
+          ],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.031,
+          "candidate_generations": 175.991,
+          "cbc_phases": 1620.982,
+          "cbc_solves": 1620.96,
+          "feature_state_computations": 28.082,
+          "forests": 34.097,
+          "glass_fits": 1921.992,
+          "ilp_construction": 0.407,
+          "rule_evaluations": 6.606,
+          "rule_selections": 1680.909,
+          "state_scalers": 2.297
+        }
+      },
+      "note": "first cross-fit fold only (one of five identical-procedure GLASS fits)",
+      "peak_memory_bytes": 504668160,
+      "seconds": 1937.637,
+      "status": "valid_unproven_documented",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "completed_copies": 2,
+      "context": "pair_0_1",
+      "copies": [
+        {
+          "copy": 0,
+          "cpu_seconds": 389.25,
+          "kind": "glass",
+          "m3": {
+            "documented": true,
+            "rerun_error": false,
+            "unproven_selections": [
+              "pass2"
+            ]
+          },
+          "meter": {
+            "calls": {
+              "as_of_references": 14,
+              "candidate_generations": 14,
+              "cbc_phases": 28,
+              "cbc_solves": 28,
+              "feature_state_computations": 5498,
+              "feature_states": 12,
+              "forests": 12,
+              "glass_fits": 2,
+              "ilp_construction": 54,
+              "rule_evaluations": 14,
+              "rule_selections": 14,
+              "state_scalers": 5498
+            },
+            "details": {
+              "cbc": [
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 66.219,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 5.557,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 37.654,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 13.312,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 74.294,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.861,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 65.488,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.057,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 104.405,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.028,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 44.685,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.039,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.19679166064111828,
+                  "seconds": 299.701,
+                  "sol_status": 2,
+                  "state": "feasible_unproven"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 237.638,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 87.774,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 7.726,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 36.952,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 13.344,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 74.507,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.674,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 64.466,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.044,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 107.388,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 21.918,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 44.569,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.109,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.19679166064111828,
+                  "seconds": 299.175,
+                  "sol_status": 2,
+                  "state": "feasible_unproven"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 174.955,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                }
+              ],
+              "glass_rules": [
+                "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd",
+                "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd"
+              ],
+              "glass_selections": [
+                7,
+                7
+              ],
+              "lr_iterations": [],
+              "mlp_epochs": []
+            },
+            "seconds": {
+              "as_of_references": 0.044,
+              "candidate_generations": 198.773,
+              "cbc_phases": 1973.541,
+              "cbc_solves": 1973.517,
+              "feature_state_computations": 36.458,
+              "forests": 46.391,
+              "glass_fits": 2339.764,
+              "ilp_construction": 0.673,
+              "rule_evaluations": 8.194,
+              "rule_selections": 2056.82,
+              "state_scalers": 3.223
+            }
+          },
+          "peak_memory_bytes": 456208384,
+          "seconds": 2361.28,
+          "status": "valid_unproven_documented",
+          "warnings": {
+            "count": 0
+          }
+        },
+        {
+          "copy": 1,
+          "cpu_seconds": 387.906,
+          "kind": "glass",
+          "m3": {
+            "documented": true,
+            "rerun_error": false,
+            "unproven_selections": [
+              "pass2"
+            ]
+          },
+          "meter": {
+            "calls": {
+              "as_of_references": 14,
+              "candidate_generations": 14,
+              "cbc_phases": 28,
+              "cbc_solves": 28,
+              "feature_state_computations": 5498,
+              "feature_states": 12,
+              "forests": 12,
+              "glass_fits": 2,
+              "ilp_construction": 54,
+              "rule_evaluations": 14,
+              "rule_selections": 14,
+              "state_scalers": 5498
+            },
+            "details": {
+              "cbc": [
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 66.46,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 5.505,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 37.82,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 13.317,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 74.22,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.801,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 65.408,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.025,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 104.611,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.006,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 44.687,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.038,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.19679166064111828,
+                  "seconds": 299.473,
+                  "sol_status": 2,
+                  "state": "feasible_unproven"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 237.719,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 87.753,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 7.799,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 36.921,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 13.292,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 74.348,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.83,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 64.566,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.05,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 106.829,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 22.007,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 44.615,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 6.17,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                },
+                {
+                  "gap_rel": 0.19679166064111828,
+                  "seconds": 299.246,
+                  "sol_status": 2,
+                  "state": "feasible_unproven"
+                },
+                {
+                  "gap_rel": 0.0,
+                  "seconds": 175.222,
+                  "sol_status": 1,
+                  "state": "proven_optimal"
+                }
+              ],
+              "glass_rules": [
+                "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd",
+                "f52d411fa55b8ec28d3da1aae1d3cac106cf6489aba78fc7db998136a6006ddd"
+              ],
+              "glass_selections": [
+                7,
+                7
+              ],
+              "lr_iterations": [],
+              "mlp_epochs": []
+            },
+            "seconds": {
+              "as_of_references": 0.042,
+              "candidate_generations": 198.873,
+              "cbc_phases": 1973.737,
+              "cbc_solves": 1973.711,
+              "feature_state_computations": 36.079,
+              "forests": 46.346,
+              "glass_fits": 2339.011,
+              "ilp_construction": 0.663,
+              "rule_evaluations": 8.055,
+              "rule_selections": 2056.536,
+              "state_scalers": 3.125
+            }
+          },
+          "peak_memory_bytes": 455315456,
+          "seconds": 2360.317,
+          "status": "valid_unproven_documented",
+          "warnings": {
+            "count": 0
+          }
+        }
+      ],
+      "expected_copies": 2,
+      "kind": "glass",
+      "limit_seconds": 7200.0,
+      "seconds": 2368.52,
+      "status": "complete",
+      "step": "P3"
+    }
+  ],
+  "sufficiency": {
+    "attempt_complete": true,
+    "disposition": "sufficient",
+    "problems": [],
+    "sufficient": true
+  },
+  "superseded": [
+    [
+      "P2",
+      "glass_router"
+    ],
+    [
+      "P2",
+      "glass_crossfit"
+    ],
+    [
+      "P3",
+      "glass"
+    ]
+  ],
+  "validation": {
+    "content_sha256": "b4aabd5a56883ac9c142d0e4c11d0479801100f490b1bb551293d3af7ec3cd58",
+    "run_id": "c3_20261210_191912"
+  }
+}

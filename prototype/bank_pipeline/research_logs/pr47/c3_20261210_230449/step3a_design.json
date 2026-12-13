@@ -1,0 +1,438 @@
+{
+  "allocation": {
+    "downstream_reserve_hours": 5.0,
+    "downstream_reserves": {
+      "replay_and_authentication": 1.0,
+      "stage4_and_reliability": 2.5,
+      "standalone_benchmarks": 1.5
+    },
+    "recovery_share": 0.25,
+    "total_hours": 60.0,
+    "upstream_hours": 55.0,
+    "upstream_with_recovery_hours": 50.563603639014644
+  },
+  "approval": {
+    "approved_by": "the PR 47 owner (Step 3B instruction)",
+    "approved_on": "2026-12-10",
+    "instruction": "The excluded-block design is approved with a total allocation of 60 hours and two workers (decision of python -m corrected_cascade --decide c3_20261210_160315 --continuation c3_20261210_211310 --allocation-hours 60 --workers 2, written: false)"
+  },
+  "approved": {
+    "allocation_hours": 60.0,
+    "authenticated": true,
+    "deadline_seconds": {
+      "ebm_lock": 1800.0,
+      "ebm_producer": 1800.0,
+      "glass_crossfit": 72508.47315035848,
+      "glass_router": 16084.823442849547,
+      "lr": 2815.9340078681557,
+      "mlp": 3993.884974986861,
+      "pool": 1800.0,
+      "request": 1800.0,
+      "rf_crossfit": 3823.137155586245,
+      "rf_router": 1800.0,
+      "stage3_block": 1800.0,
+      "xgb_lock": 1800.0,
+      "xgb_producer": 1800.0
+    },
+    "design": "excluded_block",
+    "makespan_hours": 40.450882911211714,
+    "parallel_glass": true,
+    "reconciled": true,
+    "reserved_hours": 5.0,
+    "solver_workers": 2,
+    "sufficient": true,
+    "upstream_budget_hours": 55.0,
+    "with_recovery_hours": 50.563603639014644,
+    "workers": 2
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/design.py": "d3fba674ceb98b6570efde932e6c28c090ce0b6954d0d909243416c43cb8e36a",
+      "corrected_cascade/glass_continuation.py": "5f993f9256fcade32d6b1a92f0d0a0281a619e1a55ad51b6c1983e525766d421",
+      "corrected_cascade/profiling.py": "2c6c11cd6dbe1129629250b7e196c12a11dfcaf424193eaf9130cd610b8612f3",
+      "corrected_cascade/step3b.py": "affd340c602b3c1142c3172135829f7b08570f530c7c4c77814a4d16adc932d2"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+      "code_sha256": "0e97734d41273bb7e36c94fb70d708494d418a4d0d401ddf684031f4a207ec29",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 591
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "code_reconciliation": {
+    "added_since_decided": [
+      "corrected_cascade/design.py",
+      "corrected_cascade/step3b.py",
+      "corrected_cascade/step3b_pin.py",
+      "corrected_cascade/streams.py"
+    ],
+    "changed_since_decided": {
+      "corrected_cascade/__main__.py": "1fbf1b52c46e53a1c906da008e78f127cf3291656a857c9e7529b3b1aa943364",
+      "corrected_cascade/step3a.py": "8b8dda127d7d3d7ffaeee19500baa289fe58ba0a3e8f55514e354745bc8c21d6"
+    },
+    "current_code_sha256": "0aa81405877aeccfe355b3d8e61e6fb7680c9ede4935712501ec334cac775c4f",
+    "decided_code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197",
+    "executed": {
+      "authenticated": true,
+      "failures": [],
+      "files": {
+        "corrected_cascade/__main__.py": "eaee3a29d7abc46aa8c8a5ff9998debd84747af778181262993308c1dae0eb82",
+        "corrected_cascade/design.py": "d3fba674ceb98b6570efde932e6c28c090ce0b6954d0d909243416c43cb8e36a",
+        "corrected_cascade/step3a.py": "74704a9fd69ed4942fb5811554eafb0817fb612ace3a98886b250a3cf74bfd46",
+        "corrected_cascade/step3b.py": "affd340c602b3c1142c3172135829f7b08570f530c7c4c77814a4d16adc932d2",
+        "corrected_cascade/streams.py": "25e633995ca455bada6efc71eb9f1b7207ea759e20906431835ea3667c5c8d1e"
+      },
+      "pin": {
+        "canonical_sha256": "119beaf921c8884642aa9d837d4293ecce2c446af90e666a26ff81aa11eb6c97",
+        "file": "corrected_cascade/step3b_pin.py"
+      }
+    },
+    "profiled_code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152",
+    "reconciled": true,
+    "rule": "graph.code_sha256 with the registered substitutions: Step 3B -> decided (ff09347a...), then revision 4 -> profiled (2f40cb71...); and every Step 3B file is the registered executed one (identities.executed.files; step3b_pin.py by its canonical text)"
+  },
+  "content_sha256": "83d8bb22bbb9817f9b1aff7311e25831fb00162458669f48b9b04f9ad03fedcf",
+  "deadline_seconds": {
+    "ebm_lock": 1800.0,
+    "ebm_producer": 1800.0,
+    "glass_crossfit": 72508.47315035848,
+    "glass_router": 16084.823442849547,
+    "lr": 2815.9340078681557,
+    "mlp": 3993.884974986861,
+    "pool": 1800.0,
+    "request": 1800.0,
+    "rf_crossfit": 3823.137155586245,
+    "rf_router": 1800.0,
+    "stage3_block": 1800.0,
+    "xgb_lock": 1800.0,
+    "xgb_producer": 1800.0
+  },
+  "decision": {
+    "allocation_hours": 60.0,
+    "authentication": {
+      "authenticated": true,
+      "failures": []
+    },
+    "basis": "estimates projected from measured profile timings",
+    "composition": {
+      "base": {
+        "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b",
+        "run_id": "c3_20261210_160315"
+      },
+      "continuation": {
+        "code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197",
+        "content_sha256": "46e9384cb8df509a83f7fd163daf03f30acaec4dc3a09d1fa912ce9270c55cde",
+        "procedure": "pr47-step3a-glass-continuation 1.0.0",
+        "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+        "run_id": "c3_20261210_211310"
+      },
+      "retained": 32,
+      "superseded": [
+        [
+          "P2",
+          "glass_router"
+        ],
+        [
+          "P2",
+          "glass_crossfit"
+        ],
+        [
+          "P3",
+          "glass"
+        ]
+      ]
+    },
+    "deadline_seconds": {
+      "ebm_lock": 1800.0,
+      "ebm_producer": 1800.0,
+      "glass_crossfit": 72508.47315035848,
+      "glass_router": 16084.823442849547,
+      "lr": 2815.9340078681557,
+      "mlp": 3993.884974986861,
+      "pool": 1800.0,
+      "request": 1800.0,
+      "rf_crossfit": 3823.137155586245,
+      "rf_router": 1800.0,
+      "stage3_block": 1800.0,
+      "xgb_lock": 1800.0,
+      "xgb_producer": 1800.0
+    },
+    "design": "excluded_block",
+    "policy": {
+      "clearance": {
+        "cleared": true,
+        "profiled_workers": 2,
+        "reasons": [],
+        "serial_fits": 2,
+        "serial_phases": 28
+      },
+      "feasible": true,
+      "parallel_glass": true,
+      "reason": "all 2 profiled concurrent copies reproduced the serial step with complete evidence (2 GLASS fit(s), 28 CBC phases): up to 2 GLASS fits at a time, only beside each other (solver-only concurrency, the profiled workload)",
+      "solver_workers": 2
+    },
+    "projections": {
+      "economical": {
+        "cpu_hours": 57.46954275887339,
+        "makespan_hours": 29.774646744132152,
+        "with_recovery_hours": 37.21830843016519
+      },
+      "excluded_block": {
+        "cpu_hours": 79.44777375287075,
+        "makespan_hours": 40.450882911211714,
+        "with_recovery_hours": 50.563603639014644
+      }
+    },
+    "reason": "excluded_block fits the upstream budget",
+    "reconciliation": {
+      "authenticated": true,
+      "code": {
+        "added": [
+          "corrected_cascade/amendment.py",
+          "corrected_cascade/design.py",
+          "corrected_cascade/feasibility.py",
+          "corrected_cascade/glass_continuation.py",
+          "corrected_cascade/step3b.py",
+          "corrected_cascade/step3b_pin.py",
+          "corrected_cascade/streams.py"
+        ],
+        "base_code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152",
+        "changed": [
+          "corrected_cascade/__main__.py",
+          "corrected_cascade/registration.py",
+          "corrected_cascade/stage2.py",
+          "corrected_cascade/step3a.py"
+        ],
+        "current_code_sha256": "0aa81405877aeccfe355b3d8e61e6fb7680c9ede4935712501ec334cac775c4f",
+        "profiled_code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152"
+      },
+      "failures": [],
+      "reconciled_identity": {
+        "code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152",
+        "registration": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a"
+      },
+      "settings": {
+        "carry_amendment": [
+          "glass_crossfit",
+          "glass_router",
+          "rf_crossfit",
+          "rf_router"
+        ],
+        "retained_kinds": [
+          "pool",
+          "stage3_block",
+          "lr",
+          "ebm_lock",
+          "ebm_producer",
+          "mlp",
+          "rf_crossfit",
+          "rf_router",
+          "xgb_lock",
+          "xgb_producer"
+        ]
+      }
+    },
+    "request_seconds": 89.84753571428571,
+    "reserved_hours": 5.0,
+    "slowdown": {
+      "basis": {
+        "other": "measured (P3 LR, at the profiled W)",
+        "solver": "measured (P3 GLASS)"
+      },
+      "other": 1.03647354683743,
+      "solver": 1.0986959592697818
+    },
+    "sufficiency": {
+      "attempt_complete": true,
+      "disposition": "sufficient",
+      "problems": [],
+      "sufficient": true
+    },
+    "upstream_budget_hours": 55.0,
+    "workers": 2
+  },
+  "decision_sha256": "0be663e437d4de74a73be633e6b6a56f4e24e88ed66a501561f322d4927b2df7",
+  "design": "excluded_block",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "graph": {
+    "bundles_per_arm": {
+      "glass": 16,
+      "opaque": 16
+    },
+    "contexts": [
+      "full",
+      "outer_0",
+      "outer_1",
+      "outer_2",
+      "outer_3",
+      "outer_4",
+      "pair_0_1",
+      "pair_0_2",
+      "pair_0_3",
+      "pair_0_4",
+      "pair_1_2",
+      "pair_1_3",
+      "pair_1_4",
+      "pair_2_3",
+      "pair_2_4",
+      "pair_3_4"
+    ],
+    "design": "excluded_block",
+    "nodes": 192,
+    "nodes_by_kind": {
+      "ebm_lock": 16,
+      "ebm_producer": 16,
+      "glass_crossfit": 16,
+      "glass_router": 16,
+      "lr": 16,
+      "mlp": 16,
+      "pool": 16,
+      "rf_crossfit": 16,
+      "rf_router": 16,
+      "stage3_block": 16,
+      "xgb_lock": 16,
+      "xgb_producer": 16
+    },
+    "requests": 50,
+    "requests_by_arm": {
+      "glass": 25,
+      "opaque": 25
+    }
+  },
+  "identities": {
+    "decided": {
+      "code_sha256": "ff09347a90b2047ef18508a1c6078933efbe1a61fb4abdeae1e6c03a5192d197",
+      "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206"
+    },
+    "executed": {
+      "added_since_decided": [
+        "corrected_cascade/design.py",
+        "corrected_cascade/step3b.py",
+        "corrected_cascade/step3b_pin.py",
+        "corrected_cascade/streams.py"
+      ],
+      "changed_since_decided": {
+        "corrected_cascade/__main__.py": "1fbf1b52c46e53a1c906da008e78f127cf3291656a857c9e7529b3b1aa943364",
+        "corrected_cascade/step3a.py": "8b8dda127d7d3d7ffaeee19500baa289fe58ba0a3e8f55514e354745bc8c21d6"
+      },
+      "code_sha256": "0aa81405877aeccfe355b3d8e61e6fb7680c9ede4935712501ec334cac775c4f",
+      "registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+      "step3b_registration": {
+        "canonical_sha256": "119beaf921c8884642aa9d837d4293ecce2c446af90e666a26ff81aa11eb6c97",
+        "id": "pr47-step3b-producer-execution",
+        "version": "1.0.0"
+      }
+    },
+    "profiled": {
+      "code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152",
+      "registration": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a"
+    }
+  },
+  "limits": {
+    "deadline_seconds": {
+      "ebm_lock": 1800.0,
+      "ebm_producer": 1800.0,
+      "glass_crossfit": 72508.47315035848,
+      "glass_router": 16084.823442849547,
+      "lr": 2815.9340078681557,
+      "mlp": 3993.884974986861,
+      "pool": 1800.0,
+      "request": 1800.0,
+      "rf_crossfit": 3823.137155586245,
+      "rf_router": 1800.0,
+      "stage3_block": 1800.0,
+      "xgb_lock": 1800.0,
+      "xgb_producer": 1800.0
+    },
+    "solver_workers": 2,
+    "upstream_allocation_seconds": 198000.0,
+    "workers": 2
+  },
+  "procedure": "pr47-step3a-design-record 1.0.0",
+  "projection": {
+    "all": {
+      "economical": {
+        "cpu_hours": 57.46954275887339,
+        "makespan_hours": 29.774646744132152,
+        "with_recovery_hours": 37.21830843016519
+      },
+      "excluded_block": {
+        "cpu_hours": 79.44777375287075,
+        "makespan_hours": 40.450882911211714,
+        "with_recovery_hours": 50.563603639014644
+      }
+    },
+    "basis": "estimates projected from measured profile timings",
+    "cpu_hours": 79.44777375287075,
+    "makespan_hours": 40.450882911211714,
+    "with_recovery_hours": 50.563603639014644
+  },
+  "records": {
+    "base": {
+      "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b",
+      "run_id": "c3_20261210_160315"
+    },
+    "continuation": {
+      "content_sha256": "46e9384cb8df509a83f7fd163daf03f30acaec4dc3a09d1fa912ce9270c55cde",
+      "run_id": "c3_20261210_211310"
+    },
+    "feasibility": {
+      "content_sha256": "b4aabd5a56883ac9c142d0e4c11d0479801100f490b1bb551293d3af7ec3cd58",
+      "run_id": "c3_20261210_191912"
+    }
+  },
+  "request_seconds": 89.84753571428571,
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-11T07:04:49+00:00",
+    "notebook": "corrected_cascade --seal-design",
+    "run_id": "c3_20261210_230449",
+    "started_utc": "2026-12-11T07:04:49+00:00"
+  },
+  "seeds": {
+    "outer_blocks": 42
+  },
+  "slowdown": {
+    "basis": {
+      "other": "measured (P3 LR, at the profiled W)",
+      "solver": "measured (P3 GLASS)"
+    },
+    "other": 1.03647354683743,
+    "solver": 1.0986959592697818
+  },
+  "solver_policy": {
+    "clearance": {
+      "cleared": true,
+      "profiled_workers": 2,
+      "reasons": [],
+      "serial_fits": 2,
+      "serial_phases": 28
+    },
+    "parallel_glass": true,
+    "reason": "all 2 profiled concurrent copies reproduced the serial step with complete evidence (2 GLASS fit(s), 28 CBC phases): up to 2 GLASS fits at a time, only beside each other (solver-only concurrency, the profiled workload)",
+    "solver_only_concurrency": true,
+    "solver_workers": 2
+  },
+  "workers": 2
+}

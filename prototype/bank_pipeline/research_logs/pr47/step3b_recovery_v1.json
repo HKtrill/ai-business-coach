@@ -1,0 +1,918 @@
+{
+ "acceptance": [
+  "every authorized node completed under its recovery contract",
+  "the stream seal disposition complete (every node, stream, site and Stage 4 contract check)",
+  "original receipts, plan, session and failure records unchanged byte for byte",
+  "realized fits within the registered ledger bounds for every recovered node, with only authenticated R2 omissions added back and the exact identities met (recovery.ledger)",
+  "every recovery node admitted within the remaining upstream allocation; any overrun by nodes finishing after admission stopped is reported (allocation.overrun_seconds) and bounded by their deadlines"
+ ],
+ "base": {
+  "design_record": {
+   "content_sha256": "83d8bb22bbb9817f9b1aff7311e25831fb00162458669f48b9b04f9ad03fedcf",
+   "decision_code": "re-derived under the authenticated EXECUTED identity (design.historical_code); the recovery identity is authenticated separately for recovery contracts and execution",
+   "decision_sha256": "0be663e437d4de74a73be633e6b6a56f4e24e88ed66a501561f322d4927b2df7",
+   "run_id": "c3_20261210_230449"
+  },
+  "execution_registration": "422295005e5d6f21bf85dd6812118b606104d7fec0af033cd4e1351d90af6206",
+  "step3b_registration": {
+   "canonical_sha256": "119beaf921c8884642aa9d837d4293ecce2c446af90e666a26ff81aa11eb6c97",
+   "id": "pr47-step3b-producer-execution",
+   "version": "1.0.0"
+  }
+ },
+ "contracts": {
+  "fields": [
+   "node",
+   "original_contract_sha256",
+   "supplement",
+   "procedure",
+   "contract: the registered node or request contract under the recovery code with recovered parents' recovery digests (Merkle)"
+  ],
+  "format": "pr47.step3b.recovery_contract/1",
+  "original": "every original contract re-derives under the executed code before any recovery work"
+ },
+ "diagnosis": {
+  "common": "all four failures are GLASS solver outcomes inside otherwise valid fits: no lineage, data, isolation or code fault; every other node of both arms completed",
+  "pass1_infeasibility": {
+   "pair_1_2.glass_crossfit": {
+    "completed_folds_before": [],
+    "completed_folds_persisted": false,
+    "diagnostic": {
+     "best_single_npv_at_support_floor": 0.9489795918367347,
+     "binding": [
+      "no single rule reaches union NPV >= 19/20 with >= 125 rows",
+      "no candidate reaches the NPV floor at any support"
+     ],
+     "candidate_union": {
+      "npv": 0.9379990605918271,
+      "positives": 132,
+      "rows": 2129
+     },
+     "candidates": {
+      "after_dedup": 100,
+      "after_gates": 100,
+      "after_merge": 90,
+      "gate_rejected": 100,
+      "generated": 200
+     },
+     "constraints": {
+      "max_rules": 8,
+      "min_rules": 1,
+      "novelty_floor": [
+       0.2,
+       1
+      ],
+      "per_rule_gates": {
+       "max_coverage_pass1": null,
+       "max_coverage_pass2": null,
+       "max_precision_pass1": 1.0,
+       "max_precision_pass2": 1.0,
+       "max_recall_pass2": 0.35,
+       "max_subscriber_leakage_absolute_pass1": 800,
+       "max_subscriber_leakage_rate_pass1": 0.05,
+       "min_coverage_pass1": null,
+       "min_coverage_pass2": null,
+       "min_precision_pass1": 0.93,
+       "min_precision_pass2": 0.2,
+       "min_recall_pass2": 0.01
+      },
+      "union_leakage_cap": 212,
+      "union_npv_floor": "19/20",
+      "union_support_floor": 125
+     },
+     "fold_train": {
+      "label_fingerprint": "547c859a28cb",
+      "positives": 1773,
+      "rows": 15376
+     },
+     "largest_rule_meeting_npv_floor_rows": 0,
+     "npv_floor_probes": {
+      "0.90": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1982,
+       "union_rows": 2102
+      },
+      "0.92": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1982,
+       "union_rows": 2102
+      },
+      "0.93": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1982,
+       "union_rows": 2102
+      },
+      "0.94": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1982,
+       "union_rows": 2102
+      },
+      "0.945": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1964,
+       "union_rows": 2078
+      }
+     },
+     "positives": 1419,
+     "relaxations": {
+      "min_rules_1": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 5.216
+      },
+      "novelty_floor_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 5.271
+      },
+      "union_leakage_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 5.41
+      },
+      "union_npv_off": {
+       "feasible": true,
+       "seconds": 25.559,
+       "selected": {
+        "pass1": 2,
+        "pass2": 0
+       }
+      },
+      "union_support_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 4.675
+      }
+     },
+     "reproduced": true,
+     "rows": 12301,
+     "rules_meeting_npv_floor": 0,
+     "rules_meeting_support_floor": 90,
+     "seconds": 659.6,
+     "single_rules_meeting_every_union_floor": 0,
+     "top_candidates_by_npv": [
+      {
+       "npv": 0.9489795918367347,
+       "positives": 45,
+       "rows": 882
+      },
+      {
+       "npv": 0.9485458612975392,
+       "positives": 46,
+       "rows": 894
+      },
+      {
+       "npv": 0.9485380116959065,
+       "positives": 44,
+       "rows": 855
+      },
+      {
+       "npv": 0.9480812641083521,
+       "positives": 46,
+       "rows": 886
+      },
+      {
+       "npv": 0.9480401093892434,
+       "positives": 57,
+       "rows": 1097
+      },
+      {
+       "npv": 0.9480225988700565,
+       "positives": 46,
+       "rows": 885
+      }
+     ]
+    },
+    "failing_report": {
+     "candidates_after_gates": 100,
+     "candidates_after_merge": 90,
+     "max_rules": 8,
+     "min_rules": 1,
+     "union_indicators": 52,
+     "union_leakage_cap": 212,
+     "union_ratio_floor": "19/20",
+     "union_support_floor": 125
+    },
+    "fold": 0,
+    "fold_pass1": {
+     "state": "proven optimal",
+     "union_rows": 1286
+    },
+    "location": "fold 0, inner Pass 1 of inner fold 1 (OOF remainder)",
+    "node": "pair_1_2.glass_crossfit",
+    "proof": "Problem proven infeasible"
+   },
+   "pair_1_3.glass_crossfit": {
+    "completed_folds_before": [
+     0,
+     1,
+     2
+    ],
+    "completed_folds_persisted": false,
+    "diagnostic": {
+     "best_single_npv_at_support_floor": 0.9490586932447398,
+     "binding": [
+      "no single rule reaches union NPV >= 19/20 with >= 125 rows",
+      "no candidate reaches the NPV floor at any support"
+     ],
+     "candidate_union": {
+      "npv": 0.9277381723914453,
+      "positives": 223,
+      "rows": 3086
+     },
+     "candidates": {
+      "after_dedup": 100,
+      "after_gates": 100,
+      "after_merge": 86,
+      "gate_rejected": 100,
+      "generated": 200
+     },
+     "constraints": {
+      "max_rules": 8,
+      "min_rules": 1,
+      "novelty_floor": [
+       0.2,
+       1
+      ],
+      "per_rule_gates": {
+       "max_coverage_pass1": null,
+       "max_coverage_pass2": null,
+       "max_precision_pass1": 1.0,
+       "max_precision_pass2": 1.0,
+       "max_recall_pass2": 0.35,
+       "max_subscriber_leakage_absolute_pass1": 800,
+       "max_subscriber_leakage_rate_pass1": 0.05,
+       "min_coverage_pass1": null,
+       "min_coverage_pass2": null,
+       "min_precision_pass1": 0.93,
+       "min_precision_pass2": 0.2,
+       "min_recall_pass2": 0.01
+      },
+      "union_leakage_cap": 212,
+      "union_npv_floor": "19/20",
+      "union_support_floor": 125
+     },
+     "fold_train": {
+      "label_fingerprint": "d3e906df68ff",
+      "positives": 1772,
+      "rows": 15368
+     },
+     "largest_rule_meeting_npv_floor_rows": 0,
+     "npv_floor_probes": {
+      "0.90": {
+       "feasible": true,
+       "n_selected": 3,
+       "union_good": 2704,
+       "union_rows": 2882
+      },
+      "0.92": {
+       "feasible": true,
+       "n_selected": 3,
+       "union_good": 2704,
+       "union_rows": 2882
+      },
+      "0.93": {
+       "feasible": true,
+       "n_selected": 3,
+       "union_good": 2704,
+       "union_rows": 2882
+      },
+      "0.94": {
+       "feasible": true,
+       "n_selected": 3,
+       "union_good": 2696,
+       "union_rows": 2867
+      },
+      "0.945": {
+       "feasible": true,
+       "n_selected": 3,
+       "union_good": 2567,
+       "union_rows": 2716
+      }
+     },
+     "positives": 1417,
+     "relaxations": {
+      "min_rules_1": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 6.928
+      },
+      "novelty_floor_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 6.458
+      },
+      "union_leakage_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 5.7
+      },
+      "union_npv_off": {
+       "feasible": true,
+       "seconds": 35.946,
+       "selected": {
+        "pass1": 3,
+        "pass2": 0
+       }
+      },
+      "union_support_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 6.992
+      }
+     },
+     "reproduced": true,
+     "rows": 12294,
+     "rules_meeting_npv_floor": 0,
+     "rules_meeting_support_floor": 86,
+     "seconds": 641.7,
+     "single_rules_meeting_every_union_floor": 0,
+     "top_candidates_by_npv": [
+      {
+       "npv": 0.9490586932447398,
+       "positives": 46,
+       "rows": 903
+      },
+      {
+       "npv": 0.9483985765124555,
+       "positives": 58,
+       "rows": 1124
+      },
+      {
+       "npv": 0.9481641468682506,
+       "positives": 48,
+       "rows": 926
+      },
+      {
+       "npv": 0.9481555333998006,
+       "positives": 52,
+       "rows": 1003
+      },
+      {
+       "npv": 0.9470782800441014,
+       "positives": 48,
+       "rows": 907
+      },
+      {
+       "npv": 0.9469613259668508,
+       "positives": 48,
+       "rows": 905
+      }
+     ]
+    },
+    "failing_report": {
+     "candidates_after_gates": 100,
+     "candidates_after_merge": 86,
+     "max_rules": 8,
+     "min_rules": 1,
+     "union_indicators": 66,
+     "union_leakage_cap": 212,
+     "union_ratio_floor": "19/20",
+     "union_support_floor": 125
+    },
+    "fold": 3,
+    "fold_pass1": {
+     "state": "proven optimal",
+     "union_rows": 1261
+    },
+    "location": "fold 3, inner Pass 1 of inner fold 1 (OOF remainder)",
+    "node": "pair_1_3.glass_crossfit",
+    "proof": "Linear relaxation infeasible"
+   },
+   "pair_1_4.glass_crossfit": {
+    "completed_folds_before": [],
+    "completed_folds_persisted": false,
+    "diagnostic": {
+     "best_single_npv_at_support_floor": 0.9491525423728814,
+     "binding": [
+      "no single rule reaches union NPV >= 19/20 with >= 125 rows",
+      "no candidate reaches the NPV floor at any support"
+     ],
+     "candidate_union": {
+      "npv": 0.9277696437286481,
+      "positives": 148,
+      "rows": 2049
+     },
+     "candidates": {
+      "after_dedup": 100,
+      "after_gates": 100,
+      "after_merge": 93,
+      "gate_rejected": 100,
+      "generated": 200
+     },
+     "constraints": {
+      "max_rules": 8,
+      "min_rules": 1,
+      "novelty_floor": [
+       0.2,
+       1
+      ],
+      "per_rule_gates": {
+       "max_coverage_pass1": null,
+       "max_coverage_pass2": null,
+       "max_precision_pass1": 1.0,
+       "max_precision_pass2": 1.0,
+       "max_recall_pass2": 0.35,
+       "max_subscriber_leakage_absolute_pass1": 800,
+       "max_subscriber_leakage_rate_pass1": 0.05,
+       "min_coverage_pass1": null,
+       "min_coverage_pass2": null,
+       "min_precision_pass1": 0.93,
+       "min_precision_pass2": 0.2,
+       "min_recall_pass2": 0.01
+      },
+      "union_leakage_cap": 212,
+      "union_npv_floor": "19/20",
+      "union_support_floor": 125
+     },
+     "fold_train": {
+      "label_fingerprint": "91d4924a9220",
+      "positives": 1772,
+      "rows": 15205
+     },
+     "largest_rule_meeting_npv_floor_rows": 0,
+     "npv_floor_probes": {
+      "0.90": {
+       "feasible": true,
+       "n_selected": 5,
+       "union_good": 1861,
+       "union_rows": 2000
+      },
+      "0.92": {
+       "feasible": true,
+       "n_selected": 5,
+       "union_good": 1861,
+       "union_rows": 2000
+      },
+      "0.93": {
+       "feasible": true,
+       "n_selected": 5,
+       "union_good": 1861,
+       "union_rows": 2000
+      },
+      "0.94": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1759,
+       "union_rows": 1870
+      },
+      "0.945": {
+       "feasible": true,
+       "n_selected": 2,
+       "union_good": 1280,
+       "union_rows": 1353
+      }
+     },
+     "positives": 1418,
+     "relaxations": {
+      "min_rules_1": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - CBC returned no usable solution (stopped without an incumbent, or its incumbent failed validation) and the greedy fallback could not build a feasible selection.",
+       "seconds": 304.104
+      },
+      "novelty_floor_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 5.865
+      },
+      "union_leakage_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 121.354
+      },
+      "union_npv_off": {
+       "feasible": true,
+       "seconds": 67.019,
+       "selected": {
+        "pass1": 5,
+        "pass2": 0
+       }
+      },
+      "union_support_off": {
+       "feasible": false,
+       "message": "Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.",
+       "seconds": 145.919
+      }
+     },
+     "reproduced": true,
+     "rows": 12164,
+     "rules_meeting_npv_floor": 0,
+     "rules_meeting_support_floor": 93,
+     "seconds": 1754.9,
+     "single_rules_meeting_every_union_floor": 0,
+     "top_candidates_by_npv": [
+      {
+       "npv": 0.9491525423728814,
+       "positives": 42,
+       "rows": 826
+      },
+      {
+       "npv": 0.9481927710843373,
+       "positives": 43,
+       "rows": 830
+      },
+      {
+       "npv": 0.9476190476190476,
+       "positives": 44,
+       "rows": 840
+      },
+      {
+       "npv": 0.9474969474969475,
+       "positives": 43,
+       "rows": 819
+      },
+      {
+       "npv": 0.9467455621301775,
+       "positives": 45,
+       "rows": 845
+      },
+      {
+       "npv": 0.9466824644549763,
+       "positives": 45,
+       "rows": 844
+      }
+     ]
+    },
+    "failing_report": {
+     "candidates_after_gates": 100,
+     "candidates_after_merge": 93,
+     "max_rules": 8,
+     "min_rules": 1,
+     "union_indicators": 62,
+     "union_leakage_cap": 212,
+     "union_ratio_floor": "19/20",
+     "union_support_floor": 125
+    },
+    "fold": 0,
+    "fold_pass1": {
+     "state": "proven optimal",
+     "union_rows": 1881
+    },
+    "location": "fold 0, inner Pass 1 of inner fold 0 (OOF remainder)",
+    "node": "pair_1_4.glass_crossfit",
+    "proof": "Problem proven infeasible"
+   }
+  },
+  "router": {
+   "attempt": 1,
+   "cause": "time-limited CBC search (300 s per solve, -timeMode elapsed) on a large Pass 2 problem (98 candidates, 354 union indicators) under two concurrent solver workers: the incumbent a run reaches depends on wall-clock progress, so two identical fits returned different valid incumbents; neither is proven",
+   "distinctions": {
+    "frozen_inference": "not applicable to attempt 1: the rejected object was never persisted",
+    "mathematical_validity": "attempt 1's incumbent satisfies every hard constraint (independent validation); the repeat's union counts meet the floors, its validation was not retained",
+    "optimization_quality": "unproven, bounded: coverage >= 92.4% of the proven upper bound",
+    "retraining_reproducibility": "not exact (different rules) - expected of time-limited search"
+   },
+   "every_other_selection": "pass1 and the five inner Pass 1 selections proven optimal (both phases)",
+   "incumbent_recoverable_without_fitting": false,
+   "node": "outer_1.glass_router",
+   "not_the_cause": [
+    "no repeat error (error null)",
+    "no constraint violation in attempt 1: its incumbent passed the selector's independent validation in both phases (problems empty) and its union meets precision 3/10 (1771/5899 = 0.30022) and support 75 with 3 rules in [2, 8]; the repeat's recorded union counts also meet the floors (1763/5871 = 0.30029)",
+    "no missing evidence for attempt 1: CBC log status, objective, bound and gap recorded for both phases"
+   ],
+   "original": {
+    "phase1": {
+     "bound": 6352.0,
+     "bound_basis": "search",
+     "gap_abs": 550.0,
+     "gap_rel": 0.09479489831092727,
+     "objective": 5802.0,
+     "result": "Stopped on time limit",
+     "source": "cbc_log"
+    },
+    "phase2": {
+     "bound": -1731.0234,
+     "bound_basis": "search",
+     "gap_abs": 579.0702000000001,
+     "gap_rel": 0.25066958325844463,
+     "objective": -2310.0936,
+     "result": "Stopped on time limit",
+     "source": "cbc_log"
+    },
+    "phase_problems": [
+     [],
+     []
+    ],
+    "rules": [
+     5852,
+     5955,
+     5919
+    ],
+    "union_good": 1771,
+    "union_rows": 5899
+   },
+   "quality": {
+    "bound_gap": 0.071316,
+    "coverage": 5899,
+    "instability": 0.004408,
+    "phase1_bound": 6352.0,
+    "phase2_gap_rel": 0.25066958325844463,
+    "reading": "objective-stable: the two incumbents differ by 28 rows (0.44% of the bound) and both are within 7.6% of CBC's upper bound 6,352; the identities differ, the optimization quality does not materially",
+    "repeat_bound_gap": 0.075724,
+    "repeat_coverage": 5871
+   },
+   "registered_status": "valid_unproven_undocumented",
+   "repeat": {
+    "error": null,
+    "lexicographic_guarantee": "UNPROVEN",
+    "rules": [
+     5896,
+     5737,
+     6361
+    ],
+    "union_good": 1763,
+    "union_rows": 5871
+   },
+   "repeat_evidence": "the registered M3 record keeps only the repeat's source, rule ids, union counts and guarantee: its phase states, CBC log, validation results and the problem it solved were not retained, so the repeat's validity and its comparability with attempt 1 (the Pass 2 remainder depends on the inner Pass 1 selections) cannot be authenticated from the historical evidence",
+   "selection": "pass2 (SUBSCRIBE) on the out-of-fit remainder (22,738 rows, 2,802 positives)",
+   "supplement_verdict_on_attempt_1": {
+    "basis": "retrospective diagnosis from historical evidence (never an acceptance)",
+    "bound_gap": 0.071316,
+    "instability": 0.004408,
+    "not_authenticated": [
+     "the repeat's solver states, logs, validation results and problem fingerprint were not retained (historical M3 summary): retrospective diagnosis only"
+    ],
+    "numbers_within_r1": true,
+    "reading": "attempt 1's numbers lie inside R1's thresholds, but R1 could not accept it: the repeat's solver and validation evidence and problem fingerprint were not retained; only a newly recovered fit whose repeat evidence is retained in full can be accepted under R1",
+    "repeat_bound_gap": 0.075724
+   },
+   "why_not": "NotAccepted is raised before the store writes outputs: attempt 1 left only its failure record. The record keeps the Pass 1 rule segments but only the Pass 2 rule ids, which index candidates generated inside the fit; serving the incumbent would need the fit's candidate pool, i.e. fitting again",
+   "why_rejected": "the frozen glass_record_reproduction requires the identical source, rule ids in order and union counts; the repeat chose other rules [5896, 5737, 6361] with 5,871 rows instead of [5852, 5955, 5919] with 5,899 rows, so the incumbent stayed undocumented and M4 refused it"
+  }
+ },
+ "execution": {
+  "allocation": "charged against the same 198,000 s upstream allocation: remaining = 198,000 - Step 3B session seconds - recovery session seconds; nothing is added. The scheduler enforces it as an ADMISSION limit: no node starts once it is spent, but a node already running finishes or meets its per-kind deadline, so used seconds can exceed 198,000 s by at most the remaining deadline of the nodes then running; the overrun is reported (progress and seal: allocation.overrun_seconds)",
+  "authorized": [
+   "outer_1.glass_router",
+   "pair_1_2.glass_crossfit",
+   "pair_1_3.glass_crossfit",
+   "pair_1_4.glass_crossfit",
+   "outer_1.glass.score_b1",
+   "pair_1_2.ebm_lock",
+   "pair_1_2.ebm_producer",
+   "pair_1_2.glass.score_b1",
+   "pair_1_2.glass.score_b2",
+   "pair_1_3.ebm_lock",
+   "pair_1_3.ebm_producer",
+   "pair_1_3.glass.score_b1",
+   "pair_1_3.glass.score_b3",
+   "pair_1_4.ebm_lock",
+   "pair_1_4.ebm_producer",
+   "pair_1_4.glass.score_b1",
+   "pair_1_4.glass.score_b4"
+  ],
+  "crossfit_reuse": "completed folds of a failed cross-fit were never persisted (outputs are written only when the whole node completes); the affected cross-fit node is rerun, its completed upstream producers are reused",
+  "entry": "python -m corrected_cascade --recover c3_20261211_013655",
+  "limits": "the design record's: W 2, solver workers 2, per-kind deadlines",
+  "namespace": {
+   "heartbeat": "step3b_recovery_progress.json (Git-ignored)",
+   "outputs": "recovery/<slug>/",
+   "plan": "recovery_plan.json",
+   "receipts": "recovered_<slug>.json",
+   "sessions": "recovery_session_<k>.json"
+  },
+  "ordinary_resume": "refused once the recovery is planned",
+  "procedures": {
+   "glass_crossfit": [
+    "R2 empty Pass 1 on a proven-infeasible Pass 1 selection",
+    "R1 bounded incumbent"
+   ],
+   "glass_router": [
+    "R2 empty Pass 1 on a proven-infeasible Pass 1 selection",
+    "R1 bounded incumbent",
+    "frozen-artifact round-trip routing check"
+   ]
+  }
+ },
+ "id": "pr47-step3b-recovery",
+ "identities": {
+  "executed": {
+   "changed": {
+    "corrected_cascade/__main__.py": "eaee3a29d7abc46aa8c8a5ff9998debd84747af778181262993308c1dae0eb82",
+    "corrected_cascade/design.py": "d3fba674ceb98b6570efde932e6c28c090ce0b6954d0d909243416c43cb8e36a",
+    "corrected_cascade/step3b.py": "affd340c602b3c1142c3172135829f7b08570f530c7c4c77814a4d16adc932d2",
+    "corrected_cascade/streams.py": "25e633995ca455bada6efc71eb9f1b7207ea759e20906431835ea3667c5c8d1e"
+   },
+   "rule": "substituting these executed digests and leaving out the added recovery files reproduces the executed code identity"
+  },
+  "executed_code_sha256": "0aa81405877aeccfe355b3d8e61e6fb7680c9ede4935712501ec334cac775c4f",
+  "layers": "recovery -> executed (0aa81405...) -> decided (ff09347a...) -> profiled (2f40cb71...)",
+  "recovery": {
+   "added": [
+    "corrected_cascade/recovery.py",
+    "corrected_cascade/recovery_diagnostics.py",
+    "corrected_cascade/recovery_pin.py"
+   ],
+   "files": {
+    "corrected_cascade/__main__.py": "e970480de118c15dfd6fe888f6924e473913d22df0d763f1b3bc84ff45c41500",
+    "corrected_cascade/design.py": "760adff6c8331858ef31109d3c5bfacbec41503709efce27647a85bf8239b38b",
+    "corrected_cascade/recovery.py": "06279cc2ad6c444e1d4fd6aa7b7cac3de447ffeeca4c2e8f4e0de3737eaf0ae3",
+    "corrected_cascade/recovery_diagnostics.py": "9908d73ac8fead2bc87608a32c1030a718f16d7ee54f5b21e9f907898e9172d1",
+    "corrected_cascade/step3b.py": "a9cb6881d945603c1ad1e348b561e2425e6d94965dd7a43795da3158faaaca75",
+    "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4"
+   },
+   "pin": {
+    "file": "corrected_cascade/recovery_pin.py",
+    "rule": "holds only this registration's canonical SHA-256 (no circular hash)"
+   }
+  },
+  "tree": {
+   "added": {
+    "tests/corrected_cascade/test_step3b_recovery.py": "3d9325482adb5b72a98892036a0ca0e988cfd25efd0d44d597bae0c0d245afdf"
+   },
+   "recorded_by_the_run": {
+    "files_sha256_lf": {
+     "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+     "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+     "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+     "code_sha256": "0e97734d41273bb7e36c94fb70d708494d418a4d0d401ddf684031f4a207ec29",
+     "definition": "upstream_regeneration.records.code_identity",
+     "files": 591
+    },
+    "uncommitted_tracked_changes": true
+   },
+   "rule": "the run's plan records the repository-wide tree identity (research_records.code_identity; roots exclude corrected_cascade); the recovery adds only these files to it. RecoveryStore.reopen requires HEAD, the uncommitted flag and the plan's code files exactly, the environment exactly, and the tree recomputed without these files (each at its registered digest) to equal the recorded tree; NodeStore.reopen stays strict for every ordinary run. Records the recovery writes carry the current (recovery) identity"
+  }
+ },
+ "ledger": {
+  "exact": [
+   "metered infeasible CBC phases = infeasible phases the reports record",
+   "metered CBC phases = phases the selection reports record (fit and retained repeat)",
+   "metered rule selections = the reports of the fits and retained repeats",
+   "metered GLASS fits = first fits + M3 repeats",
+   "every M3 repeat has its reports retained"
+  ],
+  "ordinary_selections": "never excused: a non-R2 shortfall stays outside the registered bounds",
+  "r2": "a proof of infeasibility ends a selection early: a CBC proof omits Phase 2 (1 phase), a candidate shortfall proof omits both (2); only these AUTHENTICATED omissions (R2-marked proven reports of the fit or of its retained repeat) are added back to the metered CBC phases before the registered bounds apply",
+  "registered": "every recovered node is held to the registered per-kind bounds [fixed, fixed + conditional] (graph.expand, unchanged); the historical graph ledger and the 225 original receipts are reconciled exactly as before",
+  "separate": {
+   "additional_workload": "the recovered nodes' metered calls against the sum of their registered bounds (seal: recovery.ledger)",
+   "conditional_m3_repeats": "metered in the recovered receipts, counted apart",
+   "original_failed_attempts": "derived from the four failure records (unmetered; their wall time is in the Step 3B session seconds)",
+   "recovered_first_fits": "metered in the recovered receipts"
+  }
+ },
+ "limitations": [
+  "R1 thresholds (10% bound gap, 1% instability) were set after seeing the router's evidence; they use solver evidence only, never predictive outcomes",
+  "a recovered GLASS fit is a new time-limited search: its incumbent may differ from attempt 1's and may itself fail R1 (then it stays failed; no further automatic retry)",
+  "R2 changes the OOF remainder construction only where a Pass 1 proof exists; the served router's own Pass 1 is non-empty in every observed case",
+  "recovered artifacts are new fits under the recovery identity, never relabelled originals",
+  "R1 needs a repeat whose Phase 2 is usable: a repeat whose Phase 2 ends without a solution (as can happen at the 300 s limit) leaves the node failed",
+  "the problem fingerprint authenticates comparability; if a time-limited inner Pass 1 makes the repeat's Pass 2 remainder differ, R1 refuses (no shared bound) and the node stays failed",
+  "the allocation is an admission limit; a node admitted before it is spent may finish after it"
+ ],
+ "protocol": {
+  "R1": {
+   "accept_if": [
+    "the selection is an ILP incumbent (source ilp) whose Phase 1 ended as a CBC time-limit stop (state feasible_unproven, sol_status 2, log result 'Stopped on time limit') with a finite search bound and incumbent objective",
+    "the selector's in-process independent validation reported no problem in either phase",
+    "its recorded union meets the rule-count range, union ratio floor and union support floor, and the frozen recount of the evidence (selection_records) supports it",
+    "bound gap (bound - coverage) / bound <= 1/10",
+    "the identical repeat raised no error and its FULL selection report is retained beside the M3 summary (recovery_repeat) and equals that summary on source, rule ids and union counts",
+    "the repeat is itself a validated ILP selection with authenticated evidence of both phases: Phase 1 a CBC time-limit incumbent (feasible_unproven, sol_status 2, 'Stopped on time limit') or a proven optimum (proven_optimal, sol_status 1, 'Optimal solution found'); Phase 2 a usable solution (proven_optimal or feasible_unproven); no validation problem in either phase; the same constraints as the fit",
+    "the fit and the repeat solved the SAME problem: equal problem fingerprints (selection population incl. row index and labels, candidate contract incl. every candidate's definition, metrics and covered rows, constraints and selector configuration), recorded by the recovery hook; only then is the fit's bound shared, and neither coverage may exceed either run's bound (or the repeat's proven optimum)",
+    "the repeat meets the same floors with bound gap <= 1/10 against the shared bound",
+    "instability |coverage - repeat coverage| / bound <= 1/100",
+    "the fitted rules recount to the reported union on the population they were selected on and keep the novelty floor (artifact check), and the frozen serving router routes its fitting rows identically after a serialisation round trip"
+   ],
+   "applies_to": "a selection whose registered status is valid_unproven_undocumented",
+   "artifact": "the FIRST fit; the repeat is evidence only and is never substituted",
+   "name": "valid_unproven_bounded",
+   "never": [
+    "a selection without a CBC log bound",
+    "a greedy fallback (keeps its review rule)",
+    "a rejected incumbent",
+    "an incumbent whose repeat raised",
+    "a repeat whose solver or validation evidence is incomplete, not authenticated or invalid (e.g. a no_solution phase or validation problems)",
+    "a repeat that solved a different problem (another population, candidate set or constraint)"
+   ],
+   "phase2": "its state is gated (a usable proven or time-limited solution, no validation problem, in the fit and in the repeat); its gap is recorded, not gated: Phase 2 only breaks ties among selections with the locked coverage",
+   "retrospective": "historical evidence that kept only the repeat's summary yields a retrospective diagnosis of the numbers (numbers_within_r1), never an acceptance"
+  },
+  "R2": {
+   "applies_to": "a Pass 1 selection (fold, router or inner) PROVEN infeasible",
+   "name": "pass1_empty_no_decision",
+   "never": [
+    "an unproven failure (no solution, greedy failure)",
+    "a feasible selection",
+    "a lowered floor or relaxed constraint"
+   ],
+   "representation": "not a rule portfolio: the key's registered status stays proven_infeasible and the supplement maps it to pass1_empty_no_decision only if the report carries the proof and the disposition and the evidence recount routes zero rows",
+   "rule": "the selection returns no rule; its report keeps the original infeasibility proof and adds disposition 'empty_no_decision'; Pass 1 issues no negative decision for those rows, every row stays in the Pass 2 population, Pass 2 keeps every registered constraint, unresolved rows abstain to Stage 3"
+  },
+  "statuses": {
+   "accepted": [
+    "valid_optimal",
+    "valid_unproven_documented",
+    "fallback_accepted_after_review",
+    "pass1_empty_no_decision",
+    "valid_unproven_bounded"
+   ],
+   "order": [
+    "fit_time_invalid",
+    "proven_infeasible",
+    "no_feasible_solution",
+    "insufficient_population_or_support",
+    "fallback_unreviewed",
+    "valid_unproven_undocumented",
+    "pass1_empty_no_decision",
+    "valid_unproven_bounded",
+    "fallback_accepted_after_review",
+    "valid_unproven_documented",
+    "valid_optimal"
+   ],
+   "rule": "most severe selection wins; the registered status is kept whenever it is accepted; a stop, an incomplete or contradicted record or any other status is never changed"
+  },
+  "unchanged": [
+   "min_pass1_rules 1 and every union floor, cap, novelty and reuse limit",
+   "the solver, its 300 s time limit and the M3 repeat",
+   "the excluded-block design",
+   "W 2 with solver-only concurrency at 2",
+   "the registered deadlines",
+   "every other node kind"
+  ]
+ },
+ "question": "Resolve the four GLASS failures of the authoritative Step 3B run and their thirteen blocked dependants without repeating completed work, under conditional rules that keep the registered procedure wherever it succeeds",
+ "scope": {
+  "blocked": [
+   "outer_1.glass.score_b1",
+   "pair_1_2.ebm_lock",
+   "pair_1_2.ebm_producer",
+   "pair_1_2.glass.score_b1",
+   "pair_1_2.glass.score_b2",
+   "pair_1_3.ebm_lock",
+   "pair_1_3.ebm_producer",
+   "pair_1_3.glass.score_b1",
+   "pair_1_3.glass.score_b3",
+   "pair_1_4.ebm_lock",
+   "pair_1_4.ebm_producer",
+   "pair_1_4.glass.score_b1",
+   "pair_1_4.glass.score_b4"
+  ],
+  "completed": 225,
+  "failed": [
+   "outer_1.glass_router",
+   "pair_1_2.glass_crossfit",
+   "pair_1_3.glass_crossfit",
+   "pair_1_4.glass_crossfit"
+  ],
+  "failures": {
+   "outer_1.glass_router": "983811310315564e3240c6fc146a2bd64bae5cd62d02375599c5389639936ab5",
+   "pair_1_2.glass_crossfit": "a9e42102267b3cd089981b3b33c7486f42fdf2112ee36e874e3acaf41ac0580b",
+   "pair_1_3.glass_crossfit": "cb3eb2b61748a330dec18fc9eccf5205185a2afd1dd43e61f6ae2047721767be",
+   "pair_1_4.glass_crossfit": "b62c2eef1f31ecf388535322744eb0c190751d8b15951be23788b8c371be2d54"
+  },
+  "plan_content_sha256": "1b69a57f80c3d5cd2a91e515c42b5b96a7ef4c618d4fea6b18897f247a025fee",
+  "receipts_sha256": "dd8826ad4516605a4bfb80cf8271f758aac232df09118884c4e4cab72d5cd212",
+  "rule": "only these 17 nodes may execute; every other node's receipt (225) is reused as a verified cache hit and never re-executed; the failed nodes' attempt-1 records stay where they are",
+  "run_id": "c3_20261211_013655",
+  "session_1_content_sha256": "74c99e713869ef99ecaa362c951d77088329ba9ac6a423f85da9076b83f2fca9"
+ },
+ "seal": {
+  "authenticates": [
+   "original nodes against their plan contracts",
+   "recovered nodes against their recovery contracts",
+   "original files byte for byte (recovery plan record)"
+  ],
+  "provenance": "every node, stream and OOF stream: original or recovered; sites list recovered streams",
+  "settled": "recovery progress next step seal or review"
+ },
+ "status": "registered supplement; authoritative recovery pending on Windows",
+ "version": "1.0.3",
+ "workload": {
+  "crossfit": "3 GLASS cross-fits x 5 folds (each fit + an M3 repeat when unproven)",
+  "downstream": "3 EBM locks, 3 EBM producers, 7 requests",
+  "estimate_hours": "about 6 to 8 wall hours at W 2 (two cross-fits side by side, then the third with the router), well inside the 22.88 h left",
+  "observed": {
+   "ebm_lock": {
+    "seconds": 3406.802
+   },
+   "ebm_producer": {
+    "seconds": 184.915
+   },
+   "glass_crossfit": {
+    "completed_nodes": 13,
+    "mean_seconds": 10863.0,
+    "seconds": 141219.084
+   },
+   "glass_router": {
+    "completed_nodes": 15,
+    "mean_seconds": 2228.2,
+    "seconds": 33423.019
+   },
+   "request": {
+    "seconds": 471.882
+   },
+   "source": "the run's progress record (receipts' node seconds by kind)"
+  },
+  "router": "1 GLASS router fit + its M3 repeat"
+ }
+}

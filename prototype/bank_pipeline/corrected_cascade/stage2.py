@@ -6,7 +6,11 @@ Both two-pass routers on the corrected ordered bins (``stage2-router-bins``
 
 Settings are the PR 38 primary (``stage2_crossfit.runner.primary_settings``):
 GLASS ``pass2_population="oof_remainder"`` with five Pass 1 inner folds and
-nested fold rankers; RF ``eligibility="nested_t1"``. Only two things change:
+nested fold rankers; RF ``eligibility="nested_t1"``. The registered Step 2B
+GLASS amendment (``corrected_cascade.amendment``, Step 3A revision 4) sets
+``min_pass1_rules`` 2 -> 1 for every corrected GLASS fit; every other setting,
+union obligation and the solver are the primary's. Only two things change
+in the fitting itself:
 
 * the bins: ``FittingPool.router_engineer()`` builds them from the context
   ``H ∪ fitting rows`` (``Stage2AsOfEngineer``) instead of ``engineer_features``;
@@ -42,10 +46,14 @@ def _quiet(verbose: bool):
 
 
 def settings(verbose: bool = False):
-    """The PR 38 primary router settings (configs and identities; the inner provider is replaced)."""
+    """
+    The PR 38 primary router settings with the registered GLASS amendment applied (``amendment.amended``); the
+    inner provider is replaced. The PR 38 primary itself (``runner.primary_settings``) is unchanged.
+    """
     from stage2_crossfit import runner
+    from . import amendment
     with _quiet(verbose):
-        return runner.primary_settings()
+        return amendment.amended(runner.primary_settings())
 
 
 def split_fingerprint(pool: FittingPool) -> str:
