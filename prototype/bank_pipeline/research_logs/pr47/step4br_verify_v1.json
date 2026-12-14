@@ -1,0 +1,12 @@
+{
+  "contract": "Verify only. Ignore feature_seconds as before. Each GLASS additive_error must independently satisfy the existing absolute reconstruction bound. Compare GLASS rule conditions within each conjunction as exact unordered pairs with multiplicity. Preserve every other canonical value, list order, rule priority and fixture channel exactly. Charge failed Verify and all continuation sessions. No fitting.",
+  "failed_verify": "c4_20261213_181622",
+  "files": {
+    "corrected_stage4/test_verify4b.py": "ab7fd79131c3732bb8f36c07a5f632f400d7b4fa3e6cfc301c356e34d2d59531",
+    "corrected_stage4/verify4b.py": "be1d51af9497ba8dca37ca0ff76ad3e09c7f1f1615757f1ec6ba0bf77db35bed"
+  },
+  "limit": 1e-09,
+  "recover": "c4_20261213_181405",
+  "recover_end": "b3918eee7075e2a58ca5e6a12a349a771b46494e992485960f580903310c705b",
+  "recovery": "c78e2f23b263aeb8d8d71429d7d2b71ee86a019528f642541d4d5215cdb84c98"
+}

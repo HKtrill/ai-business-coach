@@ -15,3 +15,11 @@
 */recovered_*.json.sha256
 */step3b_recovery_progress.json
 */step3b_recovery_progress.json.tmp
+# Commit 4 Step 4A (pr47-step4a-decision-stages): the fitted models, the fitting-side and outer arrays are bound by SHA-256 in the tracked step4a records; the journal and heartbeat are rewritten during a session.
+*/step4a_models.joblib
+*/step4a_*.partial
+*/step4a_inner.npz
+*/step4a_outer.npz
+*/step4a_journal.jsonl
+*/step4a_progress.json
+*/step4a_progress.json.tmp

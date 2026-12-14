@@ -1,0 +1,52 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/test_verify4b.py": "ab7fd79131c3732bb8f36c07a5f632f400d7b4fa3e6cfc301c356e34d2d59531",
+      "corrected_stage4/verify4b.py": "be1d51af9497ba8dca37ca0ff76ad3e09c7f1f1615757f1ec6ba0bf77db35bed"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "15a8427a6d099a88fbf740406dd8b7c89a59b1e150f5eeed2f53fdc9ab35c34a",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "failed_end": "8c6a472127ebec00bb9a26d817895f4dc6005103a81eec3dfa0fde9fbd8047be",
+  "failed_seconds": 14.810905900027137,
+  "failed_verify": "c4_20261213_181622",
+  "format": "pr42.research_record/1",
+  "prior": "8c6a472127ebec00bb9a26d817895f4dc6005103a81eec3dfa0fde9fbd8047be",
+  "recovery": "c4_20261213_181405",
+  "recovery_end": "b3918eee7075e2a58ca5e6a12a349a771b46494e992485960f580903310c705b",
+  "registration": "73eaf046de798b46cfddcb3ce9b37eba3b02c601dc298efbce8553a4a0b1ec97",
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-14T02:26:48+00:00",
+    "notebook": "corrected_stage4/verify4b.py",
+    "run_id": "c4_20261213_182647",
+    "started_utc": "2026-12-14T02:26:47+00:00"
+  },
+  "seeds": {}
+}

@@ -1,0 +1,73 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+      "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+      "corrected_stage4/pin.py": "74536a78885fc8f8f6fa499617152ab77e0d7f1cfdb4562ea69cf6c64f6db522",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "993c396a6b939219e3c590f3dff5e9dcd14ccf759a6cd74fad7a47c6fbe972c1",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 594
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "a5bada3047c0890fb441fa6e72cc72a185b7cec56ae9c12b76ae941e01690ad7",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evaluation_seconds": 45.30192400002852,
+  "events": [],
+  "format": "pr42.research_record/1",
+  "phase": "evaluation",
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-13T23:26:28+00:00",
+    "notebook": "corrected_stage4/step4a.py",
+    "run_id": "c4_20261213_152316",
+    "started_utc": "2026-12-13T23:23:16+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_folds": 42,
+    "meta": 42
+  },
+  "session": {
+    "id": "2026-12-13T23:23:16+00:00",
+    "seconds": 192.1858024999965
+  },
+  "status": "complete",
+  "warnings": {
+    "count": 0,
+    "distinct": []
+  }
+}

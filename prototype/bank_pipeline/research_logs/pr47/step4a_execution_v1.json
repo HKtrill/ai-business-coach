@@ -1,0 +1,466 @@
+{
+  "id": "pr47-step4a-decision-stages",
+  "version": "1.0.0",
+  "status": "prospective: registered before any Stage 4 fit, outer score or outer outcome of the corrected streams exists; the sealed Step 3B streams' outer labels have not been read for Stage 4",
+  "question": "Fit the corrected Stage 4 decision stages of both arms on the sealed Step 3B streams, lock every classifier cut, reliability mapping and review policy on fitting rows, then score and evaluate the outer rows once, under the registered PR 45/46 procedures, endpoints and safeguards.",
+  "base": {
+    "commit": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "branch": "pr-47-corrected-cascade-integration",
+    "roadmap": "documentation/research_roadmap.md, Commit 4 Step 4A"
+  },
+  "governing": {
+    "rule": "Every endpoint, margin, comparison role, uncertainty procedure, multiplicity treatment and safeguard is the registered PR 45/46 or PR 47 Commit 1 one. This file adds only what the corrected streams require: the corrected sites, the fit-local lineage on them, the one conditional OPAQUE challenger, the families' slot lists without the PR 46 rows that do not apply, and the ledger.",
+    "protocol": "1.0.1 (arbiter_refinement.verdict)",
+    "comparison_amendment": "1.1.0 (unchanged)",
+    "commit5": "Commit 5 adjudicates; nothing here adopts, freezes, deploys or touches the test split"
+  },
+  "parents": {
+    "seal": {
+      "run_id": "c3_20261211_013655",
+      "disposition": "complete",
+      "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+      "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+      "reader": "corrected_cascade.streams.Streams (record sidecar and content digest, archive SHA-256 and every array digest); fitting labels only through Streams.fitting_labels"
+    },
+    "meta_proposals": {
+      "run_id": "c2_20261125_142638",
+      "record": "nested_references",
+      "path": "procedures.blackbox.meta_xgb.candidates",
+      "rule": "equal to stage4_nested.draw_proposals(MetaXGBEstimator(random_state=42, n_jobs=1)), checked at every load"
+    },
+    "files": {
+      "research_logs/pr47/step3b_execution_v1.json": "3b19e7b85bdff7b90df5c51672d90a2d2406c9d2493e4f211690d0bef8e401ad",
+      "research_logs/pr47/step3b_recovery_v1.json": "c230a46a915daf93c9e3468178c8958b7e2dd6be9f965fec4bd8b7ee8a2866fb",
+      "research_logs/pr47/step3a_execution_v1_r4.json": "e1b5b1762be56fb03e1f4a48e5e517321419b912548fe7a7258fc6618aecfc78",
+      "research_logs/pr47/development_comparisons_v1.json": "9270b8ca6eabc8bc522ffcfd419dffa107697e3f8863afb14441332d33e42ec3",
+      "research_logs/pr47/asof_feature_contract_v1.json": "8efd643296a7cd761e46d9a22407d129724b34619ab488f2974fa1ae8fb09c21",
+      "research_logs/pr47/step2b_procedures_v1.json": "7d0310fd1824e6b296c7758e81113b6035e4dcc9d4d9777394eb210c070dd6d7",
+      "research_logs/pr47/step2b_glass_amendment_v1.json": "7e2e0f1768c740ce72ae0593c5c2f141547d42a5428da0d430a91849c3baa763",
+      "research_logs/pr47/c3_20261211_013655/step3b_streams.json": "b3a22920aff4ffcbad1b7ead22d94e5340c22dd7db228f95d541b10eaa3ead0d",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr46/comparison_amendment_v1_1.json": "feb5665393dd605df94bfba3035c49fd78dec315f7cc6654c42c7b9a7951f4ce",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr46/c2_20261205_190212/decision_table.json": "66dca3d7b2e809e0a63899fc142095c55bda9fddf73e41682b52d5d02d902298",
+      "research_logs/pr43/c2_20261125_142638/nested_references.json": "e7374f2daef17a9686cdba28ddc5216f79c3c89d77b81019e97095ac84f81883"
+    },
+    "rule": "parents are read at their LF SHA-256 and never rewritten (historical records byte-for-byte)"
+  },
+  "scope": {
+    "sites": "the five outer folds of each arm (glass.fold0..4, opaque.fold0..4)",
+    "not_in_step4a": [
+      "the final site (five outer streams): Step 4B's registered full-training procedure",
+      "raw-input end-to-end execution, freezing, reload replay and inference benchmarking (Step 4B)",
+      "Commit 5 baselines, P1-P4 evaluation and system comparisons",
+      "the test split",
+      "new candidates, searches or symbolic-router features",
+      "any upstream refit (no Step 3B producer is refitted; consumers read sealed streams)"
+    ],
+    "streams": {
+      "fitting": "fold k: block j != k from producers pair(min(k, j), max(k, j)) (pair-excluded)",
+      "outer": "fold k: block k from producers outer_k (four-block bundle)",
+      "final": "the five outer streams (Step 4B only)",
+      "full": "full-population producers: Step 4B integration only",
+      "stage3_oof": "Stage 3 internal selection-lock OOF streams: not Stage 4 inputs, never read"
+    }
+  },
+  "populations": {
+    "rule": "fold k: the fitting streams' eligible rows (Step 3A populations.stage4.excluded_block); outer: block k rows eligible under outer_k",
+    "folds": {
+      "0": {
+        "fit_rows": 25219,
+        "fit_positives": 2955,
+        "outer": 6406
+      },
+      "1": {
+        "fit_rows": 25423,
+        "fit_positives": 2950,
+        "outer": 6413
+      },
+      "2": {
+        "fit_rows": 25498,
+        "fit_positives": 2953,
+        "outer": 6399
+      },
+      "3": {
+        "fit_rows": 25487,
+        "fit_positives": 2951,
+        "outer": 6410
+      },
+      "4": {
+        "fit_rows": 25296,
+        "fit_positives": 2949,
+        "outer": 6405
+      }
+    },
+    "outer_rows": 32033,
+    "common": "both arms share every fitting and outer row and label (checked); the common outer rows are the Commit 1 corrected_outer population",
+    "closed": "the previously exposed test population is never loaded (corrected_cascade.execution.training_population reads the 32,950 training rows only)"
+  },
+  "design": {
+    "nesting": "recursive Stage 4 nesting (Step 3A stage4_plan.nesting.preferred): the PR 45 inner plan rebuilt on each fold's Stage 4 fitting rows (FoldPlan.build(y_F, 3, 42), shared by both arms); classifier calls for risk targets from inner fits and single-fold subfits that exclude the row; risk estimates for policy locks from inner risk fits that exclude the row; outer refits on all fitting rows",
+    "fallback_rule": {
+      "rule": "Step 3A stage4_plan.nesting.fallback: the disjoint StratifiedKFold(4) split only if the registered tree is projected above the Stage 4 reserve, decided before any outcome",
+      "projection_hours": 0.98,
+      "reserve_hours": 2.5,
+      "decision": "not triggered: the recursive plan applies",
+      "economical_design": "the Step 3A 'economical' design is the upstream alternative the decision did not select (excluded_block was executed); it has no downstream role"
+    },
+    "upstream": "no recursive upstream refitting: no Stage 1-3 producer is fitted in Step 4A",
+    "isolation": {
+      "direct": "no reliability target in its own classifier fit; no fold-k outer row or label in any fold-k fit, cut, selection, calibration or lock",
+      "outer_labels": "held behind a guard (step4a.Labels) that raises before the locks and outer scores records are sealed; released bound to both digests",
+      "indirect": "Step 3A designs.isolation.indirect: block j's fitting stream comes from producers fitted on blocks outside {k, j} whose own streams train the same Stage 4 (within-pool stacking dependence, disclosed, not removed); the reliability lineage adds the PR 46 F39 dependence of inner fits on shared rows"
+    },
+    "phases": [
+      "plan (before any fit)",
+      "locks (fitting rows only; models archive bound by SHA-256)",
+      "scores (locked models applied unchanged to outer rows; label-free)",
+      "evaluation (labels released against the locks and scores digests)",
+      "handoff"
+    ]
+  },
+  "classifiers": {
+    "glass": {
+      "four_stage": {
+        "procedure": "PR 45 interpretable formula: stage4_nested.Formula at FORMULA {target_recall 0.70, alpha 0.50} (voter cuts at recall 0.70, hybrid weights, weighted vote), scored by arbiter_predictors.formula(normalized=False)",
+        "fits": "3 inner (inner OOF calls) + 1 refit on all fitting rows",
+        "learned": "voter cuts lr and ebm, weights lr, ebm, glass, read from the corrected parents (stage1_proba, stage3_calibrated, router_score at the producer base rate)",
+        "cut": "native vote conf1 > conf0 (margin m > 0); never re-chosen",
+        "score": "ranking: m = conf1 - conf0 in [-1, 1], rebuilt exactly from the contribution terms (ranking-only, no probability claim); reliability input u = (1 + m) / 2, call u >= nextafter(1/2, 1), an issued positive's u held >= that cut and an issued negative's <= 1/2 under float64 rounding (counted)",
+        "role": "mandatory corrected four-stage classifier; P1/P3 subject; review target"
+      },
+      "B": {
+        "procedure": "stage3_raw (raw EBM) at stage_value_inputs.matched_cut on the fitting rows to T_k",
+        "role": "simplification control (Route B)",
+        "fits": 0
+      }
+    },
+    "opaque": {
+      "four_stage": {
+        "procedure": "PR 45 native Meta-XGBoost: stage4_nested.MetaXGB, MetaXGBEstimator(random_state=42, n_jobs=1), balanced weights; the twelve registered proposals on the three inner folds; mean inner F2 at 0.5 (ties keep proposal order); class cut arbiter_predictors.full_cut on the winner's inner OOF ranking",
+        "fits": "36 inner + 1 refit; an incomplete twelve-proposal search makes the fold's lock unavailable (PR 45, no rescue)",
+        "score": "raw class-balanced Meta-XGBoost score (ranking-only); call score >= cut",
+        "role": "mandatory corrected four-stage classifier; P2/P4 subject; review target"
+      },
+      "B": {
+        "procedure": "stage3_raw (raw XGBoost) at matched_cut to T_k",
+        "role": "Stage 3 XGBoost ranking control (Route B comparator slot)",
+        "fits": 0
+      }
+    },
+    "T_k": "effective recall of the four-stage classifier's inner OOF native calls on fold k's fitting rows (review_reliability.recall_target)",
+    "historical": "PR 43-46 outputs, maps, weights and cuts are never read as corrected fitted state"
+  },
+  "controls": {
+    "P3P4_lock": {
+      "rule": "Commit 1 control.selection: per fold the candidate with the largest fitting-row AP among stage3_raw, stage3_calibrated, stage1_proba (ties within 1e-12 in that order), matched_cut to T_k; locked here, evaluated in Commit 5B",
+      "fits": 0
+    }
+  },
+  "fusion": {
+    "C": "PR 46 anchored fusion (anchored_fusion.fit; anchor glass stage3_raw, opaque stage3_proba; supplemental stage1_proba, route, router_score, router_base_rate); lam over (inf, 1.0, 0.1, 0.01) by pooled inner OOF AP, ties to the larger lam (predictive_arbitration.choose); matched cut to T_k and native full_cut on the pooled inner OOF; refit on all fitting rows",
+    "F": "the score-only ablation: C's lam = inf member, inner fits reused by fit identity, own cuts and refit",
+    "A0": "not evaluated (outside 'the anchored challenger and its score-only ablation')",
+    "fits": "12 inner + C refit + F refit (cache hit when C selected inf) per site"
+  },
+  "reliability": {
+    "target": "e = 1[y != d] at the four-stage classifier's fixed calls; q = Pr(e = 1 | d, evidence); p = q (d = 0) or 1 - q (d = 1); class probability and call error probability kept distinct",
+    "lineage": {
+      "outer_training": "the four-stage classifier's inner OOF calls and scores",
+      "inner_training": "for the inner fit validated on v: rows of fold a called and scored by the single-fold subfit fitted on fold b only (b the third fold); OPAQUE review_reliability.blackbox_calls with meta_subfit at the locked configuration; GLASS the same construction with formula_subfit",
+      "outer_evaluation": "the outer refit's calls on block k",
+      "subfits": "3 per site (single.0, single.1, single.2), charged as classifier_subfits",
+      "honest_means": "no row's error target comes from an estimator fitted on that row; this is not independence",
+      "dependence": {
+        "glass": "calls from formula fits that excluded the row; no hyperparameter search and a fixed vote rule, so no pooled selection reaches a call",
+        "opaque": "calls from Meta fits that excluded the row, but the configuration is selected with the row's label: the proposal by mean inner F2 over all three inner folds and the class cut by full_cut on the pooled inner OOF ranking of every fitting row; the inner-training subfits use that locked configuration. A call and its error depend on the row's label through one of 12 proposals and one of 4 cuts. This is the accepted PR 45/46 procedure (PR 46 used the sealed PR 45 inner calls, F2-selected at the pooled cut, as outer-training calls): disclosed, not removed",
+        "both": "the excluded-block stacking dependence of the upstream streams (Step 3A); kappa and review thresholds selected on pooled inner OOF rows that include the row"
+      }
+    },
+    "control": "review_reliability.fit_control: issued-class logistic on x = logit(clip(score)), signs beta_1 < 0, beta_0 > 0 (violation = fit failure); 3 inner + 1 outer",
+    "glass_regions": "review_reliability.fit_regions on the GLASS route: offsets per issued class x route on the control anchor, supported cells (30 rows, 5 errors, 5 correct) only, sparse cells at the anchor; kappa over (inf, 100, 10) by pooled inner OOF log loss, ties to the larger kappa",
+    "opaque_conditional": {
+      "screen": "stage_value.band_screen (PR 46 D6, unchanged criteria: ten equal-count bands of the score x issued class, supported cells, |delta| >= 0.05 with separated Wilson intervals, >= 3 strong cells and >= 4 folds of the same sign) on fold k's outer-training calls and scores; folds = the four upstream blocks of the fitting rows (all four must agree); E5 groups = the producing block; lr/ebm votes = the sealed stage1 and stage3 flags",
+      "activation": "per fold, iff item E3_router_support (routed vs deferred) is 'positive'",
+      "challenger": "the issued-class x router-state offset procedure (fit_regions) on the OPAQUE RF route, kappa grid (inf, 100, 10), sparse-cell fallback and support exactly as GLASS",
+      "fallback": "not activated: the score-only control is the fold's estimate (no regions fit)",
+      "registered_before": "this registration precedes every corrected screen outcome"
+    },
+    "primary": "GLASS: the regions model at the selected kappa; OPAQUE: the challenger where activated, else the control",
+    "score_semantics": "GLASS u = (1 + m) / 2 is an affine map of the vote margin and the Meta score is a raw class-balanced ranking: neither is a calibrated class probability. Probability claims are made only by the fitted reliability mappings (q, and p = q or 1 - q at the call)",
+    "surrogate": "the ranking score folded at the calls as if it were a probability (reliability_execution.folded) is a diagnostic surrogate only: reported as 'surrogate' and in the diagnostic ladder 'control vs surrogate', never a policy input, safeguard reference or claim"
+  },
+  "policies": {
+    "procedure": "reliability_execution.select (review_reliability.select with its grid table): PR 46 grid (positive k/200 k = 0..16; negative k/400 k = 0..12), per-true-class capacity, effective-recall drop <= 0.01 against the same rows' full-coverage calls pooled and per inner fold, floors, least pooled loss at c = 0.25 (perfect reviewer), ties, full-coverage fallback below 0.005, infeasible = no review locked",
+    "set": {
+      "primary": [
+        "primary estimate",
+        "capacity 2%"
+      ],
+      "control": [
+        "control",
+        "capacity 2%"
+      ],
+      "sensitivity": [
+        "primary estimate",
+        "capacity 5%"
+      ]
+    },
+    "lock": "review_reliability.Lock(stream, classifier cut, outer control, outer regions or none, thresholds)",
+    "stream": "the corrected four-stage classifier's calls in both arms; no review on B or a Stage 3 control",
+    "native": "full coverage at the native cut: comparator of every policy and the operating fallback",
+    "selection_population": "pooled inner OOF rows of fold k (inner-validation calls and estimates)"
+  },
+  "families": {
+    "predictive": {
+      "m": 8,
+      "level": "Bonferroni 1 - 0.05/8 (PR 46 predictive family)",
+      "slots": [
+        "glass.A.ap",
+        "glass.A.loss",
+        "glass.B.ap",
+        "glass.B.loss",
+        "opaque.A.ap",
+        "opaque.A.loss",
+        "opaque.B.ap",
+        "opaque.B.loss"
+      ],
+      "A": "C vs the four-stage classifier: both endpoints improved, C safeguards, GLASS C trace exact in all five folds",
+      "B": "B vs the four-stage classifier: both noninferior, B safeguards, traceability gain",
+      "chains": {
+        "after each A slot": [
+          "C vs F",
+          "C vs B"
+        ]
+      },
+      "labels": {
+        "complementary_voter_value": "C vs F both endpoints",
+        "added_stage4_value": "C vs F and C vs B both endpoints"
+      },
+      "carry": "PR 46 carry order (1 C with added value, 2 B, 3 C, 4 none); the four-stage classifier is retained in every case",
+      "secondary": [
+        "F vs R",
+        "F vs B"
+      ]
+    },
+    "reliability": {
+      "m": 4,
+      "level": "Bonferroni 1 - 0.05/4",
+      "slots": [
+        "glass.review",
+        "glass.reliability",
+        "opaque.review",
+        "opaque.reliability"
+      ],
+      "chains": {
+        "<arm>.reliability": [
+          "<arm>.reliability_matched",
+          "<arm>.reliability_operational"
+        ]
+      },
+      "matched": "<arm>.reliability_matched: matched operating point. The score-only control's ordering reviews exactly the primary policy's realized number of outer rows per fold and issued class (descending control q, ties by row order; label-free, no fit), so the review burden is equal; the effective-recall gap is gated by the verdict (|gap| <= 0.01, else 'not recall-matched'). Benefit = control-ordered minus primary row loss (c = 0.25, perfect reviewer)",
+      "operational": "<arm>.reliability_operational: independently optimized policies (each estimate's own policy under the same capacity); realized burdens may differ, so it is not a matched comparison",
+      "labels": {
+        "reliability_incremental_value": "the slot",
+        "ordering_value_at_matched_burden": "slot and matched",
+        "operational_reliability_value": "slot, matched and operational"
+      },
+      "inactive": "opaque.reliability is inconclusive (unavailable) when no fold activates",
+      "estimand": "opaque.reliability compares the H3-gated conditional estimate with the control on identical calls over all outer rows (non-activated folds contribute zero)",
+      "secondary": [
+        "control vs surrogate (diagnostic recalibration ladder)"
+      ]
+    },
+    "draws": "one shared index: 12,000 replicates, seed 4506, stratified by outer fold x class, chunks of 250; identity recorded at label release before any outcome",
+    "verdicts": "arbiter_refinement.verdict (margins 0.005, recall gap 0.01, improved needs benefit > fold SD)"
+  },
+  "sources": {
+    "classifier": "predictive family",
+    "recalibration": "control vs surrogate (diagnostic: the surrogate makes no claim)",
+    "ordering": "<arm>.reliability, then <arm>.reliability_matched (matched burden); <arm>.reliability_operational (independently optimized)",
+    "review": "<arm>.review"
+  },
+  "safeguards": {
+    "predictive": "predictive_arbitration.safeguards: support (20 issued rows of each class per fold), effective recall drop <= 0.02 against the four-stage classifier, partial AURC increase <= 0.005, probability ECE <= 0.05 and Brier <= Stage 1 + 0.005 for C and F",
+    "review": "reliability_execution.safeguards: support, class retention within the 2% capacities, effective recall (own drop and against the own full-coverage reference) <= 0.02, partial AURC of the primary ordering vs the native |score - cut| ordering <= 0.005, probability ECE <= 0.05 and Brier <= Stage 1 + 0.005, deferral value"
+  },
+  "dispositions": {
+    "research": "per arm: four-stage retained; challenger advances iff Route A qualifies; simplification qualifies iff Route B qualifies; carry by the PR 46 order; each fold's H3 branch",
+    "operating": "per arm: review iff <arm>.review improved at the family level and every review safeguard passes; otherwise full coverage at the native cut. A full-coverage result is valid; no band is manufactured",
+    "transfer": "development-side selection is not deployment transfer clearance"
+  },
+  "ledger": {
+    "tree": {
+      "glass": {
+        "classifier_selection": 4,
+        "classifier_subfits": 3,
+        "fusion": 14,
+        "reliability": 11
+      },
+      "opaque": {
+        "classifier_selection": 37,
+        "classifier_subfits": 3,
+        "fusion": 14,
+        "reliability": 11
+      }
+    },
+    "caps": {
+      "classifier_selection": 118,
+      "classifier_subfits": 9,
+      "fusion": 30,
+      "reliability": 60
+    },
+    "caps_basis": "Step 3A ledger.downstream.stage4.per_site_upper_bounds",
+    "seconds": {
+      "step4a_total": 7200.0,
+      "evaluation": 3600.0
+    },
+    "rule": "every estimator call charged per arm, site and component; reuse only by fit identity (F's inner fits); failures charged, never retried; a call beyond the tree is refused; the cap or the time cap stops the run (recorded); every Step 4A session's seconds count against step4a_total",
+    "projection": {
+      "seconds_per_fit": 2.5,
+      "evaluation_per_site_seconds": 166.4,
+      "sites": {
+        "step4a": 10,
+        "step4b": 2
+      },
+      "step4b_replay_refits": 30,
+      "arithmetic": {
+        "step4a": "(485 x 2.5 + 10 x 166.4) / 3600",
+        "step4b": "(97 x 2.5 + 2 x 166.4 + 30 x 2.5) / 3600"
+      },
+      "step4a_fits": {
+        "glass": 160,
+        "opaque": 325
+      },
+      "step4a_fits_without_activation": {
+        "glass": 160,
+        "opaque": 290
+      },
+      "step4a_hours": 0.799,
+      "step4b_final_site_fits": {
+        "glass": 32,
+        "opaque": 65
+      },
+      "step4b_hours": 0.181,
+      "basis": "Step 3A ledger.downstream.stage4.estimate (2.5 s per fit, 166.4 s evaluation per site)"
+    },
+    "allocation": {
+      "upstream": {
+        "allocated_hours": 55.0,
+        "spent_hours": 38.39,
+        "left_hours": 16.61,
+        "use": "none: unused upstream hours do not authorize downstream research"
+      },
+      "downstream": {
+        "stage4_and_reliability_hours": 2.5,
+        "step4a_cap_hours": 2.0,
+        "step4b_reserved_hours": 0.5,
+        "replay_and_authentication_hours": 1.0,
+        "standalone_benchmarks_hours": 1.5,
+        "rule": "Step 4A uses at most 2.0 h of the 2.5 h Stage 4 reserve; 0.5 h stays for Step 4B's final-site Stage 4 fits and replay refits; replay (1.0 h, Step 4B) and standalone benchmarks (1.5 h, Commit 5A) are untouched"
+      }
+    }
+  },
+  "failures": {
+    "fit": "recorded, charged, never retried; the dependent fold component is unavailable; a pooled contrast needing it is inconclusive (no fold dropped, imputed or replaced)",
+    "infeasible_match": "no matched lock; matched contrasts inconclusive",
+    "stop": "a stopped locks phase is evidence; continuation needs a new run charged with every earlier session's seconds"
+  },
+  "continuation": "--resume RUN_ID continues from the last sealed boundary (locks, scores) with the same code and environment; nothing sealed is refitted or overwritten; an interrupted locks phase restarts",
+  "completion": {
+    "ready": "complete and ready for Step 4B only if every site's mandatory four-stage classifier is locked and scored, the evaluation is complete (bootstrap not stopped) and the handoff records readiness",
+    "mandatory": "the corrected four-stage classifier of all ten sites; a missing one makes the run incomplete",
+    "optional": "fusion C/F, reliability models and review policies: failures listed (optional_failures), their comparisons inconclusive, the arm on full coverage; they never block readiness",
+    "incomplete": "a stopped bootstrap, a missing handoff or a mandatory failure keeps the written records as partial evidence; status, run and authenticate report incomplete (authentic vs complete); a new run is required",
+    "accounting": "per session the larger of its runtime records and its journal's last elapsed time; journal markers at session start and end and at phase boundaries. A session without its end marker (interrupted) is charged a lower bound: work after its last journal line is not recorded"
+  },
+  "evidence": {
+    "tracked": [
+      "step4a_plan",
+      "step4a_locks",
+      "step4a_scores",
+      "step4a_evaluation",
+      "step4a_handoff",
+      "step4a_runtime_locks",
+      "step4a_runtime_scores",
+      "step4a_runtime_evaluation"
+    ],
+    "ignored": [
+      "step4a_models.joblib",
+      "step4a_inner.npz",
+      "step4a_outer.npz",
+      "step4a_journal.jsonl",
+      "step4a_progress.json"
+    ]
+  },
+  "acceptance": [
+    "authenticate passes with the outer scores replayed from the models archive",
+    "every site locked or its failure recorded; ledger within the tree and caps; time within the cap",
+    "locks and scores written before label release; release bound to both digests",
+    "Step 3B code reconciliation and every parent at its registered digest",
+    "evaluation complete (bootstrap not stopped) and every disposition stated"
+  ],
+  "handoff": {
+    "step4b": {
+      "consumes": [
+        "the locked four-stage classifiers per fold (models archive, config and cut digests)",
+        "the review policy locks and operating dispositions per arm",
+        "the carried challenger or simplification per arm, if any, with its locks",
+        "the outer score and action arrays (step4a_outer.npz) as the recorded execution to compare against the raw-input replay"
+      ],
+      "final_site": "the same registered procedures on the five outer streams (Streams.site(arm, 'final')), with the tree of one site per arm, charged to the 0.5 h Step 4B reservation"
+    }
+  },
+  "deferred_known_failures": {
+    "rule": "pre-existing at cf746ff, identical with and without Step 4A; deferred to Commit 6 (narrow); no accepted recovery code or historical record is changed in Step 4A",
+    "tests": {
+      "tests/corrected_cascade/test_glass_continuation.py::test_this_code_differs_from_the_profiled_code_only_in_the_registered_files": "DesignError 'the recovery layer does not reconcile to the executed code' raised by design.continuation_code after the test injects a changed file; the test expects a non-reconciled result instead of the raise (follow-up: expect the DesignError in a recovery tree)",
+      "tests/corrected_cascade/test_step3b_recovery.py::test_the_authoritative_plan_reopens_only_through_the_authenticated_recovery_identity": "StateError 'code differs from the run being recovered beyond the registered tree additions: [head, tree, uncommitted_tracked_changes]': the reopening is bound to the recovery tree (HEAD e7ef3ac, uncommitted), so it fails by construction at a committed head (follow-up: skip or rebind outside the recovery tree)",
+      "tests/corrected_cascade/test_step3b_recovery.py::test_the_recovery_reopening_refuses_any_other_code_difference": "same cause: the expected 'is not the run's recorded tree' message is preempted by the head/tree/flag difference at the committed head (same follow-up)"
+    }
+  },
+  "limitations": [
+    "training-side development evidence on the five outer blocks; no independent generalization claim",
+    "fold-level Stage 4 reads 3-block producer streams and is evaluated on 4-block producer streams (x1.35 training size shift, Step 3A designs.excluded_block.training_size.shift)",
+    "the H3 fold-consistency criterion is applied unchanged on four upstream blocks (unanimity)",
+    "the GLASS formula has no probability claim; its reliability input is the affine margin map u"
+  ],
+  "identities": {
+    "files": {
+      "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+      "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346"
+    },
+    "reused": {
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/stage4_comparators.py": "07058107712159761be0c84a15a7e4f0024f6505f378c77b2557bbc87e135893",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/arbiter_operating.py": "527613420433a7fca5ca01bed3dd413fcbffeca443073067fed229122dccd434",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/stage4_policy.py": "63fcdb733438005557ff1fd56a25c6467da38eb4e59745587c9e394450f9f97b",
+      "feature_research/research_records.py": "fdf0bddc59b3bfcc31b39b02451ffb8ec569e1030b3c455b619a2e0d9c87567c",
+      "glass_pipeline/glass_arbiter/arbiter.py": "0093b0bb4498b61e3ec5206ed42a2b85930706febb4116adb864edeac2733de6",
+      "glass_pipeline/glass_arbiter/calibration.py": "c81b704fa57945f2c479f3e5b6ba19a2c17cff69a650762218e375e795cd4a1e",
+      "glass_pipeline/glass_arbiter/weighting.py": "46baa9487a626a57f845c0d1bd6d8fc1c36959e4c934d190fc8bed6c77cdf27e",
+      "glass_pipeline/glass_arbiter/meta_stage.py": "ba5edeff3feb649f3110972a54186a9a076679e845c9317e754e59ac752ccecc",
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "blackbox_pipeline/models/meta_xgb/config.py": "3e88e259d03608ebdd88a8651209cd550aa1104dd1bbd0a308a2d6b2ee6bdcf5",
+      "shared/stage3/data.py": "522340ef58cb10705752db6212398315e86fe03d4df58f7d74cf6987ba48d743",
+      "shared/metrics.py": "7b694a9cd151b9bf45643909513313efe87cd5d38a6dcb05ed96c8610acbf09e"
+    },
+    "pin": {
+      "file": "corrected_stage4/pin.py",
+      "rule": "holds only this registration's canonical SHA-256 (step4a.pin_text)"
+    }
+  }
+}

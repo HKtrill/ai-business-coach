@@ -1,0 +1,131 @@
+{
+  "artifacts": {
+    "glass": {
+      "arm": "glass",
+      "file": "glass.joblib",
+      "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+      "parents": {
+        "full.ebm_producer": "9600447c2237f84d596e9f61eaf3eadf5cd675d1536e842e185c92cfaa42334c",
+        "full.glass_router": "0d0961a2f8595411662c51f2e33b7aa2f6cc635987433cca383e2155d3a98c27",
+        "full.lr": "deaeee3624c1f3ab836bbdef2228801b04cf886f787fad523dc1d6cac846375d"
+      },
+      "registration": "b72744e240d2b24740316067cbe6f764049eb0a61b51dec6631ea46283ad633d",
+      "schema": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed",
+        "contact_day"
+      ],
+      "sha256": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859"
+    },
+    "opaque": {
+      "arm": "opaque",
+      "file": "opaque.joblib",
+      "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+      "parents": {
+        "full.mlp": "d187241470f27a49123e3af0dfdc8f1a648c2c6be88b90479e78dda388b5c0be",
+        "full.rf_router": "5fd4c754494bcaec055a7761ee931a9e681b9dc68f2bc79e43ecb302a6fc59be",
+        "full.xgb_producer": "6cd712eff719eed76f2414ae080b2425df1d317b939a4bf6d28f3bf77f9ab303"
+      },
+      "registration": "b72744e240d2b24740316067cbe6f764049eb0a61b51dec6631ea46283ad633d",
+      "schema": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed",
+        "contact_day"
+      ],
+      "sha256": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657"
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+      "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+      "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+      "corrected_stage4/pin.py": "74536a78885fc8f8f6fa499617152ab77e0d7f1cfdb4562ea69cf6c64f6db522",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6",
+      "tests/corrected_stage4/test_step4b.py": "3c024538d863777420681b781ae07c400023397bdb86029e2876d457cf70b8b5"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "previous": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+  "registration": "b72744e240d2b24740316067cbe6f764049eb0a61b51dec6631ea46283ad633d",
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-14T01:42:52+00:00",
+    "notebook": "corrected_stage4/step4b.py",
+    "run_id": "c4_20261213_173854",
+    "started_utc": "2026-12-14T01:38:54+00:00"
+  },
+  "seeds": {
+    "inner_folds": 42,
+    "meta": 42
+  }
+}

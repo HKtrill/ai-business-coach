@@ -1,0 +1,361 @@
+{
+  "caps": {
+    "classifier_selection": 118,
+    "classifier_subfits": 9,
+    "fusion": 30,
+    "reliability": 60
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+      "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+      "corrected_stage4/pin.py": "74536a78885fc8f8f6fa499617152ab77e0d7f1cfdb4562ea69cf6c64f6db522",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "993c396a6b939219e3c590f3dff5e9dcd14ccf759a6cd74fad7a47c6fbe972c1",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 594
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "309bd6cfd317919a522d7a959c975ef2e841b312cf64c1c434532526502d8efe",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "input_checks": [
+    "seal disposition complete and every acceptance item true",
+    "population identity equals the seal plan's",
+    "glass.fold0 usable",
+    "glass.fold0: label-free Stage 4 contract",
+    "glass.fold0: fitting and outer rows disjoint",
+    "glass.fold0: outer rows are block 0",
+    "glass.fold0: registered row counts",
+    "glass.fold0: registered fitting positives",
+    "glass.fold1 usable",
+    "glass.fold1: label-free Stage 4 contract",
+    "glass.fold1: fitting and outer rows disjoint",
+    "glass.fold1: outer rows are block 1",
+    "glass.fold1: registered row counts",
+    "glass.fold1: registered fitting positives",
+    "glass.fold2 usable",
+    "glass.fold2: label-free Stage 4 contract",
+    "glass.fold2: fitting and outer rows disjoint",
+    "glass.fold2: outer rows are block 2",
+    "glass.fold2: registered row counts",
+    "glass.fold2: registered fitting positives",
+    "glass.fold3 usable",
+    "glass.fold3: label-free Stage 4 contract",
+    "glass.fold3: fitting and outer rows disjoint",
+    "glass.fold3: outer rows are block 3",
+    "glass.fold3: registered row counts",
+    "glass.fold3: registered fitting positives",
+    "glass.fold4 usable",
+    "glass.fold4: label-free Stage 4 contract",
+    "glass.fold4: fitting and outer rows disjoint",
+    "glass.fold4: outer rows are block 4",
+    "glass.fold4: registered row counts",
+    "glass.fold4: registered fitting positives",
+    "opaque.fold0 usable",
+    "opaque.fold0: label-free Stage 4 contract",
+    "opaque.fold0: fitting and outer rows disjoint",
+    "opaque.fold0: outer rows are block 0",
+    "opaque.fold0: registered row counts",
+    "fold0: both arms' fitting rows and labels identical",
+    "fold0: both arms' outer rows identical",
+    "opaque.fold0: registered fitting positives",
+    "opaque.fold1 usable",
+    "opaque.fold1: label-free Stage 4 contract",
+    "opaque.fold1: fitting and outer rows disjoint",
+    "opaque.fold1: outer rows are block 1",
+    "opaque.fold1: registered row counts",
+    "fold1: both arms' fitting rows and labels identical",
+    "fold1: both arms' outer rows identical",
+    "opaque.fold1: registered fitting positives",
+    "opaque.fold2 usable",
+    "opaque.fold2: label-free Stage 4 contract",
+    "opaque.fold2: fitting and outer rows disjoint",
+    "opaque.fold2: outer rows are block 2",
+    "opaque.fold2: registered row counts",
+    "fold2: both arms' fitting rows and labels identical",
+    "fold2: both arms' outer rows identical",
+    "opaque.fold2: registered fitting positives",
+    "opaque.fold3 usable",
+    "opaque.fold3: label-free Stage 4 contract",
+    "opaque.fold3: fitting and outer rows disjoint",
+    "opaque.fold3: outer rows are block 3",
+    "opaque.fold3: registered row counts",
+    "fold3: both arms' fitting rows and labels identical",
+    "fold3: both arms' outer rows identical",
+    "opaque.fold3: registered fitting positives",
+    "opaque.fold4 usable",
+    "opaque.fold4: label-free Stage 4 contract",
+    "opaque.fold4: fitting and outer rows disjoint",
+    "opaque.fold4: outer rows are block 4",
+    "opaque.fold4: registered row counts",
+    "fold4: both arms' fitting rows and labels identical",
+    "fold4: both arms' outer rows identical",
+    "opaque.fold4: registered fitting positives",
+    "common outer rows: registered count and unique"
+  ],
+  "labels": "fitting labels read through the seal's authenticated accessor; no outer label read",
+  "parents": {
+    "files": {
+      "research_logs/pr43/c2_20261125_142638/nested_references.json": "e7374f2daef17a9686cdba28ddc5216f79c3c89d77b81019e97095ac84f81883",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr46/c2_20261205_190212/decision_table.json": "66dca3d7b2e809e0a63899fc142095c55bda9fddf73e41682b52d5d02d902298",
+      "research_logs/pr46/comparison_amendment_v1_1.json": "feb5665393dd605df94bfba3035c49fd78dec315f7cc6654c42c7b9a7951f4ce",
+      "research_logs/pr46/predictive_arbitration_v1.json": "32a31896b3afd91954667fc67621741b441b845d169307f79570de7ec9e175ae",
+      "research_logs/pr46/reliability_policy_v1_1.json": "506a4d7aa14fe4dbfae88ea3eb0db8ea9aed2238b9e92e2504295d896cb9bf59",
+      "research_logs/pr47/asof_feature_contract_v1.json": "8efd643296a7cd761e46d9a22407d129724b34619ab488f2974fa1ae8fb09c21",
+      "research_logs/pr47/c3_20261211_013655/step3b_streams.json": "b3a22920aff4ffcbad1b7ead22d94e5340c22dd7db228f95d541b10eaa3ead0d",
+      "research_logs/pr47/development_comparisons_v1.json": "9270b8ca6eabc8bc522ffcfd419dffa107697e3f8863afb14441332d33e42ec3",
+      "research_logs/pr47/step2b_glass_amendment_v1.json": "7e2e0f1768c740ce72ae0593c5c2f141547d42a5428da0d430a91849c3baa763",
+      "research_logs/pr47/step2b_procedures_v1.json": "7d0310fd1824e6b296c7758e81113b6035e4dcc9d4d9777394eb210c070dd6d7",
+      "research_logs/pr47/step3a_execution_v1_r4.json": "e1b5b1762be56fb03e1f4a48e5e517321419b912548fe7a7258fc6618aecfc78",
+      "research_logs/pr47/step3b_execution_v1.json": "3b19e7b85bdff7b90df5c51672d90a2d2406c9d2493e4f211690d0bef8e401ad",
+      "research_logs/pr47/step3b_recovery_v1.json": "c230a46a915daf93c9e3468178c8958b7e2dd6be9f965fec4bd8b7ee8a2866fb"
+    },
+    "meta_proposals": {
+      "path": "procedures.blackbox.meta_xgb.candidates",
+      "record": "nested_references",
+      "rule": "equal to stage4_nested.draw_proposals(MetaXGBEstimator(random_state=42, n_jobs=1)), checked at every load",
+      "run_id": "c2_20261125_142638"
+    },
+    "rule": "parents are read at their LF SHA-256 and never rewritten (historical records byte-for-byte)",
+    "seal": {
+      "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+      "disposition": "complete",
+      "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+      "reader": "corrected_cascade.streams.Streams (record sidecar and content digest, archive SHA-256 and every array digest); fitting labels only through Streams.fitting_labels",
+      "run_id": "c3_20261211_013655"
+    }
+  },
+  "populations": {
+    "closed": "the previously exposed test population is never loaded (corrected_cascade.execution.training_population reads the 32,950 training rows only)",
+    "common": "both arms share every fitting and outer row and label (checked); the common outer rows are the Commit 1 corrected_outer population",
+    "folds": {
+      "0": {
+        "fit_positives": 2955,
+        "fit_rows": 25219,
+        "outer": 6406
+      },
+      "1": {
+        "fit_positives": 2950,
+        "fit_rows": 25423,
+        "outer": 6413
+      },
+      "2": {
+        "fit_positives": 2953,
+        "fit_rows": 25498,
+        "outer": 6399
+      },
+      "3": {
+        "fit_positives": 2951,
+        "fit_rows": 25487,
+        "outer": 6410
+      },
+      "4": {
+        "fit_positives": 2949,
+        "fit_rows": 25296,
+        "outer": 6405
+      }
+    },
+    "outer_rows": 32033,
+    "rule": "fold k: the fitting streams' eligible rows (Step 3A populations.stage4.excluded_block); outer: block k rows eligible under outer_k"
+  },
+  "proposals": "fc6f13aa3a8c0371c5f08f6907a3912aad19963b5417d207c13a8e674c78b233",
+  "registration": {
+    "canonical_sha256": "51514c6c2d4a3dfd3ce457e4d6dece9e0f73916a312f525197cdabe268c1e249",
+    "id": "pr47-step4a-decision-stages",
+    "version": "1.0.0"
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-13T23:23:16+00:00",
+    "notebook": "corrected_stage4/step4a.py",
+    "run_id": "c4_20261213_152316",
+    "started_utc": "2026-12-13T23:23:16+00:00"
+  },
+  "seal": {
+    "acceptance": {
+      "all_nodes_completed": true,
+      "all_sites_usable": true,
+      "all_streams_authenticated": true,
+      "ledger_within_bounds": true,
+      "no_deadline_failure": true
+    },
+    "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+    "disposition": "complete",
+    "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+    "run_id": "c3_20261211_013655"
+  },
+  "seconds": {
+    "evaluation": 3600.0,
+    "step4a_total": 7200.0
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_folds": 42,
+    "meta": 42
+  },
+  "sites": {
+    "glass": {
+      "0": {
+        "fitting": 25219,
+        "fitting_positives": 2955,
+        "inner_counts": [
+          8407,
+          8406,
+          8406
+        ],
+        "inner_digest": "600c6a2f48cbdd736c4bf7564feec5c1554a3773d4512eef6e7c677cb969bb78",
+        "outer": 6406
+      },
+      "1": {
+        "fitting": 25423,
+        "fitting_positives": 2950,
+        "inner_counts": [
+          8475,
+          8474,
+          8474
+        ],
+        "inner_digest": "0851c866b0a6fc0181512affba44bd54cae9f7bda9c2938620d6437ea8ef3430",
+        "outer": 6413
+      },
+      "2": {
+        "fitting": 25498,
+        "fitting_positives": 2953,
+        "inner_counts": [
+          8500,
+          8499,
+          8499
+        ],
+        "inner_digest": "f66e562c3e9bb8f53cbbe5fb4f4f4373913bdd49727806aca1bacec2d75822b1",
+        "outer": 6399
+      },
+      "3": {
+        "fitting": 25487,
+        "fitting_positives": 2951,
+        "inner_counts": [
+          8496,
+          8496,
+          8495
+        ],
+        "inner_digest": "9f6d78b577182bdf25ceb36c6a33e72ad79f9e608c74767a19f1588da8af55f2",
+        "outer": 6410
+      },
+      "4": {
+        "fitting": 25296,
+        "fitting_positives": 2949,
+        "inner_counts": [
+          8432,
+          8432,
+          8432
+        ],
+        "inner_digest": "86181c4485ffb3b2dbc7a71ff1901e4193f6ba993fd446dda8022e06d6e34822",
+        "outer": 6405
+      }
+    },
+    "opaque": {
+      "0": {
+        "fitting": 25219,
+        "fitting_positives": 2955,
+        "inner_counts": [
+          8407,
+          8406,
+          8406
+        ],
+        "inner_digest": "600c6a2f48cbdd736c4bf7564feec5c1554a3773d4512eef6e7c677cb969bb78",
+        "outer": 6406
+      },
+      "1": {
+        "fitting": 25423,
+        "fitting_positives": 2950,
+        "inner_counts": [
+          8475,
+          8474,
+          8474
+        ],
+        "inner_digest": "0851c866b0a6fc0181512affba44bd54cae9f7bda9c2938620d6437ea8ef3430",
+        "outer": 6413
+      },
+      "2": {
+        "fitting": 25498,
+        "fitting_positives": 2953,
+        "inner_counts": [
+          8500,
+          8499,
+          8499
+        ],
+        "inner_digest": "f66e562c3e9bb8f53cbbe5fb4f4f4373913bdd49727806aca1bacec2d75822b1",
+        "outer": 6399
+      },
+      "3": {
+        "fitting": 25487,
+        "fitting_positives": 2951,
+        "inner_counts": [
+          8496,
+          8496,
+          8495
+        ],
+        "inner_digest": "9f6d78b577182bdf25ceb36c6a33e72ad79f9e608c74767a19f1588da8af55f2",
+        "outer": 6410
+      },
+      "4": {
+        "fitting": 25296,
+        "fitting_positives": 2949,
+        "inner_counts": [
+          8432,
+          8432,
+          8432
+        ],
+        "inner_digest": "86181c4485ffb3b2dbc7a71ff1901e4193f6ba993fd446dda8022e06d6e34822",
+        "outer": 6405
+      }
+    }
+  },
+  "tree": {
+    "glass": {
+      "classifier_selection": 4,
+      "classifier_subfits": 3,
+      "fusion": 14,
+      "reliability": 11
+    },
+    "opaque": {
+      "classifier_selection": 37,
+      "classifier_subfits": 3,
+      "fusion": 14,
+      "reliability": 11
+    }
+  }
+}
