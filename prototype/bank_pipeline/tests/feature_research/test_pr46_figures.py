@@ -149,7 +149,7 @@ def test_each_figure_plots_the_recorded_values_and_states_its_scope(sealed):
 def test_the_notebook_sections_read_only_through_the_checkpoint_and_carry_no_output():
     cells = json.loads(NOTEBOOK.read_text(encoding='utf-8'))['cells']
     ids = [c['id'] for c in cells]
-    section = cells[ids.index('pr46-checkpoint-design'):]
+    section = cells[ids.index('pr46-checkpoint-design'):ids.index('pr46-freeze') + 1]
     assert [c['id'] for c in section] == [f'pr46-{name}{suffix}' for name in (
         'checkpoint', 'predictive', 'reliability', 'review', 'freeze') for suffix in ('-design', '')]
     code = [''.join(c['source']) for c in section if c['cell_type'] == 'code']

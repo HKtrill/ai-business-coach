@@ -301,7 +301,11 @@ def test_this_code_differs_from_the_profiled_code_only_in_the_registered_files(m
     assert {"corrected_cascade/profiling.py", "corrected_cascade/execution.py", "corrected_cascade/graph.py"}.isdisjoint(
         set(GC.CHANGED) | set(GC.ADDED))                                     # the profile harness is unchanged
     monkeypatch.setitem(GC.CHANGED, "corrected_cascade/stage2.py", "0" * 64)
-    assert not (D.continuation_code() if layered else GC.code_reconciliation())["reconciled"]
+    if layered and D.code_reconciliation()["recovery"]["present"]:
+        with pytest.raises(D.DesignError, match="the recovery layer does not reconcile to the executed code"):
+            D.continuation_code()
+    else:
+        assert not (D.continuation_code() if layered else GC.code_reconciliation())["reconciled"]
 
 
 def test_every_retained_settings_section_is_the_profiled_one():

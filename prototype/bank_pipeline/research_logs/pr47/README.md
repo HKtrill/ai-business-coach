@@ -1,5 +1,43 @@
 # PR 47 research log
 
+## Commit 6 — Development handoff
+
+The executable references are **GLASS** (sigmoid LR → two-pass ILP → EBM → weighted formula) and **OPAQUE** (sigmoid MLP → two-pass RF → XGBoost → Meta-XGBoost). Each row traverses all four stages. Use the frozen bundles with `corrected_stage4.inference.infer` and the matching as-of contract. The [frozen manifests](c4_20261213_173854/step4b_frozen.json) bind both bundles to the [site locks](c4_20261213_173854/step4b_locks.json). The [recovery](c4_20261213_181405/step4br_handoff.json) and [independent verification](c4_20261213_182647/step4br_verify_end.json) preserve the original reload failure and failed first verification. No unsuccessful session becomes a success.
+
+[Step 5B](c5_20261214_164848/step5b_handoff.json) reports five outer development blocks on 32,033 common contacts (3,697 subscribers) after 917 cold starts. GLASS ranks by formula margin and OPAQUE by class-balanced Meta score. Neither is a calibrated probability. Native calls retain full coverage for both arms because economic review did not improve its slot. OPAQUE B remains a separate simplification candidate. The historical review safeguards impose no ceiling on selective abstention.
+
+| Native system | AP | ROC-AUC | Precision | Effective recall | F2 | FP + 2 FN per row |
+|---|---:|---:|---:|---:|---:|---:|
+| GLASS | .3981 | .7857 | .2405 | .7290 | .5184 | .3283 |
+| OPAQUE | .4166 | .7848 | .4124 | .6137 | .5591 | .1901 |
+
+**GLASS.** Relative to the Stage 3 native calls, the formula recovers 417 subscribers and three nonsubscribers but adds 5,079 false positives. Its fitting-selected upstream control in every fold was raw EBM. Against that control, AP benefit was −.01763 (worse) and matched loss benefit −.00062 (inconclusive). Against PR 45 the AP comparison was inconclusive and matched loss was worse by .01096. The two-pass router and LR add expensive evidence. The full GLASS cross-fit and router nodes recorded 13,240.641 and 2,652.162 seconds respectively. These are nonadditive node times.
+
+**OPAQUE.** Meta corrects 132 negative and seven positive errors from Stage 3 but loses 61 negatives and 17 positives. Raw XGBoost was the upstream control throughout. AP benefit was −.01020 (inconclusive) and matched loss benefit +.00234 (comparable). Against PR 45 both endpoints were noninferior. Full RF cross-fit and router nodes recorded 859.929 and 206.204 seconds, also nonadditive. The final H3 screen stayed negative. Neither arm established a general Stage 4 advantage. These are the registered family verdicts. Fitting-local recall matching leaves small achieved recall gaps on outer rows.
+
+### Selective mode and PR 48
+
+The [locks](c5_20261214_164848/step5b_locks.json) and [operating tables](c5_20261214_164848/step5b_evaluation.json) separate the fixed-call, classification-only and joint procedures from descriptive outer matching. The 10–100% requested grid respects whole ties. Below 50% is diagnostic. For independent cuts use `selective5b.selective.apply_class` with the corresponding ordering and positive then negative threshold. Grid coordinates request retention within **issued** classes. Never treat an outer surface as a deployment lock.
+
+* **GLASS** has a strong error signal. Stage 4 errs on 87.65% of 3,442 Stage 1/3 disagreements versus 22.72% on agreements. At the 80% shared reliability request, it retains 81.04%, defers 5,524 false and 549 true positives and achieves .4180 precision and .5805 effective recall. At the reported deciles through 60% it issues no positives. Both types of call appear from the 70% request (71.1% achieved) through full coverage.
+* **OPAQUE** shows weak disagreement concentration (16.15% on 3,201 disagreements versus 14.37% on agreements). Shared reliability yields no positive calls through the 80% decile, so precision is undefined and automatic effective recall is zero. At 90% requested it retains 89.6% and issues both classes. Independent reliability requests of 80% positive and 90% negative achieve 86.86% coverage, .4538 precision and .5339 effective recall. This example illustrates the operating constraint without selecting a new policy.
+
+PR 48 is justified. Test whether disagreement and feature-space information can identify recoverable GLASS errors, and whether asymmetric thresholds can preserve subscriber access under OPAQUE's weak error ordering. Require fitting-local locks, both class retentions, achieved coverage and recall over **all** eligible subscribers. A correct stage somewhere on about 87% of rows in either arm is an oracle ceiling for hard selection. It provides no implementable rule for identifying that stage.
+
+**Phase 3.** Keep all eight [Step 5A controls](c5_20261214_130252/step5a_handoff.json) with their [ordered schemas](step5a_execution_v1.json), fold locks, score archives and journal. By descriptive full-coverage F2 the strongest standalone is engineered XGBoost (.5594), or engineered EBM (.5556) within the interpretable pair. These are own-cut comparisons. Do not assign a matched loss verdict to them. Step 5A spent 208 fits including maps. Commit 6 reuses those scores.
+
+**Limits.** PR 45 and PR 46 reuse development rows and differ in protocol. PR 39 results remain historical only. OPAQUE configuration selection is conditional on earlier development. No individual change has a causal attribution. Historical GLASS formula transfer and B pool sensitivity failed. Frozen B and native Meta transfer remain inconclusive. Prior pools are spent. New transfer evidence and independent chronological evaluation are needed before making transfer or generalization claims. The final population remains closed.
+
+### Validation boundary
+
+The Windows receipt must cover the original Step 3B and Step 4 archives, frozen bundle hashes before loading, raw fixture replay, the verified Step 5A handoff and population archive, paired row and fold identities, all Step 5B locks applied to the existing scores, route and action counts, and all seven figures. The source notebook stays output-free. Archive the two clean-kernel extracts, inventory, test summaries and logs outside Git. Retain prior executed notebooks under their existing pins. A missing local dependency blocks the corresponding gate.
+
+Count unique pytest IDs and overlaps in `tests.json`. The notebook contracts also run in default. Five PR 42 real-data cases require experimental refits. The wrapper identifies those unexecuted IDs separately and verifies the historical temporal and Stage 3 seals. Synthetic regression fits are separate from scientific replay. The seven historical SAGA convergence warnings belong to the PR 42 LR test. The [post-execution Loky issue](../pr41/pr41_loky_resource_tracker.md) is separate. Inspect any fresh warnings and errors in their own gate logs.
+
+---
+
+## Historical notes at the time of registration
+
 ## Commit 2, Step 2A — The executable as-of feature contract
 
 **Status.** Implemented and registered. Awaiting independent review and the authoritative Windows diagnostic. No accepted run yet.
