@@ -229,6 +229,31 @@ def test_the_review_document_holds_the_current_generated_tables(stage3_dag_trans
     assert addition not in expected
     expected = expected.replace(anchor, addition + "\n" + anchor)
 
+    # PR 47 Step 2A: reviewed consumers. The production as-of builders reuse the Stage 2 label-free
+    # functions and locked bins; the diagnostic and the tests compare against both implementations.
+    for after, line in (
+        ("| production | direct | `glass_pipeline/glass_router/rf/__init__.py` | `RFFeatureEngineer`, "
+         "`engineer_features` |",
+         "| production | direct | `shared/features/schemas.py` | `RF_SOURCE_FEATURES`, `_add_crisis_features`, "
+         "`_add_decay_features`, `_add_overlap_features`, `_add_prior_features`, `_add_sigmoid_features`, "
+         "`_apply_binning_thresholds`, `_economic_stress_integral` |"),
+        ("| research | direct | `feature_research/frozen_references.py` | `RF_SOURCE_FEATURES` |",
+         "| research | direct | `feature_research/pr47_asof_features.py` | `RFFeatureEngineer`, "
+         "`_apply_binning_thresholds`, `_apply_kde` |"),
+        ("| tests | direct | `tests/feature_research/test_pr42_encoding_audit.py` | "
+         "`shared.stage2.feature_engineering` |",
+         "| tests | direct | `tests/features/test_asof_contract.py` | `RF_SOURCE_FEATURES`, "
+         "`_apply_binning_thresholds`, `_apply_kde`, `feature_engineering` |"),
+        ("| research | direct | `feature_research/feature_inventory.py` | `feature_engineering`, `integrals` |",
+         "| research | direct | `feature_research/pr47_asof_features.py` | `DerivativeFeatureEngineer`, "
+         "`TemporalFeatureEngineer` |"),
+        ("| tests | direct | `tests/feature_research/test_stage_trainers.py` | `EBM_FEATURES`, `LR_FEATURES` |",
+         "| tests | direct | `tests/features/test_asof_contract.py` | `DerivativeFeatureEngineer`, "
+         "`IntegralFeatureEngineer`, `TemporalFeatureEngineer` |"),
+    ):
+        assert expected.count(after + "\n") == 1 and line not in expected
+        expected = expected.replace(after + "\n", after + "\n" + line + "\n")
+
     assert expected == FI.render_markdown()
 
 

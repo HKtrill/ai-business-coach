@@ -1,0 +1,184 @@
+{
+ "id": "pr47-development-comparisons",
+ "version": "1.0.0",
+ "status": "prospective: registered before any corrected producer, Stage 4 fit, stream or outcome exists; training side only",
+ "governing": {
+  "comparison_specification": {
+   "path": "research_logs/pr45/stage4_comparison_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75"
+  },
+  "amendment": {
+   "path": "research_logs/pr46/comparison_amendment_v1_1.json",
+   "version": "1.1.0",
+   "canonical_sha256": "4ec6df5e425ba42436aae4d6ce51415a37202632934a5118f4f6a726e9119ef2"
+  },
+  "protocol": {
+   "version": "1.0.1",
+   "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead"
+  },
+  "relation": "1.1.0 and every historical role and identity stay unchanged; this file registers PR 47 development comparisons beside them and amends nothing"
+ },
+ "scope": {
+  "evidence": "training-side development evidence on the five outer blocks of the 32,950 training rows",
+  "test_side": "none: any test-side use of a PR 47 architecture or a PR 46 reference requires comparison amendment 1.2.0 first (1.1.0 prospective_amendment)",
+  "no_claims": [
+   "independent generalization",
+   "chronological generalization (PR 53)",
+   "deployment validity",
+   "causal attribution to individual corrections"
+  ]
+ },
+ "roles": {
+  "corrected_glass": "PR 47 corrected GLASS four-stage cascade: LR -> two-pass ILP router -> EBM -> the PR 45 formula refitted on corrected parents, at its native full-coverage policy",
+  "corrected_opaque": "PR 47 corrected OPAQUE: MLP -> two-pass RF router -> XGBoost -> native Meta-XGBoost refitted on corrected parents, at its native full-coverage policy",
+  "pr45_reference": "selected_pr45 (1.0.0 roles): the PR 45 baselines of each arm at their adopted native policies",
+  "historical": "PR 39 cascades and PR 46 research references keep their 1.1.0 roles; descriptive here",
+  "standalone": "the eight compact standalone cells (Commit 5A): descriptive",
+  "controls": "the fitting-local upstream controls (control): primary only in P3 and P4"
+ },
+ "populations": {
+  "native": "each historical arm on its sealed 32,950-row streams with its native denominators, reported unchanged",
+  "corrected_outer": {
+   "rule": "block k rows eligible under outer_k (contact day >= its first eligible day)",
+   "rows": 32033,
+   "positives": 3697,
+   "refused_rows": 917,
+   "refused_positives": 15,
+   "per_fold": {
+    "0": {
+     "request": "outer_0.glass.score_b0",
+     "eligible": 6406,
+     "eligible_positives": 737,
+     "refused": 184,
+     "refused_positives": 5
+    },
+    "1": {
+     "request": "outer_1.glass.score_b1",
+     "eligible": 6413,
+     "eligible_positives": 740,
+     "refused": 177,
+     "refused_positives": 2
+    },
+    "2": {
+     "request": "outer_2.glass.score_b2",
+     "eligible": 6399,
+     "eligible_positives": 740,
+     "refused": 191,
+     "refused_positives": 2
+    },
+    "3": {
+     "request": "outer_3.glass.score_b3",
+     "eligible": 6410,
+     "eligible_positives": 742,
+     "refused": 180,
+     "refused_positives": 1
+    },
+    "4": {
+     "request": "outer_4.glass.score_b4",
+     "eligible": 6405,
+     "eligible_positives": 738,
+     "refused": 185,
+     "refused_positives": 5
+    }
+   }
+  },
+  "common_rows": "every paired contrast uses the corrected-eligible outer rows (32,033); historical arms' sealed outputs are restricted to them; refused rows are counted by fold and class, never scored or imputed",
+  "stage4_fitting": "fold k's Stage 4 fitting rows (step3a_execution_v1 populations.stage4, by design)"
+ },
+ "family": {
+  "m": 8,
+  "level": "Bonferroni: two-sided intervals at 1 - 0.05/8",
+  "slots": [
+   {
+    "id": "P1.loss",
+    "contrast": "corrected_glass vs pr45_reference glass",
+    "endpoint": "whole-system loss at matched effective recall"
+   },
+   {
+    "id": "P1.ap",
+    "contrast": "corrected_glass vs pr45_reference glass",
+    "endpoint": "average precision of the decision score"
+   },
+   {
+    "id": "P2.loss",
+    "contrast": "corrected_opaque vs pr45_reference opaque",
+    "endpoint": "whole-system loss at matched effective recall"
+   },
+   {
+    "id": "P2.ap",
+    "contrast": "corrected_opaque vs pr45_reference opaque",
+    "endpoint": "average precision of the decision score"
+   },
+   {
+    "id": "P3.loss",
+    "contrast": "corrected GLASS Stage 4 vs its strongest fitting-local eligible upstream control",
+    "endpoint": "whole-system loss at matched effective recall"
+   },
+   {
+    "id": "P3.ap",
+    "contrast": "corrected GLASS Stage 4 vs its strongest fitting-local eligible upstream control",
+    "endpoint": "average precision"
+   },
+   {
+    "id": "P4.loss",
+    "contrast": "corrected OPAQUE Stage 4 vs its strongest fitting-local eligible upstream control",
+    "endpoint": "whole-system loss at matched effective recall"
+   },
+   {
+    "id": "P4.ap",
+    "contrast": "corrected OPAQUE Stage 4 vs its strongest fitting-local eligible upstream control",
+    "endpoint": "average precision"
+   }
+  ]
+ },
+ "endpoints": {
+  "orientation": "1.0.0 contrasts.orientation: benefit, positive favours the candidate (loss: reference minus candidate; AP: candidate minus reference)",
+  "loss": "FP 1, FN 2 per outer common row at full coverage (whole_population denominators)",
+  "ap": "sklearn average_precision_score of each side's decision score on the common rows (formula margin, Meta probability, control score)",
+  "matching": {
+   "P1_P2": "the corrected arm is re-cut per fold by stage_value_inputs.matched_cut on its Stage 4 fitting rows to T_k, the effective recall of the PR 45 arm's sealed fitting-local decisions on the same rows (review_reliability.recall_target)",
+   "P3_P4": "the control is re-cut per fold by matched_cut on the Stage 4 fitting rows to the corrected Stage 4's fitting-local effective recall at its native policy",
+   "outer": "cuts are applied unchanged to the outer rows; arbiter_refinement.verdict's recall-match gap (0.01) applies"
+  }
+ },
+ "control": {
+  "candidates": {
+   "glass": [
+    "corrected Stage 3 raw EBM score (the registered Step 4A simplification control)",
+    "corrected Stage 3 calibrated EBM probability",
+    "corrected Stage 1 LR probability"
+   ],
+   "opaque": [
+    "corrected Stage 3 raw XGBoost score (the registered Step 4A ranking control)",
+    "corrected Stage 3 calibrated XGBoost probability",
+    "corrected Stage 1 MLP probability"
+   ]
+  },
+  "ineligible": "the routers (they abstain: not full-coverage scorers)",
+  "selection": "per fold k, the candidate with the largest average precision on fold k's Stage 4 fitting rows (fitting streams only); ties within 1e-12 in the listed order; locked before any outer row is read",
+  "pooling": "the pooled contrast pools each fold's locked control"
+ },
+ "margins": {
+  "loss": 0.005,
+  "ap": 0.005,
+  "source": "protocol 1.0.1"
+ },
+ "safeguards": "protocol 1.0.1 on pooled point estimates: effective-recall drop <= 0.02 (matching), class-retention drop <= 0.02 (1 at full coverage), and for probability outputs Brier increase <= 0.005 and ECE <= 0.05; the formula margin is not a probability (no calibration safeguard)",
+ "verdicts": "protocol 1.0.1 training side (arbiter_refinement.verdict): improved if the lower bound exceeds the margin and the pooled benefit exceeds the SD (ddof 1) of the five fold benefits; comparable within +/- margin; worse below -margin; noninferior if the lower bound >= -margin; otherwise inconclusive",
+ "uncertainty": {
+  "bootstrap": "paired, stratified by outer fold x true class, on the common rows; 12,000 replicates; seed 4506 (the PR 45 training-side convention); identical draws for every arm, endpoint and contrast",
+  "identity": "SHA-256 of the common row ids in source order, their folds and classes, the seed and the replicate count, recorded before any outcome",
+  "limits": "conditional on the fitted upstream producers and fixed splits; upstream refit and temporal variability excluded"
+ },
+ "fold_consistency": "every contrast reports its five fold benefits; the verdict's SD condition applies",
+ "missing": {
+  "refused_rows": "counted, never scored",
+  "unavailable_streams": "a fold whose corrected stream is unavailable (failed or blocked producer) makes the pooled contrast unavailable: inconclusive; no fold is dropped, imputed or replaced",
+  "infeasible_match": "an unattainable or undefined target gives 'not recall-matched' / inconclusive; never relaxed",
+  "ties": "never split (1.0.0 ties)"
+ },
+ "descriptive": "every other comparison (PR 39 arms, PR 46 references, standalone cells, selective policies, reviewer scenarios, stage-wise tables, native operating points) is descriptive at 95% and never promotes",
+ "separation": "PR 47 development comparisons are reported apart from PR 45, PR 46 and any future test-side family",
+ "results": "1.0.0 results_schema.finding for every slot"
+}

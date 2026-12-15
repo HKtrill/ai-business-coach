@@ -1,0 +1,34 @@
+# Step 2A: per-row availability status codes, bound by digest in asof_features.json.
+*/asof_availability.npz
+# Commit 3 Step 3A/3B: graph-run node contracts, attempts, outputs and per-node receipts stay beside the tracked plan and session records that bind them.
+*/nodes/
+*/node_*.json
+*/node_*.json.sha256
+# Commit 3 Step 3B: the live heartbeat is rewritten during a session; the stream archive is bound by per-array digests in the tracked step3b_streams.json.
+*/step3b_progress.json
+*/step3b_progress.json.tmp
+*/step3b_streams.npz
+*/step3b_streams.npz.*.partial
+# Step 3B recovery (pr47-step3b-recovery): recovered node stores and receipts are bound by the tracked recovery plan and sessions, like the original node stores; the heartbeat is rewritten during a session.
+*/recovery/
+*/recovered_*.json
+*/recovered_*.json.sha256
+*/step3b_recovery_progress.json
+*/step3b_recovery_progress.json.tmp
+# Commit 4 Step 4A (pr47-step4a-decision-stages): the fitted models, the fitting-side and outer arrays are bound by SHA-256 in the tracked step4a records; the journal and heartbeat are rewritten during a session.
+*/step4a_models.joblib
+*/step4a_*.partial
+*/step4a_inner.npz
+*/step4a_outer.npz
+*/step4a_journal.jsonl
+*/step4a_progress.json
+*/step4a_progress.json.tmp
+# Step 5A standalone row streams and append-only fit journal, authenticated by the tracked site records.
+*/step5a_*.npz
+*/step5a_*.npz.partial
+*/step5a_fits.jsonl
+# Step 5B selective landscape: the row-level archive and the rendered figures are bound by SHA-256 in the tracked step5b records; the renderer's temporary folder never outlives a session.
+*/step5b_arrays.npz
+*/step5b_arrays.npz.partial
+*/step5b_figures/
+*/step5b_fig_*/

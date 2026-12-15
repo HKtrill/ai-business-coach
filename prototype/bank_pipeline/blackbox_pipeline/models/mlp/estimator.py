@@ -27,9 +27,10 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.utils.validation import check_is_fitted
+
+from shared.stage1.stopping import early_stopping_split
 
 __all__ = ["Stage1MLPClassifier", "oversample_positives"]
 
@@ -135,6 +136,10 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
         Inner-validation ROC-AUC at that epoch.
     history_ : pandas.DataFrame
         Per-epoch ``epoch``, ``train_loss``, ``val_roc_auc``.
+    gradient_rows_, stopping_rows_ : numpy.ndarray
+        Positions of the rows the network was trained and early-stopped on
+        (``shared.stage1.stopping.early_stopping_split``). PR 47 Step 2B: an
+        encoder-isolated caller checks that its stopping rows are these.
     classes_ : numpy.ndarray
         Always ``array([0, 1])``.
     n_features_in_ : int
@@ -223,13 +228,12 @@ class Stage1MLPClassifier(ClassifierMixin, BaseEstimator):
         split_seed = self.random_state if self.split_seed is None else self.split_seed
         rng = np.random.default_rng(split_seed)
 
-        # Inner split for early stopping — derived from THIS fit's rows only.
-        X_fit, X_val, y_fit, y_val = train_test_split(
-            X, y,
-            test_size=self.val_fraction,
-            stratify=y,
-            random_state=split_seed,
-        )
+        # Inner split for early stopping — derived from THIS fit's rows only. The
+        # positions are the partition train_test_split(X, y, ...) draws (PR 47 Step 2B).
+        gradient_rows, stopping_rows = early_stopping_split(y, self.val_fraction, split_seed)
+        X_fit, X_val = X[gradient_rows], X[stopping_rows]
+        y_fit, y_val = y[gradient_rows], y[stopping_rows]
+        self.gradient_rows_, self.stopping_rows_ = gradient_rows, stopping_rows
         # Oversampling happens after the split, so duplicated positives can
         # never appear on both sides of it.
         fit_kwargs = {}

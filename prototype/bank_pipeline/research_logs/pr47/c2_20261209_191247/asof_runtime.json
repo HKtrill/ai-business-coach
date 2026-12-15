@@ -1,0 +1,77 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "feature_research/encoding_audit.py": "cb0dea8202f41630c05230db84354c8694ba953541d1d6b60a5b76b16daace98",
+      "feature_research/feature_engineering/derivatives.py": "4adfeee55540e90c3f69ab94386de7f01c8d4b29b67d85bbecfaacec081f9066",
+      "feature_research/feature_engineering/integrals.py": "9e95face47b99a2745ca5afd7e163dc78c49fe23ad3b0526d19179092b2cf544",
+      "feature_research/feature_engineering/temporal.py": "9e10442d4e4b7f6da97cf8ad0c1d5b5c19eece758ab515ac831fc64a31f0cbed",
+      "feature_research/feature_inventory.py": "e6c1fddf8cbaaba0c73f7ece9cc8cf9733ee18821edb444604b94b11f22405ce",
+      "feature_research/pr47_asof_features.py": "e41cf3ad8fb01df65cd2ac8a28fbb5de90b71e5886e20f00c0f317aec0e627a2",
+      "feature_research/stage3_simplification.py": "c05205e35e27ef45ef9869b488ded14ef5da3b59af56a611cd255409cdccbda7",
+      "feature_research/temporal_validity.py": "a3644c473f76e0ff6af421003537326dd39a755ae2e647b6cacaa2a1da8a033c",
+      "feature_research/training_side.py": "256db53f18f89354dae9f4ae749edeb083e227c33833b505669c692b697fbe3a",
+      "research_logs/pr47/asof_feature_contract_v1.json": "8efd643296a7cd761e46d9a22407d129724b34619ab488f2974fa1ae8fb09c21",
+      "shared/features/__init__.py": "84a8b8efd7c7a78e075dc9e331960ff4ff87cf31a3b29cf002a5e36f06c647ca",
+      "shared/features/asof.py": "0b7b7e027e89a4a4b671c1b4f8219fba1df13e3c13a644db857c7e798e83af76",
+      "shared/features/schemas.py": "168a282be3f86a29786cd4bb7748215b3ac6139b39c6c412c78751b98f31d072",
+      "shared/stage1/feature_engineering.py": "79550b12fcb4cebdf9c75de020d02025040122dc92c2a1a96dc7793e24ffdeda",
+      "shared/stage2/binning.py": "596f91e8f962b8160978c916369de48a6d0dbcc4197802d17937e339630d5204",
+      "shared/stage2/feature_engineering.py": "907c824dace7634c69768bf76775da5ec0d281f8a092fb8ce0471822957dd3e5",
+      "shared/stage3/feature_engineering.py": "f55689bf3406c626a88ca9ce08bb9ad2b366df417797220cf84e0e16fa3fa873"
+    },
+    "head": "18cb75cc9780c0a27c41a166a60802ce8e2f0932",
+    "tree": {
+      "code_sha256": "0ba21e99e4881445492e7c03d99a55c39293de722fd865264006751aadbb5e62",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 569
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "a9e15b2707e00cd2ad81f1cee5352c209ef4451fd9106e68a658bc749d74ffce",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-10T03:12:47+00:00",
+    "notebook": "feature_research/pr47_asof_features.py",
+    "run_id": "c2_20261209_191247",
+    "started_utc": "2026-12-10T03:12:47+00:00"
+  },
+  "seconds": 163.9,
+  "sections": {
+    "availability": 78.44,
+    "batch": 17.84,
+    "changes": 26.72,
+    "discrepancy": 23.2,
+    "invariance": 13.43,
+    "verification": 3.14
+  },
+  "seeds": {
+    "invariance_days": 0,
+    "mechanism": 47,
+    "outer_folds": 42,
+    "permutation": 47,
+    "singleton": 47,
+    "subset": 0,
+    "verification_days": 0
+  }
+}

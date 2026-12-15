@@ -48,6 +48,11 @@ import pandas as pd
 import sklearn
 
 from shared.artifact_versions import save_versioned
+from shared.features.fitting import (
+    CORRECTED_STAGE1_ARTIFACT_VERSION,
+    check_stage1_artifact_contract,
+    stage1_artifact_contract,
+)
 from shared.stage1.feature_engineering import (
     artifact_feature_contract,
     current_feature_contract_record,
@@ -101,7 +106,15 @@ def save_stage1_mlp(
     """
     if not getattr(stage, "fitted", False):
         raise ValueError("Stage is not fitted; nothing to save")
-    feature_contract = current_feature_contract_record(stage.feature_names_, "Stage 1 MLP artifact")
+    # PR 47 Step 2B: a stage fitted with the as-of feature state is saved as
+    # v4.0 with the corrected contract and its fitted reference (load verifies both).
+    state = getattr(stage, "feature_state_", None)
+    if state is None:
+        version = _ARTIFACT_VERSION
+        feature_contract = current_feature_contract_record(stage.feature_names_, "Stage 1 MLP artifact")
+    else:
+        version = CORRECTED_STAGE1_ARTIFACT_VERSION
+        feature_contract = stage1_artifact_contract(stage.feature_names_, state.serving_builder)
 
     if stage_output is None:
         print(
@@ -114,11 +127,13 @@ def save_stage1_mlp(
     out.mkdir(parents=True, exist_ok=True)
 
     payload = {
-        "artifact_version": _ARTIFACT_VERSION,
+        "artifact_version": version,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "config": stage.config.to_dict(),
         "feature_names": list(stage.feature_names_),
         "feature_contract": feature_contract,
+        **({"feature_state": state.serving_builder,
+            "corrected_fit": stage.corrected_fit_record()} if state is not None else {}),
         "scaler": stage.scaler,
         "model": stage.model,
         "calibrated_model": stage.calibrated_model,
@@ -151,7 +166,7 @@ def save_stage1_mlp(
     meta = {
         k: v for k, v in payload.items()
         if k not in ("scaler", "model", "calibrated_model", "train_proba_oof",
-                     "train_fold_id", "y_train", "stage_output")
+                     "train_fold_id", "y_train", "stage_output", "feature_state")
     }
 
     tables = {}
@@ -208,6 +223,8 @@ def load_stage1_mlp(path: str | Path) -> dict:
     version = payload.get("artifact_version")
     if version == _ARTIFACT_VERSION:
         artifact_feature_contract(payload)           # raises on a mismatched record
+    elif version == CORRECTED_STAGE1_ARTIFACT_VERSION:
+        check_stage1_artifact_contract(payload)      # PR 47: corrected contract and its reference
     elif version not in _READABLE_VERSIONS:
         print(
             f"⚠️  artifact version {version} "

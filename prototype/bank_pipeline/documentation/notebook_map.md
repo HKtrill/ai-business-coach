@@ -101,6 +101,13 @@ calibration, tuning, and model selection.
   also stay in the cascades: they are the accepted training path, and Training Research studies
   alternatives to them.
 
+For PR 47 run the [Training Research](../feature_research/training_research.ipynb) evidence sections through
+`python -m pr47_validation.notebooks <external-directory>` from the bank pipeline after scientific authentication.
+The two clean kernels replay PR 46 cells 34–38 and PR 47 cells 39–41. Cell 39 shows native results and matched
+comparisons, 40 shows routing and stage transitions, and 41 shows shared and independent operating landscapes.
+The [handoff](../research_logs/pr47/README.md) identifies dependencies, controls and limitations.
+These extracts leave earlier training cells and all historical execution pins untouched.
+
 The output-free PR 46 sections read the authenticated checkpoint. The [research handoff](../research_logs/pr46/README.md#commit-6--selection-and-limitations) identifies the accepted figure PDF and its provenance.
 
 | Training Research cell | Evidence displayed |

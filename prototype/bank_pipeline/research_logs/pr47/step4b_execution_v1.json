@@ -1,0 +1,112 @@
+{
+  "archives": {
+    "c3_20261211_013655/step3b_streams.npz": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+    "c4_20261213_152316/step4a_inner.npz": "c33b0a09377f6774b8cbb321c01638915f523a3507036521ac36305883f76933",
+    "c4_20261213_152316/step4a_journal.jsonl": "4ee999d1b3047260cae6180cb35cb1f39b91c2229f8c57b3570cada295a7a8c7",
+    "c4_20261213_152316/step4a_models.joblib": "43289c8f2b0b2a8898ab62cac49a82f5393fb63e3c99642da612cd4c1b96c6b1",
+    "c4_20261213_152316/step4a_outer.npz": "b1ef7737b3eaee435ef16f734414bee6e1b7863cea55eaf04e32dd560b6d9354"
+  },
+  "base": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+  "dispositions": {
+    "glass": {
+      "operating": {
+        "classifier": "the corrected four-stage classifier at its native cut",
+        "policy": "full_coverage",
+        "reason": "review slot not improved"
+      },
+      "research": {
+        "classifier": null,
+        "labels": [
+          "no new classifier: the corrected four-stage classifier and its native calls remain the arm's baseline"
+        ],
+        "step": 4
+      }
+    },
+    "opaque": {
+      "operating": {
+        "classifier": "the corrected four-stage classifier at its native cut",
+        "policy": "full_coverage",
+        "reason": "review slot not improved"
+      },
+      "research": {
+        "classifier": "B",
+        "labels": [
+          "simplification: noninferior to the corrected four-stage classifier with a traceability gain"
+        ],
+        "step": 2
+      }
+    }
+  },
+  "files": {
+    "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+    "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+    "tests/corrected_stage4/test_step4b.py": "3c024538d863777420681b781ae07c400023397bdb86029e2876d457cf70b8b5"
+  },
+  "fit_seconds": 1800,
+  "id": "pr47-step4b-corrected-replay",
+  "pairing": "Use only sealed receipts for three producers per arm per outer_k or full, with registered recovery contracts. Restore prior trees for comparison only. No historical plan reopening or upstream work.",
+  "records": {
+    "c3_20261211_013655": {
+      "plan": "1b69a57f80c3d5cd2a91e515c42b5b96a7ef4c618d4fea6b18897f247a025fee",
+      "recovery_plan": "ce77a2a946a05fff0619cc9e3ea0202810c135e3aa2cbe2e2efec94c82332046",
+      "step3b_streams": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5"
+    },
+    "c4_20261213_152316": {
+      "step4a_evaluation": "d69c4377ef0ff6c7c9541bf13b5ab7db2f3d6f93d5ef2ba905c008594202bf1c",
+      "step4a_handoff": "cf65341c84e92218d83898ce746b3d651562d99c169caa5fc6f981976ecaf85e",
+      "step4a_locks": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+      "step4a_plan": "309bd6cfd317919a522d7a959c975ef2e841b312cf64c1c434532526502d8efe",
+      "step4a_runtime_evaluation": "a5bada3047c0890fb441fa6e72cc72a185b7cec56ae9c12b76ae941e01690ad7",
+      "step4a_runtime_locks": "c263ef62f2d2932febf125b4bdebd1223e4643047392e2ee7c4dd3ab4d376553",
+      "step4a_runtime_scores": "3fa2ef427cb685bdd38ba7c5aae67bfa846d389eab8d36356688b36259ba65f2",
+      "step4a_scores": "140ea72fc9f5989169dbfd372ccefd8f4f6947161e60ba53c32e97f5249de068"
+    }
+  },
+  "replay": "No new performance gate. Seal ten sites before final fitting. Compare exact routes, flags, active frames, Stage 4 and actions. Absolute 1e-9 for upstream scores, EBM additive and batch score drift. Full fixture after reload must reproduce exactly. Report first mismatch and stop. No rounding.",
+  "replay_seconds": 3600,
+  "seal": {
+    "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+    "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+    "run_id": "c3_20261211_013655"
+  },
+  "selection": "Once per arm, lock_site index 5 denotes final only. Five block-ordered outer streams. Same inner seed 42, fitting-local controls, challengers, H3, reliability and locks. Optional failures remain inconclusive. Always native corrected four-stage calls. B is separate. Zero replay fits.",
+  "serialization": "Trusted local joblib protocol 5 with SHA-256 before load. Non-object NPZ arrays including ordered feature frames. PR47 research only.",
+  "step4a": "51514c6c2d4a3dfd3ce457e4d6dece9e0f73916a312f525197cdabe268c1e249",
+  "step4a_files": [
+    "corrected_stage4/__init__.py",
+    "corrected_stage4/__main__.py",
+    "corrected_stage4/pin.py",
+    "corrected_stage4/step4a.py",
+    "tests/corrected_stage4/__init__.py",
+    "tests/corrected_stage4/test_step4a.py"
+  ],
+  "step4a_patch": "ccafa34e23392f0ac754a99aabcff31dfb2b1bc13c7287f13dae4a78e021ecc1",
+  "step4a_seconds": 192.189,
+  "timing": "First 32 eligible rows per block per Step 3B. Three observations each on full, stride five, first row and reverse. Separate feature pass. Elapsed wall seconds with checks at work boundaries. No budget transfer.",
+  "transfer": "No clearance. PR45 pools and PR46 B allocation spent. Historical GLASS formula transfer and B pool sensitivity failed. B frozen-cut transfer and native Meta transfer inconclusive.",
+  "tree": {
+    "glass": {
+      "classifier_selection": 4,
+      "classifier_subfits": 3,
+      "fusion": 14,
+      "reliability": 11
+    },
+    "opaque": {
+      "classifier_selection": 37,
+      "classifier_subfits": 3,
+      "fusion": 14,
+      "reliability": 11
+    }
+  },
+  "trees": {
+    "3b": [
+      "32c998b47d72738b0be4e21780fd25305a2fb1d5713c16624467894abf8ca5f1",
+      592
+    ],
+    "4a": [
+      "993c396a6b939219e3c590f3dff5e9dcd14ccf759a6cd74fad7a47c6fbe972c1",
+      594
+    ]
+  },
+  "version": "1.0.0"
+}

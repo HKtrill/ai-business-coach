@@ -1,0 +1,1242 @@
+{
+  "archives": {
+    "inner": {
+      "file": "step4a_inner.npz"
+    },
+    "models": {
+      "file": "step4a_models.joblib",
+      "sha256": "43289c8f2b0b2a8898ab62cac49a82f5393fb63e3c99642da612cd4c1b96c6b1"
+    },
+    "outer": {
+      "file": "step4a_outer.npz"
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+      "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+      "corrected_stage4/pin.py": "74536a78885fc8f8f6fa499617152ab77e0d7f1cfdb4562ea69cf6c64f6db522",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/anchored_fusion.py": "b4c1b660d6351e31ff3a42e0f31bab5e4e4ebd02c72230c25c70aca7c22f6db3",
+      "feature_research/arbiter_predictors.py": "e7dd93e4bf9ac3c3d2c03349c1d8f8eaf831d40d375990400f46a7f65c837e70",
+      "feature_research/arbiter_refinement.py": "f8d9d2868fafd021b7406858aa5042c9ba35ff929bda577cc0e8e557177efa48",
+      "feature_research/predictive_arbitration.py": "26430f66551da39757203df5bdeb82d5178cea8788dd7082829265457b2695e4",
+      "feature_research/reliability_execution.py": "27d1968c6df58bc64ba6b38098b97f3b5aab024f6cd1939a6066edf47bf65500",
+      "feature_research/review_reliability.py": "900806ed8fff12ebb1ed434643c601a786ca94f4d61597f07bb443c30cf849d0",
+      "feature_research/stage4_nested.py": "44a4bf785def10afcd317e5e1c20a2827b88ab3501c55f4114f10767a96285a3",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "feature_research/stage_value_inputs.py": "e9ea41339b479001f4c91e40877c85b428c06066a504473637eb625412c728d6"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "993c396a6b939219e3c590f3dff5e9dcd14ccf759a6cd74fad7a47c6fbe972c1",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 594
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "complete": true,
+  "content_sha256": "cf65341c84e92218d83898ce746b3d651562d99c169caa5fc6f981976ecaf85e",
+  "dispositions": {
+    "glass": {
+      "operating": {
+        "classifier": "the corrected four-stage classifier at its native cut",
+        "policy": "full_coverage",
+        "reason": "review slot not improved"
+      },
+      "research": {
+        "classifier": null,
+        "labels": [
+          "no new classifier: the corrected four-stage classifier and its native calls remain the arm's baseline"
+        ],
+        "step": 4
+      }
+    },
+    "opaque": {
+      "operating": {
+        "classifier": "the corrected four-stage classifier at its native cut",
+        "policy": "full_coverage",
+        "reason": "review slot not improved"
+      },
+      "research": {
+        "classifier": "B",
+        "labels": [
+          "simplification: noninferior to the corrected four-stage classifier with a traceability gain"
+        ],
+        "step": 2
+      }
+    }
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evaluation": "d69c4377ef0ff6c7c9541bf13b5ab7db2f3d6f93d5ef2ba905c008594202bf1c",
+  "format": "pr42.research_record/1",
+  "locks": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+  "readiness": {
+    "optional_failures": [],
+    "ready": true,
+    "reasons": []
+  },
+  "registration": {
+    "canonical_sha256": "51514c6c2d4a3dfd3ce457e4d6dece9e0f73916a312f525197cdabe268c1e249",
+    "id": "pr47-step4a-decision-stages",
+    "version": "1.0.0"
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-13T23:26:28+00:00",
+    "notebook": "corrected_stage4/step4a.py",
+    "run_id": "c4_20261213_152316",
+    "started_utc": "2026-12-13T23:23:16+00:00"
+  },
+  "scores": "140ea72fc9f5989169dbfd372ccefd8f4f6947161e60ba53c32e97f5249de068",
+  "seal": {
+    "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+    "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+    "run_id": "c3_20261211_013655"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_folds": 42,
+    "meta": 42
+  },
+  "sites": {
+    "glass": {
+      "0": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 8996,
+            "cut": 0.37590266628719066,
+            "recall": 0.7353637901861252
+          },
+          "called": 8997,
+          "cut": 0.3759025419539764,
+          "recall": 0.7357021996615906,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.7357021996615906
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.36161370833136486,
+            "stage3_proba": 0.4037852418234302,
+            "stage3_raw": 0.41627918637771305
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 8996,
+              "cut": 0.37590266628719066,
+              "recall": 0.7353637901861252
+            },
+            "called": 8997,
+            "cut": 0.3759025419539764,
+            "recall": 0.7357021996615906,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.7357021996615906
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "regions (the registered GLASS router-state model)",
+        "four_stage": {
+          "cut": {
+            "rule": "native weighted vote conf1 > conf0 (margin m > 0); reliability score u = (1 + m) / 2, call u >= CUT_U",
+            "u_cut": 0.5000000000000001
+          },
+          "outer": {
+            "ebm": 0.07699619771863118,
+            "lr": 0.09070315844783415,
+            "weights": {
+              "ebm": 0.3853641962292286,
+              "glass": 0.25490921946593,
+              "lr": 0.3597265843048415
+            }
+          },
+          "params": null,
+          "winner": null
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.0765633406871023,
+              "digest": "110458f5a641929762e00a75751a7fe10d27dea150fe2d4985ca1c56a78f9d44"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "8ff7319312fa3fec5bee276f1601987778750abec98bda1eb9bdb295b2253cb5"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.0765633406871023,
+              "digest": "110458f5a641929762e00a75751a7fe10d27dea150fe2d4985ca1c56a78f9d44"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "8ff7319312fa3fec5bee276f1601987778750abec98bda1eb9bdb295b2253cb5"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "c522dad77fbafbfd12e4389fa4f8efd8cbc128ed9d5fd0f2155048205d74aa5f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "c522dad77fbafbfd12e4389fa4f8efd8cbc128ed9d5fd0f2155048205d74aa5f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "c522dad77fbafbfd12e4389fa4f8efd8cbc128ed9d5fd0f2155048205d74aa5f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.7357021996615906
+      },
+      "1": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 8923,
+            "cut": 0.37134241729834777,
+            "recall": 0.7349152542372881
+          },
+          "called": 8924,
+          "cut": 0.3713404690624349,
+          "recall": 0.7352542372881355,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.7352542372881355
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3636262353835221,
+            "stage3_proba": 0.4104713182771405,
+            "stage3_raw": 0.420671389054972
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 8923,
+              "cut": 0.37134241729834777,
+              "recall": 0.7349152542372881
+            },
+            "called": 8924,
+            "cut": 0.3713404690624349,
+            "recall": 0.7352542372881355,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.7352542372881355
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "regions (the registered GLASS router-state model)",
+        "four_stage": {
+          "cut": {
+            "rule": "native weighted vote conf1 > conf0 (margin m > 0); reliability score u = (1 + m) / 2, call u >= CUT_U",
+            "u_cut": 0.5000000000000001
+          },
+          "outer": {
+            "ebm": 0.073744769874477,
+            "lr": 0.08506087567435482,
+            "weights": {
+              "ebm": 0.39903577875409196,
+              "glass": 0.22004384769213337,
+              "lr": 0.3809203735537746
+            }
+          },
+          "params": null,
+          "winner": null
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.07315691652975824,
+              "digest": "3261ac920bd3a06e8a15870e42b31eb6d37016fb3cf99b5b6e6fc01dc0d6e260"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "1b0019c38fda1fc6edadbfbe3c70ea06ff13aee66d12e596da886b2a86cb3ff3"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.07375645885914839,
+              "digest": "eea607d6b98267a69f9847a16c81bff7eba51709dd04f0089a9782fb12897894"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "7b00797fb3cdd1c670136a0c065769cd80f10ca3c7337e71cd24ad2e82945977"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "8bbc78bc2b2deb4e8ba3dd7518cb0bd4f331275e10ede2a307d960cf3f5afc71",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "8bbc78bc2b2deb4e8ba3dd7518cb0bd4f331275e10ede2a307d960cf3f5afc71",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "8bbc78bc2b2deb4e8ba3dd7518cb0bd4f331275e10ede2a307d960cf3f5afc71",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.7352542372881355
+      },
+      "2": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 8671,
+            "cut": 0.3762629705976986,
+            "recall": 0.7226549271926854
+          },
+          "called": 8675,
+          "cut": 0.376252369505339,
+          "recall": 0.7229935658652218,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.7229935658652218
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3549273832732145,
+            "stage3_proba": 0.40357826399077557,
+            "stage3_raw": 0.41112269562873566
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 8671,
+              "cut": 0.3762629705976986,
+              "recall": 0.7226549271926854
+            },
+            "called": 8675,
+            "cut": 0.376252369505339,
+            "recall": 0.7229935658652218,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.7229935658652218
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "regions (the registered GLASS router-state model)",
+        "four_stage": {
+          "cut": {
+            "rule": "native weighted vote conf1 > conf0 (margin m > 0); reliability score u = (1 + m) / 2, call u >= CUT_U",
+            "u_cut": 0.5000000000000001
+          },
+          "outer": {
+            "ebm": 0.07422586520947176,
+            "lr": 0.08334150301431457,
+            "weights": {
+              "ebm": 0.3886971810198696,
+              "glass": 0.2467544325264145,
+              "lr": 0.3645483864537159
+            }
+          },
+          "params": null,
+          "winner": null
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.07547284894720585,
+              "digest": "4ed4f1a01665bed20144827cfb85a00cb4e17574c0a198f8a9311fe802fbef00"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "a5f5415daca07f04d592609c240e24cef6f003066d956d9007394252c654fef2"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.07547284894720585,
+              "digest": "4ed4f1a01665bed20144827cfb85a00cb4e17574c0a198f8a9311fe802fbef00"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "a5f5415daca07f04d592609c240e24cef6f003066d956d9007394252c654fef2"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "8d86ea94be365ee4588734a5146bf3255b91ba38a8ee7a6e817ed2f40f9080e8",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "8cdabf737df2eccdf763baa1242b671c7d1ea1a00ffea65743d53b78a42ab1f4",
+            "tau": [
+              0.9149111354490326,
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "8cdabf737df2eccdf763baa1242b671c7d1ea1a00ffea65743d53b78a42ab1f4",
+            "tau": [
+              0.9149111354490326,
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.7229935658652218
+      },
+      "3": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 9247,
+            "cut": 0.3782017925096213,
+            "recall": 0.7366994239240935
+          },
+          "called": 9248,
+          "cut": 0.3781959813382676,
+          "recall": 0.7370382921043714,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.7370382921043714
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3607570237092984,
+            "stage3_proba": 0.40524765232033044,
+            "stage3_raw": 0.41452370583748493
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 9247,
+              "cut": 0.3782017925096213,
+              "recall": 0.7366994239240935
+            },
+            "called": 9248,
+            "cut": 0.3781959813382676,
+            "recall": 0.7370382921043714,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.7370382921043714
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "regions (the registered GLASS router-state model)",
+        "four_stage": {
+          "cut": {
+            "rule": "native weighted vote conf1 > conf0 (margin m > 0); reliability score u = (1 + m) / 2, call u >= CUT_U",
+            "u_cut": 0.5000000000000001
+          },
+          "outer": {
+            "ebm": 0.07699619771863118,
+            "lr": 0.08965732714035027,
+            "weights": {
+              "ebm": 0.3889037730453839,
+              "glass": 0.2435092702655193,
+              "lr": 0.36758695668909686
+            }
+          },
+          "params": null,
+          "winner": null
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.07584224144371036,
+              "digest": "fb04ebc0c9189c52ade24a3c14aeaaa729137788745069b5e879d8a6fd2292f8"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "75a262f1789956e4c0a8d27f39a2dd95e84919544609afc701728a06d54d7f06"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.07550047532459943,
+              "digest": "aa9a13f59577de8c0bf363f2d4d0e36dca528ca061ff6333f35501edb140887e"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "de0ef5dd58951b9be651c1d25e411f0724275df649801a6e8dc4cc02a6aa314e"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "0f0382ef5d7b459bace80f7321b028c365ed361bcad5a7c55275c04428e6bc5d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "0f0382ef5d7b459bace80f7321b028c365ed361bcad5a7c55275c04428e6bc5d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "0f0382ef5d7b459bace80f7321b028c365ed361bcad5a7c55275c04428e6bc5d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.7370382921043714
+      },
+      "4": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 8839,
+            "cut": 0.37620083098358426,
+            "recall": 0.7263479145473042
+          },
+          "called": 8841,
+          "cut": 0.3761938516030663,
+          "recall": 0.7266870125466259,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.7266870125466259
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3598677586619137,
+            "stage3_proba": 0.400790077632183,
+            "stage3_raw": 0.4114070971744278
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 8839,
+              "cut": 0.37620083098358426,
+              "recall": 0.7263479145473042
+            },
+            "called": 8841,
+            "cut": 0.3761938516030663,
+            "recall": 0.7266870125466259,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.7266870125466259
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "regions (the registered GLASS router-state model)",
+        "four_stage": {
+          "cut": {
+            "rule": "native weighted vote conf1 > conf0 (margin m > 0); reliability score u = (1 + m) / 2, call u >= CUT_U",
+            "u_cut": 0.5000000000000001
+          },
+          "outer": {
+            "ebm": 0.073744769874477,
+            "lr": 0.08467751061994579,
+            "weights": {
+              "ebm": 0.38255289993948377,
+              "glass": 0.24856496544434947,
+              "lr": 0.36888213461616687
+            }
+          },
+          "params": null,
+          "winner": null
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.07647683388492624,
+              "digest": "0c4d68190e70bc34fb88986394d83630c514ba4feba8be305de13e8c1a09102b"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "e794a278ea37b3974942f47adc7d2027ce527d5c55a950727c52b73f010b6d7c"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.07643869277763418,
+              "digest": "a5860265751b15f40b56a83df206db8f1417ff533cc2fbe2af000c368ff3fadd"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "bbd599ae1d245a7fa637c3175e71b691667d1c3f129bfd9ae006b85de16eb905"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "ae612ca48fb7a994354cf7f6563164614fcd65e6e8cf7e418f457d63322c60b8",
+            "tau": [
+              0.9107978237416365,
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "c1e482b377b43d89339d048c8de3f0fbb8d45b4837753ce237f137c44f511b23",
+            "tau": [
+              0.9122949238434469,
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "c1e482b377b43d89339d048c8de3f0fbb8d45b4837753ce237f137c44f511b23",
+            "tau": [
+              0.9122949238434469,
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.7266870125466259
+      }
+    },
+    "opaque": {
+      "0": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 4483,
+            "cut": 0.5459393262863159,
+            "recall": 0.6169204737732656
+          },
+          "called": 4485,
+          "cut": 0.5454288721084595,
+          "recall": 0.617258883248731,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.617258883248731
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.37395332940117365,
+            "stage3_proba": 0.4154609496090123,
+            "stage3_raw": 0.4237890953110133
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 4483,
+              "cut": 0.5459393262863159,
+              "recall": 0.6169204737732656
+            },
+            "called": 4485,
+            "cut": 0.5454288721084595,
+            "recall": 0.617258883248731,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.617258883248731
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "fallback",
+        "four_stage": {
+          "cut": 0.5,
+          "outer": null,
+          "params": {
+            "learning_rate": 0.15242391728466367,
+            "max_depth": 2,
+            "min_child_weight": 13.353819088790582,
+            "n_estimators": 50,
+            "reg_alpha": 0.105260377776104,
+            "reg_lambda": 1.572867419497858,
+            "subsample": 0.7246844304357644
+          },
+          "winner": 6
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.1259000824389248,
+              "digest": "5e6caf0e27c5c094933335c0f44200f0913d69def0a3bdaedc3e7189a3839f41"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "205acdea236e041a6819b0995eaf5caf8e2b2ad128ab7d79451d3d948d38aa1c"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.11040076242568865,
+              "digest": "6f92fec6531525d4cd29cd5556e56742b33ce632beed415d535e15082afc39fa"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "4a8b3796b542bfbb3b64c4cb04b03f7bcc198b6e022a69659260db03427f0a08"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "688b8f96e58d6be0a68b7c4eaae01720be50128dae7c98f5df21f5c36f00ce11",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "688b8f96e58d6be0a68b7c4eaae01720be50128dae7c98f5df21f5c36f00ce11",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "688b8f96e58d6be0a68b7c4eaae01720be50128dae7c98f5df21f5c36f00ce11",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.617258883248731
+      },
+      "1": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 4510,
+            "cut": 0.5207362174987793,
+            "recall": 0.6206779661016949
+          },
+          "called": 4511,
+          "cut": 0.5207005739212036,
+          "recall": 0.6210169491525424,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.6210169491525424
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.37339752434234574,
+            "stage3_proba": 0.4259033150623768,
+            "stage3_raw": 0.4319003244268448
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 4510,
+              "cut": 0.5207362174987793,
+              "recall": 0.6206779661016949
+            },
+            "called": 4511,
+            "cut": 0.5207005739212036,
+            "recall": 0.6210169491525424,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.6210169491525424
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "fallback",
+        "four_stage": {
+          "cut": 0.5,
+          "outer": null,
+          "params": {
+            "learning_rate": 0.011492999300221412,
+            "max_depth": 3,
+            "min_child_weight": 1.948567125127257,
+            "n_estimators": 400,
+            "reg_alpha": 3.7311604524743114,
+            "reg_lambda": 15.255065745117381,
+            "subsample": 0.6260206371941118
+          },
+          "winner": 4
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.10545534255828763,
+              "digest": "cc2970776637bf82bb8b2ae405b97cdf5be6e91f8549c56ed6511b49736b439c"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "8ce53a92ce9ec7dd3121b39e155f9a0f73a3ebc7416299910052a27e68940ecc"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.09858620081010412,
+              "digest": "2d57a8e73a6861ac4ae4c7af813fe3d72ba549f34fe92571c146311223812db7"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "00b796c194e5d314310e082b7ada0163b33e23fdbdc7129f04458558e69ceb97"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "c616cfc3aa8f40241611352e737b4ef28b5262ac32b79a5deb59bbbf8a62342f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "c616cfc3aa8f40241611352e737b4ef28b5262ac32b79a5deb59bbbf8a62342f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "c616cfc3aa8f40241611352e737b4ef28b5262ac32b79a5deb59bbbf8a62342f",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.6210169491525424
+      },
+      "2": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 4520,
+            "cut": 0.5291633009910583,
+            "recall": 0.614967829326109
+          },
+          "called": 4521,
+          "cut": 0.5290105938911438,
+          "recall": 0.6153064679986454,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.6153064679986454
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.36657723252715546,
+            "stage3_proba": 0.4144177561117126,
+            "stage3_raw": 0.4211252041426884
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 4520,
+              "cut": 0.5291633009910583,
+              "recall": 0.614967829326109
+            },
+            "called": 4521,
+            "cut": 0.5290105938911438,
+            "recall": 0.6153064679986454,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.6153064679986454
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "fallback",
+        "four_stage": {
+          "cut": 0.5,
+          "outer": null,
+          "params": {
+            "learning_rate": 0.011492999300221412,
+            "max_depth": 3,
+            "min_child_weight": 1.948567125127257,
+            "n_estimators": 400,
+            "reg_alpha": 3.7311604524743114,
+            "reg_lambda": 15.255065745117381,
+            "subsample": 0.6260206371941118
+          },
+          "winner": 4
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.11235617388816312,
+              "digest": "38f054744ccbe068e9ec5d68b459f17d0ce21311d21697bdcdbea6b876de216b"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "507b2814722e736579e9eaa8288aadd6e6571b2bcafd65249537373b3378b3b5"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.09914800143155372,
+              "digest": "81fab325c056844bef6cc6f9ed2aacb898dde7beeae76b308c9e0153186a970b"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "cc21dca77728afab8cec8a707a004adb984b93bb130d550a229b192142e36506"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "b550261f96325e890118d289d460e6767608d480e26b3f766c1e4a58cfdf264d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "b550261f96325e890118d289d460e6767608d480e26b3f766c1e4a58cfdf264d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "b550261f96325e890118d289d460e6767608d480e26b3f766c1e4a58cfdf264d",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.6153064679986454
+      },
+      "3": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 4400,
+            "cut": 0.5342916250228882,
+            "recall": 0.605896306336835
+          },
+          "called": 4401,
+          "cut": 0.5340627431869507,
+          "recall": 0.6062351745171128,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.6062351745171128
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3664367111943565,
+            "stage3_proba": 0.41508514708182265,
+            "stage3_raw": 0.4266070005921217
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 4400,
+              "cut": 0.5342916250228882,
+              "recall": 0.605896306336835
+            },
+            "called": 4401,
+            "cut": 0.5340627431869507,
+            "recall": 0.6062351745171128,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.6062351745171128
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "fallback",
+        "four_stage": {
+          "cut": 0.5,
+          "outer": null,
+          "params": {
+            "learning_rate": 0.011492999300221412,
+            "max_depth": 3,
+            "min_child_weight": 1.948567125127257,
+            "n_estimators": 400,
+            "reg_alpha": 3.7311604524743114,
+            "reg_lambda": 15.255065745117381,
+            "subsample": 0.6260206371941118
+          },
+          "winner": 4
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.12084869221669821,
+              "digest": "e22fc97abb14cdb1fa5316f6c9efce1ebf5715775cb2379205b6d2746e705389"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "cfb57f978caf7c4534f5c996b4821f6ce77bf25f5a1254272e4fdd7f0dc7e661"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.10973195266762273,
+              "digest": "25b4d7e73cc0480639402fac5f8686eebd94e81d963f013416c9e5ddaed7ee26"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "7539276124d27d3312d7be2f0098f10ad7d2ad4f9b4bade9e516da68515e330d"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "9fca252094765182e07a6563cb9e76a15a3f2175307048ad88d379e5e924f9fc",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "9fca252094765182e07a6563cb9e76a15a3f2175307048ad88d379e5e924f9fc",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "9fca252094765182e07a6563cb9e76a15a3f2175307048ad88d379e5e924f9fc",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.6062351745171128
+      },
+      "4": {
+        "B": {
+          "boundary": "interior",
+          "bracket": {
+            "called": 4764,
+            "cut": 0.49727925658226013,
+            "recall": 0.6269922007460156
+          },
+          "called": 4765,
+          "cut": 0.49725833535194397,
+          "recall": 0.6273312987453374,
+          "residual": 0.0,
+          "status": "attained",
+          "target": 0.6273312987453374
+        },
+        "P3P4": {
+          "candidates": [
+            "stage3_raw",
+            "stage3_proba",
+            "stage1_proba"
+          ],
+          "chosen": "stage3_raw",
+          "fitting_ap": {
+            "stage1_proba": 0.3703900218556563,
+            "stage3_proba": 0.40903800630741205,
+            "stage3_raw": 0.4170791316275132
+          },
+          "matching": {
+            "boundary": "interior",
+            "bracket": {
+              "called": 4764,
+              "cut": 0.49727925658226013,
+              "recall": 0.6269922007460156
+            },
+            "called": 4765,
+            "cut": 0.49725833535194397,
+            "recall": 0.6273312987453374,
+            "residual": 0.0,
+            "status": "attained",
+            "target": 0.6273312987453374
+          },
+          "role": "Commit 1 P3/P4 control lock (development_comparisons_v1 control.selection); evaluated in Commit 5B"
+        },
+        "branch": "fallback",
+        "four_stage": {
+          "cut": 0.5,
+          "outer": null,
+          "params": {
+            "learning_rate": 0.06054365855469246,
+            "max_depth": 3,
+            "min_child_weight": 1.0838581269344745,
+            "n_estimators": 550,
+            "reg_alpha": 0.00610149136730271,
+            "reg_lambda": 8.23143373099555,
+            "subsample": 0.9879639408647978
+          },
+          "winner": 1
+        },
+        "fusion": {
+          "C": {
+            "matched": {
+              "cut": 0.11446128388384322,
+              "digest": "8a3e3b48b4cc09338b5587f20fe24c6ab288e28b4d2fae46472ed49aa0a7bad4"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "73413148d1a658f93c1b1fdfdf1ac72533d283c0da9aa9dd46c50ee5490d6fab"
+            }
+          },
+          "F": {
+            "matched": {
+              "cut": 0.1068609314651256,
+              "digest": "a2bcfd3705b6ddc5273fd4261b985ff1c032775134b2deb116d063e3ee830482"
+            },
+            "native": {
+              "cut": 0.3333333333333333,
+              "digest": "34b8dceceff070295856fbfa62e95f9f23d16b41cf207575e5082db0813d99ef"
+            }
+          }
+        },
+        "policies": {
+          "control": {
+            "available": true,
+            "digest": "be17d71db30d81e4be0d7d3747d91bdf17ef4675edf18cea7785dc5a379a3fd6",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "primary": {
+            "available": true,
+            "digest": "be17d71db30d81e4be0d7d3747d91bdf17ef4675edf18cea7785dc5a379a3fd6",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          },
+          "sensitivity": {
+            "available": true,
+            "digest": "be17d71db30d81e4be0d7d3747d91bdf17ef4675edf18cea7785dc5a379a3fd6",
+            "tau": [
+              "inf",
+              "inf"
+            ]
+          }
+        },
+        "status": "locked",
+        "target": 0.6273312987453374
+      }
+    }
+  },
+  "step4b": {
+    "consumes": [
+      "the locked four-stage classifiers per fold (models archive, config and cut digests)",
+      "the review policy locks and operating dispositions per arm",
+      "the carried challenger or simplification per arm, if any, with its locks",
+      "the outer score and action arrays (step4a_outer.npz) as the recorded execution to compare against the raw-input replay"
+    ],
+    "final_site": "the same registered procedures on the five outer streams (Streams.site(arm, 'final')), with the tree of one site per arm, charged to the 0.5 h Step 4B reservation"
+  }
+}

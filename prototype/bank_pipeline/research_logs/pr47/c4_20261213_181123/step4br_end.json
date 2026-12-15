@@ -1,0 +1,218 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/recovery4b.py": "e12f9604639d3a7dfcc935014924864842c8b20a56cd4864493bda329d8b98ff",
+      "corrected_stage4/test_recovery4b.py": "1feb2b2a860fab4a8834d545d62d976aa5c792272505329e6454cacaa47ab4bc"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "f4eaa60df1b0510ee83683dd514bebd843ca6792747a9a4583e53cd93062c365",
+  "cost": {
+    "current_seconds": 32.86317770002643,
+    "final_left": 1768.9079669999774,
+    "final_seconds": 31.09203300002264,
+    "original_seconds": 268.65943220001645,
+    "preparation_seconds": 3.8607143000117503,
+    "prior_recovery_seconds": 8.081980900024064,
+    "replay_left": 3317.626727899944,
+    "replay_seconds": 282.37327210005606,
+    "standalone_left": 5400
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "error": null,
+  "estimator_fits": 0,
+  "format": "pr42.research_record/1",
+  "mode": "diagnose",
+  "passed": true,
+  "registration": "c78e2f23b263aeb8d8d71429d7d2b71ee86a019528f642541d4d5215cdb84c98",
+  "result": {
+    "configured_and_effective_jobs": [
+      [
+        -1,
+        12
+      ],
+      [
+        -1,
+        12
+      ]
+    ],
+    "ordered_tree_hashes": {
+      "rf_p1": "67dc9ba44c7f186f4adbcdda4cf8db62213bcd285d3b8437154b82bffb90550f",
+      "rf_p2": "7b0ef2c731f6eee3f2c9eb3bf54fa9fd12e3707f57735e6ff66a4c783099761c"
+    },
+    "trees": {
+      "rf_p1": 650,
+      "rf_p2": 650
+    },
+    "trials": [
+      {
+        "reloaded": false,
+        "seconds": 1.513588800036814,
+        "versus_first": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 0,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 0.0,
+            "min_gap": 0.0011809520459442058,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 0,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 0.0,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        },
+        "versus_serial": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 101,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0011809520459443168,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 54,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        }
+      },
+      {
+        "reloaded": false,
+        "seconds": 1.518559499992989,
+        "versus_first": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 101,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0011809520459442058,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 68,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        },
+        "versus_serial": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 113,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0011809520459443168,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 70,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        }
+      },
+      {
+        "reloaded": true,
+        "seconds": 1.5081888000131585,
+        "versus_first": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 104,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 4.440892098500626e-16,
+            "min_gap": 0.0011809520459442058,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 76,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        },
+        "versus_serial": {
+          "rf_p1": {
+            "cut": 0.3080505665212909,
+            "differing": 132,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0011809520459443168,
+            "scored": 160
+          },
+          "rf_p2": {
+            "cut": 0.32319073895342143,
+            "differing": 67,
+            "limit": 1.443289932012808e-13,
+            "max_abs": 3.3306690738754696e-16,
+            "min_gap": 0.0008595649304654063,
+            "scored": 97
+          }
+        }
+      }
+    ],
+    "upstream_errors": {
+      "rows": 0,
+      "stage1_flag": 0,
+      "stage1_proba": 0.0,
+      "stage2_confidence": 0.0,
+      "stage2_decision": 0,
+      "stage2_pred": 0,
+      "stage3_calibrated": 0.0,
+      "stage3_flag": 0,
+      "stage3_margin": 0.0,
+      "stage3_raw": 0.0
+    }
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-14T02:11:52+00:00",
+    "notebook": "corrected_stage4/recovery4b.py",
+    "run_id": "c4_20261213_181123",
+    "started_utc": "2026-12-14T02:11:23+00:00"
+  },
+  "seals": {},
+  "seconds": 32.86317770002643,
+  "seeds": {},
+  "start": "276114e1bd27c0f018772baf7da2079838efd31387daa1a46bb56425cde4bd5d"
+}

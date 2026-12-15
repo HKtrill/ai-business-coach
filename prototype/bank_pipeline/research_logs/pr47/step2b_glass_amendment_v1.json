@@ -1,0 +1,451 @@
+{
+ "id": "pr47-step2b-glass-pass1-cardinality",
+ "version": "1.0.0",
+ "status": "registered before the Step 3A revision 4 feasibility validation and GLASS profiling continuation; no corrected GLASS fit, router state, score or outcome has been produced under it",
+ "question": "Can the corrected GLASS router make its Pass 1 selection on every corrected fitting population without changing its objective, its class obligations, its candidate space or its solver?",
+ "amends": {
+  "id": "pr47-step2b-corrected-procedures",
+  "version": "1.0.0",
+  "canonical_sha256": "4cb9a60a25a786f3b41ad861d64658f09e1f9b8651a41e375b5c082116bbdeb3",
+  "section": "procedures.stage2: the GLASS router configuration (the PR 38 primary)"
+ },
+ "historical": {
+  "glass_profile": {
+   "profile_id": "pr37-glass-router-primary",
+   "profile_version": "1.0.0",
+   "fingerprint": "198731d5cdf263f4"
+  },
+  "contract": [
+   "pr37-stage2-primary",
+   "1.0.0",
+   "0817825b9eecbd11"
+  ],
+  "protocol": [
+   "pr38-stage2-evaluation",
+   "1.0.0",
+   "245a1a68fb68cf4e"
+  ],
+  "unchanged": "The Step 2B registration file, the frozen PR 37 GLASS profile (min_pass1_rules = 2), the PR 37 contract, the PR 38 primary settings (stage2_crossfit.runner.primary_settings) and every historical record and control are unchanged and keep min_pass1_rules = 2. The amendment applies only through the corrected settings provider (corrected_cascade.stage2.settings -> corrected_cascade.amendment.amended)."
+ },
+ "changes": [
+  {
+   "field": "min_pass1_rules",
+   "from": 2,
+   "to": 1
+  }
+ ],
+ "unchanged": {
+  "mode": "strict",
+  "min_support_pass1": 120,
+  "min_support_pass2": 25,
+  "max_leakage_rate_depth2": 0.9,
+  "max_leakage_fraction_depth2": 0.9,
+  "max_jaccard_overlap": 0.5,
+  "max_high_overlap_rules": 20,
+  "max_pass1_rules": 8,
+  "min_precision_not_subscribe": 0.93,
+  "max_precision_not_subscribe": 1.0,
+  "max_subscriber_leakage_rate": 0.05,
+  "max_subscriber_leakage_absolute": 800,
+  "min_pass2_rules": 2,
+  "max_pass2_rules": 8,
+  "min_precision_subscribe": 0.2,
+  "max_precision_subscribe": 1.0,
+  "min_recall_subscribe": 0.01,
+  "max_recall_subscribe": 0.35,
+  "min_novelty_ratio_pass1": 0.2,
+  "min_novelty_ratio_pass2": 0.25,
+  "enable_novelty_constraints": true,
+  "max_complexity": 3,
+  "diversity_weight": 0.35,
+  "max_feature_reuse_pass1": null,
+  "max_feature_reuse_pass2": null,
+  "lambda_rf_uncertainty": null,
+  "lambda_rf_misalignment": null,
+  "max_union_leakage_rate_pass1": 0.15,
+  "pass2_population": "oof_remainder",
+  "pass1_oof_folds": 5,
+  "random_state": 42,
+  "remainder_min_size": 500,
+  "inner_feature_ranker": "fold_nested_rf",
+  "min_union_npv_pass1": 0.95,
+  "min_union_support_pass1": 125,
+  "min_union_precision_pass2": 0.3,
+  "min_union_support_pass2": 75,
+  "pass2_union_objective": "rows",
+  "contract_provenance": {
+   "constraint_source": "shared_contract",
+   "contract_id": "pr37-stage2-primary",
+   "contract_fingerprint": "0817825b9eecbd11",
+   "schema_version": "stage2-operating-contract/2",
+   "contract_version": "1.0.0",
+   "contract_status": "frozen"
+  }
+ },
+ "solver": {
+  "objective": "Phase 1: maximise union rows (exact); Phase 2: minimise overlap at the locked union, then quality (exact)",
+  "time_limit_seconds_per_solve": 300,
+  "relative_gap": 0,
+  "cbc": "PuLP's bundled CBC (unchanged)",
+  "selection_semantics": "unchanged: hard constraints, no fallback below min_rules, M3 documentation"
+ },
+ "scope": "Every corrected GLASS fit of both partition designs and every fitting pool: router fits, cross-fit folds, M3 repeats and, inside each, the Pass 1 selection on the fitting rows and the five inner out-of-fit Pass 1 selections (one configuration object is used by all of them). The RF router, Stage 1, Stage 3, the feature construction and both partition designs are not affected.",
+ "rule": "Fixed and prospectively registered: one value for every corrected GLASS fit. There is no fallback, no per-fold, per-pool or outcome-conditional relaxation and no retry with other constraints. A selection that is infeasible under the amended configuration fails its fit as registered (SelectorInfeasibleError) and stops; any further change needs a new registered amendment decided without predictive or outer outcomes.",
+ "rationale": [
+  "Diagnosis, not tuning: the first authoritative profiling attempt (c3_20261210_160315) stopped both GLASS steps with SelectorInfeasibleError in an inner out-of-fit Pass 1 selection; CBC proved infeasibility (not a time limit, memory or concurrency failure). The configuration received, candidate generation, the quality gates and the label-excluded inner-fold features worked as registered.",
+  "The binding constraints (evidence.diagnosis): in each infeasible selection, relaxing any one of the two-rule minimum, the 20% unique-row (novelty) floor or the union NPV floor restores feasibility; relaxing the union support floor or the union leakage cap does not. Three of the seven inner Pass 1 selections of the two steps were infeasible (router inner folds 2 and 4, cross-fit fold 0 inner fold 0; identically in the M3 repeats). Under the corrected inputs the gated Pass 1 candidates nest heavily (the constraint-equivalent merge leaves 88 to 95 of 100), so no two of them keep 20% unique rows each while their union keeps NPV >= 95%; single candidates meet every union obligation.",
+  "Of the three binding settings, the union NPV floor is a class obligation of the frozen contract and the novelty floor is the router's guarantee that every selected rule contributes rows of its own; the two-rule minimum is a structural setting of the frozen profile, not an obligation. It is the smallest scientifically justified change: it only adds one-rule sets that already meet every obligation to the feasible region; the per-rule gates, the novelty floor (binding whenever two or more rules are selected), the eight-rule maximum, every union obligation, the objective and the solver are unchanged.",
+  "It is a single registered value for every corrected GLASS fit, not a fallback: the same configuration governs selections that were feasible at two rules, which may now select one rule where one rule covers more rows than any feasible pair (the registered objective decides, never an outcome)."
+ ],
+ "pass2": "Not amended. min_pass2_rules = 2, the 25% novelty floor, union precision >= 0.30 and union rows >= 75 are kept. Every Pass 2 selection of the diagnosis (both steps, both fits; remainders of 16,381 and 12,819 rows) was feasible with three rules: the minimum was not binding there. An equivalent conflict is possible in principle (every pair of gated Pass 2 candidates violating the floor or a union obligation); the feasibility validation exercises Pass 2 on the remainders the amended Pass 1 leaves, and if a Pass 2 selection is infeasible anywhere the fit fails as registered and the recorder's diagnosis informs a separately registered amendment.",
+ "evidence": {
+  "failed_profile": {
+   "run_id": "c3_20261210_160315",
+   "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b",
+   "file_sha256": "c35acfc7f08e297429af077f239ffd7bf3624ab1216cb0b8867cd469bfcb00c7",
+   "registration": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a",
+   "glass_router": "failed: SelectorInfeasibleError in an inner Pass 1 selection: union leakage <= 265 of 1772 positives (inner fold of the 18,810 fitting rows)",
+   "glass_crossfit": "failed: SelectorInfeasibleError in an inner Pass 1 selection: union leakage <= 212 of 1418 positives (inner fold of cross-fit fold 0)",
+   "other_steps": "21 pools, ten P2 kinds and the two-copy LR probe completed"
+  },
+  "diagnosis": {
+   "kind": "sandbox diagnosis (Linux, 2 cores) on the pair_0_1 fitting rows under the revision 3 code (2f40cb71...) with a recorder on ILPRuleSelector.select_rules; not an authoritative Windows record",
+   "method": "every selection made as registered (min_pass1_rules = 2); an infeasible one re-solved once per single relaxation on a copy of the selector, then continued on a copy with min_pass1_rules = 1 so the later selections (other inner folds, Pass 2 on the remainder) could be examined; diagnostic only. No rule content, score or metric is kept.",
+   "agreement_with_windows": "the infeasible selections have the populations of the Windows errors: 1,772 positives (cap 265) for the router, 1,418 positives (cap 212) for cross-fit fold 0",
+   "glass_router": {
+    "fitting_rows": 18810,
+    "fitting_positives": 2215,
+    "fits": 2,
+    "selections": [
+     {
+      "fit": 0,
+      "selection": "pass1_full",
+      "rows": 18810,
+      "positives": 2215,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_0",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_1",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_2",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 88,
+      "union_leakage_cap": "<= 265 of 1772",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_3",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_4",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 95,
+      "union_leakage_cap": "<= 265 of 1772",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 0,
+      "selection": "pass2_remainder",
+      "rows": 16381,
+      "positives": 2087,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_full",
+      "rows": 18810,
+      "positives": 2215,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_0",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_1",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_2",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 88,
+      "union_leakage_cap": "<= 265 of 1772",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_3",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_4",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 95,
+      "union_leakage_cap": "<= 265 of 1772",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 1,
+      "selection": "pass2_remainder",
+      "rows": 16381,
+      "positives": 2087,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     }
+    ]
+   },
+   "glass_crossfit_fold0": {
+    "fitting_rows": 18810,
+    "fitting_positives": 2215,
+    "fits": 2,
+    "selections": [
+     {
+      "fit": 0,
+      "selection": "pass1_full",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_0",
+      "rows": 12038,
+      "positives": 1418,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 90,
+      "union_leakage_cap": "<= 212 of 1418",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_1",
+      "rows": 12038,
+      "positives": 1417,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_2",
+      "rows": 12038,
+      "positives": 1417,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_3",
+      "rows": 12039,
+      "positives": 1418,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass1_inner_4",
+      "rows": 12039,
+      "positives": 1418,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 0,
+      "selection": "pass2_remainder",
+      "rows": 12819,
+      "positives": 1654,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_full",
+      "rows": 15048,
+      "positives": 1772,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_0",
+      "rows": 12038,
+      "positives": 1418,
+      "outcome_as_registered": "infeasible",
+      "proven": true,
+      "candidates_after_gates": 100,
+      "candidates_after_merge": 90,
+      "union_leakage_cap": "<= 212 of 1418",
+      "single_relaxations": {
+       "min_rules_1": true,
+       "novelty_floor_off": true,
+       "union_npv_off": true,
+       "union_support_off": false,
+       "union_leakage_off": false
+      },
+      "with_min_pass1_rules_1": {
+       "feasible": true,
+       "selected": 1
+      }
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_1",
+      "rows": 12038,
+      "positives": 1417,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_2",
+      "rows": 12038,
+      "positives": 1417,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_3",
+      "rows": 12039,
+      "positives": 1418,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass1_inner_4",
+      "rows": 12039,
+      "positives": 1418,
+      "outcome_as_registered": "feasible",
+      "selected": 2
+     },
+     {
+      "fit": 1,
+      "selection": "pass2_remainder",
+      "rows": 12819,
+      "positives": 1654,
+      "outcome_as_registered": "feasible",
+      "selected": 3
+     }
+    ]
+   }
+  }
+ },
+ "not_changed": [
+  "the Step 2A feature construction",
+  "the corrected learner procedures",
+  "both partition designs",
+  "label-isolation boundaries",
+  "authenticated dependency identities",
+  "the scheduler and checkpoints",
+  "historical router configurations and controls",
+  "sealed research records",
+  "the development comparison registration",
+  "the class obligations, objective, candidate space, solver time limit, optimality gap and rule-selection semantics"
+ ]
+}

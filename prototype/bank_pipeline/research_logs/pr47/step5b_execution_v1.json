@@ -1,0 +1,262 @@
+{
+  "id": "pr47-step5b-selective-landscape",
+  "version": "1.0.0",
+  "status": "prospective: registered before any Step 5B lock, landscape, comparison, interval or figure exists; training side only; zero estimator fits",
+  "acknowledgement": {
+    "motivation": "The Commit 4 outcomes motivated the selective mode: both corrected cascades stayed at full coverage because the sealed cost-based review policy issued no review.",
+    "seen": "Seen before this registration: the Step 4A records (GLASS native TP 2695, FP 8512, FN 1002, TN 19824; OPAQUE native TP 2269, FP 3233, FN 1428, TN 25103; AP 0.398 and 0.417) and the Step 4A locks.",
+    "consequence": "Every Step 5B lock reads fitting-local predictions only and is fixed here; outer matching is descriptive and never selects an operating point."
+  },
+  "relation": "Amends nothing: development_comparisons_v1 1.0.0, stage4_comparison_v1 with amendment 1.1.0, the Step 4A registration, its sealed review policies and every historical record stay unchanged. The Step 5A standalone records stay as sealed for PR 52 and are not analysed here.",
+  "scope": {
+    "objective": "integrate the feature and training corrections into the complete GLASS and OPAQUE cascades and evaluate the resulting behaviour",
+    "questions": [
+      "corrected cascade performance against the earlier cascade configurations",
+      "stagewise contributions and final system performance",
+      "unrestricted selective classification with configurable shared and independent positive/negative abstention thresholds",
+      "accuracy, precision, NPV, effective recall and coverage at every operating point",
+      "published external results for descriptive context"
+    ],
+    "out_of_scope": [
+      "standalone model comparisons (Phase 3, PR 52)",
+      "economic review policies",
+      "probability calibration",
+      "new training or verification"
+    ],
+    "no_claims": [
+      "independent or chronological generalization",
+      "deployment validity",
+      "test-side performance"
+    ]
+  },
+  "mode": {
+    "name": "selective: three executable actions",
+    "actions": {
+      "1": "issue positive",
+      "0": "issue negative",
+      "-1": "abstain: no call is issued; an abstention is never converted to a negative or to a review"
+    },
+    "excluded_from_every_lock": [
+      "per-class review capacity",
+      "review cost",
+      "minimum loss improvement",
+      "superiority over auto-rejection",
+      "recall-loss acceptance",
+      "statistical promotion gates"
+    ],
+    "fallback": "none: a failed historical requirement never removes an abstention or forces full coverage; an infeasible lock is reported as infeasible",
+    "reuse": "Step 4A sealed classifier calls, scores, inner OOF scores and reliability estimates; Step 3B streams. No retraining and no hyperparameter search."
+  },
+  "decision_scores": {
+    "glass": "formula margin m in [-1, 1]; native call m > 0; re-cuts and joint cuts use s >= cut on observed values",
+    "opaque": "raw Meta-XGBoost ranking; native call ranking >= the fold's locked cut",
+    "semantics": "ranking-only scores without probability claim; probabilities are kept apart (statistics)"
+  },
+  "orderings": {
+    "reliability": "primary: 1 - q = expit(-eta) of the registered Step 4A primary reliability estimate (GLASS: regions at the selected kappa, the control where kappa = inf; OPAQUE: the control, fallback branch). Fitting side: inner OOF eta (oof.primary.eta); outer: policy.primary.eta",
+    "margin": "the reliability score's distance to the native cut, |u - cut| (Step 4A R.confidence); fitting side from R.inner.u and the lock's cut"
+  },
+  "grids": {
+    "coverage": "requested coverage 0.10, 0.11, ..., 1.00 (91 points; the stage4_comparison 1.0.0 selective grid)",
+    "report": "1.00, 0.90, 0.80, 0.70, 0.60, 0.50 primary; 0.40, 0.30, 0.20, 0.10 diagnostic (below 0.50)",
+    "independent": "within-class requested coverage 0.1, 0.2, ..., 1.0 for issued positives x issued negatives (100 pairs per ordering)",
+    "recall_targets": "0.40, 0.45, ..., 0.90"
+  },
+  "families": {
+    "F.shared.<ordering>": "native calls fixed; one threshold per requested coverage: the largest observed fitting confidence retaining ceil(g n) rows, whole ties (arbiter_landscape.prescribe; 0 at g = 1); outer rows at or above it keep their call, the rest abstain",
+    "F.grid.<ordering>": "native calls fixed; class-specific prescriptions on fitting issued positives and issued negatives at every pair of the independent grid",
+    "C.er.<target>": "classification-cut adjustment at full coverage: stage_value_inputs.matched_cut on the fitting decision score to the target effective recall (largest cut reaching it, ties whole, never relaxed)",
+    "C.cross_er": "the cut matched to the other arm's fitting-local native effective recall",
+    "C.cross_precision": "the cut with the largest fitting effective recall among cuts whose fitting precision reaches the other arm's fitting-local native precision; equal recall to the larger cut; infeasible if unattainable",
+    "C.pr45_er": "the Commit 1 P1/P2 lock (comparisons.family)",
+    "J.<objective>": "joint classification and abstention: accept-above / reject-below cuts over whole distinct-score groups of the decision score (arbiter_landscape.TwoCut), locked per requested coverage on fitting rows: least retained FP + FN with at least ceil(g n) retained (errors); native_recall also requires fitting true positives >= ceil(T_k P); ties to more retained rows, then more true positives, then fewer accepted groups; positive at s >= upper, negative at s <= lower, abstain between",
+    "F.split.<ordering>.errors": "native calls fixed; independent positive and negative thresholds locked per requested coverage on fitting rows: least retained FP + FN over whole-tie prefix pairs retaining at least ceil(g n) rows; ties to more retained rows, then more true positives, then fewer retained issued positives"
+  },
+  "distinctions": "F fixes the native calls and moves abstention only; C changes full-coverage calls only; J moves both. Independent thresholds are F.grid (complete landscape) and F.split (fitting-locked); shared thresholds are F.shared.",
+  "locks": "per arm and outer fold on the Stage 4 fitting rows only; fitting labels through a guard that serves fold k only rows outside block k; outer labels released only after the step5b_locks record is sealed and bound to its digest. A pooled locked result exists only when every fold's lock is feasible: no fold is dropped, imputed or replaced.",
+  "outer_matching": "descriptive only: pooled outer curves (every whole-tie retained set of fixed calls per ordering, the oracle, the full-coverage re-cut curve of the score) and the points they give at a requested coverage, recall or precision, chosen on the rows they describe; never a lock or an operating point",
+  "point_metrics": {
+    "fields": [
+      "coverage",
+      "abstention count and rate",
+      "issued positives and negatives",
+      "TP, FP, FN, TN of issued calls",
+      "selective accuracy",
+      "balanced accuracy",
+      "precision",
+      "NPV",
+      "effective recall over all eligible positives",
+      "recall among retained positives",
+      "specificity (retained) and effective specificity",
+      "F1 and F2 of issued calls",
+      "effective F1 and F2 (abstained positives as misses)",
+      "positive and negative retention",
+      "retained prevalence",
+      "selective risk (FP + 2 FN) / retained",
+      "selective error",
+      "automatic loss (FP + 2 FN) / rows",
+      "abstained native TP, FP, FN, TN",
+      "incorrect and correct native calls removed",
+      "changed calls by direction",
+      "error enrichment (deferred vs retained native-call error rate, by issued class)",
+      "support flag"
+    ],
+    "denominators": "selective.DENOMINATORS, recorded in the evaluation; an empty denominator is null, never imputed",
+    "support": "coverage >= 0.5, each class retention >= 0.5, >= 20 retained per class: a flag only; it never removes a result",
+    "fold_variation": "every report point carries its five fold values and their SD"
+  },
+  "references": "random abstention (analytic expectation of the native calls), the oracle that defers FN, then FP, first, and threshold-free ordering quality (arbiter_landscape.quality: correctness AUROC, AURC and partial AURC on [0.5, 1] beside the oracle)",
+  "investigations": [
+    "GLASS vs OPAQUE at matched coverage (F.shared.reliability, both arms, every report point)",
+    "OPAQUE at GLASS's effective recall: locked C.cross_er and the exploratory outer re-cut",
+    "GLASS at OPAQUE's precision: locked C.cross_precision, the exploratory re-cut and the exploratory abstention curves",
+    "matched effective-recall targets 0.5, 0.6, 0.7 and precision targets 0.30 ... 0.50 on the exploratory curves",
+    "the 0.80 coverage point: locked F.shared points of both orderings, abstained native calls by router state, and the full-coverage re-cut reaching the same precision",
+    "independent against shared thresholds: F.grid and F.split against F.shared"
+  ],
+  "comparisons": {
+    "columns": [
+      "corrected.glass",
+      "corrected.opaque",
+      "corrected.<arm>.B",
+      "corrected.<arm>.stage1",
+      "corrected.<arm>.stage3_raw",
+      "corrected.<arm>.stage3_calibrated",
+      "corrected.<arm>.c_mean",
+      "corrected.<arm>.c_logit",
+      "corrected.<arm>.c_gate",
+      "corrected.<arm>.control",
+      "pr45.glass",
+      "pr45.opaque (also the PR 46 OPAQUE reference)",
+      "pr45.crossover.glass_upstream_meta",
+      "pr45.crossover.opaque_upstream_formula",
+      "pr46.glass_B"
+    ],
+    "identity_fields": [
+      "role",
+      "configuration",
+      "population",
+      "feature_access",
+      "denominator",
+      "score_type",
+      "design"
+    ],
+    "paired": "the 32,033 common outer rows only, with the shared replicate index; historical arms restricted to them",
+    "members": "fit-free members matched per fold to the corrected T_k on the Stage 4 fitting rows: stage1, stage3_raw, stage3_calibrated, c_mean = (p1 + p3) / 2, c_logit = expit(mean clipped logit), c_gate (routed rows keep the router call; the uncertain-row Stage 3 calibrated cut moves with routed contributions fixed)",
+    "family": "development_comparisons_v1 P1-P4 (m = 8, Bonferroni 1 - 0.05/8): loss (FP 1, FN 2, full coverage) and AP of the decision scores. P1/P2: the corrected arm re-cut per fold (matched_cut) to T_k, the effective recall of the PR 45 arm's sealed fitting-local decisions on the corrected fitting rows. P3/P4: the Step 4A controls.P3P4 lock replayed exactly. predictive_arbitration.register_contrasts and finish_contrasts with arbiter_refinement.verdict (recall-match gap 0.01); a control chosen differently across folds makes its AP slot inconclusive (mixed_selection). Promotion requirements never block a descriptive result.",
+    "descriptive": "every other contrast at 95% from the same replicates: corrected against B, upstream controls and simple combinations, PR 45 crossovers and PR 46 GLASS B; GLASS against OPAQUE. Descriptive contrasts never promote.",
+    "pr39": "recorded test-split values only (previously exposed 8,238 rows, native denominators), reported apart; no row is read, nothing is recomputed or compared with a training-side column",
+    "external": "published external results (the study table registered with Step 5A), unchanged, in their own descriptive section"
+  },
+  "statistics": {
+    "ranking": "AP = sklearn average_precision_score (the step-wise PR-AUC convention) and ROC-AUC, pooled and per fold; AP intervals from the shared replicates; ROC-AUC without intervals",
+    "full_coverage": "confusion and every point metric with denominators, pooled and per fold, for every column",
+    "selective_points": "pooled values with explicit denominators, the five fold values and their SD",
+    "bootstrap": "one shared index: stratified by outer fold x class, 12,000 replicates, seed 4506, chunks of 250 (stage_value.Replicates), for the P1-P4 family and the descriptive contrasts"
+  },
+  "stagewise": [
+    "router states Pass 1, Pass 2 and uncertain: rows, positives, negatives, each stage's native cells, router calls",
+    "positive leakage: positives routed Pass 1 and how many Stage 1, Stage 3 or Stage 4 still call positive",
+    "transitions Stage 1 -> 4, Stage 3 -> 4, Stage 1 -> 3: recoveries, regressions, both right and both wrong by class and route",
+    "suppression: upstream-positive rows Stage 4 calls negative (TP lost, FP removed) and the reverse",
+    "complementarity: correctness patterns of Stages 1, 3 and 4, the any-stage-correct ceiling, error rates where Stages 1 and 3 agree or disagree",
+    "error concentration by route; abstained native cells by route for every primary report point",
+    "Stage 4 increment over Stage 3, simple combinations and controls: descriptive contrasts and the P3/P4 family",
+    "error enrichment and the FP/FN/TP/TN that abstention removes: every point report"
+  ],
+  "figures": [
+    "coverage_metrics (precision, NPV, effective recall, selective accuracy against coverage)",
+    "risk_coverage",
+    "precision_recall",
+    "independent_glass",
+    "independent_opaque",
+    "stagewise",
+    "historical_comparison"
+  ],
+  "handoff": "step5b_handoff binds the plan, locks and evaluation records, the archive and the figures, and indexes the Commit 6 table and figure sources",
+  "boundaries": [
+    "zero estimator fits",
+    "no cascade retraining and no hyperparameter search",
+    "the previously exposed final test population stays closed",
+    "no standalone analysis, training or verification",
+    "historical registrations, records, manifests and code identities read only",
+    "no commit, push or roadmap change"
+  ],
+  "execution": {
+    "package": "selective5b (outside the hashed code roots: existing tree identities stay unchanged)",
+    "preconditions": [
+      "the registration, its parents and this code at their registered identities",
+      "the Windows environment of the accepted Commit 4 verification"
+    ],
+    "command": "python -m selective5b run <receipt>: once; rerunning after an interruption continues the same run and requires every sealed record to recompute identically; a complete run is never repeated",
+    "records": [
+      "step5b_plan",
+      "step5b_locks",
+      "step5b_evaluation",
+      "step5b_handoff"
+    ],
+    "archive": "step5b_arrays.npz (Git-ignored), bound by per-array SHA-256 in step5b_evaluation",
+    "figures": "step5b_figures/*.png (Git-ignored), bound by SHA-256 in step5b_handoff",
+    "label_order": "fitting labels only until step5b_locks is sealed; outer labels bound to its digest",
+    "cap": "5,400 seconds, checked between phases and bootstrap chunks",
+    "threads": "one BLAS thread"
+  },
+  "acceptance": [
+    "registration, code, parents and environment authenticated",
+    "every lock fitting-local and sealed before outer labels are read",
+    "a complete handoff"
+  ],
+  "parents": {
+    "files": {
+      "research_logs/pr47/development_comparisons_v1.json": "9270b8ca6eabc8bc522ffcfd419dffa107697e3f8863afb14441332d33e42ec3",
+      "research_logs/pr47/step4a_execution_v1.json": "c2ac371b99403471099bdcc01f93c2f1b124a4f95cc27b9b1e8bc055309f9b87",
+      "research_logs/pr47/step4b_execution_v1.json": "b023725e2b37e2cd310310309581f0c72aad96a91c4ce5ed058a938a0a84dab4",
+      "research_logs/pr47/step4br_verify_v1.json": "17fe669106b678df51eb02a259622cc07f0db63a4f325e762fb2c2ec1761f1f1",
+      "research_logs/pr47/step5a_execution_v1.json": "8b9491bc251d7d31d23e74057829ca41d54b9ab388742594d5c8b99b8269fbc9",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr46/comparison_amendment_v1_1.json": "feb5665393dd605df94bfba3035c49fd78dec315f7cc6654c42c7b9a7951f4ce",
+      "research_logs/pr39/c5_20261116_153459/crossover_baseline.json": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c"
+    },
+    "step4a": {
+      "run_id": "c4_20261213_152316",
+      "step4a_locks": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+      "step4a_scores": "140ea72fc9f5989169dbfd372ccefd8f4f6947161e60ba53c32e97f5249de068",
+      "step4a_evaluation": "d69c4377ef0ff6c7c9541bf13b5ab7db2f3d6f93d5ef2ba905c008594202bf1c",
+      "step4a_handoff": "cf65341c84e92218d83898ce746b3d651562d99c169caa5fc6f981976ecaf85e"
+    },
+    "population": {
+      "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+      "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55"
+    },
+    "stream_seal": {
+      "run_id": "c3_20261211_013655",
+      "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+      "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354"
+    },
+    "pr45": {
+      "run_id": "c3_20261202_013515",
+      "seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+      "full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a"
+    },
+    "pr46": {
+      "run_id": "c3_20261207_001604",
+      "handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436"
+    },
+    "pr39": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c"
+  },
+  "base": "2d21424e28e36de756e16610f61c539946045e9b",
+  "tree": {
+    "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+    "definition": "upstream_regeneration.records.code_identity",
+    "files": 595
+  },
+  "files": {
+    "selective5b/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "selective5b/__main__.py": "a92522eeac3532a0f2fe0f2a1605cae91338956864305a1c80da8aafa5ec353b",
+    "selective5b/analysis.py": "7b5fd53f67e9b54272f9beba5eec345e64188a1c17b4296a73550b604a914300",
+    "selective5b/figures.py": "3c6aa47c2034eb27fc592199a19b8d2f5f3d44213d6ebeb3da4f7a62db40ccb3",
+    "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+    "selective5b/sources.py": "053d8c3227a51af84ab2fed05c58161b838f377837b1f0cd7f28ddeb9eab4f26",
+    "selective5b/test_step5b.py": "78012e27db22ccaaa6d7abb45a3942ef402070a71498281ec9d31056a274a325"
+  }
+}

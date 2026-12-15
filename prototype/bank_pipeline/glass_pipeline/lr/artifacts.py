@@ -38,6 +38,15 @@ DIFFERENT key, so a loader written against v1.0 fails loudly on the missing
 
 Everything is now an indexed ``pd.Series``. v1.0 wrote bare ndarrays, so
 Stage 4 could only join the arms positionally.
+
+v4.0 (PR 47 Step 2B): corrected Stage 1 features
+------------------------------------------------
+A stage fitted with the as-of feature state (``stage.feature_state_``) is
+saved as v4.0: ``feature_contract`` records ``stage1-features`` 3.0.0 and the
+persisted reference, ``feature_state`` holds the fitted ``Stage1AsOfEngineer``
+that builds new rows' features. ``load_artifact`` verifies both. A v4.0
+artifact is never read through the historical contract (its names match no
+historical contract) and a v2.0/v3.0 artifact never passes the corrected check.
 """
 
 import os
@@ -52,6 +61,11 @@ import sklearn
 from shared.stage1.feature_engineering import (
     artifact_feature_contract,
     current_feature_contract_record,
+)
+from shared.features.fitting import (
+    CORRECTED_STAGE1_ARTIFACT_VERSION,
+    check_stage1_artifact_contract,
+    stage1_artifact_contract,
 )
 
 #: Bumped when the artifact layout changes.
@@ -73,17 +87,23 @@ def save_artifact(stage, output_dir: str = "./models/lr") -> dict:
             "current CalibratedLRStage."
         )
 
-    feature_contract = current_feature_contract_record(stage.feature_names, "LR artifact")
+    state = getattr(stage, "feature_state_", None)
+    if state is None:
+        version = ARTIFACT_VERSION
+        feature_contract = current_feature_contract_record(stage.feature_names, "LR artifact")
+    else:
+        version = CORRECTED_STAGE1_ARTIFACT_VERSION
+        feature_contract = stage1_artifact_contract(stage.feature_names, state.serving_builder)
     out = stage.to_stage_output()
 
-    print(f"\n💾 Saving LR artifact (v{ARTIFACT_VERSION})...")
+    print(f"\n💾 Saving LR artifact (v{version})...")
     print(f"   train_proba_oof : {len(out.train_proba_oof)} samples (out-of-fold)")
     print(f"   test_proba      : {len(out.test_proba)} samples")
     print(f"   threshold       : {out.threshold:.4f} [{out.threshold_source}]")
 
     artifact = {
         # ── Provenance ────────────────────────────────────────────────────────
-        "artifact_version": ARTIFACT_VERSION,
+        "artifact_version": version,
         "training_date":    timestamp,
         "config":           stage.config_dict(),
         "environment": {
@@ -99,6 +119,7 @@ def save_artifact(stage, output_dir: str = "./models/lr") -> dict:
         "scaler":           stage.scaler,
         "feature_names":    stage.feature_names,
         "feature_contract": feature_contract,
+        **({"feature_state": state.serving_builder} if state is not None else {}),
 
         # ── Predictions (GLOBAL_SPLIT aligned, indexed) ───────────────────────
         # train side is OUT-OF-FOLD; test side is from the full-train model.
@@ -148,6 +169,8 @@ def load_artifact(path: str) -> dict:
     version = artifact.get("artifact_version")
     if version == ARTIFACT_VERSION:
         artifact_feature_contract(artifact)          # raises on a mismatched record
+    elif version == CORRECTED_STAGE1_ARTIFACT_VERSION:
+        check_stage1_artifact_contract(artifact)     # PR 47: corrected contract and its reference
     elif version not in READABLE_ARTIFACT_VERSIONS:
         print(
             f"⚠️  artifact version {version} (expected one of {READABLE_ARTIFACT_VERSIONS}). "

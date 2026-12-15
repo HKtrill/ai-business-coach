@@ -1,0 +1,1959 @@
+{
+  "archive": {
+    "arrays": {
+      "glass.B.confidence": {
+        "dtype": "<f8",
+        "sha256": "d238c7fa648e7f75e5720288724f323e9fde181a9460d08ae559fef6c4be689b",
+        "shape": [
+          160
+        ]
+      },
+      "glass.B.decision": {
+        "dtype": "|i1",
+        "sha256": "f0caa04b04b53d2a3642f157b03b60eee474db58359471118795645a2d9f1742",
+        "shape": [
+          160
+        ]
+      },
+      "glass.B.score": {
+        "dtype": "<f8",
+        "sha256": "b2ddcd8199ae9cd194248737fed988e2cead7df385097e83f672530d61a3e147",
+        "shape": [
+          160
+        ]
+      },
+      "glass.R.confidence": {
+        "dtype": "<f8",
+        "sha256": "c4ddaaec59bcf4506a4646d2c6776d7bfa36754cfd23e16bf1c1fedcf4b9ef54",
+        "shape": [
+          160
+        ]
+      },
+      "glass.R.cut": {
+        "dtype": "<f8",
+        "sha256": "180ef02164ff2882d2c03a90dcd2a005d8c3cd39c3af276613415b9a888b5cd1",
+        "shape": [
+          160
+        ]
+      },
+      "glass.R.decision": {
+        "dtype": "|i1",
+        "sha256": "2d056b007bbafce3b09fab274b4b148aeb037e5c8f89776c01835a500ec03361",
+        "shape": [
+          160
+        ]
+      },
+      "glass.R.score": {
+        "dtype": "<f8",
+        "sha256": "e70089ec451570d0f6fd7eff28a92b1aba37c06a00367fb8013fd9fd3de383c6",
+        "shape": [
+          160
+        ]
+      },
+      "glass.R.u": {
+        "dtype": "<f8",
+        "sha256": "870006a7b19b66ac2a70380dc8b62e9f4d7013be1a1d4328866867e9baf22bdf",
+        "shape": [
+          160
+        ]
+      },
+      "glass.action": {
+        "dtype": "|i1",
+        "sha256": "2d056b007bbafce3b09fab274b4b148aeb037e5c8f89776c01835a500ec03361",
+        "shape": [
+          160
+        ]
+      },
+      "glass.ebm_terms": {
+        "dtype": "<f8",
+        "sha256": "439915b991948528d5e4b5c4b5d644727876d55fc0a9f21949835429aee1850b",
+        "shape": [
+          160,
+          13
+        ]
+      },
+      "glass.fallback1": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "glass.fallback2": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "glass.fallback3": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "glass.features1": {
+        "dtype": "<f8",
+        "sha256": "de4bb3d5c092a04c6e463bff8e6a77edcdf4d731876547ebcaa5c4a3da791c7d",
+        "shape": [
+          160,
+          3
+        ]
+      },
+      "glass.features2": {
+        "dtype": "<f8",
+        "sha256": "2a8b09da1ad6acdf3000700f964dbb99c1eba6fb407253737abc6ccf8a668e1c",
+        "shape": [
+          160,
+          29
+        ]
+      },
+      "glass.features3": {
+        "dtype": "<f8",
+        "sha256": "5eb054c47eed0c7f1ea1b50c9885c51dbb64d60e6fd543cf8e148dfd6393fbf4",
+        "shape": [
+          160,
+          13
+        ]
+      },
+      "glass.formula_terms": {
+        "dtype": "<f8",
+        "sha256": "a3badb73b7a584d97180b5c74891fb70ef7a70efd2ec287bf75f9a3533e615b4",
+        "shape": [
+          160,
+          3
+        ]
+      },
+      "glass.history1": {
+        "dtype": "<i8",
+        "sha256": "cc8700872b05a63ab88209912774f1a42e033c46a0166465ed12ea2a3106b6aa",
+        "shape": [
+          160
+        ]
+      },
+      "glass.history2": {
+        "dtype": "<i8",
+        "sha256": "cc8700872b05a63ab88209912774f1a42e033c46a0166465ed12ea2a3106b6aa",
+        "shape": [
+          160
+        ]
+      },
+      "glass.history3": {
+        "dtype": "<i8",
+        "sha256": "cc8700872b05a63ab88209912774f1a42e033c46a0166465ed12ea2a3106b6aa",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.control.eta": {
+        "dtype": "<f8",
+        "sha256": "622cd4e0d81fa26a9f8369bb3f986178931158d6632eb4c97b98972a39079d15",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.control.q": {
+        "dtype": "<f8",
+        "sha256": "dab7f0de6ce4c9e55f02edd382c0a70a851d7147afdf0be83766c62ac36e87ff",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.control.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.primary.eta": {
+        "dtype": "<f8",
+        "sha256": "a8496de8ee26d4a10e21004cb9c22e77c61a9f7c146195075e508e54bc49c97d",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.primary.q": {
+        "dtype": "<f8",
+        "sha256": "e14daac0d90bacab38428e9e72ad51d28d00d5353599425dd7b1a1a83ef8e345",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.primary.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.sensitivity.eta": {
+        "dtype": "<f8",
+        "sha256": "a8496de8ee26d4a10e21004cb9c22e77c61a9f7c146195075e508e54bc49c97d",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.sensitivity.q": {
+        "dtype": "<f8",
+        "sha256": "e14daac0d90bacab38428e9e72ad51d28d00d5353599425dd7b1a1a83ef8e345",
+        "shape": [
+          160
+        ]
+      },
+      "glass.policy.sensitivity.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "glass.router_base_rate": {
+        "dtype": "<f8",
+        "sha256": "d8d17cf77f8bc6e19fca5ef1e37c1a583df9c1eb9f8113779f39f56497d6a68c",
+        "shape": [
+          160
+        ]
+      },
+      "glass.router_score": {
+        "dtype": "<f8",
+        "sha256": "2c0d7fd975dc798ca360d6a20c98f1e74f98c5f8fc9e1143bd978532aa2da8bb",
+        "shape": [
+          160
+        ]
+      },
+      "glass.rows": {
+        "dtype": "<i8",
+        "sha256": "d05c3fb646914f1c642eb6847c1f1c3b39d32af51234664f613c982cd98e7213",
+        "shape": [
+          160
+        ]
+      },
+      "glass.rule": {
+        "dtype": "<i8",
+        "sha256": "7ca94ea1e204f2eea35a869b83ebd985d9c7a1a154a9daef0d06533196634841",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage1_flag": {
+        "dtype": "|b1",
+        "sha256": "e67e5db00892d195c4655476c588193770d0093230f7d71ec73d55b7bce6eb06",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage1_proba": {
+        "dtype": "<f8",
+        "sha256": "4a5cfbe521784de3c4bd6e4d78092ebb39570eac56daf533431c054c8e8eb4ef",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage2_confidence": {
+        "dtype": "<f8",
+        "sha256": "d0b75869c4ccae78589599d2b5d682e6a9e3460b7cfd6e1c2135a785cdad4177",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage2_decision": {
+        "dtype": "<U9",
+        "sha256": "7c3e224c49adc8e0b9ba20f7ca5979094215dee85c33099094fb00e1c8760cb3",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage2_pred": {
+        "dtype": "<i8",
+        "sha256": "ed1b69b23a07e953de2cab75b1ab13afc12ba1ced1b8f1faf8954a8791694a18",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage3_calibrated": {
+        "dtype": "<f8",
+        "sha256": "3909cbed1b6ff1b26aee709d97a8993e1410fc9f2d08a8d51e2ca8c3cc115161",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage3_flag": {
+        "dtype": "|b1",
+        "sha256": "7a62807e5c619827206ff9ba18cf91b671119f388303d9b2b1fe91c001b4b368",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage3_margin": {
+        "dtype": "<f8",
+        "sha256": "f390daefbc06ec651f2733d85b3a19dee4cae83a233d74871548246618e601ec",
+        "shape": [
+          160
+        ]
+      },
+      "glass.stage3_raw": {
+        "dtype": "<f8",
+        "sha256": "b2ddcd8199ae9cd194248737fed988e2cead7df385097e83f672530d61a3e147",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.B.confidence": {
+        "dtype": "<f8",
+        "sha256": "54dcb3cb5bb45d5dc07547198606cf336e6701b3f059c7321d7e505dc7c73a1f",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.B.decision": {
+        "dtype": "|i1",
+        "sha256": "01f38390be36e7d4dd272d0f053e3b6627c65b36f502547c67ec385a1a8f9633",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.B.score": {
+        "dtype": "<f8",
+        "sha256": "0433c17490522e6e10e7bc879e27a6e638c48c8ce0739e1ab8cd5a6e52f3d7e0",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.R.confidence": {
+        "dtype": "<f8",
+        "sha256": "ad62faa4ce4671d59eda9f0b167623b5110d754de84cab7366987e86611ae929",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.R.cut": {
+        "dtype": "<f8",
+        "sha256": "dff4339f0fa1f92d1dd9d11425ff648974f62fe6ecbe734173f54dd5e145fcc9",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.R.decision": {
+        "dtype": "|i1",
+        "sha256": "01f38390be36e7d4dd272d0f053e3b6627c65b36f502547c67ec385a1a8f9633",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.R.score": {
+        "dtype": "<f8",
+        "sha256": "994321761013da9cbb0b56bb273a655bdbc35d860442c74942acd627a19e667e",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.R.u": {
+        "dtype": "<f8",
+        "sha256": "994321761013da9cbb0b56bb273a655bdbc35d860442c74942acd627a19e667e",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.action": {
+        "dtype": "|i1",
+        "sha256": "01f38390be36e7d4dd272d0f053e3b6627c65b36f502547c67ec385a1a8f9633",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.fallback1": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "opaque.fallback2": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "opaque.fallback3": {
+        "dtype": "|b1",
+        "sha256": "b7f779209ed5e1b914f3082df925e54609f4b804ebb39fc2b6e6362be4dd38e9",
+        "shape": [
+          160,
+          8
+        ]
+      },
+      "opaque.features1": {
+        "dtype": "<f8",
+        "sha256": "91db03e445cbb63cddbb6670cf1080a9a16809f7aceea24e170048d41e997037",
+        "shape": [
+          160,
+          3
+        ]
+      },
+      "opaque.features2": {
+        "dtype": "<f8",
+        "sha256": "2a8b09da1ad6acdf3000700f964dbb99c1eba6fb407253737abc6ccf8a668e1c",
+        "shape": [
+          160,
+          29
+        ]
+      },
+      "opaque.features3": {
+        "dtype": "<f8",
+        "sha256": "5eb054c47eed0c7f1ea1b50c9885c51dbb64d60e6fd543cf8e148dfd6393fbf4",
+        "shape": [
+          160,
+          13
+        ]
+      },
+      "opaque.history1": {
+        "dtype": "<i8",
+        "sha256": "9a8ffe8c2d13431f5f69dbb351f86afbf5bc81e2c8ee08794c886ff9c5ce31c1",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.history2": {
+        "dtype": "<i8",
+        "sha256": "cc8700872b05a63ab88209912774f1a42e033c46a0166465ed12ea2a3106b6aa",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.history3": {
+        "dtype": "<i8",
+        "sha256": "cc8700872b05a63ab88209912774f1a42e033c46a0166465ed12ea2a3106b6aa",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.meta": {
+        "dtype": "<f8",
+        "sha256": "9068f72cbb1fcb677d7e9f89db8d29d0cbe45ec89d29328b92a26060ac011a89",
+        "shape": [
+          160,
+          6
+        ]
+      },
+      "opaque.policy.control.eta": {
+        "dtype": "<f8",
+        "sha256": "45f49c9816688b887a53298308fd91c737ce5b91c5e7fb0a523b49755f716bdd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.control.q": {
+        "dtype": "<f8",
+        "sha256": "02969118110f4ae98de5b2b3a819b1ce1dde67ab1574e83f276aaf9ed301646a",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.control.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.primary.eta": {
+        "dtype": "<f8",
+        "sha256": "45f49c9816688b887a53298308fd91c737ce5b91c5e7fb0a523b49755f716bdd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.primary.q": {
+        "dtype": "<f8",
+        "sha256": "02969118110f4ae98de5b2b3a819b1ce1dde67ab1574e83f276aaf9ed301646a",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.primary.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.sensitivity.eta": {
+        "dtype": "<f8",
+        "sha256": "45f49c9816688b887a53298308fd91c737ce5b91c5e7fb0a523b49755f716bdd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.sensitivity.q": {
+        "dtype": "<f8",
+        "sha256": "02969118110f4ae98de5b2b3a819b1ce1dde67ab1574e83f276aaf9ed301646a",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.policy.sensitivity.review": {
+        "dtype": "|i1",
+        "sha256": "9bf8992835ab50d6ec5d7ca8089a4f9ba206f7438d8f51019565250ef42924dd",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.rf_p1": {
+        "dtype": "<f8",
+        "sha256": "e2a5e148d5aac68686c2434211dda96cbd0303752611b6c4ae0f14850808a94e",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.rf_p2": {
+        "dtype": "<f8",
+        "sha256": "a9e470a1643b5828df8571666ba3950e30cf1b31bdcf5f92c9c8c5bd6e3ca52d",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.router_base_rate": {
+        "dtype": "<f8",
+        "sha256": "d8d17cf77f8bc6e19fca5ef1e37c1a583df9c1eb9f8113779f39f56497d6a68c",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.router_score": {
+        "dtype": "<f8",
+        "sha256": "7eb858c69bdd9ee6e47985625da5e025faaf84cc27b42d2fe7420bc61e6cb434",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.rows": {
+        "dtype": "<i8",
+        "sha256": "d05c3fb646914f1c642eb6847c1f1c3b39d32af51234664f613c982cd98e7213",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage1_flag": {
+        "dtype": "|b1",
+        "sha256": "9983862b4d7cd69cf8b12facbec3238b7fcd6409e77b3a7aff1b2c782bbc525b",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage1_proba": {
+        "dtype": "<f8",
+        "sha256": "3bc5fef8940b422da03853740bb101a337defd31ac618b7ee59c76c18bbbffb4",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage2_confidence": {
+        "dtype": "<f8",
+        "sha256": "98bdd0cbf8e535bbae57d271f65315a3021200489fac18a686e3bd402d8365cf",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage2_decision": {
+        "dtype": "<U9",
+        "sha256": "d6ae862853fc35184ac0f6b8da483e96a16c5ad648fcadfff974f119509b0121",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage2_pred": {
+        "dtype": "<i8",
+        "sha256": "bf5edd0f97f7877fd6178ba650f38b462104533c93127e93473451004094d290",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage3_calibrated": {
+        "dtype": "<f8",
+        "sha256": "e223ae14882ba5581f9d8b487a9d4d539357b44ecc1c1b82fb51a8ce067ff3b0",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage3_flag": {
+        "dtype": "|b1",
+        "sha256": "85d78994d68637b8d63cf5a64787cede3f0d9689d89a6eee03ccce18377c184b",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage3_margin": {
+        "dtype": "<f8",
+        "sha256": "b1772adb0d736a8ffd49215148a39cff78b215dd12d309b00c437c0673392315",
+        "shape": [
+          160
+        ]
+      },
+      "opaque.stage3_raw": {
+        "dtype": "<f8",
+        "sha256": "0433c17490522e6e10e7bc879e27a6e638c48c8ce0739e1ab8cd5a6e52f3d7e0",
+        "shape": [
+          160
+        ]
+      }
+    },
+    "file": "fixture.npz",
+    "sha256": "ae2ac65ce8df315b9ee3be4b5d56f13cfa2dbd2d051c4cbbc7beb3f5efe22f3f"
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/recovery4b.py": "e12f9604639d3a7dfcc935014924864842c8b20a56cd4864493bda329d8b98ff",
+      "corrected_stage4/test_recovery4b.py": "1feb2b2a860fab4a8834d545d62d976aa5c792272505329e6454cacaa47ab4bc"
+    },
+    "head": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "a57d9db1bb94699543432166c2cdc4d37a6088f1bb18567083ef1de0e8adfb9f",
+  "diagnostic": "f4eaa60df1b0510ee83683dd514bebd843ca6792747a9a4583e53cd93062c365",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "reference": "3B full_replay is the independent source for upstream fields and ordered IDs. All other channels use a new first serial inference from each authenticated 4B joblib. No pre-freeze fixture baseline survived.",
+  "registration": "c78e2f23b263aeb8d8d71429d7d2b71ee86a019528f642541d4d5215cdb84c98",
+  "report": {
+    "glass": {
+      "batches": {
+        "full": {
+          "feature_seconds": [
+            0.8648020999971777,
+            0.868842699972447,
+            0.8904114000033587
+          ],
+          "inference_seconds": [
+            1.1751427000272088,
+            1.1606990000000224,
+            1.1317952999961562
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "ebm_terms": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "formula_terms": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "rule": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 1.1606990000000224,
+          "sd_seconds": 0.022072008796365165,
+          "size": 160
+        },
+        "reverse": {
+          "feature_seconds": [
+            0.8677084999508224,
+            0.851373000012245,
+            0.8962367000058293
+          ],
+          "inference_seconds": [
+            1.1963620000169612,
+            1.2003793999901973,
+            1.188604899973143
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "ebm_terms": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "formula_terms": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "rule": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 1.1963620000169612,
+          "sd_seconds": 0.005985412186953336,
+          "size": 160
+        },
+        "singleton": {
+          "feature_seconds": [
+            0.1153271000366658,
+            0.11579650000203401,
+            0.11597129999427125
+          ],
+          "inference_seconds": [
+            0.15983800002140924,
+            0.15857560001313686,
+            0.166327899962198
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "ebm_terms": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "formula_terms": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "rule": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 0.15983800002140924,
+          "sd_seconds": 0.00415953942808073,
+          "size": 1
+        },
+        "subset": {
+          "feature_seconds": [
+            0.3215077000204474,
+            0.32583009998779744,
+            0.3194495000061579
+          ],
+          "inference_seconds": [
+            0.4223499000072479,
+            0.43178289994830266,
+            0.42275500000687316
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "ebm_terms": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "formula_terms": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "rule": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 0.42275500000687316,
+          "sd_seconds": 0.005333050584954444,
+          "size": 32
+        }
+      },
+      "cold_refused": true,
+      "fresh_errors": {
+        "B.confidence": 0.0,
+        "B.decision": 0,
+        "B.score": 0.0,
+        "R.confidence": 0.0,
+        "R.cut": 0.0,
+        "R.decision": 0,
+        "R.score": 0.0,
+        "R.u": 0.0,
+        "action": 0,
+        "ebm_terms": 0.0,
+        "fallback1": 0,
+        "fallback2": 0,
+        "fallback3": 0,
+        "features1": 0.0,
+        "features2": 0.0,
+        "features3": 0.0,
+        "formula_terms": 0.0,
+        "history1": 0,
+        "history2": 0,
+        "history3": 0,
+        "policy.control.eta": 0.0,
+        "policy.control.q": 0.0,
+        "policy.control.review": 0,
+        "policy.primary.eta": 0.0,
+        "policy.primary.q": 0.0,
+        "policy.primary.review": 0,
+        "policy.sensitivity.eta": 0.0,
+        "policy.sensitivity.q": 0.0,
+        "policy.sensitivity.review": 0,
+        "router_base_rate": 0.0,
+        "router_score": 0.0,
+        "rows": 0,
+        "rule": 0,
+        "stage1_flag": 0,
+        "stage1_proba": 0.0,
+        "stage2_confidence": 0.0,
+        "stage2_decision": 0,
+        "stage2_pred": 0,
+        "stage3_calibrated": 0.0,
+        "stage3_flag": 0,
+        "stage3_margin": 0.0,
+        "stage3_raw": 0.0
+      },
+      "prefix_cache_seconds": 2.4545594000373967,
+      "rows_sha256": "ff8b0cb34a364ec1cc8b77d89f4115f5fc7baad3e5de46d5a5db2965af5fca99",
+      "trace": {
+        "additive_error": 4.440892098500626e-16,
+        "columns": [
+          [
+            "cellular_downturn",
+            "subscribe_rate_by_euribor_bin_past",
+            "subscribe_rate_by_dow_month_past"
+          ],
+          [
+            "nsd_cold",
+            "nsd_warm",
+            "nsd_elevated",
+            "nsd_hot",
+            "jed_cold",
+            "jed_transition",
+            "jed_warm",
+            "jed_hot",
+            "cci_low",
+            "cci_dead_mid",
+            "cci_hot1",
+            "cci_valley",
+            "cci_hot2",
+            "eci_cold",
+            "eci_mid",
+            "eci_warm",
+            "eci_hot",
+            "dow_cold",
+            "dow_low",
+            "dow_mid",
+            "dow_hot",
+            "behav_cold",
+            "behav_baseline",
+            "behav_warm",
+            "behav_hot",
+            "campaign_fresh",
+            "campaign_moderate",
+            "campaign_heavy",
+            "cpi_cellular"
+          ],
+          [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity_past",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded_past",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ]
+        ],
+        "cuts": [
+          0.14,
+          0.52,
+          0.5000000000000001
+        ],
+        "fallback_columns": [
+          "eligible",
+          "euribor_fallback",
+          "cell_unseen",
+          "curvature_fallback_euribor3m",
+          "curvature_fallback_nr.employed",
+          "curvature_fallback_emp.var.rate",
+          "nsd_low_support",
+          "degenerate_bins"
+        ],
+        "feature_seconds": 0.8282063999795355,
+        "formula": {
+          "ebm": 0.07330567081604426,
+          "lr": 0.08380076841248864,
+          "weights": {
+            "ebm": 0.38660878973750346,
+            "glass": 0.250270091350268,
+            "lr": 0.36312111891222854
+          }
+        },
+        "intercept": 0.09064819091505742,
+        "margin_ties": 0,
+        "references": [
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "cellular_downturn",
+                  "subscribe_rate_by_euribor_bin_past",
+                  "subscribe_rate_by_dow_month_past"
+                ],
+                "fingerprint": "1d48dea8b294ff74",
+                "id": "stage1-features",
+                "ordered_names_sha256": "1d48dea8b294ff740675ee008510461ba0a01cbbf4ff68b94fa002e763aeab03",
+                "pr42_candidate": {
+                  "definition_fingerprint": "fe5d54e195b7a604",
+                  "fingerprint": "1d48dea8b294ff74",
+                  "relation": "same names; the definition adds context isolation, exact quantile edges and the persisted reference (CONSTRUCTION)",
+                  "version": "3.0.0-candidate"
+                },
+                "supersedes": {
+                  "fingerprint": "d0d8b07f2ca5e81d",
+                  "id": "stage1-features",
+                  "status": "historical (look-ahead encodings); PR 39-46 artifacts keep it",
+                  "version": "2.0.0"
+                },
+                "version": "3.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3712,
+                "rows": 32950,
+                "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+              }
+            }
+          },
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "campaign",
+                  "neighborhood_subscription_density_past",
+                  "cons.conf.idx",
+                  "economic_curvature_intensity_past",
+                  "joint_economic_decay",
+                  "dow_month_encoded_past",
+                  "behavioral_favorability",
+                  "cpi_high_cellular"
+                ],
+                "fingerprint": "fb973364a61feee3",
+                "id": "stage2-sources",
+                "ordered_names_sha256": "fb973364a61feee3a5ce1daab155acdd017bc25c6d2af9d051ce0affeb418154",
+                "supersedes": {
+                  "features": [
+                    "campaign",
+                    "neighborhood_subscription_density",
+                    "cons.conf.idx",
+                    "economic_curvature_intensity",
+                    "joint_economic_decay",
+                    "dow_month_encoded",
+                    "behavioral_favorability",
+                    "cpi_high_cellular"
+                  ],
+                  "ordered_names_sha256": "9b8043ff6a5977a298d6ae08d59df5f7b41f3cc87f3ea51ee6b065357d6f4c92",
+                  "status": "historical (look-ahead NSD, ECI, day x month)",
+                  "version": "1.0.0 (implicit)"
+                },
+                "version": "2.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3712,
+                "rows": 32950,
+                "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+              }
+            }
+          },
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "joint_economic_decay",
+                  "euribor3m_sigmoid_slope",
+                  "economic_curvature_intensity_past",
+                  "cons.conf.idx",
+                  "age",
+                  "dow_month_encoded_past",
+                  "default",
+                  "prior_x_stress",
+                  "campaign",
+                  "overlap_default_clean",
+                  "cpi_high_cellular",
+                  "behavioral_favorability",
+                  "emp_var_rate_sigmoid_slope"
+                ],
+                "fingerprint": "00980dcea8dec36d",
+                "id": "stage3-features",
+                "jed_alone": {
+                  "features": [
+                    "joint_economic_decay",
+                    "euribor3m_sigmoid_slope",
+                    "economic_curvature_intensity",
+                    "cons.conf.idx",
+                    "age",
+                    "dow_month_encoded",
+                    "default",
+                    "prior_x_stress",
+                    "campaign",
+                    "overlap_default_clean",
+                    "cpi_high_cellular",
+                    "behavioral_favorability",
+                    "emp_var_rate_sigmoid_slope"
+                  ],
+                  "ordered_names_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+                  "record": "research_logs/pr42/c5_20261124_002645/stage3_simplification.json",
+                  "relation": "same order; label-derived columns renamed because their definition changed"
+                },
+                "ordered_names_sha256": "00980dcea8dec36d5fa8cb5257232c01a90e9399d6f5923d3e1c39be3222898e",
+                "supersedes": {
+                  "features_sha256": "8f1df13bf14ca472",
+                  "status": "historical 13 features with decay_x_density (PR 39-46 artifacts)",
+                  "version": "1.0.0 (implicit)"
+                },
+                "version": "2.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3712,
+                "rows": 32950,
+                "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+              }
+            }
+          }
+        ],
+        "rules": [
+          {
+            "confidence": 0.9497010200492437,
+            "route": "pass1",
+            "rule_id": 5796,
+            "segment": [
+              [
+                "cci_low",
+                0
+              ],
+              [
+                "eci_cold",
+                1
+              ],
+              [
+                "jed_transition",
+                1
+              ]
+            ]
+          },
+          {
+            "confidence": 0.9519230769230769,
+            "route": "pass1",
+            "rule_id": 5737,
+            "segment": [
+              [
+                "eci_mid",
+                0
+              ],
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "cci_hot1",
+                0
+              ]
+            ]
+          },
+          {
+            "confidence": 0.2509763617677287,
+            "route": "pass2",
+            "rule_id": 6436,
+            "segment": [
+              [
+                "behav_cold",
+                0
+              ],
+              [
+                "nsd_warm",
+                0
+              ],
+              [
+                "eci_warm",
+                0
+              ]
+            ]
+          },
+          {
+            "confidence": 0.45968712394705175,
+            "route": "pass2",
+            "rule_id": 5688,
+            "segment": [
+              [
+                "eci_hot",
+                0
+              ],
+              [
+                "jed_transition",
+                0
+              ],
+              [
+                "nsd_hot",
+                1
+              ]
+            ]
+          },
+          {
+            "confidence": 0.4020581973030518,
+            "route": "pass2",
+            "rule_id": 6209,
+            "segment": [
+              [
+                "cci_valley",
+                0
+              ],
+              [
+                "eci_mid",
+                1
+              ],
+              [
+                "nsd_cold",
+                0
+              ]
+            ]
+          }
+        ],
+        "terms": [
+          "joint_economic_decay",
+          "euribor3m_sigmoid_slope",
+          "economic_curvature_intensity_past",
+          "cons.conf.idx",
+          "age",
+          "dow_month_encoded_past",
+          "default",
+          "prior_x_stress",
+          "campaign",
+          "overlap_default_clean",
+          "cpi_high_cellular",
+          "behavioral_favorability",
+          "emp_var_rate_sigmoid_slope"
+        ],
+        "tied_rows": 116
+      },
+      "upstream_max": {
+        "rows": 0,
+        "stage1_flag": 0,
+        "stage1_proba": 0.0,
+        "stage2_confidence": 0.0,
+        "stage2_decision": 0,
+        "stage2_pred": 0,
+        "stage3_calibrated": 0.0,
+        "stage3_flag": 0,
+        "stage3_margin": 0.0,
+        "stage3_raw": 0.0
+      }
+    },
+    "opaque": {
+      "batches": {
+        "full": {
+          "feature_seconds": [
+            0.8734134999685921,
+            0.8574477000511251,
+            0.8657444000127725
+          ],
+          "inference_seconds": [
+            1.3622168999863788,
+            1.3773656000266783,
+            1.3805346000008285
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "meta": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "rf_p1": 0,
+            "rf_p2": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 1.3773656000266783,
+          "sd_seconds": 0.009789993254734664,
+          "size": 160
+        },
+        "reverse": {
+          "feature_seconds": [
+            0.8870100000058301,
+            0.8648576000123285,
+            0.8975546999718063
+          ],
+          "inference_seconds": [
+            1.3875538000138476,
+            1.371809000032954,
+            1.3485990999615751
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "meta": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "rf_p1": 0,
+            "rf_p2": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 1.371809000032954,
+          "sd_seconds": 0.019596202199764212,
+          "size": 160
+        },
+        "singleton": {
+          "feature_seconds": [
+            0.1234921999857761,
+            0.11506779998308048,
+            0.1473812999902293
+          ],
+          "inference_seconds": [
+            0.25826460000826046,
+            0.2599474999587983,
+            0.25745410000672564
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "meta": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "rf_p1": 0,
+            "rf_p2": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 0.25826460000826046,
+          "sd_seconds": 0.0012718821890544782,
+          "size": 1
+        },
+        "subset": {
+          "feature_seconds": [
+            0.30943560000741854,
+            0.31726149999303743,
+            0.3351206000079401
+          ],
+          "inference_seconds": [
+            0.6371967999730259,
+            0.6424600000027567,
+            0.6519383999984711
+          ],
+          "max_errors": {
+            "B.confidence": 0,
+            "B.decision": 0,
+            "B.score": 0,
+            "R.confidence": 0,
+            "R.cut": 0,
+            "R.decision": 0,
+            "R.score": 0,
+            "R.u": 0,
+            "action": 0,
+            "fallback1": 0,
+            "fallback2": 0,
+            "fallback3": 0,
+            "features1": 0,
+            "features2": 0,
+            "features3": 0,
+            "history1": 0,
+            "history2": 0,
+            "history3": 0,
+            "meta": 0,
+            "policy.control.eta": 0,
+            "policy.control.q": 0,
+            "policy.control.review": 0,
+            "policy.primary.eta": 0,
+            "policy.primary.q": 0,
+            "policy.primary.review": 0,
+            "policy.sensitivity.eta": 0,
+            "policy.sensitivity.q": 0,
+            "policy.sensitivity.review": 0,
+            "rf_p1": 0,
+            "rf_p2": 0,
+            "router_base_rate": 0,
+            "router_score": 0,
+            "rows": 0,
+            "stage1_flag": 0,
+            "stage1_proba": 0,
+            "stage2_confidence": 0,
+            "stage2_decision": 0,
+            "stage2_pred": 0,
+            "stage3_calibrated": 0,
+            "stage3_flag": 0,
+            "stage3_margin": 0,
+            "stage3_raw": 0
+          },
+          "median_seconds": 0.6424600000027567,
+          "sd_seconds": 0.007470565711978401,
+          "size": 32
+        }
+      },
+      "cold_refused": true,
+      "fresh_errors": {
+        "B.confidence": 0.0,
+        "B.decision": 0,
+        "B.score": 0.0,
+        "R.confidence": 0.0,
+        "R.cut": 0.0,
+        "R.decision": 0,
+        "R.score": 0.0,
+        "R.u": 0.0,
+        "action": 0,
+        "fallback1": 0,
+        "fallback2": 0,
+        "fallback3": 0,
+        "features1": 0.0,
+        "features2": 0.0,
+        "features3": 0.0,
+        "history1": 0,
+        "history2": 0,
+        "history3": 0,
+        "meta": 0.0,
+        "policy.control.eta": 0.0,
+        "policy.control.q": 0.0,
+        "policy.control.review": 0,
+        "policy.primary.eta": 0.0,
+        "policy.primary.q": 0.0,
+        "policy.primary.review": 0,
+        "policy.sensitivity.eta": 0.0,
+        "policy.sensitivity.q": 0.0,
+        "policy.sensitivity.review": 0,
+        "rf_p1": 0.0,
+        "rf_p2": 0.0,
+        "router_base_rate": 0.0,
+        "router_score": 0.0,
+        "rows": 0,
+        "stage1_flag": 0,
+        "stage1_proba": 0.0,
+        "stage2_confidence": 0.0,
+        "stage2_decision": 0,
+        "stage2_pred": 0,
+        "stage3_calibrated": 0.0,
+        "stage3_flag": 0,
+        "stage3_margin": 0.0,
+        "stage3_raw": 0.0
+      },
+      "prefix_cache_seconds": 2.475169299985282,
+      "rows_sha256": "ff8b0cb34a364ec1cc8b77d89f4115f5fc7baad3e5de46d5a5db2965af5fca99",
+      "trace": {
+        "bands": {
+          "kind": "flat",
+          "pass1_confidence": 0.9582674199623352,
+          "pass1_support": 13275,
+          "pass2_confidence": 0.30182441532998655,
+          "pass2_support": 8167
+        },
+        "columns": [
+          [
+            "cellular_downturn",
+            "subscribe_rate_by_euribor_bin_past",
+            "subscribe_rate_by_dow_month_past"
+          ],
+          [
+            "nsd_cold",
+            "nsd_warm",
+            "nsd_elevated",
+            "nsd_hot",
+            "jed_cold",
+            "jed_transition",
+            "jed_warm",
+            "jed_hot",
+            "cci_low",
+            "cci_dead_mid",
+            "cci_hot1",
+            "cci_valley",
+            "cci_hot2",
+            "eci_cold",
+            "eci_mid",
+            "eci_warm",
+            "eci_hot",
+            "dow_cold",
+            "dow_low",
+            "dow_mid",
+            "dow_hot",
+            "behav_cold",
+            "behav_baseline",
+            "behav_warm",
+            "behav_hot",
+            "campaign_fresh",
+            "campaign_moderate",
+            "campaign_heavy",
+            "cpi_cellular"
+          ],
+          [
+            "joint_economic_decay",
+            "euribor3m_sigmoid_slope",
+            "economic_curvature_intensity_past",
+            "cons.conf.idx",
+            "age",
+            "dow_month_encoded_past",
+            "default",
+            "prior_x_stress",
+            "campaign",
+            "overlap_default_clean",
+            "cpi_high_cellular",
+            "behavioral_favorability",
+            "emp_var_rate_sigmoid_slope"
+          ]
+        ],
+        "cuts": [
+          0.09000000000000001,
+          0.53,
+          0.5
+        ],
+        "fallback_columns": [
+          "eligible",
+          "euribor_fallback",
+          "cell_unseen",
+          "curvature_fallback_euribor3m",
+          "curvature_fallback_nr.employed",
+          "curvature_fallback_emp.var.rate",
+          "nsd_low_support",
+          "degenerate_bins"
+        ],
+        "feature_seconds": 0.8836640999652445,
+        "meta_columns": [
+          "stage1_proba",
+          "stage2_proba",
+          "stage2_pass1",
+          "stage2_pass2",
+          "stage2_abstain",
+          "stage3_proba"
+        ],
+        "references": [
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "cellular_downturn",
+                  "subscribe_rate_by_euribor_bin_past",
+                  "subscribe_rate_by_dow_month_past"
+                ],
+                "fingerprint": "1d48dea8b294ff74",
+                "id": "stage1-features",
+                "ordered_names_sha256": "1d48dea8b294ff740675ee008510461ba0a01cbbf4ff68b94fa002e763aeab03",
+                "pr42_candidate": {
+                  "definition_fingerprint": "fe5d54e195b7a604",
+                  "fingerprint": "1d48dea8b294ff74",
+                  "relation": "same names; the definition adds context isolation, exact quantile edges and the persisted reference (CONSTRUCTION)",
+                  "version": "3.0.0-candidate"
+                },
+                "supersedes": {
+                  "fingerprint": "d0d8b07f2ca5e81d",
+                  "id": "stage1-features",
+                  "status": "historical (look-ahead encodings); PR 39-46 artifacts keep it",
+                  "version": "2.0.0"
+                },
+                "version": "3.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3157,
+                "rows": 28145,
+                "sha256": "593a1d153498a82ea0f8adea130809c99787e6f002cdf9cd06cc3632650469fb"
+              }
+            }
+          },
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "campaign",
+                  "neighborhood_subscription_density_past",
+                  "cons.conf.idx",
+                  "economic_curvature_intensity_past",
+                  "joint_economic_decay",
+                  "dow_month_encoded_past",
+                  "behavioral_favorability",
+                  "cpi_high_cellular"
+                ],
+                "fingerprint": "fb973364a61feee3",
+                "id": "stage2-sources",
+                "ordered_names_sha256": "fb973364a61feee3a5ce1daab155acdd017bc25c6d2af9d051ce0affeb418154",
+                "supersedes": {
+                  "features": [
+                    "campaign",
+                    "neighborhood_subscription_density",
+                    "cons.conf.idx",
+                    "economic_curvature_intensity",
+                    "joint_economic_decay",
+                    "dow_month_encoded",
+                    "behavioral_favorability",
+                    "cpi_high_cellular"
+                  ],
+                  "ordered_names_sha256": "9b8043ff6a5977a298d6ae08d59df5f7b41f3cc87f3ea51ee6b065357d6f4c92",
+                  "status": "historical (look-ahead NSD, ECI, day x month)",
+                  "version": "1.0.0 (implicit)"
+                },
+                "version": "2.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3712,
+                "rows": 32950,
+                "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+              }
+            }
+          },
+          {
+            "counts": {
+              "cold_start": 0,
+              "eligible": 160,
+              "insufficient_history": 0
+            },
+            "flags": {
+              "cell_unseen": 19,
+              "curvature_fallback_emp.var.rate": 2,
+              "curvature_fallback_euribor3m": 68,
+              "curvature_fallback_nr.employed": 2,
+              "degenerate_bins": 35,
+              "eligible": 160,
+              "euribor_fallback": 68,
+              "nsd_low_support": 4
+            },
+            "identity": {
+              "contract": {
+                "construction": {
+                  "id": "asof-feature-construction",
+                  "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                  "version": "1.0.0"
+                },
+                "features": [
+                  "joint_economic_decay",
+                  "euribor3m_sigmoid_slope",
+                  "economic_curvature_intensity_past",
+                  "cons.conf.idx",
+                  "age",
+                  "dow_month_encoded_past",
+                  "default",
+                  "prior_x_stress",
+                  "campaign",
+                  "overlap_default_clean",
+                  "cpi_high_cellular",
+                  "behavioral_favorability",
+                  "emp_var_rate_sigmoid_slope"
+                ],
+                "fingerprint": "00980dcea8dec36d",
+                "id": "stage3-features",
+                "jed_alone": {
+                  "features": [
+                    "joint_economic_decay",
+                    "euribor3m_sigmoid_slope",
+                    "economic_curvature_intensity",
+                    "cons.conf.idx",
+                    "age",
+                    "dow_month_encoded",
+                    "default",
+                    "prior_x_stress",
+                    "campaign",
+                    "overlap_default_clean",
+                    "cpi_high_cellular",
+                    "behavioral_favorability",
+                    "emp_var_rate_sigmoid_slope"
+                  ],
+                  "ordered_names_sha256": "e497bdc85148670aa7b4a8b89612eccd2da228c137b7392221f908ece2795205",
+                  "record": "research_logs/pr42/c5_20261124_002645/stage3_simplification.json",
+                  "relation": "same order; label-derived columns renamed because their definition changed"
+                },
+                "ordered_names_sha256": "00980dcea8dec36d5fa8cb5257232c01a90e9399d6f5923d3e1c39be3222898e",
+                "supersedes": {
+                  "features_sha256": "8f1df13bf14ca472",
+                  "status": "historical 13 features with decay_x_density (PR 39-46 artifacts)",
+                  "version": "1.0.0 (implicit)"
+                },
+                "version": "2.0.0"
+              },
+              "reference": {
+                "construction": "asof-feature-construction",
+                "construction_sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+                "construction_version": "1.0.0",
+                "first_day": 0,
+                "label": null,
+                "last_day": 484,
+                "positives": 3712,
+                "rows": 32950,
+                "sha256": "313feef1c26dbfe44b1af5017cd5f4370ff668ddb7fa92f36af7e7b1a856e547"
+              }
+            }
+          }
+        ],
+        "rf_cuts": [
+          0.3080505665212909,
+          0.32319073895342143
+        ],
+        "tied_rows": 116
+      },
+      "upstream_max": {
+        "rows": 0,
+        "stage1_flag": 0,
+        "stage1_proba": 0.0,
+        "stage2_confidence": 0.0,
+        "stage2_decision": 0,
+        "stage2_pred": 0,
+        "stage3_calibrated": 0.0,
+        "stage3_flag": 0,
+        "stage3_margin": 0.0,
+        "stage3_raw": 0.0
+      }
+    }
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-14T02:15:17+00:00",
+    "notebook": "corrected_stage4/recovery4b.py",
+    "run_id": "c4_20261213_181405",
+    "started_utc": "2026-12-14T02:14:05+00:00"
+  },
+  "seeds": {},
+  "source": "456fb2415664b7d13625ff6aef368930f1a0e787d28446469f278e39849b757e"
+}

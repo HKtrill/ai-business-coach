@@ -1,0 +1,153 @@
+{
+  "allocation_after_seconds": 59796.104,
+  "allocation_before_seconds": 82372.397,
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+      "code_sha256": "32c998b47d72738b0be4e21780fd25305a2fb1d5713c16624467894abf8ca5f1",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 592
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "90dd2bbcda6597fde2fe128df4d9174912cac85cdcf7afafcf9c344ba86371da",
+  "ended_utc": "2026-12-13T05:46:02+00:00",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "error": null,
+  "final_counts": {
+    "completed": 17
+  },
+  "format": "pr42.research_record/1",
+  "keep_awake": true,
+  "outcome": "complete",
+  "recovered_unclosed": null,
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-13T05:46:02+00:00",
+    "notebook": "corrected_cascade (Step 3B graph run)",
+    "run_id": "c3_20261211_013655",
+    "started_utc": "2026-12-11T09:36:56+00:00"
+  },
+  "seeds": {
+    "outer_blocks": 42
+  },
+  "session": 1,
+  "started_utc": "2026-12-12T23:29:45+00:00",
+  "summary": {
+    "blocked": [],
+    "cache_hits": [],
+    "complete": true,
+    "completed": [
+      "outer_1.glass.score_b1",
+      "outer_1.glass_router",
+      "pair_1_2.ebm_lock",
+      "pair_1_2.ebm_producer",
+      "pair_1_2.glass.score_b1",
+      "pair_1_2.glass.score_b2",
+      "pair_1_2.glass_crossfit",
+      "pair_1_3.ebm_lock",
+      "pair_1_3.ebm_producer",
+      "pair_1_3.glass.score_b1",
+      "pair_1_3.glass.score_b3",
+      "pair_1_3.glass_crossfit",
+      "pair_1_4.ebm_lock",
+      "pair_1_4.ebm_producer",
+      "pair_1_4.glass.score_b1",
+      "pair_1_4.glass.score_b4",
+      "pair_1_4.glass_crossfit"
+    ],
+    "exit_codes": {
+      "outer_1.glass.score_b1": 0,
+      "outer_1.glass_router": 0,
+      "pair_1_2.ebm_lock": 0,
+      "pair_1_2.ebm_producer": 0,
+      "pair_1_2.glass.score_b1": 0,
+      "pair_1_2.glass.score_b2": 0,
+      "pair_1_2.glass_crossfit": 0,
+      "pair_1_3.ebm_lock": 0,
+      "pair_1_3.ebm_producer": 0,
+      "pair_1_3.glass.score_b1": 0,
+      "pair_1_3.glass.score_b3": 0,
+      "pair_1_3.glass_crossfit": 0,
+      "pair_1_4.ebm_lock": 0,
+      "pair_1_4.ebm_producer": 0,
+      "pair_1_4.glass.score_b1": 0,
+      "pair_1_4.glass.score_b4": 0,
+      "pair_1_4.glass_crossfit": 0
+    },
+    "failed": {},
+    "limits": {
+      "allocation_seconds": 82372.397,
+      "deadline_seconds": {
+        "ebm_lock": 1800.0,
+        "ebm_producer": 1800.0,
+        "glass_crossfit": 72508.47315035848,
+        "glass_router": 16084.823442849547,
+        "lr": 2815.9340078681557,
+        "mlp": 3993.884974986861,
+        "pool": 1800.0,
+        "request": 1800.0,
+        "rf_crossfit": 3823.137155586245,
+        "rf_router": 1800.0,
+        "stage3_block": 1800.0,
+        "xgb_lock": 1800.0,
+        "xgb_producer": 1800.0
+      },
+      "solver_only_concurrency": true,
+      "solver_workers": 2,
+      "workers": 2
+    },
+    "not_run": [],
+    "receipts": {
+      "outer_1.glass.score_b1": "b0d4a2d96aabe8bb81c848283188c0876376fe331bb58d15143f9ae1239698c2",
+      "outer_1.glass_router": "63789d1a56e6074a32aca42739918a94a0aea29f0a8f0e696836f97b1312f162",
+      "pair_1_2.ebm_lock": "4a6d3c5d863841e48ca1fc6f385f2a2927ab75d331ae3368dd86f729bfecb4e8",
+      "pair_1_2.ebm_producer": "b9624bc5da51b14ef3a7fc020d9adfba6cc07b8861a49d92614673851a171c4a",
+      "pair_1_2.glass.score_b1": "727d50c73b0388ceda5307af7d9539ff1f0b627122420d03ff94cc453193fb04",
+      "pair_1_2.glass.score_b2": "1faf2dcf310b16c3be194465dacb46e6bbaa0c1914be356e69c5c4f8f29c1da1",
+      "pair_1_2.glass_crossfit": "03b39048eee43be99cdcdbd83e5e09d1c8ed945e8215de5f87059876273ea37e",
+      "pair_1_3.ebm_lock": "378d535e98e58f0047d6531a397e796484156f1a152cfdba5a26c9d399a20a3b",
+      "pair_1_3.ebm_producer": "030eda091a3e9cc3cfc6a4415b07cbd19cc9384d85972264709ca3c172e6702a",
+      "pair_1_3.glass.score_b1": "d427a2928c256a6b1ac622ebf8d6b8df9aa5cbf73986fe903f5b660011d3b5bd",
+      "pair_1_3.glass.score_b3": "deef23f33bc2ccf2bcc7e427b5bd6cc2206e6d8db28c0bb199750ef04d006d9c",
+      "pair_1_3.glass_crossfit": "3f00a8a881b27f88eb1ed38ce34e69c10b4e15c78767cb4757b0d96d008d052b",
+      "pair_1_4.ebm_lock": "d99b5d9836735861d575e6c21df24f659ddfb7a1747064d8d0c0b9afdca36d92",
+      "pair_1_4.ebm_producer": "8b6c49cbc8cea0d802767adc175b51adff51ae25513b8ab51ea8e9d15ece52f8",
+      "pair_1_4.glass.score_b1": "477b89c881872b447bee2c3df04792c47d7cf47edc81ed19f1948914989d43e3",
+      "pair_1_4.glass.score_b4": "146aecef702347440ae6961497e7d959e37739a99fb42333f1cdd2b9aaacce41",
+      "pair_1_4.glass_crossfit": "aab85e66bcd395d1eab6eca1c1f64ce6de1e23e0d9f9a001f96a38f256c13aa3"
+    },
+    "retried": [],
+    "session_seconds": 22575.385
+  },
+  "supplement": {
+    "canonical_sha256": "91b29d7961d5a9ef6a75c6282c2cdc0ea9fb2fdf48c246f25f3e80f24e48380e",
+    "id": "pr47-step3b-recovery",
+    "version": "1.0.3"
+  },
+  "wall_seconds": 22576.293
+}

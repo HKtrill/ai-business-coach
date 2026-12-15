@@ -146,6 +146,13 @@ class CalibratedLRStage(BaseLRStage):
         self.stabilize_balanced_saga = stabilize_balanced_saga
         self.saga_full_fit_ = None
 
+        # PR 47 Step 2B: a corrected (as-of) fit records its fixed settings, its
+        # feature contract and the fitted feature state that serves new rows.
+        self.fixed_params_: Optional[Dict] = None
+        self.feature_state_ = None
+        self.calibration_fit_warnings_: Optional[list] = None
+        self.full_fit_warnings_: Optional[list] = None
+
         # Fitted state unique to this stage
         self.calibrated_model    = None
         self.best_params: Dict   = {}
@@ -190,6 +197,12 @@ class CalibratedLRStage(BaseLRStage):
             **({"stabilize_balanced_saga": True, "saga_full_fit": self.saga_full_fit_}
                if self.stabilize_balanced_saga else {}),
             "oof_preprocessing":     self.oof_preprocessing_,
+            # PR 47: present only for fixed-settings / corrected fits (historical configs unchanged)
+            **({"fixed_params": dict(self.fixed_params_)} if self.fixed_params_ is not None else {}),
+            **({"feature_state": self.feature_state_.identity()} if self.feature_state_ is not None else {}),
+            **({"fit_warnings": {"full_fits": self.full_fit_warnings_,
+                                 "calibration_fits": self.calibration_fit_warnings_}}
+               if self.fixed_params_ is not None else {}),
         }
 
     # ── Fit ───────────────────────────────────────────────────────────────────
@@ -200,6 +213,8 @@ class CalibratedLRStage(BaseLRStage):
         y_train: pd.Series,
         *,
         X_train_raw: Optional[pd.DataFrame] = None,
+        make_engineer=None,
+        fixed_params: Optional[Dict] = None,
     ) -> "CalibratedLRStage":
         """
         Fit on the training split.
@@ -214,6 +229,15 @@ class CalibratedLRStage(BaseLRStage):
             The raw training rows ``X_train`` was engineered from. Required
             when ``X_train`` holds target encodings: every cross-validation
             refits them per fold from these rows (audit F3).
+        make_engineer : callable, optional
+            PR 47 Step 2B. The per-fold feature engineer (``shared.stage1
+            .crossfit``); a corrected pool's ``FittingPool.stage1_engineer()``
+            makes every fold, inner fold and the full fit use the as-of
+            builder with the pool's history-only rows. Its full fit is kept as
+            ``feature_state_`` (the state that serves new rows).
+        fixed_params : dict, optional
+            PR 47 Step 2B. Registered settings (``C``, ``penalty``,
+            ``l1_ratio``): no Optuna search is run.
         """
         print("\n" + "=" * 80)
         print("🔧 CALIBRATED LR STAGE: Optuna Tuning (balanced) + Calibration")
@@ -224,9 +248,11 @@ class CalibratedLRStage(BaseLRStage):
         # Folds with per-fold encoders and scaler, shared by tuning and OOF.
         designs = build_fold_designs(
             X_train, y_train, cv_folds=self.cv_folds,
-            random_state=self.random_state, X_raw=X_train_raw,
+            random_state=self.random_state, X_raw=X_train_raw, make_engineer=make_engineer,
         )
-        self.oof_preprocessing_ = preprocessing_record(X_train_raw)
+        self.oof_preprocessing_ = preprocessing_record(X_train_raw, make_engineer)
+        if getattr(make_engineer, "builder", None) is not None:
+            self.feature_state_ = make_engineer().fit(X_train_raw, y_train)
 
         self._X_train_full = X_train.copy()
         self._y_train_full = y_train.copy()
@@ -235,14 +261,24 @@ class CalibratedLRStage(BaseLRStage):
         X_scaled = self._scale_fit_transform(X_train)
 
         # 1. Hyperparameter tuning
-        if self.tune_hyperparameters:
+        if fixed_params is not None:
+            self.fixed_params_ = dict(fixed_params)
+            self.best_params = dict(fixed_params)
+            lr_kwargs = dict(
+                C=fixed_params["C"], solver="saga",
+                max_iter=5000, random_state=self.random_state,
+                class_weight="balanced",
+                **penalty_kwargs(fixed_params["penalty"], fixed_params.get("l1_ratio")),
+            )
+            print("\n✅ Registered settings — no hyperparameter search")
+        elif self.tune_hyperparameters:
             print("\n" + "=" * 60)
             print("🧠 HYPERPARAMETER TUNING — Optuna (ROC-AUC, balanced)")
             print("=" * 60)
             tune_designs = designs if self.tune_cv_folds == self.cv_folds else (
                 build_fold_designs(
                     X_train, y_train, cv_folds=self.tune_cv_folds,
-                    random_state=self.random_state, X_raw=X_train_raw,
+                    random_state=self.random_state, X_raw=X_train_raw, make_engineer=make_engineer,
                 )
             )
             params, study, _ = run_optuna_tuning(
@@ -286,8 +322,9 @@ class CalibratedLRStage(BaseLRStage):
         calibration = calibrate_oof(
             fold_template, designs, X_train, y_train,
             cv_folds=self.cv_folds, random_state=self.random_state,
-            method=self.calibration_requested, X_raw=X_train_raw, n_jobs=-1,
+            method=self.calibration_requested, X_raw=X_train_raw, make_engineer=make_engineer, n_jobs=-1,
         )
+        self.calibration_fit_warnings_ = list(calibration.fit_warnings)
         self.calibration_method = calibration.method
         self.calibration_metrics = calibration.metrics
         self.calibration_oof_ = dict(calibration.calibrated_oof)
@@ -310,11 +347,31 @@ class CalibratedLRStage(BaseLRStage):
         return self
 
     def _fit_standardized_full_model(self, model, X_scaled, y):
-        """The selected full refit. Calibration clones the original fold template."""
+        """
+        The selected full refit. Calibration clones the original fold template.
+
+        With ``stabilize_balanced_saga`` every warning is attributed to the fit
+        that emitted it (``full_fit_warnings_``: ``full``, ``corrected`` or
+        ``double_cap``) and shown again with that label (PR 47 Step 2B).
+        """
+        log = self.full_fit_warnings_ = []
+
+        def fit(label, call):
+            if not self.stabilize_balanced_saga:
+                return call()
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                out = call()
+            for w in caught:
+                log.append({"fit": label, "category": w.category.__name__, "message": str(w.message),
+                            "iterations": int(out.n_iter_.max())})
+                warnings.warn(f"LR {label} fit: {w.message}", w.category, stacklevel=3)
+            return out
+
         with warnings.catch_warnings():
             warnings.simplefilter("always", ConvergenceWarning)
             warnings.simplefilter("always", RuntimeWarning)
-            model.fit(X_scaled, y)
+            fit("full", lambda: model.fit(X_scaled, y))
             if not self.stabilize_balanced_saga:
                 return model
             iterations = int(model.n_iter_.max())
@@ -323,9 +380,9 @@ class CalibratedLRStage(BaseLRStage):
             if iterations < model.max_iter:
                 return model
             # The scaler and all verification rows belong to this fitting population.
-            corrected = fit_balanced_saga(model, X_scaled, y)
-            double = fit_balanced_saga(clone(model).set_params(max_iter=2 * model.max_iter),
-                                       X_scaled, y)
+            corrected = fit("corrected", lambda: fit_balanced_saga(model, X_scaled, y))
+            double = fit("double_cap", lambda: fit_balanced_saga(
+                clone(model).set_params(max_iter=2 * model.max_iter), X_scaled, y))
             delta = float(np.max(np.abs(corrected.predict_proba(X_scaled)[:, 1]
                                         - double.predict_proba(X_scaled)[:, 1])))
             if (corrected.n_iter_.max() >= model.max_iter or double.n_iter_.max() >= double.max_iter
@@ -384,6 +441,34 @@ class CalibratedLRStage(BaseLRStage):
         print(f"   OOF provenance:         {self.oof_provenance_}")
 
     # ── Predict overrides ─────────────────────────────────────────────────────
+
+    def transform_rows(self, X_raw: pd.DataFrame) -> pd.DataFrame:
+        """
+        PR 47 Step 2B: the corrected Stage 1 features of raw training-population
+        rows (e.g. held-out outer rows) from the stage's own feature state;
+        contact days are authenticated and ineligible rows refused.
+        """
+        if self.feature_state_ is None:
+            raise ValueError("historical LR stage: features come from the historical engineer, not a feature state")
+        return self.feature_state_.transform(X_raw)[self.feature_names]
+
+    def predict_proba_rows(self, X_raw: pd.DataFrame) -> np.ndarray:
+        """Calibrated probabilities of raw training-population rows through the corrected feature state."""
+        return self.predict_proba(self.transform_rows(X_raw))
+
+    def transform_new_rows(self, X_raw: pd.DataFrame) -> pd.DataFrame:
+        """
+        PR 47 Step 2B: corrected features of new rows from the fitted serving
+        builder (the state a v4.0 artifact persists); reference rows must carry
+        their recorded contact day, ineligible rows are refused.
+        """
+        if self.feature_state_ is None:
+            raise ValueError("historical LR stage: features come from the historical engineer, not a feature state")
+        return self.feature_state_.serve(X_raw)[self.feature_names]
+
+    def predict_proba_new_rows(self, X_raw: pd.DataFrame) -> np.ndarray:
+        """Calibrated probabilities of new rows through the fitted serving builder."""
+        return self.predict_proba(self.transform_new_rows(X_raw))
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
         """

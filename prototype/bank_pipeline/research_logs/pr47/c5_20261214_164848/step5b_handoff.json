@@ -1,0 +1,257 @@
+{
+  "archive": {
+    "file": "step5b_arrays.npz",
+    "sha256": "0fefac5ed96785901fe3546dc756c9e0f77ccb22c84c7862a8be1d22dfd115ca"
+  },
+  "code": {
+    "files_sha256_lf": {
+      "selective5b/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selective5b/__main__.py": "a92522eeac3532a0f2fe0f2a1605cae91338956864305a1c80da8aafa5ec353b",
+      "selective5b/analysis.py": "7b5fd53f67e9b54272f9beba5eec345e64188a1c17b4296a73550b604a914300",
+      "selective5b/figures.py": "3c6aa47c2034eb27fc592199a19b8d2f5f3d44213d6ebeb3da4f7a62db40ccb3",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective5b/sources.py": "053d8c3227a51af84ab2fed05c58161b838f377837b1f0cd7f28ddeb9eab4f26",
+      "selective5b/test_step5b.py": "78012e27db22ccaaa6d7abb45a3942ef402070a71498281ec9d31056a274a325"
+    },
+    "head": "2d21424e28e36de756e16610f61c539946045e9b",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "commit6": {
+    "actions": "archive <arm>.actions.<policy> (1 positive, 0 negative, -1 abstain) at the report points",
+    "cascade_tables": "evaluation.arms.<arm>.policies (status, requested and achieved coverage; full reports with denominators, fold values and fold SD at 0.10 ... 1.00, for C and for native)",
+    "complete_landscapes": "archive <arm>.counts.<family> (policies x [fold0..fold4, pooled] x count_fields) with <arm>.names.<family>",
+    "count_fields": [
+      "tp",
+      "fp",
+      "fn",
+      "tn",
+      "abstained_positive",
+      "abstained_negative",
+      "abstained_native_tp",
+      "abstained_native_fp",
+      "abstained_native_fn",
+      "abstained_native_tn",
+      "changed_up_positive",
+      "changed_up_negative",
+      "changed_down_positive",
+      "changed_down_negative"
+    ],
+    "curves": "archive <arm>.curve.{reliability,margin,oracle,score}.{cuts,counts} (exploratory)",
+    "external": "evaluation.external (published results, descriptive)",
+    "figures": "step5b_figures/*.png, SHA-256 in this handoff",
+    "historical": "evaluation.systems, evaluation.family (P1-P4), evaluation.descriptive_contrasts, evaluation.historical.pr39_recorded (recorded only)",
+    "independent_thresholds": "evaluation.arms.<arm>.policies F.grid.<ordering>@<g+>x<g->",
+    "stagewise": "evaluation.arms.<arm>.stagewise",
+    "threshold_inputs": "archive <arm>.native, <arm>.score, <arm>.conf.reliability, <arm>.conf.margin: any shared or independent threshold can be applied with selective.apply_threshold / apply_class"
+  },
+  "complete": true,
+  "content_sha256": "d06f927d092d0c29af1d67454b5e44c4a933a06b6af1c6bae879c790e8659a71",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "family": {
+    "P1.ap": {
+      "available": true,
+      "benefit": 0.0034735841222485186,
+      "family": {
+        "interval": [
+          -0.007941925727903825,
+          0.015052709707880437
+        ],
+        "verdict": "inconclusive"
+      },
+      "secondary": {
+        "interval": [
+          -0.0047241063495960045,
+          0.011969146485984954
+        ],
+        "verdict": "noninferior"
+      }
+    },
+    "P1.loss": {
+      "available": true,
+      "benefit": -0.010957450129553898,
+      "family": {
+        "interval": [
+          -0.015281213904411076,
+          -0.006820993194518176
+        ],
+        "verdict": "worse"
+      },
+      "secondary": {
+        "interval": [
+          -0.01398557737333375,
+          -0.008022976305684763
+        ],
+        "verdict": "worse"
+      }
+    },
+    "P2.ap": {
+      "available": true,
+      "benefit": 0.008182692187284235,
+      "family": {
+        "interval": [
+          -0.0035932672895164722,
+          0.019806422950732587
+        ],
+        "verdict": "noninferior"
+      },
+      "secondary": {
+        "interval": [
+          -0.0006094759181365094,
+          0.01668429404894672
+        ],
+        "verdict": "noninferior"
+      }
+    },
+    "P2.loss": {
+      "available": true,
+      "benefit": 0.0027471669840477006,
+      "family": {
+        "interval": [
+          0.0005307027128273967,
+          0.005041773327505987
+        ],
+        "verdict": "noninferior"
+      },
+      "secondary": {
+        "interval": [
+          0.0011550588455655107,
+          0.004370492929166797
+        ],
+        "verdict": "comparable"
+      }
+    },
+    "P3.ap": {
+      "available": true,
+      "benefit": -0.017631735755243183,
+      "family": {
+        "interval": [
+          -0.029204237614031917,
+          -0.005580847892515111
+        ],
+        "verdict": "worse"
+      },
+      "secondary": {
+        "interval": [
+          -0.02587433201848093,
+          -0.00917997453373083
+        ],
+        "verdict": "worse"
+      }
+    },
+    "P3.loss": {
+      "available": true,
+      "benefit": -0.0006243561327381139,
+      "family": {
+        "interval": [
+          -0.0065245215871132895,
+          0.005400680548184685
+        ],
+        "verdict": "inconclusive"
+      },
+      "secondary": {
+        "interval": [
+          -0.004933193893797021,
+          0.0037461367964286827
+        ],
+        "verdict": "comparable"
+      }
+    },
+    "P4.ap": {
+      "available": true,
+      "benefit": -0.010202964847748741,
+      "family": {
+        "interval": [
+          -0.01888879940677423,
+          -0.0016687722672623186
+        ],
+        "verdict": "inconclusive"
+      },
+      "secondary": {
+        "interval": [
+          -0.016574699767265087,
+          -0.004213904694138102
+        ],
+        "verdict": "inconclusive"
+      }
+    },
+    "P4.loss": {
+      "available": true,
+      "benefit": 0.0023413354977679266,
+      "family": {
+        "interval": [
+          0.0005931383261012081,
+          0.004027097056160834
+        ],
+        "verdict": "comparable"
+      },
+      "secondary": {
+        "interval": [
+          0.0010926232322916991,
+          0.0035276121499703433
+        ],
+        "verdict": "comparable"
+      }
+    }
+  },
+  "figures": {
+    "files": {
+      "coverage_metrics.png": "4b0a62badadfb7078dc9426eeb273310b51aaa750d95305d36515b93044725e7",
+      "historical_comparison.png": "7557a0f246c14fd9845182695a53d1306978848ae0a5386ff97379de9e67c672",
+      "independent_glass.png": "3d9b3b26d41ecddfe4456b74446c69b39772e42ebf3d5cb836d8593d09438aac",
+      "independent_opaque.png": "c4f93a14b51d2a6b89668501fc435f4d9d6a04f7d46f2d108e3ac7e602114b4e",
+      "precision_recall.png": "b48f287015dfd385acdea55287c18b989440fcb0bf5b1da6bec150ce9fffa6b1",
+      "risk_coverage.png": "0a09d005722e52156a7e7fca70b0bcc8dc0fd246c7b96109eff4f2538540ee0f",
+      "stagewise.png": "4484de49677983c49a165b5b473246bdd7590024895ddfb6facb778c0c27f886"
+    },
+    "folder": "step5b_figures"
+  },
+  "format": "pr42.research_record/1",
+  "limitations": [
+    "Training-side development evidence on the five outer blocks; no independent or chronological generalization and no deployment claim; the previously exposed final test population stays closed.",
+    "Registered after the Commit 4 outcomes were seen (both arms at full coverage under the historical review policy); they motivated the selective mode. Locks use fitting-local predictions only; outer matching is descriptive.",
+    "Conditional on the frozen Stage 1-3 producers, the Step 4A classifiers and reliability estimates and the fixed splits (including the disclosed OPAQUE configuration-selection dependence).",
+    "ROC-AUC is reported pooled and per fold without intervals; AP carries intervals.",
+    "PR 39 values are recorded test-split results, never recomputed or compared with training-side columns."
+  ],
+  "records": {
+    "evaluation": "1c99a51575f932d5189bd8be081f15003338490bdac697f2b3bf739c16f47c8f",
+    "locks": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+    "plan": "903e1c23f046cdd6d25ed904da596493c195ea6f9eb91ed2b96dd0a08e94c7f5"
+  },
+  "registration": "7bd3b9b7b13b732fb3fde3c18a7f66fd4ef2d9d64abfcc7e3af94538517de24d",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-15T00:50:44+00:00",
+    "notebook": "selective5b/__main__.py",
+    "run_id": "c5_20261214_164848",
+    "started_utc": "2026-12-15T00:48:48+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "replicates": 12000
+  }
+}

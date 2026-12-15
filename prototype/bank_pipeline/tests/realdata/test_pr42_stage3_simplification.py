@@ -49,8 +49,7 @@ def step5a():
     block = SS.training_block(X, y)
     past = SS.add_past_density(block, X, y, T)
     configs = SS.configurations()
-    base = SS.fit_configuration(configs["baseline"], block, SS.frames_for_fits(block, past))
-    return dict(side=side, X=X, y=y, T=T, block=block, past=past, configs=configs, base=base)
+    return dict(side=side, X=X, y=y, T=T, block=block, past=past, configs=configs)
 
 
 def test_the_registration_and_the_baseline_sources(step5a):
@@ -77,7 +76,7 @@ def test_the_correlated_pair_and_the_candidates(step5a):
 
 def test_the_refitted_baseline_matches_the_accepted_records(step5a):
     s = step5a
-    base = s["base"]
+    base = SS.fit_configuration(s["configs"]["baseline"], s["block"], SS.frames_for_fits(s["block"], s["past"]))
     assert base["terms_ok"]
     iso = SS.isolation_checks(base, s["block"])
     assert iso["passed"].all(), iso.to_string()

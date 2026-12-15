@@ -68,6 +68,7 @@ ensemble=False)``, which refits the preprocessing inside every fold.
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 from math import log
 from typing import Any, Callable, Dict, List, Optional
@@ -263,11 +264,38 @@ class OOFCalibration:
     brier_oof: Dict[str, float]
     provenance: str
     metrics: Dict[str, Any] = field(default_factory=dict)
+    #: PR 47: every warning a fold or inner-fold fit emitted, with the fit that emitted it
+    #: (``outer`` / ``inner`` fold, category, message, solver iterations when reported).
+    fit_warnings: List[Dict[str, Any]] = field(default_factory=list)
 
 
 def _fit_on(base, design: FoldDesign):
-    """A fresh clone of ``base`` fitted on one fold's training matrix."""
-    return clone(base).fit(design.X_train, design.y_train)
+    """
+    A fresh clone of ``base`` fitted on one fold's training matrix. When the
+    fold's encoder and scaler excluded early-stopping rows (PR 47), the
+    learner's own stopping split must be exactly those rows.
+    """
+    model = clone(base).fit(design.X_train, design.y_train)
+    stopping = getattr(design, "stopping", None)
+    if stopping is not None and not np.array_equal(getattr(model, "stopping_rows_", None), stopping):
+        raise AssertionError(f"fold {design.fold}: the learner's early-stopping rows are not the rows "
+                             "its encoder and scaler excluded")
+    return model
+
+
+def _fit_logged(base, design: FoldDesign, fit_log: Optional[List[Dict[str, Any]]], **where):
+    """``_fit_on``; with ``fit_log``, each warning the fit emits is recorded with ``where`` (PR 47)."""
+    if fit_log is None:
+        return _fit_on(base, design)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        model = _fit_on(base, design)
+    for w in caught:
+        n_iter = getattr(model, "n_iter_", None)
+        fit_log.append({**where, "category": w.category.__name__, "message": str(w.message),
+                    "iterations": None if n_iter is None else int(np.max(n_iter)),
+                    "max_iter": getattr(model, "max_iter", None)})
+    return model
 
 
 def _choose(brier: Dict[str, float]) -> str:
@@ -287,9 +315,9 @@ def _inner_brier(s_inner, y_train, inner_fold, families) -> Dict[str, float]:
     return brier
 
 
-def _outer_fold(base, design, X, y, X_raw, cv_folds, random_state, families, make_engineer):
+def _outer_fold(base, design, X, y, X_raw, cv_folds, random_state, families, make_engineer, fit_log=None):
     """Steps 1-3 for one outer fold; touches only its training rows."""
-    model = _fit_on(base, design)
+    model = _fit_logged(base, design, fit_log, outer=int(design.fold), inner=None)
     p_val = np.asarray(model.predict_proba(design.X_val), dtype=float)[:, 1]
     s_val = (np.asarray(model.decision_function(design.X_val), dtype=float).ravel()
              if hasattr(model, "decision_function") else p_val)      # = base_scores, one call
@@ -299,7 +327,8 @@ def _outer_fold(base, design, X, y, X_raw, cv_folds, random_state, families, mak
     s_inner = np.full(len(design.train), np.nan)
     inner_fold = np.full(len(design.train), -1)
     for d in inner:
-        s_inner[d.val] = base_scores(_fit_on(base, d), d.X_val)
+        s_inner[d.val] = base_scores(_fit_logged(base, d, fit_log, outer=int(design.fold), inner=int(d.fold)),
+                                     d.X_val)
         inner_fold[d.val] = d.fold
     if np.isnan(s_inner).any():
         raise AssertionError(f"outer fold {design.fold}: inner folds left rows unscored")
@@ -310,6 +339,12 @@ def _outer_fold(base, design, X, y, X_raw, cv_folds, random_state, families, mak
                    if len(families) > 1 else {})
     family = _choose(inner_brier) if inner_brier else families[0]
     return design.fold, design.val, s_val, p_val, calibrated, family, inner_brier
+
+
+def _outer_fold_logged(*args):
+    """``_outer_fold`` plus the warnings its fits emitted, attributed to each fit (PR 47)."""
+    fit_log: List[Dict[str, Any]] = []
+    return (*_outer_fold(*args, fit_log=fit_log), fit_log)
 
 
 def calibrate_oof(
@@ -360,15 +395,16 @@ def calibrate_oof(
     families = CALIBRATION_FAMILIES if method == "auto" else (method,)
 
     results = Parallel(n_jobs=n_jobs)(
-        delayed(_outer_fold)(base, d, X, y, X_raw, cv_folds, random_state, families, make_engineer)
+        delayed(_outer_fold_logged)(base, d, X, y, X_raw, cv_folds, random_state, families, make_engineer)
         for d in designs
     )
 
     n = len(y)
     scores, proba, selected = np.full(n, np.nan), np.full(n, np.nan), np.full(n, np.nan)
     calibrated = {f: np.full(n, np.nan) for f in families}
-    fold_family, fold_inner_brier = {}, {}
-    for fold, val, s_val, p_val, cal, family, inner_brier in results:
+    fold_family, fold_inner_brier, fit_warnings = {}, {}, []
+    for fold, val, s_val, p_val, cal, family, inner_brier, fit_log in results:
+        fit_warnings.extend(fit_log)
         scores[val], proba[val], selected[val] = s_val, p_val, cal[family]
         for f in families:
             calibrated[f][val] = cal[f]
@@ -409,5 +445,17 @@ def calibrate_oof(
                         for f in families},
         base_scores_oof=pd.Series(scores, index=index, name="stage1_base_score_oof"),
         base_proba_oof=pd.Series(proba, index=index, name="stage1_base_proba_oof"),
-        brier_oof=brier, provenance=provenance, metrics=metrics,
+        brier_oof=brier, provenance=provenance, metrics=metrics, fit_warnings=_reemit(fit_warnings),
     )
+
+
+def _reemit(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Show each recorded fold-fit warning once, naming the fit that emitted it."""
+    categories = {c.__name__: c for c in (UserWarning, RuntimeWarning, FutureWarning, DeprecationWarning)}
+    from sklearn.exceptions import ConvergenceWarning
+    categories["ConvergenceWarning"] = ConvergenceWarning
+    for e in entries:
+        where = f"outer fold {e['outer']}" + ("" if e["inner"] is None else f", inner fold {e['inner']}")
+        warnings.warn(f"Stage 1 calibration fit ({where}): {e['message']}",
+                      categories.get(e["category"], UserWarning), stacklevel=3)
+    return entries

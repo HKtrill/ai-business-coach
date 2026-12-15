@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "glass.joblib": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859",
+    "inner.npz": "d110daa250d87702fa9b01699a37f4651911cf45904df2770754d8db729e71e4",
+    "journal.jsonl": "6c105434f86f04771a668fd67fea6d823ad5624a9dd0d27df275e91005e1daf8",
+    "opaque.joblib": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657",
+    "outer.npz": "467d9ce1827441e11c9fc132e1340a8e981fd1541c96a46d40f41555ca3175fa"
+  },
+  "base": "cf746ffeea914ca8aa1a7c5866687f396ea51e0f",
+  "budget": "3600 replay seconds including original preparation, failed execution less final-site time and all recovery sessions. 1800 final-site seconds charged once. Check between work units. No retry of a successful scientific recovery. Stop on incomplete clock.",
+  "bytes": {
+    "failure": "3770dd0e6f43f27834dbbc8b51fab1710471d62c31ccac2b504cd7e16c6667a0",
+    "frozen": "b05237493399226d6e33591aaa75e87320c7532bced4665647d59f449e355e78",
+    "locks": "7c9c17c70ec4b379249425cc5a077d7aa0460c8a0a92376224586ca8fc24c36e",
+    "outer": "3b200cbb35ec30c85f1e26313b4ae8517bf984bb5aebc44f53df670820eb7ebe",
+    "plan": "4b5988b3434d4289f0aa0e1aea451035b0eca2e8fcd10b87bac3de135c7785f7"
+  },
+  "claim_sha256": "93cb31bdeda4db51e198646929a42017e1d21e5cbf344c210f5f21a949db6b3f",
+  "content": {
+    "failure": "456fb2415664b7d13625ff6aef368930f1a0e787d28446469f278e39849b757e",
+    "frozen": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10",
+    "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+    "outer": "97256e982626b93734351a31c7cd5e12a81a20e710c6d07c2a6c1d9a6655d63e",
+    "plan": "bddd148327c41026b6ca02f85163d5be4f3dbb83c212cf4d6c64a605b3cee57b"
+  },
+  "contract": "No fits. Recover only the historical fixture and downstream receipts. Set only the two in-memory OPAQUE forest n_jobs values to one for deterministic scoring. No serialization of altered models. Full serial and independent verification are exact on every channel. Retain 4B batch rules with exact RF diagnostics and route evidence.",
+  "diagnostic": "On original 160 rows, native twice plus fresh reload. Verify per-tree ordered means and outputs. Only rf_p1 and rf_p2 allow absolute error nextafter(2*n*u/(1-n*u), +inf), u=2^-53, n=actual trees in that pass, native versus ordered and native versus first. Exact mask, strict sides, confidence, flags, Meta, cuts and actions. Stop on any valid distance <= bound. No inference about the lost baseline.",
+  "failure": "ValueError: opaque/full/rf_p1: 83 differences, first (np.int64(0),): 0.27107392652666046 vs 0.2710739265266604, max 5.551115123125783e-16",
+  "files": {
+    "corrected_stage4/recovery4b.py": "e12f9604639d3a7dfcc935014924864842c8b20a56cd4864493bda329d8b98ff",
+    "corrected_stage4/test_recovery4b.py": "1feb2b2a860fab4a8834d545d62d976aa5c792272505329e6454cacaa47ab4bc"
+  },
+  "id": "pr47-4b-serial-recovery",
+  "original": "b72744e240d2b24740316067cbe6f764049eb0a61b51dec6631ea46283ad633d",
+  "patch": "c5f5f30fbfcedeeff21522029310662792cbfba594da07df62010b2b456d996c",
+  "prefix": "Restore transient dated history cache from each frozen reference with sklearn dense unweighted first-pass moments and constant handling on Fortran layout, no fitted scaler. No change to cutoff, feature schema or kernels.",
+  "reference": "3B full_replay is the independent source for upstream fields and ordered IDs. All other channels use a new first serial inference from each authenticated 4B joblib. No pre-freeze fixture baseline survived.",
+  "sequence": [
+    "prepare",
+    "diagnose",
+    "recover",
+    "verify"
+  ],
+  "source": "c4_20261213_173854",
+  "transfer": "No clearance. PR45 pools and PR46 B allocation spent. Historical GLASS formula transfer and B pool sensitivity failed. B frozen-cut transfer and native Meta transfer inconclusive.",
+  "version": "1.0.0"
+}

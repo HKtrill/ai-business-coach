@@ -1,0 +1,134 @@
+{
+  "id": "pr47-step2a-asof-feature-contract",
+  "version": "1.0.0",
+  "status": "prospective: fixed before the Step 2A real-data diagnostic and before any PR 47 estimator fit, calibration, cut or outcome",
+  "question": "Is the corrected as-of feature contract executable, isolated and batch-reproducible on the Bank Marketing training population, which rows can it encode in each fitting context, and which feature values and router bins does it change relative to the historical construction?",
+  "base": {
+    "branch": "pr-47-corrected-cascade-integration",
+    "commit": "18cb75c",
+    "roadmap": "prototype/bank_pipeline/documentation/research_roadmap.md, PR 47 Commit 2, Step 2A"
+  },
+  "population": {
+    "loader": "feature_research.training_side.draw_training_side(indices_only=True)",
+    "rows": 32950,
+    "positives": 3712,
+    "train_label_fingerprint": "b984d2a50527",
+    "shared_fold_fingerprint": "8aea082fcaf371b7",
+    "stage1_fold_fingerprint": "e4da0b4442f71ecf",
+    "outer_folds": "glass_pipeline.glass_router.pipeline.make_folds(y, 5, 42): the existing five outer assignments",
+    "test_split": "closed: never loaded, encoded, counted or used to number contact days"
+  },
+  "parents": {
+    "temporal_protocol": {
+      "record": "research_logs/pr42/c3_20261122_232809/temporal_validity.json",
+      "content_sha256": "26de649374387c5cd58a94d9ff1f637d958c2bc63969b63ec7f497638d483e2b",
+      "registration": "pr42-step3b-registration 1.1.0",
+      "registration_sha256": "0ccc9fa34900c6ce5a50c087baf9dc9d3b19e5d4d7a261c3c755da757e45e433",
+      "used": ["rule past_daily_lag0 (lag 0, same-day labels excluded)", "cold start of 3 contact days", "history floor of 500 rows and 10 positives", "the contact-day time index", "the Stage 1 candidate names (fingerprint 1d48dea8b294ff74)"]
+    },
+    "stage3_simplification": {
+      "record": "research_logs/pr42/c5_20261124_002645/stage3_simplification.json",
+      "content_sha256": "d70330e1d8fa37de5cc7288f80b2d954d510b8579a0619ee8f32f6653e83f033",
+      "used": ["the ordered jed_alone features", "the past-only density construction (grown history, scaler on the history)"]
+    },
+    "numerical_evidence": {
+      "record": "research_logs/pr46/c6_20261208_153446/pr46_checkpoint.json",
+      "bytes_sha256": "1dba9b6ad3198be25b4d1550a5b4a49d3e59d912a4a31c3a42275967ce94ce8b",
+      "used": "two of 256 sampled rows crossed EBM bin boundaries across inference batches, traced to machine-precision differences in decay_x_density"
+    }
+  },
+  "construction": {
+    "id": "asof-feature-construction",
+    "version": "1.0.0",
+    "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+    "implementation": "shared.features.asof (CONSTRUCTION); production code, no feature_research import"
+  },
+  "schemas": {
+    "stage1": {"id": "stage1-features", "version": "3.0.0", "fingerprint": "1d48dea8b294ff74", "features": ["cellular_downturn", "subscribe_rate_by_euribor_bin_past", "subscribe_rate_by_dow_month_past"]},
+    "stage2_sources": {"id": "stage2-sources", "version": "2.0.0", "fingerprint": "fb973364a61feee3", "features": ["campaign", "neighborhood_subscription_density_past", "cons.conf.idx", "economic_curvature_intensity_past", "joint_economic_decay", "dow_month_encoded_past", "behavioral_favorability", "cpi_high_cellular"]},
+    "stage2_router_bins": {"id": "stage2-router-bins", "version": "2.0.0", "ordered_bins_sha256": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5", "binning_sha256": "9cdd79aff9d61101949a7e761c6837e13e81036d865c37b5213dca2867912376", "note": "historical bin names, order and locked thresholds; router artifacts record this schema because historical and corrected bins share names"},
+    "stage3": {"id": "stage3-features", "version": "2.0.0", "fingerprint": "00980dcea8dec36d", "features": ["joint_economic_decay", "euribor3m_sigmoid_slope", "economic_curvature_intensity_past", "cons.conf.idx", "age", "dow_month_encoded_past", "default", "prior_x_stress", "campaign", "overlap_default_clean", "cpi_high_cellular", "behavioral_favorability", "emp_var_rate_sigmoid_slope"]},
+    "historical_identities_unchanged": {"stage1_features_2_0_0": "d0d8b07f2ca5e81d", "stage3_13_features": "8f1df13bf14ca472", "binning": "9cdd79aff9d61101"}
+  },
+  "eligibility_and_history": {
+    "key": "contact_day: the PR 42 contact day, numbered once on the 32,950 training rows in source order",
+    "outcome_availability": "assumed lag 0: an outcome is known from the next contact day (optimistic bound; outcome times are not recorded)",
+    "history_of_a_row": "rows of the same permitted fitting context contacted on an earlier day; never its own, a same-day, a later, an evaluation or an excluded-partition label",
+    "cold_start": "contact_day - lag < 3",
+    "minimum_history": "at least 500 rows and 10 positives in the row's state",
+    "scope": "per (row, context): recomputed inside every fitting context; a fitting row is encoded by the same rule as a held-out or new row",
+    "new_rows": "a new row supplies its contact_day on the training timeline; a day after the timeline uses every context row"
+  },
+  "fallbacks": {
+    "euribor_bin_rate": "value outside the state's exact quantile edges or in an empty bin -> median of the state's observed bin rates",
+    "weekday_month_rate": "unseen (day_of_week, month) cell -> the state's global rate",
+    "curvature_intensity": "value outside a variable's edges or in an empty bin -> 0.0 for that variable",
+    "density": "kernel mass below 1e-4 (the production 1e-10 regularizer would distort the average by more than 1e-6 relative) -> the state's global rate",
+    "degenerate_quantiles": "a variable with one distinct history value takes the equal-width cut (its rate is the global rate, its curvature 0)",
+    "ineligible_rows": "none: no value, no fallback, no fit-row median"
+  },
+  "availability_accounting": {
+    "statuses": ["eligible", "cold_start", "insufficient_history"],
+    "unit": "(row, context): a row is counted in every context that fits or scores it",
+    "fitting": "an ineligible row of a context is history only: excluded from model, calibration, cut and policy fits, while its label informs later rows of that context",
+    "scoring": "an ineligible row receives no feature vector, score or automatic action (neither a positive, a negative nor an abstention); it is reported as not scored with its status",
+    "denominators": "corrected-cascade metrics use the eligible rows of the registered evaluation population; ineligible rows and positives are reported beside every table by status and class; effective recall divides issued true positives by all eligible positives; historical controls keep their native denominators beside paired common-row estimates; no metric counts an ineligible row as a correct or incorrect call",
+    "common_rows": "paired contrasts use rows eligible in every arm they compare; the rule for each contrast is a Commit 1 registration (outstanding)"
+  },
+  "numerical": {
+    "conventions": ["exact quantile edges, never rounded interval labels", "right-closed bin lookup, first bin closed on the left", "non-finite inputs and outputs raise", "a context is sorted by (contact_day, row id)", "the state scaler is fitted on the column-major history, as the production DataFrame fit is"],
+    "batch_requirement": "for identical rows and fitted reference state, as-of values, Stage 1, Stage 2 source and bin, and Stage 3 frames are bit-identical across full, subset, singleton and reordered batches",
+    "deterministic_reduction": {
+      "scope": "the density kernel (active in the Stage 2 router sources of both arms)",
+      "rule": "evaluated one (state, macro key) at a time with a fixed (1 x n_history) operation",
+      "application_point": "shared.features.asof.encode, before any stage frame",
+      "evidence": "PR 46: decay_x_density batch differences crossed two EBM bins; Step 2A reproduced last-bit batch dependence of the vectorized production kernel on synthetic data before this registration, and the diagnostic records it on the training rows"
+    },
+    "fixed_precision": "not registered: no reproduced issue on an active feature requires it",
+    "ebm_reconstruction_tolerance": 1e-09
+  },
+  "diagnostic": {
+    "module": "feature_research.pr47_asof_features (--check, --run, --verify RUN_ID, --summary RUN_ID)",
+    "records": "research_logs/pr47/c2_<stamp>/asof_features.json and asof_runtime.json, write-once with .sha256 sidecars; per-row status arrays in the Git-ignored asof_availability.npz, bound by digest",
+    "estimator_fits": 0,
+    "encoder_fits": "as-of states on demand; the historical Stage 1, Stage 2 and Stage 3 encoders on the full training context and the five outer contexts (changes); the PR 42 duplicate_parity fits (discrepancy); the production engineers on sampled states (verification)",
+    "contexts": "the roadmap partition graph: full training; five 4-block outer contexts with their held-out block scored; ten 3-block contexts with both omitted blocks scored",
+    "sections": {
+      "timeline": "rows, contact days, periods, the time-index identity and equality with the PR 42 builder",
+      "availability": "per context: fitting-side and scored rows by status and class, fallback use, density mass, degenerate states, history floors and the reference identity",
+      "changes": "corrected against the historical construction (full-training fit and outer held-out blocks): rows compared and changed and the largest change per feature, label-free columns unchanged, router-bin transitions per group",
+      "discrepancy": "the PR 42 Stage 2 copy versus research builder parity reproduced (historical), and one implementation for the corrected Stage 2 and Stage 3 curvature and weekday-month columns",
+      "verification": "sampled states against the production engineers fitted on exactly their rows; the full context against the PR 42 Stage 1 candidate states and the PR 42 past-only density",
+      "invariance": "on sampled days of three contexts: same-day and later label flips leave encodings unchanged, earlier flips change them, evaluation and excluded-partition flips leave the reference digest unchanged",
+      "batch": "full, subset, singleton and reordered batches of the eligible full-context rows; the vectorized production kernel recorded on real macro states",
+      "deferred": "checks that need corrected fitted artifacts"
+    },
+    "samples": {"verification_days": 12, "invariance_days": 12, "invariance_contexts": ["full", "outer_0", "pair_0_1"], "subset_fraction": 0.1, "subset_seeds": [0, 1, 2], "singletons": 256, "singleton_seed": 47, "permutation_seed": 47, "mechanism_rows": 256, "mechanism_seed": 47},
+    "requirements": {
+      "invariance": "every unavailable-label flip leaves its encodings unchanged and every control changes them",
+      "batch": "zero differing values in every batch comparison",
+      "verification": "zero difference from the production engineers on every non-degenerate sampled state",
+      "single_implementation": "corrected Stage 2 and Stage 3 curvature and weekday-month columns identical on every row",
+      "parents": "every parent record authenticates with its registered digest"
+    },
+    "failure": "a failed requirement fails the run before any record is written; nothing is refitted or re-thresholded to remove it",
+    "wall_time_cap_seconds": 3600,
+    "authority": "Windows, Python 3.14.3, the repository .venv; other platforms are development evidence"
+  },
+  "deferred": [
+    "EBM bin identities, term contributions, raw and calibrated scores, cuts and actions across batches on the corrected producers: Commit 4B artifact replay (shown here on fixture-fitted models only)",
+    "Stage 1 and router integration of eligibility-aware fitting (history separated from encoded rows): Step 2B",
+    "the producer partition graph and its eligibility-aware cache keys: Commit 3",
+    "chronological generalization, lag and monthly sensitivities and the deferred past_density comparison: PR 53"
+  ],
+  "outstanding_registrations": [
+    "Commit 1: corrected configuration and comparison populations (eligibility per contrast, common-row rules, native denominators), primary contrasts, endpoints, margins, family size and paired uncertainty",
+    "Commit 1: the trainable-node inventory, fitting populations, fit ledger and Windows time limits",
+    "Step 2B: learner, router, EBM interaction and XGBoost training locks under these schemas, including the extended Stage 1 cross-fit guard for the _past names",
+    "Commit 3: the partition design actually executed and its cache-key definition"
+  ],
+  "claims": [
+    "feature-contract correctness, isolation, availability and batch reproducibility of feature construction only",
+    "no predictive improvement, production adoption, deployment validation or forward-in-time performance"
+  ]
+}

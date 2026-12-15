@@ -1,0 +1,2636 @@
+{
+  "attempt": {
+    "complete": true,
+    "status": "complete",
+    "stopped": null
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/profiling.py": "2c6c11cd6dbe1129629250b7e196c12a11dfcaf424193eaf9130cd610b8612f3"
+    },
+    "head": "e7ef3ac0712a5ce95692703d53ecf9f5063c401c",
+    "tree": {
+      "code_sha256": "c3edecac8551447029a9cc7fffc104d6ef280f3ae7d2ad3132b0ed06de6ad014",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 588
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "code_sha256": "2f40cb717d9581d6ca6f58eb2dedf4f71dc6bd8a5067813eaaa5a8ec6b6e0152",
+  "complete": true,
+  "configuration": {
+    "settings": "corrected_cascade.execution:registered_settings",
+    "source": "corrected_cascade.execution:training_population",
+    "start_method": "spawn",
+    "worker_env": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "workers": 2
+  },
+  "content_sha256": "d470da08bd11348e1ed20772da9f031f37b4fe029672e9e39d2422b7b0a3801b",
+  "context": "pair_0_1",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "glass_step_fits": 2,
+  "hardware": {
+    "disk_free_bytes": 566956265472,
+    "logical_cores": 12,
+    "machine": "AMD64",
+    "memory_available_bytes": 4900118528,
+    "memory_bytes": 16312721408,
+    "physical_cores": 6,
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
+  },
+  "limits": {
+    "concurrency": 7200,
+    "glass_fit": 5400,
+    "node": 5400,
+    "pools": 1800,
+    "total": 21600
+  },
+  "meter_details": [
+    "mlp_epochs",
+    "lr_iterations",
+    "cbc",
+    "glass_rules",
+    "glass_selections"
+  ],
+  "node_environment": {
+    "cbc_sha256": "fb4642eca630f6263c365975aca7e87917cbe82ed7e6ccb79804e2f1f812419c",
+    "machine": "AMD64",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.14.3",
+    "threads": {
+      "LOKY_MAX_CPU_COUNT": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "permitted": [
+    "step",
+    "context",
+    "kind",
+    "seconds",
+    "cpu_seconds",
+    "peak_memory_bytes",
+    "meter",
+    "warnings",
+    "status",
+    "m3",
+    "copies",
+    "copy",
+    "expected_copies",
+    "completed_copies",
+    "fitting_rows",
+    "history_only_rows",
+    "first_eligible_day",
+    "role",
+    "limit_seconds",
+    "partial",
+    "error",
+    "note"
+  ],
+  "population": {
+    "block_rows": [
+      6590,
+      6590,
+      6590,
+      6590,
+      6590
+    ],
+    "blocks_fingerprint": "8aea082fcaf371b7",
+    "inputs_sha256": "d7be855a23b2711463b7170ae6b6f7da93811aa71829d51f58411c14edc8a6e2",
+    "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+    "positives": 3712,
+    "rows": 32950,
+    "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+    "timeline_sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+  },
+  "procedure": "pr47-step3a-profiling 1.0.0 revision 2",
+  "registration": "c338b041b7a1854e3c15f61e9664648790a78c08781d78e5df3e0308df5d668a",
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-11T00:03:15+00:00",
+    "notebook": "corrected_cascade --profile",
+    "run_id": "c3_20261210_160315",
+    "started_utc": "2026-12-11T00:03:15+00:00"
+  },
+  "seconds": 3001.2,
+  "seeds": {
+    "outer_blocks": 42
+  },
+  "steps": [
+    {
+      "context": "full",
+      "first_eligible_day": 3,
+      "fitting_rows": 32033,
+      "history_only_rows": 917,
+      "kind": "pool",
+      "role": "full",
+      "seconds": 5.021,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "outer_0",
+      "first_eligible_day": 3,
+      "fitting_rows": 25627,
+      "history_only_rows": 733,
+      "kind": "pool",
+      "role": "outer",
+      "seconds": 4.29,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "outer_1",
+      "first_eligible_day": 3,
+      "fitting_rows": 25620,
+      "history_only_rows": 740,
+      "kind": "pool",
+      "role": "outer",
+      "seconds": 4.605,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "outer_2",
+      "first_eligible_day": 3,
+      "fitting_rows": 25634,
+      "history_only_rows": 726,
+      "kind": "pool",
+      "role": "outer",
+      "seconds": 5.136,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "outer_3",
+      "first_eligible_day": 3,
+      "fitting_rows": 25623,
+      "history_only_rows": 737,
+      "kind": "pool",
+      "role": "outer",
+      "seconds": 4.322,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "outer_4",
+      "first_eligible_day": 3,
+      "fitting_rows": 25628,
+      "history_only_rows": 732,
+      "kind": "pool",
+      "role": "outer",
+      "seconds": 3.995,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_0_1",
+      "first_eligible_day": 5,
+      "fitting_rows": 18810,
+      "history_only_rows": 960,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.547,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_0_2",
+      "first_eligible_day": 4,
+      "fitting_rows": 19017,
+      "history_only_rows": 753,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 4.032,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_0_3",
+      "first_eligible_day": 4,
+      "fitting_rows": 19026,
+      "history_only_rows": 744,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.591,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_0_4",
+      "first_eligible_day": 5,
+      "fitting_rows": 18824,
+      "history_only_rows": 946,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.62,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_1_2",
+      "first_eligible_day": 3,
+      "fitting_rows": 19221,
+      "history_only_rows": 549,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.482,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_1_3",
+      "first_eligible_day": 3,
+      "fitting_rows": 19210,
+      "history_only_rows": 560,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.372,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_1_4",
+      "first_eligible_day": 4,
+      "fitting_rows": 19007,
+      "history_only_rows": 763,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.357,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_2_3",
+      "first_eligible_day": 3,
+      "fitting_rows": 19224,
+      "history_only_rows": 546,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.449,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_2_4",
+      "first_eligible_day": 4,
+      "fitting_rows": 19018,
+      "history_only_rows": 752,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.411,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_3_4",
+      "first_eligible_day": 4,
+      "fitting_rows": 19027,
+      "history_only_rows": 743,
+      "kind": "pool",
+      "role": "pair",
+      "seconds": 3.339,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "upstream_0",
+      "first_eligible_day": 5,
+      "fitting_rows": 12537,
+      "history_only_rows": 643,
+      "kind": "pool",
+      "role": "upstream",
+      "seconds": 2.911,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "upstream_1",
+      "first_eligible_day": 4,
+      "fitting_rows": 12675,
+      "history_only_rows": 505,
+      "kind": "pool",
+      "role": "upstream",
+      "seconds": 2.859,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "upstream_2",
+      "first_eligible_day": 5,
+      "fitting_rows": 12559,
+      "history_only_rows": 621,
+      "kind": "pool",
+      "role": "upstream",
+      "seconds": 2.859,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "upstream_3",
+      "first_eligible_day": 6,
+      "fitting_rows": 12482,
+      "history_only_rows": 698,
+      "kind": "pool",
+      "role": "upstream",
+      "seconds": 2.899,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "upstream_4",
+      "first_eligible_day": 7,
+      "fitting_rows": 12339,
+      "history_only_rows": 841,
+      "kind": "pool",
+      "role": "upstream",
+      "seconds": 2.939,
+      "status": "completed",
+      "step": "P1"
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 3.766,
+      "fitting_rows": 18810,
+      "history_only_rows": 960,
+      "kind": "pool",
+      "meter": {
+        "calls": {
+          "as_of_references": 1,
+          "feature_state_computations": 465,
+          "feature_states": 1,
+          "state_scalers": 465
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.003,
+          "feature_state_computations": 2.67,
+          "state_scalers": 0.216
+        }
+      },
+      "peak_memory_bytes": 258793472,
+      "seconds": 3.882,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 40.859,
+      "kind": "stage3_block",
+      "meter": {
+        "calls": {
+          "as_of_references": 13,
+          "feature_state_computations": 5612,
+          "feature_states": 13,
+          "state_scalers": 5612
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.023,
+          "feature_state_computations": 27.411,
+          "state_scalers": 2.257
+        }
+      },
+      "peak_memory_bytes": 294694912,
+      "seconds": 41.065,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 397.188,
+      "kind": "lr",
+      "meter": {
+        "calls": {
+          "as_of_references": 113,
+          "calibration_maps": 11,
+          "cuts": 1,
+          "feature_state_computations": 51257,
+          "feature_states": 112,
+          "lr_fits": 111,
+          "scalers": 111,
+          "state_scalers": 51257
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [
+            [
+              16,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              13,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              13,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              13,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              13,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              18,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              14,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              15,
+              5000
+            ],
+            [
+              17,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              16,
+              5000
+            ],
+            [
+              14,
+              5000
+            ]
+          ],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.292,
+          "calibration_maps": 0.048,
+          "cuts": 0.096,
+          "feature_state_computations": 278.577,
+          "lr_fits": 2.12,
+          "scalers": 0.115,
+          "state_scalers": 22.84
+        }
+      },
+      "peak_memory_bytes": 330878976,
+      "seconds": 398.837,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 563.438,
+      "kind": "mlp",
+      "meter": {
+        "calls": {
+          "as_of_references": 113,
+          "calibration_maps": 11,
+          "cuts": 1,
+          "feature_state_computations": 50464,
+          "feature_states": 112,
+          "mlp_fits": 111,
+          "scalers": 111,
+          "state_scalers": 50464
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": [
+            [
+              21,
+              6
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              56,
+              41
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              42,
+              27
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              71,
+              56
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              50,
+              35
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              21,
+              6
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              80,
+              65
+            ],
+            [
+              55,
+              40
+            ],
+            [
+              99,
+              84
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              32,
+              17
+            ],
+            [
+              23,
+              8
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              34,
+              19
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              108,
+              93
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              55,
+              40
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              76,
+              61
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              57,
+              42
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              43,
+              28
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              83,
+              68
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              34,
+              19
+            ],
+            [
+              87,
+              72
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              34,
+              19
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              46,
+              31
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              38,
+              23
+            ],
+            [
+              83,
+              68
+            ],
+            [
+              107,
+              92
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              129,
+              114
+            ],
+            [
+              67,
+              52
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              68,
+              53
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              34,
+              19
+            ],
+            [
+              51,
+              36
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              78,
+              63
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              43,
+              28
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              84,
+              69
+            ],
+            [
+              51,
+              36
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              83,
+              68
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              44,
+              29
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              48,
+              33
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              89,
+              74
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              33,
+              18
+            ],
+            [
+              95,
+              80
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              32,
+              17
+            ],
+            [
+              57,
+              42
+            ],
+            [
+              89,
+              74
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              73,
+              58
+            ],
+            [
+              19,
+              4
+            ],
+            [
+              40,
+              25
+            ]
+          ]
+        },
+        "seconds": {
+          "as_of_references": 0.237,
+          "calibration_maps": 0.057,
+          "cuts": 0.096,
+          "feature_state_computations": 263.785,
+          "mlp_fits": 186.746,
+          "scalers": 0.111,
+          "state_scalers": 21.694
+        }
+      },
+      "peak_memory_bytes": 330878976,
+      "seconds": 565.677,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 539.578,
+      "kind": "rf_crossfit",
+      "meter": {
+        "calls": {
+          "as_of_references": 35,
+          "feature_state_computations": 13444,
+          "feature_states": 30,
+          "forests": 185,
+          "state_scalers": 13444
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.072,
+          "feature_state_computations": 70.618,
+          "forests": 426.909,
+          "state_scalers": 5.943
+        }
+      },
+      "peak_memory_bytes": 341413888,
+      "seconds": 541.493,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 126.578,
+      "kind": "rf_router",
+      "meter": {
+        "calls": {
+          "as_of_references": 7,
+          "feature_state_computations": 2749,
+          "feature_states": 6,
+          "forests": 37,
+          "state_scalers": 2749
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "as_of_references": 0.017,
+          "feature_state_computations": 15.266,
+          "forests": 102.778,
+          "state_scalers": 1.231
+        }
+      },
+      "peak_memory_bytes": 341413888,
+      "seconds": 126.841,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "error": "SelectorInfeasibleError: Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.\n  min_rules        = 2 (configured, hard); max_rules = 8\n  novelty floor    = every selected rule keeps >= 20% of its rows and >= 1 row(s) that no other selected rule covers\n  base-feature use <= 40 selected rules per base feature\n  union leakage    = <= 265 of 1772 positives (15.0%)\n  union NPV        = >= 19/20; union rows >= 125\n  candidates ",
+      "kind": "glass_router",
+      "status": "failed",
+      "step": "P2"
+    },
+    {
+      "context": "pair_0_1",
+      "error": "SelectorInfeasibleError: Pass 1 (NOT_SUBSCRIBE): no rule set satisfies the hard selector constraints - the ILP PROVED that no feasible selection exists.\n  min_rules        = 2 (configured, hard); max_rules = 8\n  novelty floor    = every selected rule keeps >= 20% of its rows and >= 1 row(s) that no other selected rule covers\n  base-feature use <= 40 selected rules per base feature\n  union leakage    = <= 212 of 1418 positives (15.0%)\n  union NPV        = >= 19/20; union rows >= 125\n  candidates ",
+      "kind": "glass_crossfit",
+      "status": "failed",
+      "step": "P2"
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 229.734,
+      "kind": "ebm_lock",
+      "meter": {
+        "calls": {
+          "calibration_maps": 9,
+          "cuts": 9,
+          "ebm_fits": 36
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "calibration_maps": 0.016,
+          "cuts": 1.358,
+          "ebm_fits": 211.75
+        }
+      },
+      "note": "abstentions from the RF cross-fit as a timing stand-in; decision discarded",
+      "peak_memory_bytes": 454709248,
+      "seconds": 230.259,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 76.594,
+      "kind": "xgb_lock",
+      "meter": {
+        "calls": {
+          "calibration_maps": 3,
+          "cuts": 6,
+          "xgb_fits": 24
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "calibration_maps": 0.006,
+          "cuts": 0.894,
+          "xgb_fits": 63.612
+        }
+      },
+      "peak_memory_bytes": 454709248,
+      "seconds": 76.678,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 9.281,
+      "kind": "ebm_producer",
+      "meter": {
+        "calls": {
+          "calibration_maps": 1,
+          "cuts": 1,
+          "ebm_fits": 1
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "calibration_maps": 0.003,
+          "cuts": 0.176,
+          "ebm_fits": 9.151
+        }
+      },
+      "peak_memory_bytes": 454709248,
+      "seconds": 9.346,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "context": "pair_0_1",
+      "cpu_seconds": 4.016,
+      "kind": "xgb_producer",
+      "meter": {
+        "calls": {
+          "calibration_maps": 1,
+          "cuts": 1,
+          "xgb_fits": 1
+        },
+        "details": {
+          "cbc": [],
+          "glass_rules": [],
+          "glass_selections": [],
+          "lr_iterations": [],
+          "mlp_epochs": []
+        },
+        "seconds": {
+          "calibration_maps": 0.003,
+          "cuts": 0.175,
+          "xgb_fits": 3.852
+        }
+      },
+      "peak_memory_bytes": 454709248,
+      "seconds": 4.04,
+      "status": "completed",
+      "step": "P2",
+      "warnings": {
+        "count": 0
+      }
+    },
+    {
+      "completed_copies": 0,
+      "context": "pair_0_1",
+      "expected_copies": 2,
+      "kind": "glass",
+      "note": "no valid accepted serial glass_router observation to compare",
+      "status": "skipped",
+      "step": "P3"
+    },
+    {
+      "completed_copies": 2,
+      "context": "pair_0_1",
+      "copies": [
+        {
+          "copy": 0,
+          "cpu_seconds": 412.25,
+          "kind": "lr",
+          "meter": {
+            "calls": {
+              "as_of_references": 113,
+              "calibration_maps": 11,
+              "cuts": 1,
+              "feature_state_computations": 51257,
+              "feature_states": 112,
+              "lr_fits": 111,
+              "scalers": 111,
+              "state_scalers": 51257
+            },
+            "details": {
+              "cbc": [],
+              "glass_rules": [],
+              "glass_selections": [],
+              "lr_iterations": [
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ]
+              ],
+              "mlp_epochs": []
+            },
+            "seconds": {
+              "as_of_references": 0.311,
+              "calibration_maps": 0.047,
+              "cuts": 0.098,
+              "feature_state_computations": 288.087,
+              "lr_fits": 2.165,
+              "scalers": 0.123,
+              "state_scalers": 25.295
+            }
+          },
+          "peak_memory_bytes": 294469632,
+          "seconds": 413.384,
+          "status": "completed",
+          "warnings": {
+            "count": 0
+          }
+        },
+        {
+          "copy": 1,
+          "cpu_seconds": 407.359,
+          "kind": "lr",
+          "meter": {
+            "calls": {
+              "as_of_references": 113,
+              "calibration_maps": 11,
+              "cuts": 1,
+              "feature_state_computations": 51257,
+              "feature_states": 112,
+              "lr_fits": 111,
+              "scalers": 111,
+              "state_scalers": 51257
+            },
+            "details": {
+              "cbc": [],
+              "glass_rules": [],
+              "glass_selections": [],
+              "lr_iterations": [
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  13,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  18,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  15,
+                  5000
+                ],
+                [
+                  17,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  16,
+                  5000
+                ],
+                [
+                  14,
+                  5000
+                ]
+              ],
+              "mlp_epochs": []
+            },
+            "seconds": {
+              "as_of_references": 0.295,
+              "calibration_maps": 0.047,
+              "cuts": 0.101,
+              "feature_state_computations": 285.71,
+              "lr_fits": 2.173,
+              "scalers": 0.117,
+              "state_scalers": 24.274
+            }
+          },
+          "peak_memory_bytes": 295153664,
+          "seconds": 408.595,
+          "status": "completed",
+          "warnings": {
+            "count": 0
+          }
+        }
+      ],
+      "expected_copies": 2,
+      "kind": "lr",
+      "limit_seconds": 7200.0,
+      "seconds": 420.554,
+      "status": "complete",
+      "step": "P3"
+    }
+  ],
+  "sufficiency": {
+    "attempt_complete": true,
+    "disposition": "stop: the profile lacks valid observations the projection needs; repeat it once under the registered procedure (never chosen by outcomes); a second insufficient profile needs a registered amendment",
+    "problems": [
+      "P2 glass_crossfit: no valid timing observation (status 'failed')",
+      "P2 glass_router: no valid timing observation (status 'failed')"
+    ],
+    "sufficient": false
+  }
+}

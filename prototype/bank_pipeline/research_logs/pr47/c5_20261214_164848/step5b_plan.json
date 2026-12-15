@@ -1,0 +1,110 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "selective5b/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selective5b/__main__.py": "a92522eeac3532a0f2fe0f2a1605cae91338956864305a1c80da8aafa5ec353b",
+      "selective5b/analysis.py": "7b5fd53f67e9b54272f9beba5eec345e64188a1c17b4296a73550b604a914300",
+      "selective5b/figures.py": "3c6aa47c2034eb27fc592199a19b8d2f5f3d44213d6ebeb3da4f7a62db40ccb3",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective5b/sources.py": "053d8c3227a51af84ab2fed05c58161b838f377837b1f0cd7f28ddeb9eab4f26",
+      "selective5b/test_step5b.py": "78012e27db22ccaaa6d7abb45a3942ef402070a71498281ec9d31056a274a325"
+    },
+    "head": "2d21424e28e36de756e16610f61c539946045e9b",
+    "tree": {
+      "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "903e1c23f046cdd6d25ed904da596493c195ea6f9eb91ed2b96dd0a08e94c7f5",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "identity": {
+    "id": "pr47-step5b-selective-landscape",
+    "version": "1.0.0"
+  },
+  "inputs": {
+    "folds": [
+      6406,
+      6413,
+      6399,
+      6410,
+      6405
+    ],
+    "rows": 32033
+  },
+  "parents": {
+    "files": {
+      "research_logs/pr39/c5_20261116_153459/crossover_baseline.json": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c",
+      "research_logs/pr45/stage4_comparison_v1.json": "9f0ba4953c414aa35f35221b7d548243df5dd5cc5c19ca45c5818b92b5721522",
+      "research_logs/pr46/comparison_amendment_v1_1.json": "feb5665393dd605df94bfba3035c49fd78dec315f7cc6654c42c7b9a7951f4ce",
+      "research_logs/pr47/development_comparisons_v1.json": "9270b8ca6eabc8bc522ffcfd419dffa107697e3f8863afb14441332d33e42ec3",
+      "research_logs/pr47/step4a_execution_v1.json": "c2ac371b99403471099bdcc01f93c2f1b124a4f95cc27b9b1e8bc055309f9b87",
+      "research_logs/pr47/step4b_execution_v1.json": "b023725e2b37e2cd310310309581f0c72aad96a91c4ce5ed058a938a0a84dab4",
+      "research_logs/pr47/step4br_verify_v1.json": "17fe669106b678df51eb02a259622cc07f0db63a4f325e762fb2c2ec1761f1f1",
+      "research_logs/pr47/step5a_execution_v1.json": "8b9491bc251d7d31d23e74057829ca41d54b9ab388742594d5c8b99b8269fbc9"
+    },
+    "population": {
+      "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+      "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0"
+    },
+    "pr39": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c",
+    "pr45": {
+      "full_coverage": "2e01c66dff648e253b4e144b3b34015f6736cc0c47941a0db226df798c54280a",
+      "run_id": "c3_20261202_013515",
+      "seal": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3"
+    },
+    "pr46": {
+      "handoff": "f999ea753c3af84bb5e9547a0b926babe331540f963030a27ed692414cdb5436",
+      "run_id": "c3_20261207_001604"
+    },
+    "step4a": {
+      "run_id": "c4_20261213_152316",
+      "step4a_evaluation": "d69c4377ef0ff6c7c9541bf13b5ab7db2f3d6f93d5ef2ba905c008594202bf1c",
+      "step4a_handoff": "cf65341c84e92218d83898ce746b3d651562d99c169caa5fc6f981976ecaf85e",
+      "step4a_locks": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+      "step4a_scores": "140ea72fc9f5989169dbfd372ccefd8f4f6947161e60ba53c32e97f5249de068"
+    },
+    "stream_seal": {
+      "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+      "npz_sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354",
+      "run_id": "c3_20261211_013655"
+    }
+  },
+  "registration": "7bd3b9b7b13b732fb3fde3c18a7f66fd4ef2d9d64abfcc7e3af94538517de24d",
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-15T00:48:48+00:00",
+    "notebook": "selective5b/__main__.py",
+    "run_id": "c5_20261214_164848",
+    "started_utc": "2026-12-15T00:48:48+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "replicates": 12000
+  },
+  "software": {
+    "matplotlib": "3.11.2"
+  },
+  "zero_fits": true
+}
