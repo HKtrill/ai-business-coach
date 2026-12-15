@@ -23,3 +23,12 @@
 */step4a_journal.jsonl
 */step4a_progress.json
 */step4a_progress.json.tmp
+# Step 5A standalone row streams and append-only fit journal, authenticated by the tracked site records.
+*/step5a_*.npz
+*/step5a_*.npz.partial
+*/step5a_fits.jsonl
+# Step 5B selective landscape: the row-level archive and the rendered figures are bound by SHA-256 in the tracked step5b records; the renderer's temporary folder never outlives a session.
+*/step5b_arrays.npz
+*/step5b_arrays.npz.partial
+*/step5b_figures/
+*/step5b_fig_*/

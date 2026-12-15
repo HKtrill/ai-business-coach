@@ -1,0 +1,553 @@
+{
+  "allocation": {
+    "base": 160,
+    "fold_maps": 40,
+    "optional_refits": 0,
+    "policy_fits": 0,
+    "pooled_maps": 8,
+    "producer_credit": 0,
+    "recovery": 0,
+    "seconds": 5400,
+    "stopping_probes": 0,
+    "total": 208
+  },
+  "base": "2d21424e28e36de756e16610f61c539946045e9b",
+  "calibration": "One shared raw inner OOF vector per fold. Fixed sigmoid on LR margins and MLP probabilities. For trees use Stage 3 isotonic iff 10-bin ECE exceeds 0.05. Stage 1 F2 cut on mapped inner probabilities, tree Stage 3 F2 cut on raw inner scores. Calls use >=. Mapping and policy share fitting labels. Inner objectives are selection quantities. Only the untouched outer block evaluates the procedure. Additional pooled maps on sealed outer raw scores are descriptive only, never fed back.",
+  "cells": {
+    "ebm_engineered": {
+      "columns": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity_past",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded_past",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "cut_scale": "raw",
+      "learner": "ebm",
+      "params": {
+        "learning_rate": 0.049940448646421845,
+        "max_bins": 480,
+        "max_interaction_bins": 80,
+        "max_rounds": 2100
+      },
+      "score": "positive_proba",
+      "transform": "FeatureCleaner",
+      "view": "engineered",
+      "weighting": "balanced"
+    },
+    "ebm_original": {
+      "columns": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed"
+      ],
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "cut_scale": "raw",
+      "learner": "ebm",
+      "params": {
+        "learning_rate": 0.049940448646421845,
+        "max_bins": 480,
+        "max_interaction_bins": 80,
+        "max_rounds": 2100
+      },
+      "score": "positive_proba",
+      "transform": "FeatureCleaner",
+      "view": "original",
+      "weighting": "balanced"
+    },
+    "lr_engineered": {
+      "columns": [
+        "cellular_downturn",
+        "subscribe_rate_by_euribor_bin_past",
+        "subscribe_rate_by_dow_month_past"
+      ],
+      "config": {
+        "beta": 2,
+        "grid": [
+          0.05,
+          0.5,
+          0.01
+        ],
+        "method": "sigmoid"
+      },
+      "cut_scale": "calibrated",
+      "learner": "lr",
+      "params": {
+        "C": 0.001756869502269086,
+        "class_weight": "balanced",
+        "l1_ratio": 0.030576263600358287,
+        "max_iter": 5000,
+        "random_state": 42,
+        "solver": "saga"
+      },
+      "score": "decision_function",
+      "transform": "standardize",
+      "view": "engineered",
+      "weighting": "balanced"
+    },
+    "lr_original": {
+      "columns": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed"
+      ],
+      "config": {
+        "beta": 2,
+        "grid": [
+          0.05,
+          0.5,
+          0.01
+        ],
+        "method": "sigmoid"
+      },
+      "cut_scale": "calibrated",
+      "learner": "lr",
+      "params": {
+        "C": 0.001756869502269086,
+        "class_weight": "balanced",
+        "l1_ratio": 0.030576263600358287,
+        "max_iter": 5000,
+        "random_state": 42,
+        "solver": "saga"
+      },
+      "score": "decision_function",
+      "transform": "standardize",
+      "view": "original",
+      "weighting": "balanced"
+    },
+    "mlp_engineered": {
+      "columns": [
+        "cellular_downturn",
+        "subscribe_rate_by_euribor_bin_past",
+        "subscribe_rate_by_dow_month_past"
+      ],
+      "config": {
+        "beta": 2,
+        "grid": [
+          0.05,
+          0.5,
+          0.01
+        ],
+        "method": "sigmoid"
+      },
+      "cut_scale": "calibrated",
+      "learner": "mlp",
+      "params": {
+        "activation": "relu",
+        "alpha": 2.2680152706723995e-05,
+        "batch_size": 128,
+        "hidden_layer_sizes": [
+          16,
+          8
+        ],
+        "imbalance": "oversample",
+        "learning_rate_init": 0.00781430751067939,
+        "max_epochs": 200,
+        "patience": 15,
+        "pos_ratio": 0.9964492492032411,
+        "random_state": 42,
+        "split_seed": 42,
+        "val_fraction": 0.15
+      },
+      "score": "positive_proba",
+      "transform": "standardize",
+      "view": "engineered",
+      "weighting": "oversample"
+    },
+    "mlp_original": {
+      "columns": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed"
+      ],
+      "config": {
+        "beta": 2,
+        "grid": [
+          0.05,
+          0.5,
+          0.01
+        ],
+        "method": "sigmoid"
+      },
+      "cut_scale": "calibrated",
+      "learner": "mlp",
+      "params": {
+        "activation": "relu",
+        "alpha": 2.2680152706723995e-05,
+        "batch_size": 128,
+        "hidden_layer_sizes": [
+          16,
+          8
+        ],
+        "imbalance": "oversample",
+        "learning_rate_init": 0.00781430751067939,
+        "max_epochs": 200,
+        "patience": 15,
+        "pos_ratio": 0.9964492492032411,
+        "random_state": 42,
+        "split_seed": 42,
+        "val_fraction": 0.15
+      },
+      "score": "positive_proba",
+      "transform": "standardize",
+      "view": "original",
+      "weighting": "oversample"
+    },
+    "xgb_engineered": {
+      "columns": [
+        "joint_economic_decay",
+        "euribor3m_sigmoid_slope",
+        "economic_curvature_intensity_past",
+        "cons.conf.idx",
+        "age",
+        "dow_month_encoded_past",
+        "default",
+        "prior_x_stress",
+        "campaign",
+        "overlap_default_clean",
+        "cpi_high_cellular",
+        "behavioral_favorability",
+        "emp_var_rate_sigmoid_slope"
+      ],
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "cut_scale": "raw",
+      "learner": "xgb",
+      "params": {
+        "colsample_bytree": 0.6595961500794975,
+        "learning_rate": 0.006622734353354172,
+        "max_depth": 5,
+        "min_child_weight": 7.062373337947592,
+        "n_estimators": 1600,
+        "reg_lambda": 0.004824633334825905,
+        "subsample": 0.7974957441519477
+      },
+      "score": "positive_proba",
+      "transform": "FeatureCleaner",
+      "view": "engineered",
+      "weighting": "balanced"
+    },
+    "xgb_original": {
+      "columns": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "campaign",
+        "previous",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed"
+      ],
+      "config": {
+        "beta": 2.0,
+        "calibration_method": "isotonic",
+        "ece_bins": 10,
+        "ece_threshold": 0.05,
+        "force_calibration": false,
+        "n_jobs": 1,
+        "random_state": 42,
+        "threshold_high": 0.9,
+        "threshold_low": 0.1,
+        "threshold_steps": 81
+      },
+      "cut_scale": "raw",
+      "learner": "xgb",
+      "params": {
+        "colsample_bytree": 0.6595961500794975,
+        "learning_rate": 0.006622734353354172,
+        "max_depth": 5,
+        "min_child_weight": 7.062373337947592,
+        "n_estimators": 1600,
+        "reg_lambda": 0.004824633334825905,
+        "subsample": 0.7974957441519477
+      },
+      "score": "positive_proba",
+      "transform": "FeatureCleaner",
+      "view": "original",
+      "weighting": "balanced"
+    }
+  },
+  "external": [
+    {
+      "calibration": "Not established",
+      "citation": "Sérgio Moro, Raul M. S. Laureano and Paulo Cortez (2011). Using Data Mining for Bank Direct Marketing: An Application of the CRISP-DM Methodology. European Simulation and Modeling Conference, Guimarães, Eurosis, pp. 117–122.",
+      "cut": "Ranking metrics, no fixed classification cut established",
+      "data": "17 Portuguese campaigns, May 2008–November 2010. 79,354 contacts initially. Third iteration after missing-data exclusions used 45,211 cases with 5,289 successes and 29 attributes.",
+      "results": "Table 3, iteration 3. Test ROC area / cumulative lift area for NB 0.870 / 0.827, DT 0.868 / 0.790, SVM 0.938 / 0.887. Different population and timing.",
+      "sources": [
+        "https://ciencia.iscte-iul.pt/publications/344/export",
+        "https://files01.core.ac.uk/download/pdf/55616194.pdf"
+      ],
+      "split": "Random 2/3 train and 1/3 test. Twenty runs in iteration 3.",
+      "timing": "Includes current call duration, a post-contact predictor. No equivalent PR 47 exclusions established."
+    },
+    {
+      "calibration": "Not established",
+      "citation": "Sérgio Moro, Paulo Cortez and Paulo Rita (2014). A data-driven approach to predict the success of bank telemarketing. Decision Support Systems 62, 22–31.",
+      "cut": "Ranking curves, no single operating cut. Selecting the top half reached about 79% of subscribers.",
+      "data": "52,944 Portuguese bank phone contacts from May 2008 to June 2013, inbound and outbound. Proprietary data with 22 selected variables from 150.",
+      "results": "Table 5 rolling ROC area / cumulative lift area. LR 0.715 / 0.626, DT 0.757 / 0.651, SVM 0.767 / 0.656, NN 0.794 / 0.672. Use table precision over rounded abstract. Different predictors and chronological design.",
+      "sources": [
+        "https://doi.org/10.1016/j.dss.2014.03.001",
+        "https://repositorio.iscte-iul.pt/bitstream/10071/9688/1/phd_sergio_carneiro_moropdf#page=48"
+      ],
+      "split": "51,651 contacts through June 2012 for development. Last 1,293 from July 2012 to June 2013 in rolling evaluation with W=20,000 and K=10.",
+      "timing": "Pre-call. Table 2 uses durations of previously scheduled calls, excluding the current call length. Exact equivalence of other exclusions unverified."
+    },
+    {
+      "calibration": "Training CV average precision selects the single model for cross-fitted isotonic calibration. No separate stack calibration verified.",
+      "citation": "Gehad Ashraf Abd Elmoneam, Heba-t-allah Khalid, Manar Taha and Habiba Salah (2026). Trustworthy and Explainable Artificial Intelligence for Reliable Bank Term Deposit Subscription Prediction. Computational Discovery and Intelligent Systems 5, 1–55.",
+      "cut": "Table 7 default 0.5 for precision, recall and F1. AUC integrates the ROC curve. Table labels the PR column PR AUC and prose calls it average precision. Integration equivalence unverified.",
+      "data": "Portuguese UCI bank-full.csv, 45,211 rows and 16 inputs. Distinct from bank-additional-full.",
+      "results": "Table 7 ROC / PR / precision / recall / F1. Stacking 0.8102 / 0.4681 / 0.3580 / 0.6531 / 0.4625. Calibrated LightGBM 0.8101 / 0.4698 / 0.6638 / 0.2164 / 0.3264, Brier 0.0795. No superiority inference from the 0.0001 ROC gap.",
+      "sources": [
+        "https://doi.org/10.66279/016z8w59",
+        "https://pub.scientificirg.com/index.php/CDIS/article/download/539/87"
+      ],
+      "split": "Stratified random 36,168 train / 9,043 test. Training five-fold CV. Cross-fitted logistic stack over XGBoost, LightGBM and CatBoost.",
+      "timing": "Principal scenario excludes current duration but uses pdays-derived fields and prior success. Duration ablation excluded here."
+    }
+  ],
+  "fields": "Original = fixed SQL decision-time columns and frozen job vocabulary, retaining campaign count at contact. Exclude duration, pdays, poutcome, y, contact_day and IDs. Engineered = corrected Stage 1 for LR/MLP and Stage 3 for EBM/XGB. Within each pair only the feature view changes. Across pairs both estimator and potentially view change.",
+  "files": {
+    "corrected_cascade/__init__.py": "66812874b3b95cf9c727f831d67161b434c9896c1705c534fef9d7359bbd6b14",
+    "corrected_cascade/__main__.py": "e970480de118c15dfd6fe888f6924e473913d22df0d763f1b3bc84ff45c41500",
+    "corrected_cascade/amendment.py": "25afb99566d0d08444b2898eeb48148e0094bbe09c1355a5b4a6f871928446f2",
+    "corrected_cascade/comparisons.py": "415e80e349b1092fe385c5c958b1281ee5c21b21cbf2f50195a70e49430a2a2f",
+    "corrected_cascade/design.py": "760adff6c8331858ef31109d3c5bfacbec41503709efce27647a85bf8239b38b",
+    "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+    "corrected_cascade/feasibility.py": "29211a6e0b07bbf801b85543e59e87eb3e06e6c650a36e2a6847a757a74ac732",
+    "corrected_cascade/glass_continuation.py": "5f993f9256fcade32d6b1a92f0d0a0281a619e1a55ad51b6c1983e525766d421",
+    "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+    "corrected_cascade/preflight.py": "af510ac514bcc55c3273572579fa54abd084e17100a4c65ebd91b556f06d681d",
+    "corrected_cascade/profiling.py": "2c6c11cd6dbe1129629250b7e196c12a11dfcaf424193eaf9130cd610b8612f3",
+    "corrected_cascade/recovery.py": "06279cc2ad6c444e1d4fd6aa7b7cac3de447ffeeca4c2e8f4e0de3737eaf0ae3",
+    "corrected_cascade/recovery_diagnostics.py": "9908d73ac8fead2bc87608a32c1030a718f16d7ee54f5b21e9f907898e9172d1",
+    "corrected_cascade/recovery_pin.py": "2f8180064e41d8abc2cb0cef53e2e4c5cda817a2e7fec2b709fe6bfdad821416",
+    "corrected_cascade/registration.py": "1b4fc6fc4a7f6c9ce220f8454722bcee3de3a918cd0bcd32ebfaf6fcbc62b18b",
+    "corrected_cascade/stage1.py": "3172fcac5cbc65b6831b143f3f73e9f6c9ddee256737264a47722f38ef34078f",
+    "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b",
+    "corrected_cascade/stage3.py": "2ee9478fb92ff2965009352c75d308c3799bc530788b563d4ba3e83d66bbb9d5",
+    "corrected_cascade/step3a.py": "74704a9fd69ed4942fb5811554eafb0817fb612ace3a98886b250a3cf74bfd46",
+    "corrected_cascade/step3b.py": "a9cb6881d945603c1ad1e348b561e2425e6d94965dd7a43795da3158faaaca75",
+    "corrected_cascade/step3b_pin.py": "11d5053e2dcd36e8c46587ff2f4d0cef9808d3b50548192bb7a4dd796b0e4436",
+    "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+    "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+    "corrected_stage4/__init__.py": "4d2e5419f377d4ab1224fe9204b0003ac1b3710a8632925335430b4d85eed1dd",
+    "corrected_stage4/__main__.py": "7a09126b2910f028e311e23bd27c1f76d84baf32edd84afea1dd161c5f7cdfe1",
+    "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+    "corrected_stage4/pin.py": "74536a78885fc8f8f6fa499617152ab77e0d7f1cfdb4562ea69cf6c64f6db522",
+    "corrected_stage4/pin4b.py": "69cf290c6384728a77ef38d6a657e62f158475d435fed16e4bdfc36ac5647d1f",
+    "corrected_stage4/recovery4b.py": "e12f9604639d3a7dfcc935014924864842c8b20a56cd4864493bda329d8b98ff",
+    "corrected_stage4/recovery4b_pin.py": "29c885b3aedbeaedd297bf91002516b2b4f27e295f27b8b28f57fbe5aecb3fda",
+    "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+    "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+    "corrected_stage4/test_recovery4b.py": "1feb2b2a860fab4a8834d545d62d976aa5c792272505329e6454cacaa47ab4bc",
+    "corrected_stage4/test_verify4b.py": "ab7fd79131c3732bb8f36c07a5f632f400d7b4fa3e6cfc301c356e34d2d59531",
+    "corrected_stage4/verify4b.py": "be1d51af9497ba8dca37ca0ff76ad3e09c7f1f1615757f1ec6ba0bf77db35bed",
+    "data/preprocessing/sql/create_raw_bank.sql": "28999d1340f10630b3361ccfc14bbbc6e0d12012596035f6ec3f94a4686a22a1",
+    "data/preprocessing/sql/fit_job_map.sql": "aa6a3c4bde5662239f70ea6bdecbc3bd3e9a612444fbbf608da1431c4a28a9f2",
+    "data/preprocessing/sql/transform.sql": "a9837e176407bdec8476d8cb1830df819ce0b7b6546e42e99a9ce0f105c28af1",
+    "standalone5a/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "standalone5a/__main__.py": "ba506a7fc6a710c7a42da0be5e44ea74de4468d804ec44acdebb74c8b7942900",
+    "standalone5a/cells.py": "18ccfa985b43e99cf906f34d65bb323162ae073c8ccf7522da81862011d08ba8",
+    "standalone5a/test_step5a.py": "22a64d7a55802546eaf210e0cd98633a0a6ddcbd39c0e5790b9739abb2fd710a"
+  },
+  "id": "pr47-step5a-compact-controls",
+  "ledger": "40 sites with exactly 3 inner plus 1 outer base calls. 20 mandatory sigmoid and up to 20 isotonic site maps. Four mandatory pooled sigmoid and up to four pooled isotonic. No optional models, map CV, recovery fits or policy estimators. Preprocessing, MLP partial-fit epochs within one model and deterministic metric operations are not separate model fits. Record every attempted learner/map before entry. Stop on an unsealed debit. Timed preparation, run, resume and verification, 5400 seconds cumulatively at work boundaries.",
+  "outer": {
+    "per_fold": {
+      "0": {
+        "eligible": 6406,
+        "eligible_positives": 737,
+        "refused": 184,
+        "refused_positives": 5,
+        "request": "outer_0.glass.score_b0"
+      },
+      "1": {
+        "eligible": 6413,
+        "eligible_positives": 740,
+        "refused": 177,
+        "refused_positives": 2,
+        "request": "outer_1.glass.score_b1"
+      },
+      "2": {
+        "eligible": 6399,
+        "eligible_positives": 740,
+        "refused": 191,
+        "refused_positives": 2,
+        "request": "outer_2.glass.score_b2"
+      },
+      "3": {
+        "eligible": 6410,
+        "eligible_positives": 742,
+        "refused": 180,
+        "refused_positives": 1,
+        "request": "outer_3.glass.score_b3"
+      },
+      "4": {
+        "eligible": 6405,
+        "eligible_positives": 738,
+        "refused": 185,
+        "refused_positives": 5,
+        "request": "outer_4.glass.score_b4"
+      }
+    },
+    "positives": 3697,
+    "refused_positives": 15,
+    "refused_rows": 917,
+    "rows": 32033,
+    "rule": "block k rows eligible under outer_k (contact day >= its first eligible day)"
+  },
+  "parents": {
+    "asof_feature_contract_v1.json": "8efd643296a7cd761e46d9a22407d129724b34619ab488f2974fa1ae8fb09c21",
+    "c3_20261211_013655/step3b_streams.json": "b3a22920aff4ffcbad1b7ead22d94e5340c22dd7db228f95d541b10eaa3ead0d",
+    "c4_20261213_152316/step4a_evaluation.json": "4b68e807192b9418928ffe327dd35b4241c84f8a5c2ce53666013cbf63aadbc2",
+    "c4_20261213_152316/step4a_handoff.json": "2ef9fb5310dc38536bb67a145f372f28001231c6a3b65a6e79f51d1be38605be",
+    "c4_20261213_173854/step4b_failure.json": "3770dd0e6f43f27834dbbc8b51fab1710471d62c31ccac2b504cd7e16c6667a0",
+    "c4_20261213_173854/step4b_frozen.json": "b05237493399226d6e33591aaa75e87320c7532bced4665647d59f449e355e78",
+    "c4_20261213_173854/step4b_locks.json": "7c9c17c70ec4b379249425cc5a077d7aa0460c8a0a92376224586ca8fc24c36e",
+    "c4_20261213_173854/step4b_outer.json": "3b200cbb35ec30c85f1e26313b4ae8517bf984bb5aebc44f53df670820eb7ebe",
+    "c4_20261213_173854/step4b_plan.json": "4b5988b3434d4289f0aa0e1aea451035b0eca2e8fcd10b87bac3de135c7785f7",
+    "c4_20261213_181023/step4br_end.json": "ba0b46596eeabf1e831aa4ab295b02d54d3c53c0d20c6738da6785942cc63d42",
+    "c4_20261213_181023/step4br_start.json": "3842b5c5a478064178682eb72e915fb75772872b0846b3e21ca78f27eca9d9dc",
+    "c4_20261213_181123/step4br_end.json": "1dc0d32247d330247cae2a6bac68d602f8c717d73b06bf9c1aab6a430b06f9f2",
+    "c4_20261213_181123/step4br_start.json": "b6c93b758cae42d6f353549299f11a2063e7186d2657a6afc10d7ef96901f747",
+    "c4_20261213_181405/step4br_end.json": "b3f36d9cb499820dc2ef0b0805199e4eabc1e55646564b161b6968be418d6ea5",
+    "c4_20261213_181405/step4br_handoff.json": "f5b9a02f4b6541684d75d39da22098da23f874fe4c0c344fa2c9f12c9595f48e",
+    "c4_20261213_181405/step4br_replay.json": "9fca748499244f46853117459a396ee4fb77404c9ea941cb19aa8459e11ae29b",
+    "c4_20261213_181405/step4br_start.json": "1229fd68fd78bd84eba5f4386a2c39ef5e5494c7ac66b186a4d33c1898a324ce",
+    "c4_20261213_181622/step4br_end.json": "3717da9a3fc6127383e9d0452f933d92232f8fda037893471ff4671cb82dddab",
+    "c4_20261213_181622/step4br_start.json": "4c3474e88c196ee9c0ad592a3521566ab21b9806cdb9d38a3f5c7d78723ef7da",
+    "c4_20261213_182647/step4br_verify_end.json": "30568abe5976aee1b5114d700b8436610c34438c7f62073b25406ad193cfa927",
+    "c4_20261213_182647/step4br_verify_start.json": "cfc2954cc2a72312f4b0f6af3fc7ca4d95784b204ab65744d0ec5c52b9e2b0b8",
+    "development_comparisons_v1.json": "9270b8ca6eabc8bc522ffcfd419dffa107697e3f8863afb14441332d33e42ec3",
+    "step2b_procedures_v1.json": "7d0310fd1824e6b296c7758e81113b6035e4dcc9d4d9777394eb210c070dd6d7",
+    "step3a_execution_v1_r4.json": "e1b5b1762be56fb03e1f4a48e5e517321419b912548fe7a7258fc6618aecfc78",
+    "step4a_execution_v1.json": "c2ac371b99403471099bdcc01f93c2f1b124a4f95cc27b9b1e8bc055309f9b87",
+    "step4b_claim.json": "93cb31bdeda4db51e198646929a42017e1d21e5cbf344c210f5f21a949db6b3f",
+    "step4b_execution_v1.json": "b023725e2b37e2cd310310309581f0c72aad96a91c4ce5ed058a938a0a84dab4",
+    "step4b_recovery_v1.json": "9c0b2d7eefd62e2b4a51b7cfdb9c929033f0908a7668090fb78f721f9532bf12",
+    "step4br_verify_v1.json": "17fe669106b678df51eb02a259622cc07f0db63a4f325e762fb2c2ec1761f1f1"
+  },
+  "policy": "Own absolute distance to native cut, higher is more confident. Feed its negative as review priority, not an error probability, to review_reliability.select with original grid, whole ties, support floors and simultaneous pooled/inner safeguards. Max 2% reviewed per true class, own automatic recall drop <= 0.01. Perfect reviewer cost 0.25, FP 1, FN 2. Gain below 0.005 falls back to full coverage. Keep infeasible status distinct. Action -1 denotes review. Effective recall uses all eligible subscribers.",
+  "population": {
+    "block_rows": [
+      6590,
+      6590,
+      6590,
+      6590,
+      6590
+    ],
+    "blocks_fingerprint": "8aea082fcaf371b7",
+    "inputs_sha256": "d7be855a23b2711463b7170ae6b6f7da93811aa71829d51f58411c14edc8a6e2",
+    "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+    "positives": 3712,
+    "rows": 32950,
+    "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+    "timeline_sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+  },
+  "replay": "Authenticate ordered IDs, fold lineage, immutable structure, locks and actions exactly. Replay sealed raw predictions through stored maps and fixed decision rules without model fitting. Pooled probability diagnostic tolerance 1e-9 absolute. Runtime and warnings are recorded evidence, never regenerated. No paired inference or operating landscapes until 5B.",
+  "reuse": "No producer matches. LR and MLP cascade calibration has ten folds. EBM and XGB cascade locks include fitting-local design or weight selection. All original contracts differ. Share the identical Stage 3 transform across tree learners in each split. No upstream debit.",
+  "sampling": "Existing indices-only training split. Five registered blocks. H = history-only cold prefix within outer fitting pool. Eligible E uses strictly earlier days with at least 500 contacts and 10 positives. No score on refused rows. Inner stratified FoldPlan(3,42) on E. Rebuild each encoder on H plus fitting rows, excluding the scored partition. Fail if eligibility differs. MLP first excludes its own stopping rows from fitting rows and scaling.",
+  "scope": "All eight cells and all external values are descriptive only. No test-side use, causal attribution, promotion or selection across cells. Both corrected arms keep native full coverage. OPAQUE B remains a separate research control. Keep historical PR 39, 45 and 46 controls separate.",
+  "training": "Step 2B fixed settings. LR standardized elastic-net SAGA, stop on iteration cap. MLP standardized gradient-only, seeded 15% validation ROC stopping, oversample gradient positives, retain best epoch. No separate stop probe. Trees use per-fit balanced sample weights and local FeatureCleaner. EBM zero interactions on both schemas. XGB binary:logistic, hist, logloss, n_jobs=1. Both tree factories seed 42. No cascade R6 or weight search. One thread per native pool.",
+  "tree": {
+    "code_sha256": "9e9291b67049e0f7e635868e3984ecae0d427d21b6c0f7126919d83fc8054195",
+    "definition": "upstream_regeneration.records.code_identity",
+    "files": 595
+  },
+  "version": "1.0.0"
+}
